@@ -138,25 +138,33 @@ const M5_MCP: Page = () => (
 // ─── Les surfaces de Claude Code ────────────────────────────────────────────
 const M5_Surfaces: Page = () => (
   <Frame mod={5}>
-    <Title>Un même Claude Code, trois façons de l’ouvrir</Title>
+    <Title>Un même Claude Code, dans votre IDE ou ailleurs</Title>
     <Lede>Même moteur, mêmes fichiers de configuration dans le dépôt. Ce qui change : où tourne le code et comment vous suivez le travail.</Lede>
-    <div style={{ position: 'absolute', left: 120, top: 262, width: 1680, display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: 24 }}>
-      <Card icon="code" tone="navy" title="Application de bureau" size={23} pad={26} cls={A.in} style={dl(100)}>
-        Onglet Code : une session sur un dossier de votre poste. Visualisation des modifications, plusieurs sessions côte à côte.
+    <div style={{ position: 'absolute', left: 120, top: 300, width: 1680, display: 'grid', gridTemplateColumns: 'repeat(4, minmax(0, 1fr))', gap: 22 }}>
+      <Card icon="code" tone="navy" title="VS Code" size={22} pad={24} cls={A.in} style={dl(100)}>
+        L’extension Claude Code : un panneau dédié, les modifications en diff dans l’éditeur, la sélection et les fichiers mentionnés avec @.
         <div style={{ marginTop: 14 }}>
-          <Tag tone="green" size={19}>
-            Notre choix pour les ateliers
+          <Tag tone="green" size={18}>
+            Ateliers
           </Tag>
         </div>
       </Card>
-      <Card icon="globe" tone="blue" title="Sur le Web" size={23} pad={26} cls={A.in} style={dl(200)}>
-        claude.ai/code : la session tourne dans un environnement cloud sur votre dépôt GitHub, et produit une branche ou une PR. Idéal pour lancer des tâches en parallèle.
+      <Card icon="layers" tone="coral" title="IntelliJ" size={22} pad={24} cls={A.in} style={dl(180)}>
+        Le plugin JetBrains : <Ic>claude</Ic> dans le terminal intégré, les diffs dans le visualiseur de l’IDE, la sélection et les erreurs partagées.
+        <div style={{ marginTop: 14 }}>
+          <Tag tone="green" size={18}>
+            Ateliers
+          </Tag>
+        </div>
       </Card>
-      <Card icon="terminal" tone="violet" title="Terminal" size={23} pad={26} cls={A.in} style={dl(300)}>
-        <Ic>claude</Ic> en interactif, <Ic>claude -p</Ic> en non interactif pour les scripts, comme vous l’avez fait hier pour la génération mesurée.
+      <Card icon="terminal" tone="violet" title="Terminal" size={22} pad={24} cls={A.in} style={dl(260)}>
+        <Ic>claude</Ic> en interactif, <Ic>claude -p</Ic> pour les scripts et la CI, comme <Ic>guichet.mjs</Ic> le fait pour vous.
+      </Card>
+      <Card icon="globe" tone="blue" title="Sur le Web" size={22} pad={24} cls={A.in} style={dl(340)}>
+        claude.ai/code : une session dans le cloud sur votre dépôt GitHub, qui produit une branche ou une PR. Le bonus du défi final.
       </Card>
     </div>
-    <div style={{ position: 'absolute', left: 120, top: 640, width: 1680 }}>
+    <div style={{ position: 'absolute', left: 120, top: 660, width: 1680 }}>
       <Callout tone="teal" icon="git" title="Ce qui est commun" size={24} cls={A.in} style={dl(500)}>
         <Ic>CLAUDE.md</Ic>, <Ic>.claude/</Ic> et <Ic>.mcp.json</Ic> sont versionnés dans le dépôt : toute l’équipe, et toutes les surfaces, travaillent avec la même configuration.
       </Callout>
@@ -638,9 +646,11 @@ DIRE — « En bas, les deux commandes de l’atelier : un serveur local du dép
 TRANSITION — « Et où lance-t-on Claude Code ? »`,
   `⏱ 2 min · TROIS SURFACES
 
-OBJECTIF — Situer l’app de bureau, le Web et le terminal.
+OBJECTIF — Situer VS Code, IntelliJ, le terminal et le Web.
 
-DIRE — « Même moteur, trois façons de l’ouvrir. L’application de bureau, onglet Code : notre choix, une session sur un dossier de votre poste. Le Web, claude.ai/code : la session tourne dans le cloud sur votre dépôt GitHub et produit une branche ou une PR, pratique pour lancer des tâches en parallèle. Et le terminal, que vous avez utilisé hier avec claude -p. »
+DIRE — « Même moteur, plusieurs façons de l’ouvrir. Dans VS Code, l’extension donne un panneau dédié et les modifications en diff dans l’éditeur. Dans IntelliJ, le plugin JetBrains : on lance claude dans le terminal intégré, et les diffs s’ouvrent dans le visualiseur de l’IDE, avec votre sélection et les erreurs partagées. Le terminal seul, pour les scripts : c’est ce que guichet.mjs fait avec claude -p. Et le Web, claude.ai/code : une session dans le cloud sur votre dépôt GitHub, qui produit une PR ; ce sera le bonus du défi final. »
+
+ANIMATION — Faire la démo dans l’IDE majoritaire de la salle. Si claude est lancé depuis un terminal externe, la commande /ide relie la session à l’IDE.
 
 DIRE — « Ce qui est commun : la configuration est dans le dépôt. »
 
@@ -727,7 +737,7 @@ DIRE — « Je demande d’ajouter un champ site_web. »
 → beat 4 « La garde tourne après chaque modification et Claude corrige seul. »
 → beat 5 « Le relecteur trouve deux points ; correction, tests verts, commit. C’est exactement ce que vous allez construire. »
 
-ANIMATION — Faire la démo en vrai si possible (dépôt à l’état A4.5, application de bureau, onglet Code), sinon dérouler la page. Prévoir 4 minutes : une démo en direct déborde vite.
+ANIMATION — Faire la démo en vrai si possible (dépôt à l’état A4.5, Claude Code dans VS Code ou IntelliJ), sinon dérouler la page. Prévoir 4 minutes : une démo en direct déborde vite.
 
 TRANSITION — « Bon appétit, reprise à 12 h 30. »`,
   `⏱ 30 min · DÉJEUNER · J2 12:00

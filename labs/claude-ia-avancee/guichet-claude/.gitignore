@@ -13,3 +13,4 @@ obj/
 *.log
 CLAUDE.local.md
 .claude/settings.local.json
+couts-api.csv

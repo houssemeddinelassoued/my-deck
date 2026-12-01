@@ -1,7 +1,7 @@
 // ─── Module 4 · API, tool use et automatisation ─────────────────────────────
 
 const M4_Section: Page = () => (
-  <Section n={4} title="API, tool use et automatisation" sub="Du prompt au pipeline : l’API Messages, les sorties structurées et la boucle d’outils, sans clé grâce au simulateur." dur="30 min + atelier 1 h 30" labs={<Tag tone="green" size={20}>Atelier 3 · Formulaire → Claude → base</Tag>}>
+  <Section n={4} title="API, tool use et automatisation" sub="Du prompt au pipeline : l’API Messages, les sorties structurées et la boucle d’outils, avec votre clé API et le simulateur pour tester." dur="30 min + atelier 1 h 30" labs={<Tag tone="green" size={20}>Atelier 3 · Formulaire → Claude → base</Tag>}>
     <SecItem n={1}>Workflow ou agent : choisir le niveau le plus simple</SecItem>
     <SecItem n={2}>Anatomie d’une requête, premier appel dans votre stack</SecItem>
     <SecItem n={3}>Tool use : définir, exécuter, renvoyer</SecItem>
@@ -96,12 +96,12 @@ const M4_Requete: Page = () => (
 const M4_SDK: Page = () => (
   <Frame mod={4}>
     <Title>Le premier appel, avec le SDK officiel de votre stack</Title>
-    <Lede>Le client lit la clé et l’adresse du serveur dans l’environnement : pointé sur le simulateur, le même code tourne sans clé réelle.</Lede>
-    <LangTabs initial="TypeScript" cls={A.in} style={{ position: 'absolute', left: 120, top: 262, width: 1120 }}>
+    <Lede>Le client lit sa configuration dans l’environnement : avec votre clé, l’API ; avec le simulateur, le même code hors ligne.</Lede>
+    <LangTabs initial="Java" cls={A.in} style={{ position: 'absolute', left: 120, top: 262, width: 1120 }}>
       <div style={{ display: 'flex', gap: 10, marginBottom: 14 }}>
+        <LangBtn lang="Java" />
         <LangBtn lang="TypeScript" />
         <LangBtn lang="Python" />
-        <LangBtn lang="Java" />
         <LangBtn lang="C#" />
       </div>
       <LangPane lang="TypeScript">
@@ -160,9 +160,12 @@ const M4_SDK: Page = () => (
       </LangPane>
     </LangTabs>
     <div style={{ position: 'absolute', left: 1300, top: 316, width: 500, display: 'flex', flexDirection: 'column', gap: 20 }}>
-      <CodeDark file=".env (MOTEUR=simu)" size={19} cls={A.right} style={dl(200)}>
-        ANTHROPIC_BASE_URL=http://localhost:<Cn>8787</Cn>
-        {'\n'}ANTHROPIC_API_KEY=simu-local
+      <CodeDark file=".env" size={19} cls={A.right} style={dl(200)}>
+        MOTEUR=api
+        {'\n'}ANTHROPIC_API_KEY=sk-ant-…<Cc>{'  # la vôtre'}</Cc>
+        {'\n'}
+        {'\n'}<Cc>{'# MOTEUR=simu : l’outil pointe le SDK'}</Cc>
+        {'\n'}<Cc>{'# sur http://localhost:8787'}</Cc>
       </CodeDark>
       <Callout tone="teal" icon="server" title="Le simulateur journalise" size={22} cls={A.right} style={dl(350)}>
         <Ic>http://localhost:8787/__journal</Ic> montre chaque requête reçue : idéal pour voir ce que votre code envoie vraiment.
@@ -203,7 +206,7 @@ const M4_Moteur: Page = () => (
         un faux moteur en mémoire suffit pour tester tout le pipeline
       </Row2>
       <Callout tone="yellow" icon="alert" title="Limite de claude-cli" size={22} cls={A.in} style={dl(550)}>
-        Parfait pour l’extraction structurée ; pour la boucle d’outils de l’Atelier 3, on reste sur le simulateur ou l’API.
+        Parfait pour l’extraction structurée ; la boucle d’outils de l’Atelier 3 passe par l’API (votre clé) ou le simulateur.
       </Callout>
     </div>
   </Frame>
@@ -471,7 +474,7 @@ const M4_A3: Page = () => (
     <WStep n="3.2">Extraction structurée avec le contrat d’hier ; validation.</WStep>
     <WStep n="3.3">Boucle d’outils : chercher_client, verifier_contrat, enregistrer_demande.</WStep>
     <WStep n="3.4">Neutraliser l’injection de la n° 11 ; priorité calculée en code.</WStep>
-    <WStep n="3.5">Idempotence, puis bonus : MOTEUR=claude-cli ou STOCKAGE=notion.</WStep>
+    <WStep n="3.5">Idempotence, puis le vrai modèle : MOTEUR=api sur les n° 4, 10 et 11.</WStep>
   </LabPage>
 );
 
@@ -493,7 +496,7 @@ const M4_A3Etapes: Page = () => (
         Soumettez la n° 11 : elle doit rester une question en P3. Balises, consigne, priorité calculée par <Ic>calculerPriorite</Ic>.
       </LabStep>
       <LabStep id="A3.5" title="Idempotence et bonus" min={15} d={420}>
-        Soumettez deux fois la même demande : une seule ligne. Bonus : <Ic>MOTEUR=claude-cli</Ic> pour l’extraction, ou <Ic>STOCKAGE=notion</Ic>.
+        Soumettez deux fois la même demande : une seule ligne. Puis <Ic>MOTEUR=api</Ic> : rejouez les n° 4, 10 et 11 avec le vrai modèle. Bonus : <Ic>STOCKAGE=notion</Ic>.
       </LabStep>
     </div>
   </Frame>
@@ -558,7 +561,7 @@ TRANSITION — « Dans votre langage, ça donne ceci. »`,
 
 OBJECTIF — Montrer le même appel dans les quatre SDK officiels, et le branchement sur le simulateur.
 
-DIRE — « Le SDK officiel de votre langage, quatre lignes utiles. Le client lit la clé et l’adresse du serveur dans l’environnement. Avec MOTEUR=simu, le fichier .env pointe sur le simulateur local : même code, aucune clé réelle. »
+DIRE — « Le SDK officiel de votre langage, quatre lignes utiles ; je commence par Java. Le client lit la clé et l’adresse du serveur dans l’environnement. Avec MOTEUR=api, c’est votre clé et l’API réelle ; avec MOTEUR=simu, l’outil pointe le même client sur le simulateur local : même code, aucun coût. On construit l’atelier sur le simulateur, parce que son journal montre tout ; on confirme sur l’API à la fin. »
 
 ANIMATION — Cliquer les onglets des stacks présentes dans la salle. Montrer le journal du simulateur dans un navigateur si le temps le permet.
 
@@ -569,7 +572,7 @@ OBJECTIF — Montrer l’isolation de la dépendance au modèle.
 
 DIRE — « Le pipeline ne connaît que MoteurClaude : extraire et converser. Le simulateur, c’est MoteurApi avec une autre adresse. Claude-cli est une autre implémentation, qui lance claude -p. Et pour les tests, un faux moteur en mémoire suffit. »
 
-DIRE — « Limite : claude -p est parfait pour l’extraction structurée ; pour la boucle d’outils, on reste sur le simulateur ou l’API. »
+DIRE — « Limite : claude -p est parfait pour l’extraction structurée ; la boucle d’outils passe par l’API, avec votre clé, ou par le simulateur. »
 
 TRANSITION — « À vous de compléter l’extraction. »`,
   `⏱ 2 min · EXTRACTION À COMPLÉTER (vote oral)

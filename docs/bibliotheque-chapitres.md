@@ -79,6 +79,19 @@ D'une famille à l'autre, on porte les composants manquants dans le nouveau kit,
 | IA dans les workflows : texte libre → JSON, OCR, classification avec seuil, extraction, réponses en 3 niveaux, assistant/workflow/agent, prompt de workflow, exercice | `.ata-build/45-m5.tsx` | ≈ 55 min | Tous | `M5_Agents` |
 | Construire dans Make : premier flux, conception (fiche en 8 rubriques), sources, déclencheurs, actions, mapping, module Gemini + Parse JSON, routeur, ateliers guidés, scénario complet, tests, gain net, mise en production, fiche d'exploitation | `.ata-build/60-m6.tsx` … `93-m10.tsx` | ≈ 5 h | Tous | `M6_DemoPA`, `M8_IA` |
 
+## 5 ter. Design UI / UX (charte Comundi)
+
+| Chapitre | Source | Durée | Public | Pages périssables |
+|---|---|---|---|---|
+| Introduction UI/UX : formulaire piégé (repérage), ISO 9241-210 + nid d'abeille de Morville, anatomie d'un écran, UI vs UX, 5 plans de Garrett, tri UI/UX, chiffres (Baymard, EAA), double diamant, rôle du développeur | `.uxd-build/10-m1.tsx` | ≈ 1 h | Développeurs | `M1_Why` (Baymard) |
+| Principes : Gestalt (démo points, proximité, similarité, 4 autres), hiérarchie (bascule), F/Z, grille de 8, typographie, échelle typo interactive, lisibilité interactive, couleur (rôles, harmonies, 60-30-10), contrôleur de contraste WCAG interactif, couleur seule (niveaux de gris), critique à pastilles | `.uxd-build/20-m2.tsx` | ≈ 1 h 45 | Tous | — |
+| Outils : panorama Figma/Sketch/XD/Penpot, offre Starter, interface Figma (UI3) à pastilles, auto layout = flexbox (interactif), composants = props, variables = tokens, raccourcis, prise en main guidée | `.uxd-build/30-m3.tsx` | ≈ 1 h 15 | Développeurs | `M3_Landscape`, `M3_Compare`, `M3_WhyFigma`, `M3_Community` |
+| Wireframes (atelier) : fidélités, personas, parcours, Crazy 8s, wireframe annoté, 2 étapes guidées, auto-vérification | `.uxd-build/40-m4.tsx` | ≈ 1 h 45 | Tous | — |
+| Prototypage : coût du changement, types, wireframe → maquette, design system, anatomie d'une interaction, prototype Bouquin cliquable (démo), animations interactives, exercice guidé | `.uxd-build/60-m5.tsx` | ≈ 1 h 30 | Tous | `M5_Overlays` |
+| Tests utilisateurs : méthodes (matrice), 5 testeurs (courbe interactive), plan de test, consignes (cartes), posture, distanciel, test en direct, mesures/SUS, analyse, gravité + matrice impact/effort, heuristiques de Nielsen, itération | `.uxd-build/70-m6.tsx` | ≈ 1 h 30 | Tous | `M6_Remote` |
+| Design → code : fossé, collaboration, tokens DTCG, lire une maquette, carte → React, Storybook, responsive interactif, états oubliés, accessibilité + revue de code, liste de passation, IA design-to-code | `.uxd-build/80-m7.tsx` | ≈ 1 h 10 | Développeurs | `M7_Inspect`, `M7_AI` |
+| Atelier test et itération : 5 comptes rendus de testeurs fictifs, plan de test, analyse, v2 + journal des changements | `.uxd-build/90-m8.tsx` | ≈ 1 h 45 | Tous | — |
+
 ## 6. Blocs transverses
 
 | Bloc | Où le prendre |

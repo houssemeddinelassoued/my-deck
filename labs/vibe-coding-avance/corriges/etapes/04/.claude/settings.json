@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": ["Bash(npm test:*)", "Bash(npm run test:*)", "Bash(npm run check)", "Bash(npm run garde)", "Bash(git status)", "Bash(git diff:*)", "Bash(git log:*)"],
+    "deny": ["Bash(git push:*)", "Bash(rm -rf:*)", "Read(./.env)", "Read(./.env.*)", "Read(./reprises/**)", "Edit(tests/acceptance/**)", "Write(tests/acceptance/**)"]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|Edit|Write|MultiEdit",
+        "hooks": [{ "type": "command", "command": "node scripts/garde.mjs" }]
+      }
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+# Configuration Codex du projet (lue si le dossier est marqué comme fiable).
+# Demander avant toute action hors de l'espace de travail ; écriture limitée au dépôt, réseau coupé.
+approval_policy = "on-request"
+sandbox_mode = "workspace-write"
+
+[mcp_servers.playwright]
+command = "npx"
+args = ["@playwright/mcp@latest"]

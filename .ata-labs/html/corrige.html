@@ -1,0 +1,359 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>IA135 · Corrigé formateur</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Barlow+Condensed:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+@page { size: A4; margin: 16mm 16mm 18mm; }
+* { box-sizing: border-box; }
+:root { --ink:#2B2F33; --soft:#4B545B; --muted:#77818A; --faint:#AFB8C0; --rule:#DCE3E8; --panel:#EAF0F4;
+  --blue:#1F78C1; --teal:#22A6B3; --green:#3A9F45; --yellow:#FFD000; --amber:#E8A600; --coral:#E0573D; --violet:#6B57C9; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin:0; font-family: Barlow, Arial, sans-serif; font-size: 10.5pt; line-height: 1.45; color: var(--ink); }
+h1, h2, h3, h4, .disp { font-family: 'Barlow Condensed', 'Arial Narrow', Arial, sans-serif; }
+h1 { font-size: 30pt; line-height: 1.05; margin: 0 0 8pt; }
+h2 { font-size: 19pt; line-height: 1.1; margin: 0 0 10pt; display:flex; align-items:center; gap:10pt; break-after: avoid; }
+h2 .n { flex:none; min-width: 26pt; height: 26pt; padding: 0 6pt; border-radius: 7pt; background: var(--blue); color: #fff; display:inline-flex; align-items:center; justify-content:center; font-size: 14pt; }
+h2 .n.y { background: var(--yellow); color: var(--ink); }
+h2 .n.v { background: var(--violet); }
+h3 { font-size: 13.5pt; margin: 12pt 0 5pt; color: var(--blue); break-after: avoid; }
+h4 { margin: 0 0 3pt; font-size: 12pt; }
+p { margin: 0 0 7pt; }
+ul, ol { margin: 0 0 8pt; padding-left: 16pt; } li { margin: 2pt 0; }
+.np { break-before: page; }
+.keep { break-inside: avoid; }
+.eyebrow { font-family: 'Barlow Condensed', Arial, sans-serif; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; font-size: 9.5pt; color: var(--blue); }
+.muted { color: var(--muted); } .small { font-size: 9pt; }
+.lede { font-size: 12pt; color: var(--soft); margin-bottom: 12pt; }
+.box { border-radius: 8pt; padding: 9pt 12pt; margin: 8pt 0 10pt; break-inside: avoid; }
+.box .t { display:block; font-family:'Barlow Condensed', Arial, sans-serif; font-weight:700; font-size: 10pt; letter-spacing:.1em; text-transform: uppercase; margin-bottom: 3pt; }
+.tip { background: #E3EFF9; } .tip .t { color: var(--blue); }
+.warn { background: #FBE3DD; } .warn .t { color: #B23A22; }
+.ok { background: #E3F2E5; } .ok .t { color: #2A7A33; }
+.note { background: #FFF6CC; } .note .t { color: #8A6A00; }
+.vio { background: #ECE9F8; } .vio .t { color: var(--violet); }
+.prompt { background: #fff; border: 1.2pt solid var(--rule); border-left: 4pt solid var(--blue); border-radius: 6pt; padding: 8pt 12pt; margin: 6pt 0 10pt; break-inside: avoid; font-family: 'JetBrains Mono', Consolas, monospace; font-size: 9.2pt; line-height: 1.5; }
+.prompt .t { color: var(--blue); font-family:'Barlow Condensed', Arial, sans-serif; font-weight:700; font-size:9.5pt; letter-spacing:.1em; text-transform:uppercase; margin-bottom: 3pt; display:block; }
+table { width: 100%; border-collapse: collapse; margin: 6pt 0 10pt; }
+tr { break-inside: avoid; } thead, tr:first-child { break-after: avoid; }
+th { background: var(--blue); color: #fff; text-align: left; font-weight: 600; font-size: 9.5pt; padding: 5pt 7pt; }
+td { border-bottom: 1pt solid var(--rule); padding: 5pt 7pt; vertical-align: top; }
+tr:nth-child(even) td { background: #F6F9FB; }
+td.blank { height: 30pt; background: #fff !important; }
+td.blank2 { height: 46pt; background: #fff !important; }
+.k { font-weight: 700; color: var(--blue); white-space: nowrap; }
+.check { list-style: none; padding-left: 0; } .check li { padding-left: 20pt; position: relative; margin: 4pt 0; }
+.check li::before { content: ''; position: absolute; left: 0; top: 2pt; width: 11pt; height: 11pt; border: 1.3pt solid var(--soft); border-radius: 2.5pt; }
+.grid2 { display:grid; grid-template-columns: 1fr 1fr; gap: 10pt; }
+.grid3 { display:grid; grid-template-columns: 1fr 1fr 1fr; gap: 9pt; }
+.card { border: 1pt solid var(--rule); border-radius: 8pt; padding: 8pt 10pt; break-inside: avoid; background: #fff; }
+.card.b { border-top: 4pt solid var(--blue); } .card.g { border-top: 4pt solid var(--green); } .card.c { border-top: 4pt solid var(--coral); }
+.card.v { border-top: 4pt solid var(--violet); } .card.t { border-top: 4pt solid var(--teal); } .card.y { border-top: 4pt solid var(--yellow); }
+.tag { display:inline-block; font-size: 8.5pt; font-weight: 600; padding: 0 6pt; border-radius: 99pt; background: var(--panel); color: var(--soft); }
+.fict { font-size: 8.5pt; color: var(--muted); border: 1pt dashed var(--faint); border-radius: 4pt; padding: 2pt 6pt; display: inline-block; }
+.fig { position: relative; border-radius: 8pt; overflow: hidden; margin: 4pt 0 10pt; break-inside: avoid; }
+.fig img { display:block; width: 100%; height: 100%; object-fit: cover; }
+.fig .cr { position:absolute; right: 5pt; bottom: 4pt; font-size: 6.5pt; color: #fff; background: rgba(20,24,28,.55); padding: 1pt 4pt; border-radius: 3pt; }
+.fig .cap { position:absolute; left: 7pt; top: 6pt; font-size: 8.5pt; font-weight: 600; color: #fff; background: rgba(20,24,28,.6); padding: 1pt 6pt; border-radius: 4pt; }
+.tools { display:flex; gap: 12pt; align-items:center; flex-wrap: wrap; }
+.tools span { display:inline-flex; align-items:center; gap: 5pt; font-weight: 600; }
+.tools img { width: 18pt; height: 18pt; }
+.row { display:flex; gap: 12pt; align-items: flex-start; }
+.line { border-bottom: 1pt solid var(--faint); height: 20pt; }
+.nest { display:flex; gap: 6pt; align-items: stretch; margin: 6pt 0 10pt; }
+.nest div { flex:1; border-radius: 6pt; padding: 6pt 8pt; font-size: 9.5pt; }
+.pyr td:first-child { width: 22%; font-weight: 700; color: #fff; }
+.cover { height: 255mm; display:flex; flex-direction:column; }
+.cover .hero { height: 70mm; margin: 10mm 0 8mm; }
+.cover .band { border-left: 6pt solid var(--yellow); padding-left: 16pt; }
+.cover h1 { font-size: 40pt; margin: 6pt 0 10pt; }
+.cover .sub { font-size: 13.5pt; color: var(--soft); max-width: 160mm; }
+.cover .meta { margin-top: 10mm; display:grid; grid-template-columns: 1fr 1fr 1fr; gap: 9pt; }
+.cover .foot { margin-top: auto; display:flex; justify-content: space-between; align-items: flex-end; color: var(--muted); font-size: 9.5pt; }
+.toc { columns: 2; column-gap: 14pt; padding-left: 14pt; } .toc li { break-inside: avoid; }
+.credits td { font-size: 8.5pt; padding: 3pt 6pt; }
+.tight td { padding: 3pt 7pt; } .tight th { padding: 4pt 7pt; }
+
+.node { display:inline-flex; flex-direction:column; align-items:center; gap:4pt; width: 70pt; text-align:center; font-size:8.5pt; font-weight:600; }
+.node i { width: 34pt; height: 34pt; border-radius: 99pt; display:flex; align-items:center; justify-content:center; font-style:normal; color:#fff; font-size: 15pt; }
+.flow { display:flex; align-items:center; gap: 4pt; margin: 6pt 0 10pt; flex-wrap: wrap; }
+.flow .arr { color: var(--faint); font-size: 16pt; }
+.lab { border-left: 5pt solid var(--yellow); padding-left: 12pt; }
+.steps { counter-reset: s; list-style: none; padding-left: 0; }
+.steps li { counter-increment: s; position: relative; padding-left: 24pt; margin: 5pt 0; }
+.steps li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 16pt; height: 16pt; border-radius: 4pt; background: var(--yellow); color: var(--ink); font-weight: 700; font-size: 9pt; display:flex; align-items:center; justify-content:center; }
+.kbd { font-weight: 600; font-size: 9pt; padding: 0 5pt; border: 1pt solid var(--faint); border-bottom-width: 2pt; border-radius: 4pt; background: #fff; white-space: nowrap; }
+.pill { font-weight: 600; font-size: 9pt; padding: 0 5pt; border-radius: 4pt; background: #E4F3E3; color: #2B7A33; white-space: nowrap; }
+.legend span { display:inline-flex; align-items:center; gap:4pt; margin-right: 10pt; font-size: 9pt; }
+.legend b { width: 9pt; height: 9pt; border-radius: 2pt; display:inline-block; }
+</style></head><body>
+<section class="cover">
+  <div style="display:flex;justify-content:space-between;align-items:center">
+    <img src="data:image/png;base64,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" alt="Technologia" style="height:34pt;mix-blend-mode:multiply">
+    <span class="tag" style="background:#FBE3DD;color:#B23A22">Réservé au formateur</span>
+  </div>
+  <div class="hero" style="display:flex;align-items:center;justify-content:center;background:#F4F7F9;border-radius:10pt">
+    <div class="flow" style="gap:10pt">
+      <span class="node"><i style="background:#6B57C9">?</i>Question</span><span class="arr">→</span><span class="node"><i style="background:#1F78C1">✎</i>Réponse</span><span class="arr">→</span><span class="node"><i style="background:#3A9F45">✓</i>Corrigé</span>
+    </div>
+  </div>
+  <div class="band">
+    <div class="eyebrow">Formation IA135 · Intelligence artificielle · document formateur</div>
+    <h1>Automatisation des tâches<br>avec l’IA · Corrigé</h1>
+    <div class="sub">Réponses attendues des QCM, des exercices et des trois ateliers, avec des exemples complets, les réglages Make, les sorties attendues sur les données fictives et les erreurs les plus fréquentes.</div>
+  </div>
+  <div class="meta">
+    <div class="card c"><h4>Confidentiel</h4>Ne pas diffuser aux participants : ni dans le Chat, ni avec le guide. Les exemples se montrent à l’écran, après l’exercice.</div>
+    <div class="card b"><h4>Exemples, pas vérités</h4>Pour les exercices sur la tâche réelle, il n’y a pas de réponse unique : on corrige la <b>méthode</b> (critères, verbes, exceptions, données).</div>
+    <div class="card y"><h4>Sorties de l’IA</h4>Une IA ne répond pas toujours pareil. Les catégories et confiances indiquées sont des <b>plages attendues</b>.</div>
+  </div>
+  <div class="foot"><span>Formateur : Houssem Eddine Lassoued · Technologia</span><span class="fict">Toutes les entreprises, personnes et données sont fictives.</span></div>
+</section>
+
+<section class="np">
+  <h2>Sommaire</h2>
+  <ol class="toc">
+    <li>Grille des QCM</li><li>Exercices oraux (tri, ordre du robot, carte)</li><li>Exercice 1 · Analyser son quotidien</li>
+    <li>Exercice 2 · Score et SIPOC</li><li>Exercice 3 · Classer six messages</li><li>Atelier 1 · Premier scénario</li>
+    <li>Exercice 4 · Fiche de conception</li><li>Atelier 2 · L’étape IA</li><li>Atelier 3 · Scénarios A, B, C</li>
+    <li>Exercice 5 · Tests, gain net, fiche d’exploitation</li><li>Dépannage express</li>
+  </ol>
+
+  <h2 style="margin-top:14pt"><span class="n v">1</span>Grille des QCM</h2>
+  <table class="tight">
+    <tr><th style="width:15%">Page</th><th style="width:30%">Question</th><th style="width:12%">Réponse</th><th>Pourquoi, et le piège à commenter</th></tr>
+    <tr><td class="k">Ouverture</td><td>Affirmations vraies sur l’automatisation</td><td><b>B et C</b></td><td>Pas besoin de programmer ; l’IA traite le texte libre. Pièges : automatiser tel quel (A), ne plus vérifier avec l’IA (D).</td></tr>
+    <tr><td class="k">QCM 1 · M1</td><td>Formulaire aux champs fixes → tableau</td><td><b>B</b></td><td>Données structurées : une automatisation classique suffit. « L’IA partout » est le piège le plus courant.</td></tr>
+    <tr><td class="k">QCM 2 · M2</td><td>Tâche à automatiser en premier</td><td><b>D</b></td><td>Rapprochement quotidien : fréquence, volume, règle claire, fichiers numériques.</td></tr>
+    <tr><td class="k">QCM 3 · M3</td><td>Six étapes, routeur, IA, sans budget</td><td><b>A</b></td><td>Make gratuit. Zapier gratuit = 2 étapes ; n8n infonuagique payant ; PA Desktop = robot d’écran.</td></tr>
+    <tr><td class="k">QCM 4 · M4</td><td>Logiciel de paie sans API</td><td><b>C</b></td><td>Seul un robot RPA peut saisir à l’écran. Côté Google, un connecteur suffit.</td></tr>
+    <tr><td class="k">QCM 5 · M5</td><td>Message ambigu</td><td><b>B</b></td><td>Seuil de confiance → file « à vérifier ». Redemander à l’IA n’est pas vérifier (D).</td></tr>
+    <tr><td class="k">Reprise J2</td><td>Affirmations vraies</td><td><b>A et D</b></td><td>P d’abord dans le SIPOC ; seuil de confiance. Pièges : RPA avant connecteur (B), catégories libres (C).</td></tr>
+    <tr><td class="k">QCM 6 · M7</td><td>Besoin métier clair</td><td><b>C</b></td><td>Pour qui, quand, je veux, afin de (mesurable), sauf. A = une solution, B = une envie, D = un risque.</td></tr>
+    <tr><td class="k">QCM 7 · M8</td><td>Module avant Update a Row</td><td><b>A</b></td><td>Parse JSON découpe le texte en champs. Ni routeur, ni filtre, ni seconde IA.</td></tr>
+    <tr><td class="k">QCM 8 · M10</td><td>Avant de couper le manuel</td><td><b>D</b></td><td>Tests complets, responsable, alertes, quelques semaines en parallèle.</td></tr>
+  </table>
+  <p class="small muted">Positions équilibrées : QCM simples A ×2, B ×2, C ×2, D ×2 ; quiz à réponses multiples B + C (ouverture) et A + D (reprise).</p>
+</section>
+
+<section class="np">
+  <h2><span class="n">2</span>Exercices oraux</h2>
+  <h3>Module 1 · Règles, IA… ou humain ?</h3>
+  <table class="tight">
+    <tr><th style="width:30%">Des règles suffisent</th><th style="width:34%">Il faut de l’IA</th><th>Garder humain</th></tr>
+    <tr><td>Copier chaque ligne d’un formulaire dans Excel<br>Rappel 3 jours avant l’échéance<br>Sauvegarder les pièces jointes</td>
+        <td>Trier les courriels par motif<br>Résumer 40 réponses ouvertes (relu avant diffusion)<br>Lire les montants de factures scannées (OCR + extraction)</td>
+        <td>Annoncer un licenciement<br>Négocier avec un client mécontent (l’IA peut préparer les arguments)</td></tr>
+  </table>
+
+  <h3>Module 2 · Carte des notes de frais : que simplifier avant d’automatiser ?</h3>
+  <table class="tight">
+    <tr><th style="width:24%">Irritant</th><th>Piste attendue</th></tr>
+    <tr><td class="k">1 · Double saisie</td><td>Formulaire en ligne avec photo du reçu ; l’IA (OCR) préremplit le montant.</td></tr>
+    <tr><td class="k">2 · Attente d’approbation</td><td>Approbation par bouton (courriel ou Teams) avec rappel automatique à 48 h.</td></tr>
+    <tr><td class="k">3 · Aller-retour</td><td>Champs obligatoires et contrôle « reçu joint » avant l’envoi.</td></tr>
+    <tr><td class="k">4 · Ressaisie comptable</td><td>Export ou connecteur vers le logiciel comptable ; RPA si aucun connecteur.</td></tr>
+  </table>
+  <p class="small">Message à faire passer : l’IA n’intervient qu’à un endroit (lire le reçu). Le reste, c’est de la simplification et des règles.</p>
+
+  <h3>Module 3 · Quel outil ? (exemples de réponses)</h3>
+  <p class="small">Vieux logiciel sans API → Power Automate Desktop · tout dans Microsoft 365 avec licence → Power Automate · équipe technique pour héberger → n8n · un déclencheur, une action → Zapier · sinon Make. Rappeler que la politique de l’organisation passe avant.</p>
+
+  <h3>Module 4 · Remettez le robot dans l’ordre</h3>
+  <ol class="small">
+    <li>Ouvrir le dossier « Commandes » dans Outlook</li>
+    <li>Pour chaque courriel non lu…</li>
+    <li>Lire le numéro de client et les quantités</li>
+    <li>Si un champ manque : mettre le courriel de côté</li>
+    <li>Ouvrir le logiciel de commandes et cliquer « Nouvelle »</li>
+    <li>Saisir les champs et cliquer « Enregistrer »</li>
+    <li>Marquer le courriel comme traité et écrire au journal</li>
+  </ol>
+  <p class="small">À souligner : la vérification (4) avant la saisie ; les étapes 3 à 7 sont dans la boucle. Accepter 1 et 2 inversées si le participant justifie.</p>
+</section>
+
+<section class="np">
+  <h2><span class="n">3</span>Exercice 1 · Analyser son quotidien</h2>
+  <p>Pas de réponse unique. Exemple complet, pour une participante fictive : <b>Julie, adjointe administrative dans un cabinet d’ingénierie</b>.</p>
+  <table class="tight">
+    <tr><th style="width:42%">Tâche (verbe + objet)</th><th>Fréquence / sem.</th><th>Durée</th><th>Outils</th></tr>
+    <tr><td>Trier la boîte partagée « info@ » et transférer</td><td>25</td><td>3 min</td><td>Outlook</td></tr>
+    <tr><td>Saisir les feuilles de temps reçues par courriel</td><td>12</td><td>8 min</td><td>Outlook, Excel</td></tr>
+    <tr><td>Relancer les factures impayées</td><td>6</td><td>10 min</td><td>Logiciel comptable, Outlook</td></tr>
+    <tr><td>Compiler le rapport d’activité du lundi</td><td>1</td><td>60 min</td><td>Excel, PowerPoint</td></tr>
+    <tr><td>Ranger les plans reçus dans le bon dossier projet</td><td>15</td><td>4 min</td><td>Outlook, SharePoint</td></tr>
+  </table>
+  <div class="box tip"><span class="t">Ce qu’on corrige</span>Chaque tâche commence par un verbe ; fréquence et durée sont chiffrées (même estimées) ; les outils sont nommés. Une tâche trop vague (« gérer les courriels ») se découpe en gestes précis.</div>
+</section>
+
+<section class="np">
+  <h2><span class="n">4</span>Exercice 2 · Score sur 20 et SIPOC</h2>
+  <table class="tight">
+    <tr><th style="width:42%">Tâche (exemple de Julie)</th><th>Fréq.</th><th>Vol.</th><th>Règles</th><th>Outils</th><th>Total</th></tr>
+    <tr><td>Trier la boîte « info@ »</td><td>5</td><td>4</td><td>2</td><td>5</td><td><b>16</b> · IA</td></tr>
+    <tr><td>Saisir les feuilles de temps</td><td>4</td><td>3</td><td>4</td><td>4</td><td><b>15</b></td></tr>
+    <tr><td>Relancer les factures</td><td>3</td><td>2</td><td>5</td><td>3</td><td><b>13</b></td></tr>
+    <tr><td>Rapport du lundi</td><td>2</td><td>2</td><td>5</td><td>4</td><td><b>13</b></td></tr>
+    <tr><td>Ranger les plans</td><td>4</td><td>3</td><td>4</td><td>5</td><td><b>16</b></td></tr>
+  </table>
+  <p class="small">Tâche retenue : <b>trier la boîte « info@ »</b> (16/20, règles floues → étape IA).</p>
+  <table class="tight">
+    <tr><th>S · Fournisseurs</th><th>I · Entrées</th><th>P · Étapes</th><th>O · Sorties</th><th>C · Clients</th></tr>
+    <tr><td>Clients, fournisseurs, candidats</td><td>Courriels, pièces jointes, signature</td><td>1. Lire<br>2. Identifier le motif<br>3. Choisir le destinataire<br>4. Transférer<br>5. Archiver</td><td>Courriel transféré, dossier archivé, accusé de réception</td><td>Ingénieurs, comptabilité, RH, expéditeur</td></tr>
+  </table>
+  <div class="box note"><span class="t">Gain estimé (calcul attendu)</span>3 min × 25 fois × 80 % automatisés = 1 h par semaine → <b>46 h par an</b>. Mise en place 6 h → rentabilisé en 6 semaines.</div>
+  <p class="small">Erreurs fréquentes : trop d’étapes (c’est déjà une cartographie), clients oubliés (le vérificateur, l’expéditeur), score donné « au feeling » sans regarder les 4 critères.</p>
+</section>
+
+<section class="np">
+  <h2><span class="n v">5</span>Exercice 3 · Classer six messages</h2>
+  <table class="tight">
+    <tr><th style="width:4%">#</th><th style="width:30%">Message</th><th>Catégorie</th><th>Priorité</th><th>Confiance</th><th style="width:28%">Commentaire</th></tr>
+    <tr><td class="k">1</td><td class="small">« Bonjour, la facture 2231 compte deux fois les frais de livraison. »</td><td>facturation</td><td>normale</td><td>0,85 – 0,95</td><td class="small">Frais de livraison facturés deux fois.</td></tr><tr><td class="k">2</td><td class="small">« Mon canapé devait arriver hier entre 8 h et 12 h. Personne. Je suis en congé pour rien. »</td><td>livraison</td><td>haute</td><td>0,85 – 0,95</td><td class="small">Retard et ton irrité : haute.</td></tr><tr><td class="k">3</td><td class="small">« Le tissu du fauteuil Alba existe-t-il en vert ? »</td><td>question produit</td><td>normale</td><td>0,9 et plus</td><td class="small">Question simple de disponibilité.</td></tr><tr><td class="k">4</td><td class="small">« La porte de l’armoire est arrivée rayée, mais ce n’est pas grave, je la garde. »</td><td>produit endommagé</td><td>normale</td><td>0,6 – 0,8</td><td class="small">Dommage, mais aucune demande : la priorité est discutable. Bon cas pour parler du seuil.</td></tr><tr><td class="k">5</td><td class="small">« Super service, merci à l’équipe de livraison ! »</td><td>autre</td><td>normale</td><td>0,5 – 0,8</td><td class="small">Compliment : aucune catégorie ne convient. Vérifier que l’IA ne force pas « livraison ».</td></tr><tr><td class="k">6</td><td class="small">« Je veux annuler ma commande avant qu’elle parte et être remboursé. »</td><td>autre (ou facturation)</td><td>haute</td><td>0,3 – 0,6</td><td class="small">Annulation + remboursement : aucune catégorie prévue. C’est le prompt qu’il faut corriger.</td></tr>
+  </table>
+  <div class="prompt"><span class="t">Prompt amélioré attendu</span>Tu es l’assistant du service client d’un fabricant de meubles.<br>
+Classe le message ci-dessous dans UNE catégorie.<br>
+Catégories autorisées :<br>
+- livraison : retard, date, adresse, suivi de colis<br>
+- produit endommagé : dommage constaté à la réception<br>
+- question produit : caractéristiques, disponibilité, conseil<br>
+- facturation : facture, paiement, remboursement<br>
+- annulation : annuler ou modifier une commande<br>
+- autre : tout le reste (compliment, partenariat…)<br>
+Priorité haute si le client est irrité, s’il y a un délai ou une perte d’argent ; sinon normale.<br>
+Exemple : « Je veux annuler ma commande 1234 » → {"categorie": "annulation", "priorite": "normale", "confiance": 0.9}<br>
+Réponds uniquement en JSON : {"categorie": "...", "priorite": "haute|normale", "confiance": 0 à 1}<br>
+Si tu hésites, mets "autre" et une confiance inférieure à 0,5. N’invente rien.<br>
+Message : [message]</div>
+  <p class="small">Améliorations à valoriser : une catégorie « annulation », une définition par catégorie, une règle de priorité explicite, un exemple. Faire remarquer que deux IA différentes ne donnent pas exactement les mêmes confiances.</p>
+</section>
+
+<section class="np">
+  <h2><span class="n y">6</span>Atelier 1 · Premier scénario</h2>
+  <table class="tight">
+    <tr><th style="width:26%">Module</th><th>Réglage attendu</th></tr>
+    <tr><td class="k">1 · Google Sheets › Watch New Rows</td><td>Classeur « Demandes IA135 », feuille 1, <i>Table contains headers</i> : Yes, <i>Limit</i> : 5, <i>Choose where to start</i> : From now on.</td></tr>
+    <tr><td class="k">2 · Gmail › Send an email</td><td>To : l’adresse du participant · Subject : <code style="font-family:'JetBrains Mono',Consolas,monospace;font-size:8.8pt;background:#F4F7F9;padding:0 3pt;border-radius:3pt">Nouvelle demande de {{1.Nom}}</code> · Content : <code style="font-family:'JetBrains Mono',Consolas,monospace;font-size:8.8pt;background:#F4F7F9;padding:0 3pt;border-radius:3pt">{{1.Nom}} ({{1.Courriel}}) a écrit le {{1.Date}} : « {{1.Message}} »</code></td></tr>
+    <tr><td class="k">Plan B</td><td>Google Sheets › Add a Row dans une feuille « Journal » : Date = <code style="font-family:'JetBrains Mono',Consolas,monospace;font-size:8.8pt;background:#F4F7F9;padding:0 3pt;border-radius:3pt">{{formatDate(now; "YYYY-MM-DD HH:mm")}}</code>, Nom = <span class="pill">1. Nom</span>, Message = <span class="pill">1. Message</span>.</td></tr>
+    <tr><td class="k">Bonus · filtre</td><td>Sur le lien : <i>Message</i> › <i>Text operators: Exists</i> (ou « n’est pas vide »).</td></tr>
+  </table>
+  <h3>Test attendu</h3>
+  <ul class="small">
+    <li>Ligne normale → un courriel avec les vraies valeurs ; l’historique montre une exécution verte.</li>
+    <li>Ligne avec Message vide → sans filtre, le courriel part avec un message vide ; avec le filtre, l’exécution s’arrête au lien.</li>
+  </ul>
+  <h3>Diagnostic rapide</h3>
+  <table class="tight">
+    <tr><th style="width:38%">Symptôme</th><th>Cause</th></tr>
+    <tr><td>Rien après Run once</td><td>Ligne ajoutée avant de cliquer Run once (point de départ « From now on »).</td></tr>
+    <tr><td>Courriel vide</td><td>Texte tapé au lieu des pastilles.</td></tr>
+    <tr><td>Colonnes A, B, C</td><td>En-têtes à « No » ou ligne 1 vide.</td></tr>
+    <tr><td>Connexion Gmail refusée</td><td>Compte professionnel bloqué : plan B.</td></tr>
+  </table>
+</section>
+
+<section class="np">
+  <h2><span class="n">7</span>Exercice 4 · Fiche de conception (exemple)</h2>
+  <p class="small">Tâche de Julie : <b>trier la boîte « info@ »</b>.</p>
+  <table class="tight">
+    <tr><th style="width:24%">Rubrique</th><th>Exemple attendu</th></tr>
+    <tr><td class="k">1 · Besoin</td><td>Pour l’équipe administrative, quand un courriel arrive dans « info@ », je veux qu’il soit classé et transféré au bon service, afin de répondre en moins de 4 h au lieu de 24 h, sauf les plaintes et les sujets juridiques.</td></tr>
+    <tr><td class="k">2 · Déclencheur</td><td>Nouveau courriel dans « info@ » (vérification toutes les 15 min).</td></tr>
+    <tr><td class="k">3 · Étapes</td><td>Lire (Outlook, objet + corps) · Classer (IA, 5 motifs) · Choisir le destinataire (table de routage) · Transférer (Outlook) · Consigner (Sheets). Exception : confiance &lt; 0,75 → Julie.</td></tr>
+    <tr><td class="k">4 · Diagramme</td><td>Déclencheur → Données → IA → Condition (confiance) → Action (transfert) / Validation humaine → Résultat (registre).</td></tr>
+    <tr><td class="k">5 · Données</td><td>Entrées : expéditeur, objet, corps, date (AAAA-MM-JJ). Sorties : motif, destinataire, date de transfert. Sensible : CV des candidats → pas d’IA gratuite, transfert direct aux RH.</td></tr>
+    <tr><td class="k">6 · Étape IA</td><td>Classification fermée en 5 motifs, JSON, seuil 0,75.</td></tr>
+    <tr><td class="k">7 · Validation</td><td>Julie traite la file « à vérifier » deux fois par jour.</td></tr>
+    <tr><td class="k">8 · Indicateurs</td><td>Délai moyen de réponse, % à vérifier, erreurs de routage signalées. Responsable : Julie ; suppléant : son gestionnaire.</td></tr>
+  </table>
+</section>
+
+<section class="np">
+  <h2><span class="n">8</span>Atelier 2 · L’étape IA</h2>
+  <table class="tight">
+    <tr><th style="width:26%">Module</th><th>Réglage attendu</th></tr>
+    <tr><td class="k">2 · Google Gemini AI › Generate a response</td><td>Connexion par clé AI Studio ; modèle « Flash » ; message = prompt du guide terminé par <span class="pill">1. Message</span>.</td></tr>
+    <tr><td class="k">3 · JSON › Parse JSON</td><td>Structure générée depuis l’exemple <code style="font-family:'JetBrains Mono',Consolas,monospace;font-size:8.8pt;background:#F4F7F9;padding:0 3pt;border-radius:3pt">{"categorie": "livraison", "priorite": "haute", "resume": "Colis non livré", "confiance": 0.9}</code> ; JSON string = la pastille du texte de réponse de Gemini.</td></tr>
+    <tr><td class="k">4 · Google Sheets › Update a Row</td><td>Row number = <span class="pill">1. Row number</span> ; Catégorie = <span class="pill">3. categorie</span> ; Priorité = <span class="pill">3. priorite</span> ; Résumé = <span class="pill">3. resume</span>.</td></tr>
+    <tr><td class="k">Filtre avant Gmail</td><td><span class="pill">3. priorite</span> <i>Equal to</i> <code style="font-family:'JetBrains Mono',Consolas,monospace;font-size:8.8pt;background:#F4F7F9;padding:0 3pt;border-radius:3pt">haute</code> (texte, insensible à la casse si possible).</td></tr>
+  </table>
+  <h3>Sorties attendues sur les trois demandes de test</h3>
+  <table class="tight">
+    <tr><th style="width:36%">Demande</th><th>JSON attendu (plage)</th><th style="width:18%">Courriel ?</th></tr>
+    <tr><td class="small">« Mon colis devait arriver mardi… anniversaire samedi. »</td><td class="small">livraison · haute · « Colis en retard, urgent pour samedi » · 0,85–0,95</td><td><b style="color:#2B7A33">✓</b> oui</td></tr>
+    <tr><td class="small">« Faites-vous la livraison à Rimouski ? »</td><td class="small">livraison (ou question produit) · normale · 0,7–0,9</td><td><b style="color:#B23A22">✗</b> non</td></tr>
+    <tr><td class="small">« J’ai une idée pour améliorer votre site… »</td><td class="small">autre · normale · confiance &lt; 0,5</td><td><b style="color:#B23A22">✗</b> non (à vérifier)</td></tr>
+  </table>
+  <div class="box warn"><span class="t">Parse JSON échoue</span>Cause n° 1 : réponse entourée de balises &#96;&#96;&#96;json. Remède dans le champ JSON string : <code style="font-family:'JetBrains Mono',Consolas,monospace;font-size:8.8pt;background:#F4F7F9;padding:0 3pt;border-radius:3pt">{{trim(replace(replace(2.texte; "&#96;&#96;&#96;json"; emptystring); "&#96;&#96;&#96;"; emptystring))}}</code> (remplacer <code style="font-family:'JetBrains Mono',Consolas,monospace;font-size:8.8pt;background:#F4F7F9;padding:0 3pt;border-radius:3pt">2.texte</code> par la pastille de réponse de Gemini). Cause n° 2 : texte avant le JSON (« Voici… ») → renforcer « uniquement le JSON ».</div>
+  <div class="box note"><span class="t">Bonus · routeur à trois chemins</span>Route 1 : <code style="font-family:'JetBrains Mono',Consolas,monospace;font-size:8.8pt;background:#F4F7F9;padding:0 3pt;border-radius:3pt">priorite = haute ET confiance ≥ 0.75</code> → Gmail. Route 2 : <code style="font-family:'JetBrains Mono',Consolas,monospace;font-size:8.8pt;background:#F4F7F9;padding:0 3pt;border-radius:3pt">confiance ≥ 0.75</code> → Update a Row. Route 3 : <code style="font-family:'JetBrains Mono',Consolas,monospace;font-size:8.8pt;background:#F4F7F9;padding:0 3pt;border-radius:3pt">confiance < 0.75</code> → feuille « À vérifier » (Add a Row). Opérateur numérique pour la confiance.</div>
+</section>
+
+<section class="np">
+  <h2><span class="n y">9</span>Atelier 3 · Scénario complet</h2>
+  <h3>Scénario A · Suivi des demandes clients</h3>
+  <p class="small">Modules : Watch New Rows → Gemini → Parse JSON → Update a Row (+ <code style="font-family:'JetBrains Mono',Consolas,monospace;font-size:8.8pt;background:#F4F7F9;padding:0 3pt;border-radius:3pt">DEM-{{formatDate(now; "YYYYMMDD")}}-{{1.&#96;__ROW_NUMBER__&#96;}}</code>) → Router (3 routes comme le bonus de l’atelier 2) → Gmail. Sorties attendues sur les 8 demandes du guide :</p>
+  <table class="tight">
+    <tr><th style="width:18%">Nom</th><th>Catégorie</th><th>Priorité</th><th style="width:44%">Remarque</th></tr>
+    <tr><td>Sophie Lavoie</td><td>livraison</td><td>haute</td><td class="small">Alerte au responsable (urgent, date fixe).</td></tr><tr><td>Marc Ouellet</td><td>livraison</td><td>normale</td><td class="small">Question sur la zone de livraison ; « question produit » est acceptable.</td></tr><tr><td>Atelier Brume</td><td>autre</td><td>normale</td><td class="small">Confiance basse attendue → file « à vérifier ».</td></tr><tr><td>Nadia Benali</td><td>produit endommagé</td><td>haute</td><td class="small">Produit qui a coulé : remplacement à organiser.</td></tr><tr><td>Julien Roy</td><td>facturation</td><td>normale</td><td class="small">Écart de quantité sur la facture 5521 ; « haute » est défendable.</td></tr><tr><td>Émilie Caron</td><td>question produit</td><td>normale</td><td class="small">Conseil produit.</td></tr><tr><td>Paul Tremblay</td><td>facturation</td><td>haute</td><td class="small">Client irrité, menace de contester le paiement : alerte + rappel humain.</td></tr><tr><td>Lina Gagnon</td><td>livraison</td><td>normale</td><td class="small">Changement d’adresse : à traiter avant l’expédition.</td></tr>
+  </table>
+  <p class="small">Attendu : 3 alertes (Sophie Lavoie, Nadia Benali, Paul Tremblay), 1 demande « à vérifier » (Atelier Brume). Bonus : accusé de réception au client avec le numéro de dossier et le délai (4 h si haute, 2 jours sinon).</p>
+
+  <h3>Scénario B · Rapport hebdomadaire</h3>
+  <table class="tight">
+    <tr><th style="width:30%">Module</th><th>Réglage attendu</th></tr>
+    <tr><td class="k">Google Sheets › Search Rows</td><td>Filtre : Date ≥ <code style="font-family:'JetBrains Mono',Consolas,monospace;font-size:8.8pt;background:#F4F7F9;padding:0 3pt;border-radius:3pt">{{formatDate(addDays(now; -7); "YYYY-MM-DD")}}</code> (dates en AAAA-MM-JJ, comparables comme du texte).</td></tr>
+    <tr><td class="k">Tools › Numeric aggregator</td><td>Fonction COUNT, groupé par Catégorie : les chiffres viennent de Make, pas de l’IA.</td></tr>
+    <tr><td class="k">Tools › Text aggregator</td><td>Texte <code style="font-family:'JetBrains Mono',Consolas,monospace;font-size:8.8pt;background:#F4F7F9;padding:0 3pt;border-radius:3pt">{{Date}} · {{Catégorie}} · {{Priorité}} · {{Résumé}}</code>, séparateur : nouvelle ligne.</td></tr>
+    <tr><td class="k">Gemini</td><td>« Voici les demandes de la semaine et leurs comptes. Rédige une synthèse de 5 lignes : tendances, 3 points d’attention. N’invente aucun chiffre. »</td></tr>
+    <tr><td class="k">Gmail</td><td>Objet <code style="font-family:'JetBrains Mono',Consolas,monospace;font-size:8.8pt;background:#F4F7F9;padding:0 3pt;border-radius:3pt">Rapport hebdo du {{formatDate(now; "YYYY-MM-DD")}}</code>.</td></tr>
+  </table>
+  <p class="small">Sur les 8 demandes du guide : 3 livraison, 2 facturation, 1 produit endommagé, 1 question produit, 1 autre ; 3 en priorité haute. Points d’attention attendus : un colis livré en retard pour une date fixe, une erreur de facture, un client qui menace de contester le paiement.</p>
+
+  <h3>Scénario C · Réponses intelligentes (brouillons)</h3>
+  <table class="tight">
+    <tr><th style="width:24%">Question</th><th>Brouillon attendu</th><th style="width:22%">Source</th></tr>
+    <tr><td class="small">1 · Annulation du 8 décembre</td><td class="small">Bonjour, vous pouvez annuler sans frais jusqu’à 10 jours ouvrables avant la session ; au-delà, nous vous proposerons un report. …</td><td class="small">FAQ n° 3</td></tr><tr><td class="small">2 · Faut-il savoir programmer ?</td><td class="small">Bonjour, aucune compétence en programmation n’est nécessaire : une connaissance de base des outils bureautiques et d’Internet suffit. …</td><td class="small">FAQ n° 5</td></tr><tr><td class="small">3 · Rabais pour 10 personnes</td><td class="small"><b>HORS_FAQ</b> (aucun brouillon)</td><td class="small">Aucun prix ni rabais dans la FAQ : un humain répond.</td></tr><tr><td class="small">4 · Lien pas reçu pour demain</td><td class="small">Bonjour, le lien Teams ou Zoom est envoyé 48 h avant la session. Pensez à vérifier vos courriels indésirables ; sinon, notre service à la clientèle vous aidera. …</td><td class="small">FAQ n° 6 et 8</td></tr><tr><td class="small">5 · Crédit d’impôt</td><td class="small"><b>HORS_FAQ</b> (aucun brouillon)</td><td class="small">Sujet fiscal absent de la FAQ : ne jamais laisser l’IA répondre.</td></tr>
+  </table>
+  <p class="small">Contrôles : aucune promesse de prix, de date ni de remboursement ; les questions 3 et 5 vont à un humain ; Gmail › <b>Create a draft</b>, jamais Send.</p>
+  <div class="box tip"><span class="t">Restitution</span>Grille : ça tourne de bout en bout · IA encadrée (choix fermés, JSON, seuil) · humain là où il faut · données fictives · gain estimé. Un point fort et une piste par volontaire.</div>
+</section>
+
+<section class="np">
+  <h2><span class="n">10</span>Exercice 5 · Tests, gain net, fiche d’exploitation</h2>
+  <table class="tight">
+    <tr><th style="width:14%">Type</th><th style="width:34%">Cas (scénario A)</th><th>Résultat attendu</th></tr>
+    <tr><td class="k">Normal</td><td>Question sur un produit</td><td>Question produit · normale · ligne remplie, pas d’alerte</td></tr>
+    <tr><td class="k">Urgent</td><td>Produit endommagé, client irrité</td><td>Priorité haute · alerte envoyée</td></tr>
+    <tr><td class="k">Limite</td><td>Message de 2 mots ; message de 2 pages</td><td>Pas d’erreur ; résumé de 15 mots maximum</td></tr>
+    <tr><td class="k">Invalide</td><td>Courriel vide, caractères spéciaux (é, «, emoji)</td><td>Pas de plantage : filtre ou gestionnaire d’erreur, ligne mise de côté</td></tr>
+    <tr><td class="k">Ambigu</td><td>Demande de partenariat</td><td>Autre · confiance basse · « à vérifier »</td></tr>
+  </table>
+  <div class="box note"><span class="t">Gain net (exemple de Julie)</span>Brut 46 h/an − vérification de la file (10 min/sem. ≈ 8 h/an) − maintenance (≈ 6 h/an) = <b>32 h nettes par an</b>, soit 70 % du brut. Bonne réponse : le participant soustrait les deux postes et explique d’où viennent ses chiffres.</div>
+  <h3>Fiche d’exploitation · exemple</h3>
+  <table class="tight">
+    <tr><th style="width:28%">Rubrique</th><th>Exemple</th></tr>
+    <tr><td class="k">But</td><td>Classer et transférer les courriels de « info@ » en moins de 4 h.</td></tr>
+    <tr><td class="k">Déclencheur et fréquence</td><td>Nouveau courriel, vérification toutes les 15 min, ≈ 25 par semaine.</td></tr>
+    <tr><td class="k">Applications et comptes</td><td>Outlook (compte de service « info@ »), Sheets « Registre info@ », Gemini (offre approuvée).</td></tr>
+    <tr><td class="k">Données</td><td>Courriels clients ; CV exclus de l’IA (transfert direct RH).</td></tr>
+    <tr><td class="k">Étape IA</td><td>Prompt v3 du 2026-11-20, modèle Flash, seuil 0,75.</td></tr>
+    <tr><td class="k">En cas d’erreur</td><td>Alerte à Julie ; repasser au tri manuel ; vérifier la connexion Outlook en premier.</td></tr>
+    <tr><td class="k">Responsables</td><td>Julie (responsable), Marc (suppléant).</td></tr>
+    <tr><td class="k">Historique</td><td>v1 test · v2 seuil 0,7 → 0,75 · v3 catégorie « annulation » ajoutée.</td></tr>
+  </table>
+</section>
+
+<section class="np">
+  <h2><span class="n">11</span>Dépannage express</h2>
+  <table class="tight">
+    <tr><th style="width:34%">Problème signalé</th><th>Réponse rapide</th></tr>
+    <tr><td>« Make me demande une région »</td><td>Garder celle proposée par défaut.</td></tr>
+    <tr><td>« AI Studio refuse mon compte Google pro »</td><td>Compte Google personnel, données fictives uniquement.</td></tr>
+    <tr><td>Erreur 429 / quota Gemini</td><td>Quota gratuit atteint : attendre une minute, espacer les tests ; Run once plutôt que planification.</td></tr>
+    <tr><td>« Mon scénario consomme tous mes crédits »</td><td>Planification désactivée ; filtrer juste après le déclencheur.</td></tr>
+    <tr><td>Update a Row écrit sur la mauvaise ligne</td><td>Row number pris dans le module 1, pas une valeur tapée.</td></tr>
+    <tr><td>Dates inversées (04/12)</td><td><code style="font-family:'JetBrains Mono',Consolas,monospace;font-size:8.8pt;background:#F4F7F9;padding:0 3pt;border-radius:3pt">formatDate(…; "YYYY-MM-DD")</code> partout, colonne Sheets au format texte.</td></tr>
+    <tr><td>La confiance arrive comme « 0,8 » texte</td><td>Demander un nombre avec un point dans le prompt ; <code style="font-family:'JetBrains Mono',Consolas,monospace;font-size:8.8pt;background:#F4F7F9;padding:0 3pt;border-radius:3pt">parseNumber()</code> si besoin.</td></tr>
+    <tr><td>Tout est bloqué à 10 min de la fin</td><td>Importer le blueprint corrigé du formateur (… › Import Blueprint) et faire tester les cas.</td></tr>
+  </table>
+  <div class="box warn"><span class="t">Avant chaque session</span>Revérifier les noms des modules Make (Gemini, Parse JSON, aggregators) et les offres gratuites (Make, Zapier, n8n, Gemini) : ils changent souvent. Réexporter ses blueprints corrigés (atelier 1, atelier 2, scénarios A, B, C).</div>
+</section>
+</body></html>

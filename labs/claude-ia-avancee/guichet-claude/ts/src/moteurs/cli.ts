@@ -12,7 +12,10 @@ interface SortieClaude {
 }
 
 function lancer(args: string[], entree: string): SortieClaude {
-  const options = { cwd: os.tmpdir(), input: entree, encoding: 'utf8' as const, timeout: 300_000, maxBuffer: 64 * 1024 * 1024 };
+  // Sans la clé API : Claude Code reste sur votre abonnement (sinon il facturerait la clé).
+  const env = { ...process.env };
+  for (const k of ['ANTHROPIC_API_KEY', 'ANTHROPIC_AUTH_TOKEN', 'ANTHROPIC_BASE_URL']) delete env[k];
+  const options = { cwd: os.tmpdir(), input: entree, encoding: 'utf8' as const, timeout: 300_000, maxBuffer: 64 * 1024 * 1024, env };
   let r = spawnSync('claude', args, options);
   if (process.platform === 'win32' && (r.error as NodeJS.ErrnoException | undefined)?.code === 'ENOENT') {
     // Installation npm (claude.cmd) : il faut un shell, avec des guillemets échappés.

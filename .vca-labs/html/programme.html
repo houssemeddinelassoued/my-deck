@@ -1,0 +1,195 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Programme · Vibe Coding avancé pour développeurs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+html, body { background: #fff; }
+body { font-family: 'Open Sans', sans-serif; color: #14213D; font-size: 9pt; line-height: 1.45; }
+.page { width: 210mm; height: 297mm; position: relative; overflow: hidden; padding: 0 14mm 16mm; page-break-after: always; }
+.page:last-child { page-break-after: auto; }
+h1, h2, h3, .kicker, .v, .at, .jt, .st, .p2t, .num { font-family: 'Montserrat', sans-serif; }
+.dap { display: inline-flex; flex-direction: column; align-items: flex-end; font-family: 'Montserrat', sans-serif; line-height: 1; padding-top: .25em; padding-right: 1.02em; }
+.dap .w { position: relative; font-weight: 600; letter-spacing: .09em; margin-right: -.09em; white-space: nowrap; }
+.dap .m { position: absolute; display: block; }
+.dap .m svg { display: block; }
+.dap .i { font-weight: 500; font-size: .95em; letter-spacing: .02em; margin-top: -.12em; white-space: nowrap; }
+.band { margin: 0 -14mm; padding: 8mm 14mm 9mm; background: linear-gradient(135deg, #0B1F5C 0%, #142C7A 62%, #1E22E8 130%); color: #fff; position: relative; overflow: hidden; }
+.band-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5mm; }
+.pill { font-size: 8pt; font-weight: 600; padding: 1.2mm 3.5mm; border-radius: 99px; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.28); }
+.kicker { font-size: 8pt; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #9FB4FF; }
+.kicker.dark { color: #1E22E8; }
+h1 { font-size: 27pt; font-weight: 800; line-height: 1.08; margin: 2mm 0 3mm; letter-spacing: -.01em; }
+.lede { font-size: 11pt; color: #DCE4FF; max-width: 118mm; }
+.auteur { display: inline-block; margin-top: 3.5mm; font-size: 9pt; color: #fff; padding: 1.2mm 3.5mm; border-radius: 1.6mm; background: rgba(255,255,255,.12); border-left: 1mm solid #9FB4FF; }
+.deco { position: absolute; right: -12mm; bottom: -14mm; width: 92mm; height: auto; }
+.faits { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3mm; margin: -5mm 0 5mm; position: relative; }
+.faits > div { background: #fff; border-radius: 3mm; padding: 3mm 3.5mm; box-shadow: 0 2px 10px rgba(11,31,92,.14); border-top: 1mm solid #1E22E8; }
+.faits .k { font-size: 7pt; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: #5B6680; }
+.faits .v { font-size: 9.5pt; font-weight: 700; color: #0B1F5C; line-height: 1.25; margin: .8mm 0; }
+.faits .s { font-size: 7.5pt; color: #5B6680; line-height: 1.3; }
+h2 { font-size: 11pt; font-weight: 800; color: #0B1F5C; margin: 0 0 1.6mm; }
+.grid2 h2 + p, .grid2 ul { margin-bottom: 3.6mm; }
+.grid2 { display: grid; grid-template-columns: 1.12fr 1fr; gap: 8mm; margin-bottom: 4mm; }
+.intro { margin-bottom: 2.4mm; }
+ul { list-style: none; }
+ul li { position: relative; padding-left: 4mm; margin-bottom: 1mm; }
+ul li::before { content: ''; position: absolute; left: 0; top: 1.9mm; width: 1.6mm; height: 1.6mm; border-radius: 99px; background: #1E22E8; }
+.obj { list-style: none; display: flex; flex-direction: column; gap: 1.3mm; margin-bottom: 3mm; }
+.obj li { display: flex; gap: 2.6mm; align-items: flex-start; }
+.obj .n { flex: none; width: 5.4mm; height: 5.4mm; border-radius: 99px; background: #0B1F5C; color: #fff; font: 700 8pt 'Montserrat', sans-serif; display: flex; align-items: center; justify-content: center; margin-top: .2mm; }
+.principe { background: #EFEBFC; border-left: 1.2mm solid #7442E0; border-radius: 2mm; padding: 2.6mm 3.4mm; font-size: 8.5pt; }
+.principe strong { color: #4B24A8; }
+.ateliers { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2.6mm; }
+.ateliers > div { display: flex; gap: 2.4mm; align-items: flex-start; background: #F4F6FB; border-radius: 2.4mm; padding: 2.6mm; }
+.num { flex: none; width: 6.4mm; height: 6.4mm; border-radius: 1.8mm; color: #fff; font-weight: 800; font-size: 9pt; display: flex; align-items: center; justify-content: center; }
+.at { font-weight: 700; font-size: 8.5pt; color: #0B1F5C; line-height: 1.25; }
+.ab { font-size: 7.5pt; color: #5B6680; line-height: 1.3; margin-top: .4mm; }
+footer { position: absolute; left: 14mm; right: 14mm; bottom: 7mm; display: flex; justify-content: space-between; font-size: 7pt; color: #5B6680; border-top: 1px solid #DCE2EE; padding-top: 2mm; }
+.p2head { display: flex; align-items: center; gap: 7mm; padding: 10mm 0 4mm; border-bottom: 1px solid #DCE2EE; margin-bottom: 4mm; }
+.p2t { font-size: 12.5pt; font-weight: 800; color: #0B1F5C; margin-top: .6mm; }
+.jour { margin-bottom: 3.6mm; }
+.jh { display: flex; align-items: baseline; gap: 3mm; border-bottom: .7mm solid; padding-bottom: 1mm; margin-bottom: 1.8mm; }
+.jt { font-size: 12pt; font-weight: 800; }
+.js { font-size: 9pt; font-weight: 600; color: #5B6680; }
+.slot { display: grid; grid-template-columns: 11mm 3mm minmax(0, 1fr); gap: 1.6mm; align-items: start; padding: 1.2mm 0; }
+.slot + .slot { border-top: 1px dashed #DCE2EE; }
+.slot .h { font-family: 'JetBrains Mono', monospace; font-size: 8pt; color: #5B6680; padding-top: .3mm; }
+.slot .dot { width: 2.2mm; height: 2.2mm; border-radius: 99px; margin-top: 1.4mm; }
+.st { font-size: 9.3pt; font-weight: 700; color: #14213D; line-height: 1.3; }
+.st .m { font-weight: 800; margin-right: 1.6mm; }
+.tag { display: inline-block; margin-left: 2mm; font-size: 7pt; font-weight: 700; border: 1px solid; border-radius: 99px; padding: 0 2mm; vertical-align: 1px; }
+.sx { font-size: 8.3pt; color: #3A4560; line-height: 1.4; }
+.slot.light .st { font-size: 8.6pt; color: #5B6680; }
+.slot.light .sx { display: inline; }
+.slot.light .sc { display: flex; gap: 2mm; align-items: baseline; }
+.modal { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3mm; margin-top: 4mm; }
+.modal > div { background: #F4F6FB; border-radius: 2.4mm; padding: 3mm 3.4mm; }
+h3 { font-size: 9pt; font-weight: 800; color: #0B1F5C; margin-bottom: 1mm; }
+.modal p { font-size: 7.9pt; line-height: 1.4; }
+</style></head><body><section class="page">
+  <header class="band">
+    <div class="band-top"><div class="dap" style="font-size:17px;color:#fff">
+  <span class="w">DOCAPOSTE<span class="m" style="left:calc(100% + 0.3px);top:-4.1px"><svg width="15.447333333333331" height="7.989999999999999" viewBox="0 0 58 30" aria-hidden="true"><rect x="6" y="0" width="40" height="6" rx="3" fill="#fff"/><rect x="16" y="12" width="42" height="6" rx="3" fill="#fff"/><rect x="0" y="24" width="42" height="6" rx="3" fill="#fff"/></svg></span></span>
+  <span class="i">Institute</span></div><span class="pill">Formation · 3 jours · distanciel</span></div>
+    <div class="kicker">Proposition de programme de formation</div>
+    <h1>Vibe Coding avancé<br>pour développeurs</h1>
+    <p class="lede">Du prompt au harnais : agents, skills, MCP et orchestration, avec l’outil que vous utilisez déjà.</p>
+    <div class="auteur">Proposition du formateur <strong>Houssem Eddine Lassoued</strong></div>
+    <svg class="deco" viewBox="0 0 58 30" aria-hidden="true"><rect x="6" y="0" width="40" height="6" rx="3" fill="rgba(255,255,255,.10)"/><rect x="16" y="12" width="42" height="6" rx="3" fill="rgba(255,255,255,.10)"/><rect x="0" y="24" width="42" height="6" rx="3" fill="rgba(255,255,255,.10)"/></svg>
+  </header>
+  <div class="faits"><div><div class="k">Durée</div><div class="v">3 jours · 21 h</div><div class="s">de 9 h à 17 h 15</div></div><div><div class="k">Format</div><div class="v">Distanciel</div><div class="s">classe virtuelle Teams ou Zoom</div></div><div><div class="k">Pratique</div><div class="v">7 ateliers + projet final</div><div class="s">individuels, ≈ 9 h 15 au clavier</div></div><div><div class="k">Outils</div><div class="v">Copilot · Claude Code · Codex</div><div class="s">dans VS Code ; Cursor, Antigravity possibles</div></div></div>
+
+  <div class="grid2">
+    <div>
+      <h2>Objectifs pédagogiques</h2>
+      <p class="intro">À l’issue de la formation, le participant sait :</p>
+      <ol class="obj"><li><span class="n">1</span><span><strong>Expliquer le moteur</strong> : génération probabiliste, attention, fenêtre de contexte, et ce qu’ils impliquent au quotidien</span></li><li><span class="n">2</span><span><strong>Vibe-coder avec méthode</strong> : spec, plan, TDD piloté, git comme filet, revue de diff</span></li><li><span class="n">3</span><span><strong>Construire le harnais</strong> : du projet : fichiers d’instructions, budget de contexte, permissions</span></li><li><span class="n">4</span><span><strong>Étendre l’agent</strong> : skills, commandes, hooks, serveurs MCP et plugins portables d’un outil à l’autre</span></li><li><span class="n">5</span><span><strong>Orchestrer plusieurs agents</strong> : sous-agents à contexte isolé, travail en parallèle, agents cloud jusqu’à la PR</span></li><li><span class="n">6</span><span><strong>Garder la main</strong> : qualité du code généré, sécurité, dépendances, coûts</span></li></ol>
+      <div class="principe"><strong>La méthode avant l’outil.</strong> Chaque atelier se fait avec GitHub Copilot, Claude Code ou Codex, au choix du participant. On travaille sur ce qui passe d’un outil à l’autre : AGENTS.md, SKILL.md, MCP, plugins.</div>
+    </div>
+    <div>
+      <h2>Public</h2>
+      <p>Développeurs et développeuses, tech leads, qui utilisent déjà un assistant de code et veulent passer à un usage agentique maîtrisé. Les bases de la programmation ne sont pas revues.</p>
+      <h2>Prérequis</h2>
+      <ul>
+        <li>Développer couramment ; TypeScript ou JavaScript est un plus.</li>
+        <li>Utiliser Git au quotidien (branches, commits, pull requests).</li>
+        <li>Un accès actif à au moins un assistant : GitHub Copilot, Claude Code ou Codex.</li>
+      </ul>
+      <h2>Matériel (distanciel)</h2>
+      <ul>
+        <li>Poste avec VS Code, Node.js 22, Git et un compte GitHub ; droit d’installer des extensions.</li>
+        <li>Micro, caméra et, si possible, un second écran.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>Méthode : un fil rouge, sept ateliers, un projet</h2>
+  <p class="intro">Fil rouge <strong>Escale</strong>, un service fictif de réservation d’espaces de coworking (React + Vite, API Node, Vitest, Playwright). Un seul dépôt pour les trois jours : chaque atelier, individuel et guidé, ajoute une brique, avec tests de validation et corrigé par étape.</p>
+  <div class="ateliers"><div><span class="num" style="background:#C2369E">1</span><div><div class="at">Prototype jetable</div><div class="ab">vibe-coder une maquette, puis la critiquer</div></div></div><div><span class="num" style="background:#0B1F5C">2</span><div><div class="at">Harnais</div><div class="ab">un AGENTS.md mesuré avant / après</div></div></div><div><span class="num" style="background:#0E9AAE">3</span><div><div class="at">Spec, plan, TDD</div><div class="ab">la règle des conflits de réservation</div></div></div><div><span class="num" style="background:#7442E0">4</span><div><div class="at">Skill et hook</div><div class="ab">portables entre outils, partagés</div></div></div><div><span class="num" style="background:#0E9F6E">5</span><div><div class="at">MCP</div><div class="ab">l’agent teste l’interface de bout en bout</div></div></div><div><span class="num" style="background:#7442E0">6</span><div><div class="at">Orchestration</div><div class="ab">3 sous-agents, 1 pull request</div></div></div><div><span class="num" style="background:#F2A20C">7</span><div><div class="at">Plugin mesuré</div><div class="ab">tokens consommés avant / après</div></div></div><div><span class="num" style="background:#E04848">P</span><div><div class="at">Projet final</div><div class="ab">de l’issue à la pull request</div></div></div></div>
+  <footer><span>Docaposte Institute · proposition de Houssem Eddine Lassoued, formateur</span><span>Programme · version du 28 novembre 2026 · 1/2</span></footer>
+</section><section class="page">
+  <div class="p2head"><div class="dap" style="font-size:14px;color:#1E22E8">
+  <span class="w">DOCAPOSTE<span class="m" style="left:calc(100% + 0.3px);top:-3.4px"><svg width="12.721333333333332" height="6.58" viewBox="0 0 58 30" aria-hidden="true"><rect x="6" y="0" width="40" height="6" rx="3" fill="#1E22E8"/><rect x="16" y="12" width="42" height="6" rx="3" fill="#1E22E8"/><rect x="0" y="24" width="42" height="6" rx="3" fill="#1E22E8"/></svg></span></span>
+  <span class="i">Institute</span></div><div><div class="kicker dark">Programme détaillé</div><div class="p2t">Vibe Coding avancé pour développeurs · 3 jours · 21 h</div></div></div>
+  <div class="jour">
+    <div class="jh" style="border-color:#0A62D0"><span class="jt" style="color:#0A62D0">Jour 1</span><span class="js">Comprendre le moteur, poser le harnais</span></div>
+    <div class="slot light">
+      <span class="h">9:00</span>
+      <span class="dot" style="background:#5B6680"></span>
+      <div class="sc"><div class="st">Ouverture</div><div class="sx">objectifs, fil rouge Escale, vérification des postes</div></div>
+    </div><div class="slot">
+      <span class="h">9:30</span>
+      <span class="dot" style="background:#0A62D0"></span>
+      <div class="sc"><div class="st"><span class="m" style="color:#0A62D0">M1</span>L’IA sous le capot</div><div class="sx">frise historique de l’IA aux LLM · ML, deep learning, Transformer · tokens et attention · génération probabiliste et température · fenêtre de contexte · hallucinations · boucle agentique · prompt, contexte, harnais</div></div>
+    </div><div class="slot">
+      <span class="h">11:00</span>
+      <span class="dot" style="background:#C2369E"></span>
+      <div class="sc"><div class="st"><span class="m" style="color:#C2369E">M2</span>Vibe coding, version pro<span class="tag" style="color:#C2369E;border-color:#C2369E">Atelier 1</span></div><div class="sx">de Karpathy (2025) à l’ingénierie agentique · spectre d’autonomie · quand vibe-coder, quand s’en garder · panorama Copilot, Claude Code, Codex, Cursor, Antigravity · la couche commune AGENTS.md, SKILL.md, MCP</div></div>
+    </div><div class="slot">
+      <span class="h">13:30</span>
+      <span class="dot" style="background:#0B1F5C"></span>
+      <div class="sc"><div class="st"><span class="m" style="color:#0B1F5C">M3</span>Le harnais et le contexte<span class="tag" style="color:#0B1F5C;border-color:#0B1F5C">Atelier 2</span></div><div class="sx">anatomie d’un harnais · AGENTS.md, CLAUDE.md et leur portée · budget de contexte et compaction (simulateur) · permissions et bac à sable</div></div>
+    </div><div class="slot light">
+      <span class="h">17:00</span>
+      <span class="dot" style="background:#5B6680"></span>
+      <div class="sc"><div class="st">Bilan du jour</div><div class="sx">QCM des modules, questions</div></div>
+    </div>
+  </div><div class="jour">
+    <div class="jh" style="border-color:#0E9AAE"><span class="jt" style="color:#0E9AAE">Jour 2</span><span class="js">Méthode et outillage</span></div>
+    <div class="slot light">
+      <span class="h">9:00</span>
+      <span class="dot" style="background:#5B6680"></span>
+      <div class="sc"><div class="st">Reprise</div><div class="sx">quiz du Jour 1</div></div>
+    </div><div class="slot">
+      <span class="h">9:15</span>
+      <span class="dot" style="background:#0E9AAE"></span>
+      <div class="sc"><div class="st"><span class="m" style="color:#0E9AAE">M4</span>Workflow agentique avancé<span class="tag" style="color:#0E9AAE;border-color:#0E9AAE">Atelier 3</span></div><div class="sx">explorer → planifier → coder → commiter · mode plan · spec-driven development (Spec Kit, OpenSpec) · TDD piloté par l’agent · git comme filet · revue de diff · boucle de débogage</div></div>
+    </div><div class="slot">
+      <span class="h">13:30</span>
+      <span class="dot" style="background:#7442E0"></span>
+      <div class="sc"><div class="st"><span class="m" style="color:#7442E0">M5</span>Skills, commandes, hooks, plugins<span class="tag" style="color:#7442E0;border-color:#7442E0">Atelier 4</span></div><div class="sx">SKILL.md et chargement progressif (simulation) · commandes et prompt files · cycle de vie des hooks (simulation : un hook bloque une commande dangereuse) · plugins et marketplaces</div></div>
+    </div><div class="slot">
+      <span class="h">15:30</span>
+      <span class="dot" style="background:#0E9F6E"></span>
+      <div class="sc"><div class="st"><span class="m" style="color:#0E9F6E">M6</span>MCP : brancher des outils<span class="tag" style="color:#0E9F6E;border-color:#0E9F6E">Atelier 5</span></div><div class="sx">architecture client / serveur (simulation) · Context7, Playwright, Chrome DevTools, GitHub MCP · injection de prompt et garde-fous</div></div>
+    </div><div class="slot light">
+      <span class="h">17:15</span>
+      <span class="dot" style="background:#5B6680"></span>
+      <div class="sc"><div class="st">Bilan du jour</div><div class="sx">QCM des modules, questions</div></div>
+    </div>
+  </div><div class="jour">
+    <div class="jh" style="border-color:#7442E0"><span class="jt" style="color:#7442E0">Jour 3</span><span class="js">Orchestrer et livrer</span></div>
+    <div class="slot light">
+      <span class="h">9:00</span>
+      <span class="dot" style="background:#5B6680"></span>
+      <div class="sc"><div class="st">Reprise</div><div class="sx">quiz du Jour 2</div></div>
+    </div><div class="slot">
+      <span class="h">9:15</span>
+      <span class="dot" style="background:#7442E0"></span>
+      <div class="sc"><div class="st"><span class="m" style="color:#7442E0">M7</span>Agents et orchestration<span class="tag" style="color:#7442E0;border-color:#7442E0">Atelier 6</span></div><div class="sx">sous-agents et contextes isolés · 5 patterns d’orchestration (simulations) · agents parallèles en worktrees · agents cloud jusqu’à la pull request</div></div>
+    </div><div class="slot">
+      <span class="h">11:30</span>
+      <span class="dot" style="background:#F2A20C"></span>
+      <div class="sc"><div class="st"><span class="m" style="color:#F2A20C">M8</span>L’écosystème open source<span class="tag" style="color:#F2A20C;border-color:#F2A20C">Atelier 7</span></div><div class="sx">les projets GitHub les plus étoilés (Superpowers, Spec Kit, Headroom, context-mode, Context7…) · portabilité Claude / Copilot / Codex · lire avant d’installer</div></div>
+    </div><div class="slot">
+      <span class="h">13:30</span>
+      <span class="dot" style="background:#E04848"></span>
+      <div class="sc"><div class="st"><span class="m" style="color:#E04848">M9</span>Qualité, sécurité, coûts</div><div class="sx">revue du code généré · dépendances inventées (slopsquatting) · secrets · maîtrise des coûts · quand reprendre la main</div></div>
+    </div><div class="slot">
+      <span class="h">14:15</span>
+      <span class="dot" style="background:#0B1F5C"></span>
+      <div class="sc"><div class="st"><span class="m" style="color:#0B1F5C">M10</span>Projet final<span class="tag" style="color:#0B1F5C;border-color:#0B1F5C">Projet</span></div><div class="sx">de l’issue à la pull request avec le harnais construit · restitution par 2 ou 3 volontaires</div></div>
+    </div><div class="slot light">
+      <span class="h">16:45</span>
+      <span class="dot" style="background:#5B6680"></span>
+      <div class="sc"><div class="st">Clôture</div><div class="sx">points clés, plan d’action personnel, évaluation</div></div>
+    </div>
+  </div>
+  <div class="modal">
+    <div><h3>Évaluation des acquis</h3><p>Un QCM à la fin de chaque module, un quiz de reprise chaque matin, la validation des ateliers par leurs tests et le projet final.</p></div>
+    <div><h3>Déroulé en distanciel</h3><p>Pauses de 15 min matin et après-midi, déjeuner 12 h 30 – 13 h 30. Questions au fil de l’eau dans le Chat ; restitutions par 2 ou 3 volontaires.</p></div>
+    <div><h3>Ressources remises</h3><p>Support de cours en PDF, dépôt d’ateliers avec corrigés par étape, guide des ateliers, sélection commentée de plugins open source.</p></div>
+  </div>
+  <footer><span>Docaposte Institute · proposition de Houssem Eddine Lassoued, formateur</span><span>Programme · version du 28 novembre 2026 · 2/2</span></footer>
+</section></body></html>

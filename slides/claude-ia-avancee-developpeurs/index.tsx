@@ -22,6 +22,7 @@ import {
   useState,
 } from 'react';
 import formateur from '@assets/houssem-formateur.png';
+import labsPack from './assets/labs-guichet-claude.zip?url';
 import logoGoMyCode from '@assets/gomycode/logo-gomycode.png';
 import logoWevioo from './assets/logos/logo-wevioo.png';
 import logoNationalQuantum from '@assets/national-quantum/logo-national-quantum.png';
@@ -47,15 +48,6 @@ export const design: DesignSystem = {
     warning: '#F2A20C',
     danger: '#D9480F',
   },
-  fonts: {
-    display: '"Montserrat", "Segoe UI", system-ui, sans-serif',
-    body: '"Open Sans", "Segoe UI", system-ui, -apple-system, sans-serif',
-  },
-  typeScale: {
-    hero: 112,
-    body: 28,
-  },
-  radius: 18,
   logos: {
     client: false,
     provider: true,
@@ -78,6 +70,15 @@ export const design: DesignSystem = {
     'logos.provider': 'GoMyCode · mon client',
     'logos.nationalQuantum': 'National Quantum',
   },
+  fonts: {
+    display: '"Montserrat", "Segoe UI", system-ui, sans-serif',
+    body: '"Open Sans", "Segoe UI", system-ui, -apple-system, sans-serif',
+  },
+  typeScale: {
+    hero: 112,
+    body: 28,
+  },
+  radius: 18,
 };
 
 // ─── Webfonts (module-level, slide-keyed) ───────────────────────────────────
@@ -3641,7 +3642,7 @@ const O_Cover: Page = () => (
     <div style={{ position: 'absolute', left: 390, top: 120, width: 1420 }}>
       <div className={A.in} style={{ display: 'flex', gap: 12 }}>
         <Tag tone="blue" size={22}>
-          <Icon name="calendar" size={22} /> Formation · 2 jours · 12 h
+          <Icon name="calendar" size={22} /> 21 et 22 décembre 2026 · 2 jours · 12 h
         </Tag>
         <Tag tone="navy" size={22}>
           <Icon name="code" size={22} /> Développeurs
@@ -3725,16 +3726,16 @@ const O_Formateur: Page = () => (
 const O_Cadre: Page = () => (
   <Frame mod={0}>
     <Title>Notre cadre de travail pour ces deux jours</Title>
-    <Lede>En présentiel, chez {CLIENT}. Chacun sur son poste : je projette pour les démos, vous codez sur le vôtre, avec votre propre Claude.</Lede>
+    <Lede>En présentiel chez {CLIENT}, chacun sur son poste : je projette les démos, vous codez avec votre propre Claude.</Lede>
     <div style={{ position: 'absolute', left: 120, top: 270, width: 1680, display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 24 }}>
       <Card title="Ateliers 100 % individuels" icon="target" tone="green" size={23} pad={24} cls={A.in} style={dl(100)}>
         Minuteur affiché, point d’étape oral toutes les 20 minutes. Bloqué ? Une commande de reprise vous remet au bon endroit.
       </Card>
-      <Card title="Claude Code, sans VS Code" icon="terminal" tone="navy" size={23} pad={24} cls={A.in} style={dl(200)}>
-        L’application de bureau Claude (onglet Code) ou claude.ai/code, plus un terminal pour lancer les tests.
+      <Card title="Claude Code dans votre IDE" icon="terminal" tone="navy" size={23} pad={24} cls={A.in} style={dl(200)}>
+        VS Code (extension Claude Code) ou IntelliJ (plugin JetBrains), avec le terminal intégré pour les tests et la commande <Ic>claude</Ic>.
       </Card>
-      <Card title="Votre stack, au choix" icon="layers" tone="blue" size={23} pad={24} cls={A.in} style={dl(300)}>
-        Le même projet existe en TypeScript, Python, Java et .NET : mêmes étapes, mêmes tests, mêmes reprises.
+      <Card title="Votre stack : Java ou TypeScript" icon="layers" tone="blue" size={23} pad={24} cls={A.in} style={dl(300)}>
+        Le même projet existe en Java et en TypeScript, et aussi en Python et .NET : mêmes étapes, mêmes tests, mêmes reprises.
       </Card>
       <Card title="Zéro donnée réelle" icon="shield" tone="coral" size={23} pad={24} cls={A.in} style={dl(400)}>
         Ni code client, ni secret, ni donnée personnelle réelle : l’entreprise du fil rouge est fictive, exprès.
@@ -3767,9 +3768,9 @@ const O_Poll: Page = () => (
         Ma stack pour les ateliers
       </Eyebrow>
       <Poll>
-        <PollRow id="o-l1" tone="yellow" icon="code" label="5 · TypeScript / Node" />
-        <PollRow id="o-l2" tone="green" icon="code" label="6 · Python" />
-        <PollRow id="o-l3" tone="coral" icon="code" label="7 · Java" />
+        <PollRow id="o-l3" tone="coral" icon="code" label="5 · Java" />
+        <PollRow id="o-l1" tone="yellow" icon="code" label="6 · TypeScript / Node" />
+        <PollRow id="o-l2" tone="green" icon="code" label="7 · Python" />
         <PollRow id="o-l4" tone="violet" icon="code" label="8 · .NET (C#)" />
       </Poll>
     </div>
@@ -3964,22 +3965,25 @@ const OMoteur = ({ name, tone, icon, title, cost, children, d }: { name: string;
 
 const O_Moteurs: Page = () => (
   <Frame mod={0}>
-    <Title>Pas de clé API ? Trois moteurs interchangeables</Title>
-    <Lede>Votre licence Claude Team ou Enterprise donne Claude Code, pas l’API. Le code du fil rouge appelle donc Claude à travers une interface à trois moteurs.</Lede>
+    <Title>Votre clé API, et deux moteurs de secours</Title>
+    <Lede>Chacun reçoit une clé API personnelle, plafonnée. Le code du fil rouge appelle Claude à travers une interface à trois moteurs : on change une variable, pas le code.</Lede>
     <div style={{ position: 'absolute', left: 120, top: 286, width: 1680, display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: 26 }}>
-      <OMoteur name="simu" tone="teal" icon="server" title="Simulateur local" cost="Gratuit, hors ligne" d={100}>
-        Un petit serveur qui parle le format de l’API Messages. Le <strong>SDK officiel</strong> pointe dessus : vous écrivez du vrai code API, réponses déterministes.
+      <OMoteur name="api" tone="violet" icon="key" title="L’API, avec votre clé" cost="≈ 1 à 3 $ sur deux jours" d={100}>
+        Le vrai modèle, par le <strong>SDK officiel</strong> de votre stack. Le moteur des Ateliers 1 à 3, et la cible en production.
       </OMoteur>
-      <OMoteur name="claude-cli" tone="blue" icon="terminal" title="Le vrai modèle, par Claude Code" cost="Inclus dans la licence" d={250}>
-        Votre code lance <Ic>claude -p --json-schema …</Ic> : vraie extraction, vraie évaluation, avec votre compte.
+      <OMoteur name="simu" tone="teal" icon="server" title="Simulateur local" cost="Gratuit, hors ligne" d={250}>
+        Un petit serveur au format de l’API Messages : réponses déterministes et journal des requêtes. Les tests et les reprises tournent dessus.
       </OMoteur>
-      <OMoteur name="api" tone="violet" icon="key" title="L’API, avec une clé" cost="Facturé à l’usage" d={400}>
-        Si une clé API est fournie : même code, on change une variable. C’est la cible en production.
+      <OMoteur name="claude-cli" tone="blue" icon="terminal" title="Par Claude Code" cost="Inclus dans l’abonnement" d={400}>
+        Votre code lance <Ic>claude -p --json-schema …</Ic> : le vrai modèle sans la clé, si le plafond est atteint.
       </OMoteur>
     </div>
-    <div style={{ position: 'absolute', left: 120, top: 660, width: 1680 }}>
-      <Callout tone="navy" icon="shield" title="Première leçon de harness engineering" size={24} cls={A.in} style={dl(700)}>
-        Le code métier ne connaît que l’interface <Ic>MoteurClaude</Ic>. On peut le tester sans réseau, rejouer un cas, changer de fournisseur : la dépendance au modèle est isolée.
+    <div style={{ position: 'absolute', left: 120, top: 676, width: 1680, display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 26 }}>
+      <Callout tone="coral" icon="key" title="La clé va dans .env, nulle part ailleurs" size={23} cls={A.in} style={dl(700)}>
+        Exportée dans le terminal, Claude Code l’utiliserait à la place de votre abonnement. <Ic>guichet.mjs poste</Ic> le vérifie, <Ic>budget</Ic> suit la dépense.
+      </Callout>
+      <Callout tone="navy" icon="shield" title="Première leçon de harness engineering" size={23} cls={A.in} style={dl(850)}>
+        Le code métier ne connaît que l’interface <Ic>MoteurClaude</Ic> : testable sans réseau, rejouable, indépendant du fournisseur.
       </Callout>
     </div>
   </Frame>
@@ -3996,11 +4000,11 @@ const OKitRow = ({ path, children }: { path: string; children: ReactNode }) => (
 const O_Kit: Page = () => (
   <Frame mod={0}>
     <Title>Votre kit : le dépôt {REPO}</Title>
-    <Lede>Un modèle de dépôt GitHub et le bouton « Labs » de ce support. Un seul outil en ligne de commande pour toutes les stacks.</Lede>
+    <Lede>Le modèle github.com/houssemeddinelassoued/guichet-claude, ou le zip du bouton « Labs ».</Lede>
     <div className={A.in} style={{ position: 'absolute', left: 120, top: 262, width: 900, background: C.card, borderRadius: 20, boxShadow: SHADOW, padding: '22px 28px', display: 'flex', flexDirection: 'column', gap: 12 }}>
       <PanelTitle icon="archive">Ce qu’il contient</PanelTitle>
-      <OKitRow path="ts/ python/">la même application en TypeScript et en Python…</OKitRow>
-      <OKitRow path="java/ dotnet/">… en Java (Spring Boot) et en .NET (ASP.NET Core)</OKitRow>
+      <OKitRow path="java/ ts/">la même application en Java 21 (Maven) et en TypeScript…</OKitRow>
+      <OKitRow path="python/ dotnet/">… et aussi en Python et en .NET (ASP.NET Core)</OKitRow>
       <OKitRow path="web/">l’interface web commune : formulaire et tableau de bord</OKitRow>
       <OKitRow path="simulateur/">le faux serveur API et ses scénarios enregistrés</OKitRow>
       <OKitRow path="donnees/">12 demandes de référence, dont 2 pièges</OKitRow>
@@ -4009,7 +4013,7 @@ const O_Kit: Page = () => (
     </div>
     <div style={{ position: 'absolute', left: 1080, top: 262, width: 720, display: 'flex', flexDirection: 'column', gap: 20 }}>
       <CodeDark file={`Terminal · ${REPO}`} size={20} cls={A.right} style={dl(200)}>
-        <Sh c="# une fois">node guichet.mjs init python</Sh>
+        <Sh c="# une fois">node guichet.mjs init java</Sh>
         <Sh c="# prérequis">node guichet.mjs poste</Sh>
         <Sh c="# simulateur :8787">node guichet.mjs simu</Sh>
         <Sh c="# appli web :3000">node guichet.mjs lancer</Sh>
@@ -4031,9 +4035,9 @@ const O_Setup: Page = () => (
     <Checklist>
       <div className={A.in} style={{ position: 'absolute', left: 120, top: 262, width: 1060, display: 'flex', flexDirection: 'column', gap: 13 }}>
         <CheckItem id="su1" size={25}>Dépôt cloné, stack choisie : node guichet.mjs init &lt;stack&gt;</CheckItem>
-        <CheckItem id="su2" size={25}>node guichet.mjs poste affiche « poste prêt »</CheckItem>
-        <CheckItem id="su3" size={25}>Application Claude ouverte, onglet Code, connectée à votre compte</CheckItem>
-        <CheckItem id="su4" size={25}>Dans un terminal : claude -p "Dis bonjour" répond</CheckItem>
+        <CheckItem id="su2" size={25}>Clé API collée dans .env (copie de .env.exemple), MOTEUR=api</CheckItem>
+        <CheckItem id="su3" size={25}>node guichet.mjs poste : tout est vert, « Clé API acceptée » compris</CheckItem>
+        <CheckItem id="su4" size={25}>Claude Code ouvert dans VS Code ou IntelliJ, connecté à votre compte</CheckItem>
         <CheckItem id="su5" size={25}>Simulateur et appli lancés : http://localhost:3000 s’affiche</CheckItem>
         <CheckItem id="su6" size={25}>node guichet.mjs verifier A0 : tout est vert</CheckItem>
       </div>
@@ -4061,7 +4065,7 @@ const O_Qcm: Page = () => (
         <QOpt ok>d’utiliser les sorties structurées avec un schéma JSON</QOpt>
         <QOpt>de baisser la température à 0</QOpt>
       </QuizQ>
-      <QuizQ q="Votre licence Claude Team ou Enterprise vous permet d’appeler l’API depuis votre code…" explain="Non : l’abonnement donne claude.ai et Claude Code. L’API se paie à l’usage, avec une clé créée dans la console Anthropic. D’où les trois moteurs du fil rouge.">
+      <QuizQ q="Votre licence Claude Team ou Enterprise vous permet d’appeler l’API depuis votre code…" explain="Non : l’abonnement donne claude.ai et Claude Code. L’API se paie à l’usage, avec une clé créée dans la console Anthropic. C’est la clé personnelle, plafonnée, qui vous est remise pour les ateliers.">
         <QOpt ok>non : l’API demande une clé distincte, facturée à l’usage</QOpt>
         <QOpt>oui, avec le même identifiant de connexion</QOpt>
         <QOpt>oui, mais seulement avec le modèle Haiku</QOpt>
@@ -4764,10 +4768,10 @@ const M2_FewShotCode: Page = () => (
   <Frame mod={2} kind="exercice">
     <Title>À compléter : choisir les exemples</Title>
     <Lede>C’est la fonction de l’étape A1.3. Dites-moi à voix haute ce qui va dans chaque trou.</Lede>
-    <LangTabs initial="TS" cls={A.in} style={{ position: 'absolute', left: 120, top: 262, width: 1100 }}>
+    <LangTabs initial="Java" cls={A.in} style={{ position: 'absolute', left: 120, top: 262, width: 1100 }}>
       <div style={{ display: 'flex', gap: 10, marginBottom: 14 }}>
+        <LangBtn lang="Java" />
         <LangBtn lang="TS" />
-        <LangBtn lang="Python" />
       </div>
       <LangPane lang="TS">
         <CodeDark file="ts/src/prompts/exemples.ts" size={20}>
@@ -4785,20 +4789,21 @@ const M2_FewShotCode: Page = () => (
           {'\n'}{'}'}
         </CodeDark>
       </LangPane>
-      <LangPane lang="Python">
-        <CodeDark file="python/guichet/prompts/exemples.py" size={20}>
-          <Ck>def</Ck> <Cf>choisir_exemples</Cf>(texte: <Ck>str</Ck>, tous: list[Exemple], k: <Ck>int</Ck> = <Cn>3</Cn>) -{'>'} list[Exemple]:
-          {'\n'}    mots = <Cf>mots_cles</Cf>(texte)
-          {'\n'}    notes = [(ex, <Hole>mots en commun</Hole>) <Ck>for</Ck> ex <Ck>in</Ck> tous]
-          {'\n'}    notes.<Cf>sort</Cf>(key=<Hole>ordre</Hole>)
-          {'\n'}    choisis: list[Exemple] = []
-          {'\n'}    <Ck>for</Ck> ex, _ <Ck>in</Ck> notes:
-          {'\n'}        <Ck>if</Ck> <Cf>any</Cf>(<Hole>même type</Hole> <Ck>for</Ck> c <Ck>in</Ck> choisis):
-          {'\n'}            <Ck>continue</Ck>
-          {'\n'}        choisis.<Cf>append</Cf>(ex)
-          {'\n'}        <Ck>if</Ck> <Cf>len</Cf>(choisis) == k:
-          {'\n'}            <Ck>break</Ck>
-          {'\n'}    <Ck>return</Ck> choisis
+      <LangPane lang="Java">
+        <CodeDark file="java/…/prompts/Exemples.java" size={20}>
+          <Ck>public static</Ck> List{'<Exemple>'} <Cf>choisir</Cf>(String texte, List{'<Exemple>'} tous, <Ck>int</Ck> k) {'{'}
+          {'\n'}  Set{'<String>'} mots = <Cf>motsCles</Cf>(texte);
+          {'\n'}  List{'<Note>'} notes = <Ck>new</Ck> ArrayList{'<>'}();
+          {'\n'}  <Ck>for</Ck> (Exemple ex : tous) notes.<Cf>add</Cf>(<Ck>new</Ck> <Cf>Note</Cf>(ex, <Hole>mots en commun</Hole>));
+          {'\n'}  notes.<Cf>sort</Cf>(<Hole>ordre</Hole>);
+          {'\n'}  List{'<Exemple>'} choisis = <Ck>new</Ck> ArrayList{'<>'}();
+          {'\n'}  <Ck>for</Ck> (Note n : notes) {'{'}
+          {'\n'}    <Ck>if</Ck> (choisis.<Cf>stream</Cf>().<Cf>anyMatch</Cf>(c {'->'} <Hole>même type</Hole>)) <Ck>continue</Ck>;
+          {'\n'}    choisis.<Cf>add</Cf>(n.<Cf>ex</Cf>());
+          {'\n'}    <Ck>if</Ck> (choisis.<Cf>size</Cf>() == k) <Ck>break</Ck>;
+          {'\n'}  {'}'}
+          {'\n'}  <Ck>return</Ck> choisis;
+          {'\n'}{'}'}
         </CodeDark>
       </LangPane>
     </LangTabs>
@@ -5358,10 +5363,10 @@ const M3_BoucleCode: Page = () => (
   <Frame mod={3} kind="exercice">
     <Title>À compléter : la boucle de l’étape A2.3</Title>
     <Lede>Trois trous. Dites-moi ce qu’on y met.</Lede>
-    <LangTabs initial="TS" cls={A.in} style={{ position: 'absolute', left: 120, top: 250, width: 1140 }}>
+    <LangTabs initial="Java" cls={A.in} style={{ position: 'absolute', left: 120, top: 250, width: 1140 }}>
       <div style={{ display: 'flex', gap: 10, marginBottom: 14 }}>
-        <LangBtn lang="TS" />
         <LangBtn lang="Java" />
+        <LangBtn lang="TS" />
       </div>
       <LangPane lang="TS">
         <CodeDark file="ts/src/outils/boucle.ts" size={20}>
@@ -5531,7 +5536,7 @@ const M3_A2: Page = () => (
     }
     suivi="Points d’étape à 13 h 15, 13 h 40 et 14 h 05 : « A2.1, A2.2, A2.3 ou A2.4 ? »"
   >
-    <WStep n="2.1">Compléter le schéma ; extraire 3 cas avec MOTEUR=claude-cli ; valider côté code.</WStep>
+    <WStep n="2.1">Compléter le schéma ; extraire 3 cas avec MOTEUR=api ; valider côté code.</WStep>
     <WStep n="2.2">Ajouter les règles sql-concatene et execution-dynamique à la garde.</WStep>
     <WStep n="2.3">Compléter la boucle générer → vérifier → corriger, 3 tours au plus.</WStep>
     <WStep n="2.4">Écrire la grille du juge, l’appliquer à 2 fichiers, comparer à votre avis.</WStep>
@@ -5806,7 +5811,7 @@ const J2_Programme: Page = () => (
 // ─── Module 4 · API, tool use et automatisation ─────────────────────────────
 
 const M4_Section: Page = () => (
-  <Section n={4} title="API, tool use et automatisation" sub="Du prompt au pipeline : l’API Messages, les sorties structurées et la boucle d’outils, sans clé grâce au simulateur." dur="30 min + atelier 1 h 30" labs={<Tag tone="green" size={20}>Atelier 3 · Formulaire → Claude → base</Tag>}>
+  <Section n={4} title="API, tool use et automatisation" sub="Du prompt au pipeline : l’API Messages, les sorties structurées et la boucle d’outils, avec votre clé API et le simulateur pour tester." dur="30 min + atelier 1 h 30" labs={<Tag tone="green" size={20}>Atelier 3 · Formulaire → Claude → base</Tag>}>
     <SecItem n={1}>Workflow ou agent : choisir le niveau le plus simple</SecItem>
     <SecItem n={2}>Anatomie d’une requête, premier appel dans votre stack</SecItem>
     <SecItem n={3}>Tool use : définir, exécuter, renvoyer</SecItem>
@@ -5901,12 +5906,12 @@ const M4_Requete: Page = () => (
 const M4_SDK: Page = () => (
   <Frame mod={4}>
     <Title>Le premier appel, avec le SDK officiel de votre stack</Title>
-    <Lede>Le client lit la clé et l’adresse du serveur dans l’environnement : pointé sur le simulateur, le même code tourne sans clé réelle.</Lede>
-    <LangTabs initial="TypeScript" cls={A.in} style={{ position: 'absolute', left: 120, top: 262, width: 1120 }}>
+    <Lede>Le client lit sa configuration dans l’environnement : avec votre clé, l’API ; avec le simulateur, le même code hors ligne.</Lede>
+    <LangTabs initial="Java" cls={A.in} style={{ position: 'absolute', left: 120, top: 262, width: 1120 }}>
       <div style={{ display: 'flex', gap: 10, marginBottom: 14 }}>
+        <LangBtn lang="Java" />
         <LangBtn lang="TypeScript" />
         <LangBtn lang="Python" />
-        <LangBtn lang="Java" />
         <LangBtn lang="C#" />
       </div>
       <LangPane lang="TypeScript">
@@ -5965,9 +5970,12 @@ const M4_SDK: Page = () => (
       </LangPane>
     </LangTabs>
     <div style={{ position: 'absolute', left: 1300, top: 316, width: 500, display: 'flex', flexDirection: 'column', gap: 20 }}>
-      <CodeDark file=".env (MOTEUR=simu)" size={19} cls={A.right} style={dl(200)}>
-        ANTHROPIC_BASE_URL=http://localhost:<Cn>8787</Cn>
-        {'\n'}ANTHROPIC_API_KEY=simu-local
+      <CodeDark file=".env" size={19} cls={A.right} style={dl(200)}>
+        MOTEUR=api
+        {'\n'}ANTHROPIC_API_KEY=sk-ant-…<Cc>{'  # la vôtre'}</Cc>
+        {'\n'}
+        {'\n'}<Cc>{'# MOTEUR=simu : l’outil pointe le SDK'}</Cc>
+        {'\n'}<Cc>{'# sur http://localhost:8787'}</Cc>
       </CodeDark>
       <Callout tone="teal" icon="server" title="Le simulateur journalise" size={22} cls={A.right} style={dl(350)}>
         <Ic>http://localhost:8787/__journal</Ic> montre chaque requête reçue : idéal pour voir ce que votre code envoie vraiment.
@@ -6008,7 +6016,7 @@ const M4_Moteur: Page = () => (
         un faux moteur en mémoire suffit pour tester tout le pipeline
       </Row2>
       <Callout tone="yellow" icon="alert" title="Limite de claude-cli" size={22} cls={A.in} style={dl(550)}>
-        Parfait pour l’extraction structurée ; pour la boucle d’outils de l’Atelier 3, on reste sur le simulateur ou l’API.
+        Parfait pour l’extraction structurée ; la boucle d’outils de l’Atelier 3 passe par l’API (votre clé) ou le simulateur.
       </Callout>
     </div>
   </Frame>
@@ -6276,7 +6284,7 @@ const M4_A3: Page = () => (
     <WStep n="3.2">Extraction structurée avec le contrat d’hier ; validation.</WStep>
     <WStep n="3.3">Boucle d’outils : chercher_client, verifier_contrat, enregistrer_demande.</WStep>
     <WStep n="3.4">Neutraliser l’injection de la n° 11 ; priorité calculée en code.</WStep>
-    <WStep n="3.5">Idempotence, puis bonus : MOTEUR=claude-cli ou STOCKAGE=notion.</WStep>
+    <WStep n="3.5">Idempotence, puis le vrai modèle : MOTEUR=api sur les n° 4, 10 et 11.</WStep>
   </LabPage>
 );
 
@@ -6298,7 +6306,7 @@ const M4_A3Etapes: Page = () => (
         Soumettez la n° 11 : elle doit rester une question en P3. Balises, consigne, priorité calculée par <Ic>calculerPriorite</Ic>.
       </LabStep>
       <LabStep id="A3.5" title="Idempotence et bonus" min={15} d={420}>
-        Soumettez deux fois la même demande : une seule ligne. Bonus : <Ic>MOTEUR=claude-cli</Ic> pour l’extraction, ou <Ic>STOCKAGE=notion</Ic>.
+        Soumettez deux fois la même demande : une seule ligne. Puis <Ic>MOTEUR=api</Ic> : rejouez les n° 4, 10 et 11 avec le vrai modèle. Bonus : <Ic>STOCKAGE=notion</Ic>.
       </LabStep>
     </div>
   </Frame>
@@ -6469,25 +6477,33 @@ const M5_MCP: Page = () => (
 // ─── Les surfaces de Claude Code ────────────────────────────────────────────
 const M5_Surfaces: Page = () => (
   <Frame mod={5}>
-    <Title>Un même Claude Code, trois façons de l’ouvrir</Title>
+    <Title>Un même Claude Code, dans votre IDE ou ailleurs</Title>
     <Lede>Même moteur, mêmes fichiers de configuration dans le dépôt. Ce qui change : où tourne le code et comment vous suivez le travail.</Lede>
-    <div style={{ position: 'absolute', left: 120, top: 262, width: 1680, display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: 24 }}>
-      <Card icon="code" tone="navy" title="Application de bureau" size={23} pad={26} cls={A.in} style={dl(100)}>
-        Onglet Code : une session sur un dossier de votre poste. Visualisation des modifications, plusieurs sessions côte à côte.
+    <div style={{ position: 'absolute', left: 120, top: 300, width: 1680, display: 'grid', gridTemplateColumns: 'repeat(4, minmax(0, 1fr))', gap: 22 }}>
+      <Card icon="code" tone="navy" title="VS Code" size={22} pad={24} cls={A.in} style={dl(100)}>
+        L’extension Claude Code : un panneau dédié, les modifications en diff dans l’éditeur, la sélection et les fichiers mentionnés avec @.
         <div style={{ marginTop: 14 }}>
-          <Tag tone="green" size={19}>
-            Notre choix pour les ateliers
+          <Tag tone="green" size={18}>
+            Ateliers
           </Tag>
         </div>
       </Card>
-      <Card icon="globe" tone="blue" title="Sur le Web" size={23} pad={26} cls={A.in} style={dl(200)}>
-        claude.ai/code : la session tourne dans un environnement cloud sur votre dépôt GitHub, et produit une branche ou une PR. Idéal pour lancer des tâches en parallèle.
+      <Card icon="layers" tone="coral" title="IntelliJ" size={22} pad={24} cls={A.in} style={dl(180)}>
+        Le plugin JetBrains : <Ic>claude</Ic> dans le terminal intégré, les diffs dans le visualiseur de l’IDE, la sélection et les erreurs partagées.
+        <div style={{ marginTop: 14 }}>
+          <Tag tone="green" size={18}>
+            Ateliers
+          </Tag>
+        </div>
       </Card>
-      <Card icon="terminal" tone="violet" title="Terminal" size={23} pad={26} cls={A.in} style={dl(300)}>
-        <Ic>claude</Ic> en interactif, <Ic>claude -p</Ic> en non interactif pour les scripts, comme vous l’avez fait hier pour la génération mesurée.
+      <Card icon="terminal" tone="violet" title="Terminal" size={22} pad={24} cls={A.in} style={dl(260)}>
+        <Ic>claude</Ic> en interactif, <Ic>claude -p</Ic> pour les scripts et la CI, comme <Ic>guichet.mjs</Ic> le fait pour vous.
+      </Card>
+      <Card icon="globe" tone="blue" title="Sur le Web" size={22} pad={24} cls={A.in} style={dl(340)}>
+        claude.ai/code : une session dans le cloud sur votre dépôt GitHub, qui produit une branche ou une PR. Le bonus du défi final.
       </Card>
     </div>
-    <div style={{ position: 'absolute', left: 120, top: 640, width: 1680 }}>
+    <div style={{ position: 'absolute', left: 120, top: 660, width: 1680 }}>
       <Callout tone="teal" icon="git" title="Ce qui est commun" size={24} cls={A.in} style={dl(500)}>
         <Ic>CLAUDE.md</Ic>, <Ic>.claude/</Ic> et <Ic>.mcp.json</Ic> sont versionnés dans le dépôt : toute l’équipe, et toutes les surfaces, travaillent avec la même configuration.
       </Callout>
@@ -7383,8 +7399,9 @@ if (typeof document !== 'undefined') {
 }
 
 export const meta: SlideMeta = {
-  title: 'Claude · L’IA avancée pour les développeurs — GoMyCode - Wevioo',
+  title: "Claude · L’IA avancée pour les développeurs — GoMyCode × Wevioo (2 jours)",
   createdAt: '2026-11-14T16:00:00.000Z',
+  labs: labsPack,
 };
 
 export default [
@@ -7517,18 +7534,18 @@ DIRE — « Je suis développeur depuis dix-huit ans, en Java, Python et Web, ch
 TRANSITION — « Voici notre cadre de travail. »`,
   `⏱ 2 min · CADRE DE TRAVAIL
 
-OBJECTIF — Fixer les règles : ateliers individuels, Claude Code sans VS Code, stack au choix, aucune donnée réelle, horaires.
+OBJECTIF — Fixer les règles : ateliers individuels, Claude Code dans l’IDE, Java ou TypeScript, aucune donnée réelle, horaires.
 
 DIRE — « Tous les ateliers sont individuels, chacun sur son poste. Je ferai un point d’étape à voix haute toutes les vingt minutes ; si vous êtes bloqué, levez les yeux de l’écran et appelez-moi, je passe. Et si vous prenez du retard, une commande de reprise vous remet au début de l’étape suivante : personne ne reste sur le carreau. »
 
-DIRE — « On travaille avec l’application de bureau Claude, onglet Code, ou avec claude.ai/code, plus un terminal. Pas besoin de VS Code. Le projet existe en quatre langages : prenez celui de votre quotidien. Et la règle d’or : aucune donnée réelle de Wevioo ou d’un client dans les prompts pendant la formation. »
+DIRE — « On travaille avec Claude Code dans votre IDE : l’extension pour VS Code, ou le plugin JetBrains pour IntelliJ, plus le terminal intégré. Le projet existe en Java et en TypeScript, vos stacks, et aussi en Python et .NET : prenez celle de votre quotidien. Et la règle d’or : aucune donnée réelle de Wevioo ou d’un client dans les prompts pendant la formation. »
 
 TRANSITION — « Faisons connaissance. »`,
   `⏱ 3 min · TOUR DE TABLE (vote oral)
 
 OBJECTIF — Connaître le niveau réel et la répartition des stacks pour doser les démos.
 
-DIRE — « Premier vote, à voix haute : votre usage de Claude aujourd’hui, de 1 à 4. » Cliquer une ligne par voix. « Deuxième vote : votre stack pour les ateliers, de 5 à 8. » Puis : « Tour de table express, trente secondes chacun, dans l’ordre des places : prénom, projet ou rôle, et la tâche que vous aimeriez confier à Claude dès lundi. »
+DIRE — « Premier vote, à voix haute : votre usage de Claude aujourd’hui, de 1 à 4. » Cliquer une ligne par voix. « Deuxième vote : votre stack pour les ateliers, de 5 à 8 : Java pour le backend, TypeScript pour le front, ou une autre. » Puis : « Tour de table express, trente secondes chacun, dans l’ordre des places : prénom, projet ou rôle, et la tâche que vous aimeriez confier à Claude dès lundi. »
 
 ANIMATION — Noter les tâches citées : y revenir au Module 5 (Skills, hooks) et pendant le défi final.
 
@@ -7559,16 +7576,18 @@ DIRE — « Oasis Digital est une ESN fictive. Ses clients déposent leurs deman
 
 DIRE — « En bas, ce que chaque demi-journée ajoute : les prompts et le harnais aujourd’hui, le pipeline API demain matin, et l’environnement Claude Code demain après-midi. »
 
-TRANSITION — « Une question pratique d’abord : comment appeler Claude sans clé API ? »`,
+TRANSITION — « Une question pratique d’abord : comment votre code appelle-t-il Claude ? »`,
   `⏱ 2 min · TROIS MOTEURS
 
-OBJECTIF — Lever l’obstacle « pas de clé API » et présenter l’interface MoteurClaude.
+OBJECTIF — Présenter la clé API personnelle, ses deux moteurs de secours, la règle du fichier .env et l’interface MoteurClaude.
 
-DIRE — « Votre licence Team ou Enterprise vous donne Claude Code, pas l’API : l’API se paie à part, avec une clé. On a donc trois moteurs. Le simulateur, par défaut : un petit serveur local qui répond comme l’API ; vous écrivez du vrai code avec le SDK officiel d’Anthropic, et il tourne sans réseau ni coût. Claude-cli : votre code appelle claude -p, donc le vrai modèle, avec votre licence. Et api, si un jour vous avez une clé : même code. »
+DIRE — « Votre abonnement vous donne Claude Code, pas l’API : l’API se paie à l’usage, avec une clé. Wevioo vous en fournit une chacun, plafonnée : c’est le moteur api, le vrai modèle par le SDK officiel de votre langage. Comptez un à trois dollars sur les deux jours si vous restez sur Haiku et Sonnet. »
 
-DIRE — « Et retenez la leçon : le code métier ne connaît que l’interface. C’est déjà du harness engineering. »
+DIRE — « Deux moteurs de secours. Le simulateur : un petit serveur local qui répond comme l’API, sans réseau ni coût, avec un journal de ce que votre code envoie ; les tests et les reprises tournent dessus. Et claude-cli : votre code appelle claude -p, donc le vrai modèle par votre abonnement, si votre plafond est atteint. »
 
-ANIMATION — Si Wevioo a fourni des clés API, le dire ici : MOTEUR=api est alors utilisable dès l’Atelier 3.
+DIRE — « Une règle : la clé va dans le fichier .env, jamais exportée dans le terminal. Sinon, Claude Code la voit et la facture à la place de votre abonnement. Et retenez la leçon : le code métier ne connaît que l’interface. C’est déjà du harness engineering. »
+
+ANIMATION — Distribuer les clés à ce moment (une par participant, par le canal prévu avec Wevioo, jamais projetée à l’écran). Opus et Fable sont à éviter avec un plafond de 10 à 20 $ : pas d’interdiction, mais une génération sur Fable coûte vingt fois plus qu’avec Haiku.
 
 TRANSITION — « Voici le dépôt. »`,
   `⏱ 2 min · KIT D’ATELIERS
@@ -7584,9 +7603,9 @@ TRANSITION — « Cinq minutes pour vérifier vos postes. »`,
 
 OBJECTIF — Vérifier que chacun peut travailler : stack choisie, prérequis, Claude Code connecté, claude -p, appli lancée.
 
-DIRE — « Cinq minutes. Normalement, tout est prêt grâce à la fiche d’accueil ; on vérifie quand même, ligne par ligne. La quatrième ligne est la plus importante pour aujourd’hui : claude -p doit répondre dans un terminal, c’est lui qui sert de moteur réel. »
+DIRE — « Cinq minutes. Normalement, tout est prêt grâce à la fiche d’accueil ; on vérifie quand même, ligne par ligne. Les lignes deux et trois sont nouvelles : collez votre clé dans le fichier .env, mettez MOTEUR=api, et poste doit afficher « Clé API acceptée ». »
 
-ANIMATION — Lancer le minuteur, passer dans les rangs. Ceux qui n’ont pas répondu à la fiche d’accueil sont les plus à risque : commencer par eux. claude -p bloqué (réseau, proxy) : ils travaillent avec MOTEUR=simu et suivent la partie claude-cli sur l’écran projeté.
+ANIMATION — Lancer le minuteur, passer dans les rangs. Les postes ont été vérifiés par Wevioo avant la session : un échec vient presque toujours de la clé (mal collée, espace en trop) ou d’une clé exportée dans le terminal. Clé refusée : MOTEUR=claude-cli en attendant, et signaler le poste au référent Wevioo.
 
 TRANSITION — « Tout le monde est prêt ? Testons six idées reçues. »`,
   `⏱ 7 min · QCM D’ENTRÉE (vote oral)
@@ -7595,7 +7614,7 @@ OBJECTIF — Faire émerger les idées reçues que la formation va corriger, san
 
 DIRE — « Six questions, vous votez à voix haute avec la lettre, je clique la réponse majoritaire. Ce n’est pas noté : c’est pour savoir où on part. »
 
-ANIMATION — Une minute par question. Ne pas développer les explications : chaque question renvoie à un module. Q1 et Q3 → Module 1, Q2 → les trois moteurs, Q4 → Module 3, Q5 et Q6 → Module 5. Noter les questions ratées par la majorité pour insister plus tard.
+ANIMATION — Une minute par question. Ne pas développer les explications : chaque question renvoie à un module. Q1 et Q3 → Module 1, Q2 → la clé API qu’on vient de brancher, Q4 → Module 3, Q5 et Q6 → Module 5. Noter les questions ratées par la majorité pour insister plus tard.
 
 TRANSITION — « Allons au-delà des bases. Module 1. »`,
   `⏱ 1 min · SECTION MODULE 1 · J1 9:30
@@ -7761,7 +7780,7 @@ OBJECTIF — Faire compléter oralement la fonction de sélection, avant l’ate
 
 DIRE — « Trois trous. Le score : le nombre de mots-clés en commun. L’ordre : décroissant. Et le filtre de diversité : on saute un exemple si on a déjà un exemple du même type. Dites-moi à voix haute. »
 
-ANIMATION — Basculer sur l’onglet Python si une partie du groupe est en Python. Réponses : intersection des mots-clés ; b.score − a.score (ou key=lambda n: -n[1]) ; c.type === ex.type.
+ANIMATION — Java d’abord (la majorité du groupe), puis l’onglet TS pour les profils front. Réponses : nombre de mots-clés en commun (intersection) ; tri par score décroissant (Comparator.comparingInt(Note::score).reversed(), ou b.score − a.score) ; même type que l’exemple déjà choisi (c.type().equals(n.ex().type())).
 
 TRANSITION — « Troisième technique : faire raisonner. »`,
   `⏱ 2 min · PLAN EXPLICITE
@@ -7979,7 +7998,7 @@ OBJECTIF — Lancer la mesure sur les 12 cas de référence.
 
 DIRE — « Quatre mesures : votre prompt v1 et v3, avec Haiku puis Sonnet. Puis vous ouvrez les cas ratés et vous les classez : erreur du prompt, des règles ou du jeu. Vous corrigez une seule chose, vous re-mesurez. Interdiction de retirer un cas. »
 
-ANIMATION — Avec claude-cli, comptez environ 3 à 7 secondes par cas : 12 cas par mesure, 4 mesures, c’est quelques minutes. Si claude -p est bloqué : MOTEUR=simu rejoue des réponses enregistrées (les scores sont alors fixes, l’exercice d’analyse reste valable).
+ANIMATION — Avec l’API, comptez 1 à 3 secondes par cas (4 en parallèle) : 12 cas par mesure, 4 mesures, moins de deux minutes et quelques centimes (Haiku moins d’un centime par mesure, Sonnet environ 7 centimes). Plafond atteint : --moteur claude-cli (3 à 7 s par cas). Réseau coupé : MOTEUR=simu rejoue des réponses enregistrées (scores fixes, l’exercice d’analyse reste valable).
 
 TRANSITION — « On regarde vos rapports. »`,
   `⏱ 8 min · RESTITUTION ATELIER 2 (2–3 volontaires)
@@ -8062,7 +8081,7 @@ TRANSITION — « Dans votre langage, ça donne ceci. »`,
 
 OBJECTIF — Montrer le même appel dans les quatre SDK officiels, et le branchement sur le simulateur.
 
-DIRE — « Le SDK officiel de votre langage, quatre lignes utiles. Le client lit la clé et l’adresse du serveur dans l’environnement. Avec MOTEUR=simu, le fichier .env pointe sur le simulateur local : même code, aucune clé réelle. »
+DIRE — « Le SDK officiel de votre langage, quatre lignes utiles ; je commence par Java. Le client lit la clé et l’adresse du serveur dans l’environnement. Avec MOTEUR=api, c’est votre clé et l’API réelle ; avec MOTEUR=simu, l’outil pointe le même client sur le simulateur local : même code, aucun coût. On construit l’atelier sur le simulateur, parce que son journal montre tout ; on confirme sur l’API à la fin. »
 
 ANIMATION — Cliquer les onglets des stacks présentes dans la salle. Montrer le journal du simulateur dans un navigateur si le temps le permet.
 
@@ -8073,7 +8092,7 @@ OBJECTIF — Montrer l’isolation de la dépendance au modèle.
 
 DIRE — « Le pipeline ne connaît que MoteurClaude : extraire et converser. Le simulateur, c’est MoteurApi avec une autre adresse. Claude-cli est une autre implémentation, qui lance claude -p. Et pour les tests, un faux moteur en mémoire suffit. »
 
-DIRE — « Limite : claude -p est parfait pour l’extraction structurée ; pour la boucle d’outils, on reste sur le simulateur ou l’API. »
+DIRE — « Limite : claude -p est parfait pour l’extraction structurée ; la boucle d’outils passe par l’API, avec votre clé, ou par le simulateur. »
 
 TRANSITION — « À vous de compléter l’extraction. »`,
   `⏱ 2 min · EXTRACTION À COMPLÉTER (vote oral)
@@ -8206,9 +8225,11 @@ DIRE — « En bas, les deux commandes de l’atelier : un serveur local du dép
 TRANSITION — « Et où lance-t-on Claude Code ? »`,
   `⏱ 2 min · TROIS SURFACES
 
-OBJECTIF — Situer l’app de bureau, le Web et le terminal.
+OBJECTIF — Situer VS Code, IntelliJ, le terminal et le Web.
 
-DIRE — « Même moteur, trois façons de l’ouvrir. L’application de bureau, onglet Code : notre choix, une session sur un dossier de votre poste. Le Web, claude.ai/code : la session tourne dans le cloud sur votre dépôt GitHub et produit une branche ou une PR, pratique pour lancer des tâches en parallèle. Et le terminal, que vous avez utilisé hier avec claude -p. »
+DIRE — « Même moteur, plusieurs façons de l’ouvrir. Dans VS Code, l’extension donne un panneau dédié et les modifications en diff dans l’éditeur. Dans IntelliJ, le plugin JetBrains : on lance claude dans le terminal intégré, et les diffs s’ouvrent dans le visualiseur de l’IDE, avec votre sélection et les erreurs partagées. Le terminal seul, pour les scripts : c’est ce que guichet.mjs fait avec claude -p. Et le Web, claude.ai/code : une session dans le cloud sur votre dépôt GitHub, qui produit une PR ; ce sera le bonus du défi final. »
+
+ANIMATION — Faire la démo dans l’IDE majoritaire de la salle. Si claude est lancé depuis un terminal externe, la commande /ide relie la session à l’IDE.
 
 DIRE — « Ce qui est commun : la configuration est dans le dépôt. »
 
@@ -8295,7 +8316,7 @@ DIRE — « Je demande d’ajouter un champ site_web. »
 → beat 4 « La garde tourne après chaque modification et Claude corrige seul. »
 → beat 5 « Le relecteur trouve deux points ; correction, tests verts, commit. C’est exactement ce que vous allez construire. »
 
-ANIMATION — Faire la démo en vrai si possible (dépôt à l’état A4.5, application de bureau, onglet Code), sinon dérouler la page. Prévoir 4 minutes : une démo en direct déborde vite.
+ANIMATION — Faire la démo en vrai si possible (dépôt à l’état A4.5, Claude Code dans VS Code ou IntelliJ), sinon dérouler la page. Prévoir 4 minutes : une démo en direct déborde vite.
 
 TRANSITION — « Bon appétit, reprise à 12 h 30. »`,
   `⏱ 30 min · DÉJEUNER · J2 12:00

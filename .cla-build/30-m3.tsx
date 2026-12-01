@@ -254,10 +254,10 @@ const M3_BoucleCode: Page = () => (
   <Frame mod={3} kind="exercice">
     <Title>À compléter : la boucle de l’étape A2.3</Title>
     <Lede>Trois trous. Dites-moi ce qu’on y met.</Lede>
-    <LangTabs initial="TS" cls={A.in} style={{ position: 'absolute', left: 120, top: 250, width: 1140 }}>
+    <LangTabs initial="Java" cls={A.in} style={{ position: 'absolute', left: 120, top: 250, width: 1140 }}>
       <div style={{ display: 'flex', gap: 10, marginBottom: 14 }}>
-        <LangBtn lang="TS" />
         <LangBtn lang="Java" />
+        <LangBtn lang="TS" />
       </div>
       <LangPane lang="TS">
         <CodeDark file="ts/src/outils/boucle.ts" size={20}>
@@ -427,7 +427,7 @@ const M3_A2: Page = () => (
     }
     suivi="Points d’étape à 13 h 15, 13 h 40 et 14 h 05 : « A2.1, A2.2, A2.3 ou A2.4 ? »"
   >
-    <WStep n="2.1">Compléter le schéma ; extraire 3 cas avec MOTEUR=claude-cli ; valider côté code.</WStep>
+    <WStep n="2.1">Compléter le schéma ; extraire 3 cas avec MOTEUR=api ; valider côté code.</WStep>
     <WStep n="2.2">Ajouter les règles sql-concatene et execution-dynamique à la garde.</WStep>
     <WStep n="2.3">Compléter la boucle générer → vérifier → corriger, 3 tours au plus.</WStep>
     <WStep n="2.4">Écrire la grille du juge, l’appliquer à 2 fichiers, comparer à votre avis.</WStep>
@@ -725,7 +725,7 @@ OBJECTIF — Lancer la mesure sur les 12 cas de référence.
 
 DIRE — « Quatre mesures : votre prompt v1 et v3, avec Haiku puis Sonnet. Puis vous ouvrez les cas ratés et vous les classez : erreur du prompt, des règles ou du jeu. Vous corrigez une seule chose, vous re-mesurez. Interdiction de retirer un cas. »
 
-ANIMATION — Avec claude-cli, comptez environ 3 à 7 secondes par cas : 12 cas par mesure, 4 mesures, c’est quelques minutes. Si claude -p est bloqué : MOTEUR=simu rejoue des réponses enregistrées (les scores sont alors fixes, l’exercice d’analyse reste valable).
+ANIMATION — Avec l’API, comptez 1 à 3 secondes par cas (4 en parallèle) : 12 cas par mesure, 4 mesures, moins de deux minutes et quelques centimes (Haiku moins d’un centime par mesure, Sonnet environ 7 centimes). Plafond atteint : --moteur claude-cli (3 à 7 s par cas). Réseau coupé : MOTEUR=simu rejoue des réponses enregistrées (scores fixes, l’exercice d’analyse reste valable).
 
 TRANSITION — « On regarde vos rapports. »`,
   `⏱ 8 min · RESTITUTION ATELIER 2 (2–3 volontaires)

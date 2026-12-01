@@ -199,10 +199,10 @@ const M2_FewShotCode: Page = () => (
   <Frame mod={2} kind="exercice">
     <Title>À compléter : choisir les exemples</Title>
     <Lede>C’est la fonction de l’étape A1.3. Dites-moi à voix haute ce qui va dans chaque trou.</Lede>
-    <LangTabs initial="TS" cls={A.in} style={{ position: 'absolute', left: 120, top: 262, width: 1100 }}>
+    <LangTabs initial="Java" cls={A.in} style={{ position: 'absolute', left: 120, top: 262, width: 1100 }}>
       <div style={{ display: 'flex', gap: 10, marginBottom: 14 }}>
+        <LangBtn lang="Java" />
         <LangBtn lang="TS" />
-        <LangBtn lang="Python" />
       </div>
       <LangPane lang="TS">
         <CodeDark file="ts/src/prompts/exemples.ts" size={20}>
@@ -220,20 +220,21 @@ const M2_FewShotCode: Page = () => (
           {'\n'}{'}'}
         </CodeDark>
       </LangPane>
-      <LangPane lang="Python">
-        <CodeDark file="python/guichet/prompts/exemples.py" size={20}>
-          <Ck>def</Ck> <Cf>choisir_exemples</Cf>(texte: <Ck>str</Ck>, tous: list[Exemple], k: <Ck>int</Ck> = <Cn>3</Cn>) -{'>'} list[Exemple]:
-          {'\n'}    mots = <Cf>mots_cles</Cf>(texte)
-          {'\n'}    notes = [(ex, <Hole>mots en commun</Hole>) <Ck>for</Ck> ex <Ck>in</Ck> tous]
-          {'\n'}    notes.<Cf>sort</Cf>(key=<Hole>ordre</Hole>)
-          {'\n'}    choisis: list[Exemple] = []
-          {'\n'}    <Ck>for</Ck> ex, _ <Ck>in</Ck> notes:
-          {'\n'}        <Ck>if</Ck> <Cf>any</Cf>(<Hole>même type</Hole> <Ck>for</Ck> c <Ck>in</Ck> choisis):
-          {'\n'}            <Ck>continue</Ck>
-          {'\n'}        choisis.<Cf>append</Cf>(ex)
-          {'\n'}        <Ck>if</Ck> <Cf>len</Cf>(choisis) == k:
-          {'\n'}            <Ck>break</Ck>
-          {'\n'}    <Ck>return</Ck> choisis
+      <LangPane lang="Java">
+        <CodeDark file="java/…/prompts/Exemples.java" size={20}>
+          <Ck>public static</Ck> List{'<Exemple>'} <Cf>choisir</Cf>(String texte, List{'<Exemple>'} tous, <Ck>int</Ck> k) {'{'}
+          {'\n'}  Set{'<String>'} mots = <Cf>motsCles</Cf>(texte);
+          {'\n'}  List{'<Note>'} notes = <Ck>new</Ck> ArrayList{'<>'}();
+          {'\n'}  <Ck>for</Ck> (Exemple ex : tous) notes.<Cf>add</Cf>(<Ck>new</Ck> <Cf>Note</Cf>(ex, <Hole>mots en commun</Hole>));
+          {'\n'}  notes.<Cf>sort</Cf>(<Hole>ordre</Hole>);
+          {'\n'}  List{'<Exemple>'} choisis = <Ck>new</Ck> ArrayList{'<>'}();
+          {'\n'}  <Ck>for</Ck> (Note n : notes) {'{'}
+          {'\n'}    <Ck>if</Ck> (choisis.<Cf>stream</Cf>().<Cf>anyMatch</Cf>(c {'->'} <Hole>même type</Hole>)) <Ck>continue</Ck>;
+          {'\n'}    choisis.<Cf>add</Cf>(n.<Cf>ex</Cf>());
+          {'\n'}    <Ck>if</Ck> (choisis.<Cf>size</Cf>() == k) <Ck>break</Ck>;
+          {'\n'}  {'}'}
+          {'\n'}  <Ck>return</Ck> choisis;
+          {'\n'}{'}'}
         </CodeDark>
       </LangPane>
     </LangTabs>
@@ -590,7 +591,7 @@ OBJECTIF — Faire compléter oralement la fonction de sélection, avant l’ate
 
 DIRE — « Trois trous. Le score : le nombre de mots-clés en commun. L’ordre : décroissant. Et le filtre de diversité : on saute un exemple si on a déjà un exemple du même type. Dites-moi à voix haute. »
 
-ANIMATION — Basculer sur l’onglet Python si une partie du groupe est en Python. Réponses : intersection des mots-clés ; b.score − a.score (ou key=lambda n: -n[1]) ; c.type === ex.type.
+ANIMATION — Java d’abord (la majorité du groupe), puis l’onglet TS pour les profils front. Réponses : nombre de mots-clés en commun (intersection) ; tri par score décroissant (Comparator.comparingInt(Note::score).reversed(), ou b.score − a.score) ; même type que l’exemple déjà choisi (c.type().equals(n.ex().type())).
 
 TRANSITION — « Troisième technique : faire raisonner. »`,
   `⏱ 2 min · PLAN EXPLICITE

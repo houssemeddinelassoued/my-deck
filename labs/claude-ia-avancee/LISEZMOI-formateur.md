@@ -33,6 +33,16 @@ Moteur réel (`claude -p`) essayé sur TypeScript : extraction n° 11 conforme e
 
 **Pas encore essayé** : `eval`, `juger` et `boucle` avec le vrai modèle ; génération réelle en Python, Java et .NET ; option Notion ; Docker (bonus) ; claude.ai/code. À faire sur un poste de la salle avant la session.
 
+## Cadre Wevioo (réponses du client, 29 novembre 2026)
+
+- Lundi 21 et mardi 22 décembre 2026, chez Wevioo, 10 à 12 participants.
+- Java en backend, TypeScript / JS / HTML / CSS en frontend : démos et onglets de code en **Java d’abord**, puis TypeScript.
+- Claude Code inclus dans les abonnements ; IDE : **VS Code** (extension) et **IntelliJ** (plugin JetBrains).
+- **Une clé API par participant, plafonnée à 10–20 $** → `MOTEUR=api` est le moteur des Ateliers 1 à 3. Le simulateur reste pour les tests, les reprises et la construction de l’Atelier 3 ; `claude-cli` sert de secours (plafond atteint, clé refusée).
+- Budget estimé par participant : 1 à 3 $ sur deux jours (Haiku par défaut, Sonnet pour le juge et la génération). `node guichet.mjs budget` suit la dépense (`couts-api.csv`, alerte à 70 % de `GUICHET_PLAFOND_USD`). Ne pas pousser Opus ou Fable.
+- **La clé ne va que dans `.env`.** Exportée dans le terminal, Claude Code l’utiliserait à la place de l’abonnement. `guichet.mjs` et les moteurs `claude-cli` des 4 stacks la retirent de l’environnement de `claude -p` ; `poste` signale une clé présente dans le terminal et vérifie la clé du `.env` (`GET /v1/models`, sans consommer de jetons).
+- Réseau ouvert : api.anthropic.com, claude.ai, notion.so, api.notion.com, GitHub, npm, PyPI. **À confirmer** : marketplace VS Code et JetBrains (extensions), Maven Central ou miroir interne (stack Java). Voir `.cla-build/PROGRAMME.md` § 8.
+
 ## Points d’attention en salle
 
 - **Versions** : SDK TypeScript 1.8.0, Python `anthropic` 2.8, Java 3.8.0, .NET `Anthropic` 13.8.0 ; Node 22.18+ obligatoire (TypeScript exécuté sans compilation, `node:sqlite`). Le projet .NET cible net8.0 avec `RollForward=LatestMajor`.
@@ -41,8 +51,23 @@ Moteur réel (`claude -p`) essayé sur TypeScript : extraction n° 11 conforme e
 - **Java / .NET** : chaque `verifier` recompile (20 à 40 s). Recommander `node guichet.mjs tests --tag …` pendant le travail, `verifier` à la fin de l’étape.
 - **Windows** : `claude` installé par npm (`claude.cmd`) est géré par un repli via le shell.
 
-## Mise à disposition (à faire, avec accord)
+## Mise à disposition
 
-1. Dépôt GitHub modèle (`guichet-claude`, public, « template ») : `git init`, premier commit, publication.
-2. Zip « Labs » pour le bouton du deck (sans `corriges/`), et zip des corrigés pour le formateur.
-3. Guide PDF des ateliers (à partir de `guichet-claude/ateliers/*.md`) et ses annexes A à G.
+Faits (30 novembre 2026) :
+
+```bash
+node .cla-labs/guide.mjs      # guide PDF (25 p.) : énoncés ateliers/A*.md + annexes A–G (.cla-labs/guide-annexes.md)
+                              #   → Guide-des-ateliers-Claude-IA-avancee.pdf, ici ET à la racine de guichet-claude/
+python .cla-labs/pack.py      # 1. slides/claude-ia-avancee-developpeurs/assets/labs-guichet-claude.zip (bouton « Labs »)
+                              # 2. Corriges-formateur-guichet-claude.zip (corrigés + cette notice, à garder pour soi)
+node .cla-build/build.mjs     # le deck importe le zip dès qu’il existe
+```
+
+Ordre après toute modification d’un énoncé ou d’un corrigé : `paquets.mjs` → `guide.mjs` → `pack.py` → `build.mjs` → `publier.py`. Le zip Labs a été testé extrait dans un dossier vide (`init ts`, tests rouges, `reprise A5`, tests verts).
+
+**Dépôt modèle GitHub** (publié le 1ᵉʳ décembre 2026) : https://github.com/houssemeddinelassoued/guichet-claude — public, marqué « template », contenu identique au zip Labs (guide PDF compris, aucun corrigé). Clone testé avec `core.autocrlf=true` : scripts `bonus/*.sh` restés en LF (`.gitattributes`), `init ts`, `reprise A5`, tests verts. L’Atelier 0 (étape 1) et la page « Votre kit » du deck donnent l’adresse.
+
+```bash
+python .cla-labs/publier.py "message"            # aperçu des changements par rapport à GitHub
+python .cla-labs/publier.py "message" --pousser  # commit + push (clone temporaire, rien n’est laissé sur le disque)
+```

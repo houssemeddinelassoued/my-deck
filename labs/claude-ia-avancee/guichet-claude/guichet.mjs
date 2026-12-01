@@ -41,10 +41,12 @@ const lireJson = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
 const existe = (f) => fs.existsSync(f);
 
 // ─── .env (facultatif) ──────────────────────────────────────────────────────
+// Une clé exportée dans le terminal serait aussi vue par Claude Code (VS Code, IntelliJ) : à éviter.
+const CLE_DANS_LE_SHELL = Boolean(process.env.ANTHROPIC_API_KEY);
 if (existe(R('.env'))) {
   for (const ligne of fs.readFileSync(R('.env'), 'utf8').split(/\r?\n/)) {
     const m = ligne.match(/^\s*([A-Z0-9_]+)\s*=\s*(.*?)\s*$/);
-    if (m && process.env[m[1]] === undefined) process.env[m[1]] = m[2].replace(/^["']|["']$/g, '');
+    if (m && m[2] !== '' && process.env[m[1]] === undefined) process.env[m[1]] = m[2].replace(/^["']|["']$/g, '');
   }
 }
 
@@ -216,7 +218,8 @@ function envStack(simuUrl) {
   return {
     GUICHET_RACINE: RACINE,
     MOTEUR: process.env.MOTEUR || 'simu',
-    ANTHROPIC_BASE_URL: (process.env.MOTEUR || 'simu') === 'simu' ? simuUrl : process.env.ANTHROPIC_BASE_URL || '',
+    // Hors simulateur, pas d'adresse vide : les SDK prennent alors l'adresse officielle.
+    ...((process.env.MOTEUR || 'simu') === 'simu' ? { ANTHROPIC_BASE_URL: simuUrl } : process.env.ANTHROPIC_BASE_URL ? { ANTHROPIC_BASE_URL: process.env.ANTHROPIC_BASE_URL } : {}),
     ANTHROPIC_API_KEY: process.env.ANTHROPIC_API_KEY || 'simu-local',
     GUICHET_DB: process.env.GUICHET_DB || R('donnees', 'guichet.db'),
     PYTHONIOENCODING: 'utf-8',
@@ -300,8 +303,15 @@ ${blocDemande(formulaire)}
 // ─── Moteurs (pour les commandes d'atelier) ─────────────────────────────────
 // claude.exe (installeur natif) se lance sans shell ; claude.cmd (installation npm) exige un shell,
 // avec des guillemets échappés pour les arguments JSON.
+// La clé API du .env n'est jamais transmise à Claude Code : il reste sur l'abonnement du participant
+// (sinon claude -p facturerait la clé, plafonnée, à chaque appel).
+function envSansCle() {
+  const env = { ...process.env };
+  for (const k of ['ANTHROPIC_API_KEY', 'ANTHROPIC_AUTH_TOKEN', 'ANTHROPIC_BASE_URL']) delete env[k];
+  return env;
+}
 function lancerClaude(args, entree, temps) {
-  const o = { cwd: os.tmpdir(), input: entree, encoding: 'utf8', timeout: temps, maxBuffer: 64 * 1024 * 1024 };
+  const o = { cwd: os.tmpdir(), input: entree, encoding: 'utf8', timeout: temps, maxBuffer: 64 * 1024 * 1024, env: envSansCle() };
   const r = spawnSync('claude', args, o);
   if (!(WIN && r.error?.code === 'ENOENT')) return r;
   return spawnSync(['claude', ...args.map((a) => `"${a.replace(/"/g, '\\"')}"`)].join(' '), [], { ...o, shell: true });
@@ -318,11 +328,53 @@ function claudeP(prompt, { schema = null, modele = null, temps = 300_000 } = {})
   if (j.is_error) throw new Error(`claude -p : ${j.result ?? j.subtype}`);
   return j;
 }
+// ─── Moteur « api » : la clé du participant (.env), appel HTTP direct à l'API Messages ───
+const MODELES = { haiku: 'claude-haiku-5-5', sonnet: 'claude-sonnet-5-5', opus: 'claude-opus-5-5', fable: 'claude-fable-5-2' };
+// Prix publics en dollars par million de jetons (entrée, sortie) ; écriture du cache ×1,25, lecture ×0,1.
+const PRIX = { 'claude-haiku-5-5': [0.1, 0.5], 'claude-sonnet-5-5': [2, 10], 'claude-opus-5-5': [4, 20], 'claude-fable-5-2': [8, 40] };
+const modeleApi = (m) => MODELES[m] ?? m ?? process.env.GUICHET_MODELE ?? 'claude-sonnet-5-5';
+function coutAppel(modele, u = {}) {
+  const [pe, ps] = PRIX[modele] ?? PRIX['claude-sonnet-5-5'];
+  const entree = (u.input_tokens ?? 0) + 1.25 * (u.cache_creation_input_tokens ?? 0) + 0.1 * (u.cache_read_input_tokens ?? 0);
+  return (entree * pe + (u.output_tokens ?? 0) * ps) / 1e6;
+}
+function noterCout(commande, modele, u, cout) {
+  const csv = R('couts-api.csv');
+  if (!existe(csv)) fs.writeFileSync(csv, 'date;commande;modele;entree;cache_ecrit;cache_lu;sortie;cout_usd\n');
+  fs.appendFileSync(csv, `${new Date().toISOString().slice(0, 19)};${commande};${modele};${u.input_tokens ?? 0};${u.cache_creation_input_tokens ?? 0};${u.cache_read_input_tokens ?? 0};${u.output_tokens ?? 0};${cout.toFixed(5)}\n`);
+}
+async function appelApi(prompt, { schema = null, modele = null, maxTokens = 8000 } = {}) {
+  const cle = process.env.ANTHROPIC_API_KEY;
+  if (!cle || cle === 'simu-local') throw new Error('MOTEUR=api : ANTHROPIC_API_KEY manquante dans le fichier .env (voir .env.exemple)');
+  const model = modeleApi(modele);
+  const corps = { model, max_tokens: maxTokens, messages: [{ role: 'user', content: prompt }] };
+  if (schema) corps.output_config = { format: { type: 'json_schema', schema } };
+  const base = (process.env.ANTHROPIC_BASE_URL || 'https://api.anthropic.com').replace(/\/$/, '');
+  const r = await fetch(`${base}/v1/messages`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', 'x-api-key': cle, 'anthropic-version': '2023-06-01' },
+    body: JSON.stringify(corps),
+  });
+  const rep = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(`API ${r.status} : ${rep?.error?.message ?? 'réponse illisible'}`);
+  const texte = (rep.content ?? []).filter((b) => b.type === 'text').map((b) => b.text).join('');
+  const cout = coutAppel(model, rep.usage);
+  noterCout(CMD, model, rep.usage ?? {}, cout);
+  return { result: texte, structured_output: schema ? JSON.parse(texte) : undefined, cout, stop_reason: rep.stop_reason };
+}
+// Un seul point d'entrée pour generer / juger : claude-cli (abonnement) ou api (clé).
+async function appeler(moteur, prompt, opts = {}) {
+  if (moteur === 'api') return appelApi(prompt, opts);
+  return claudeP(prompt, opts);
+}
+const moteurOutil = () => opt('moteur', process.env.MOTEUR === 'api' ? 'api' : 'claude-cli');
+
 async function extraireAvec(moteur, prompt, schema, modele, simuUrl) {
   if (moteur === 'claude-cli') {
     const j = claudeP(prompt, { schema: schemaPourModele(schema), modele });
     return j.structured_output ?? JSON.parse(j.result);
   }
+  if (moteur === 'api') return (await appelApi(prompt, { schema: schemaPourModele(schema), modele, maxTokens: 4000 })).structured_output;
   const r = await fetch(`${simuUrl}/v1/messages`, {
     method: 'POST',
     headers: { 'content-type': 'application/json', 'x-api-key': 'simu-local', 'anthropic-version': '2023-06-01' },
@@ -348,12 +400,15 @@ COMMANDES.aide = () => {
   garde [--cas] [--rapide]            appliquer les règles de garde/regles.json
   verifier <étape>                    l’étape est-elle réussie ? (A1.1 … A5)
   reprise <étape>                     se remettre à l’état de FIN de l’étape (en cas de retard)
-  generer normaliser <v1|v2|v3>       générer le code avec claude -p, puis le noter (Atelier 1)
-  extraire --cas <n> [--prompt p] [--moteur simu|claude-cli] [--sans-exemples]
-  eval [--prompt p] [--modele haiku|sonnet] [--moteur claude-cli|simu]
-  juger <chemin> [--modele m]         faire noter du code par le juge (Atelier 2)
+  generer normaliser <v1|v2|v3> [--modele m] [--moteur api|claude-cli]   générer le code puis le noter (Atelier 1)
+  extraire --cas <n> [--prompt p] [--moteur simu|claude-cli|api] [--sans-exemples]
+  eval [--prompt p] [--modele haiku|sonnet] [--moteur api|claude-cli|simu]
+  juger <chemin> [--modele m] [--moteur api|claude-cli]   faire noter du code par le juge (Atelier 2)
   boucle <taches/x.md>                boucle générer → vérifier → corriger (Atelier 2)
-  contrat                             afficher les champs du contrat et leur source`);
+  budget                              dépense de votre clé API (moteur api), d’après couts-api.csv
+  contrat                             afficher les champs du contrat et leur source
+
+  Moteur par défaut : MOTEUR du fichier .env (simu, claude-cli ou api).`);
 };
 
 COMMANDES.init = () => {
@@ -404,6 +459,21 @@ COMMANDES.poste = async () => {
     }
   });
   ligne(simu, 'Simulateur de l’API');
+  ligne(!CLE_DANS_LE_SHELL, 'Clé API absente du terminal (elle va dans .env)', 'retirez ANTHROPIC_API_KEY des variables d’environnement : Claude Code la facturerait à la place de votre abonnement');
+  const cle = process.env.ANTHROPIC_API_KEY;
+  if (cle && cle !== 'simu-local') {
+    // GET /v1/models : vérifie la clé et le réseau sans consommer de jetons.
+    let etat = 'injoignable';
+    try {
+      const base = (process.env.ANTHROPIC_BASE_URL || 'https://api.anthropic.com').replace(/\/$/, '');
+      const r = await fetch(`${base}/v1/models?limit=1`, { headers: { 'x-api-key': cle, 'anthropic-version': '2023-06-01' }, signal: AbortSignal.timeout(15_000) });
+      etat = r.ok ? 'ok' : `HTTP ${r.status}`;
+    } catch (e) {
+      etat = e.message;
+    }
+    ligne(etat === 'ok', `Clé API acceptée par api.anthropic.com${etat === 'ok' ? '' : ` (${etat})`}`, 'vérifiez la clé dans .env et l’accès réseau à api.anthropic.com');
+  } else console.log(GRIS(`  (pas de clé API dans .env : moteurs simu et claude-cli seulement${process.env.MOTEUR === 'api' ? ' — or MOTEUR=api est demandé' : ''})`));
+  if (process.env.MOTEUR === 'api' && !(cle && cle !== 'simu-local')) bon = false;
   console.log(bon ? VERT(GRAS('\nPoste prêt.')) : ROUGE(GRAS('\nPoste pas encore prêt : corrigez les lignes en rouge.')));
   process.exitCode = bon ? 0 : 1;
 };
@@ -730,11 +800,13 @@ COMMANDES.generer = async () => {
   });
   prompt += `\n\n<consignes_outil>\nLangage : ${S.nom}. Fichier à produire : ${cibleRel}.\nConventions du projet : ${S.conventions}\nRéponds uniquement avec le contenu complet de ce fichier, dans un seul bloc de code, sans explication.\n</consignes_outil>\n`;
   const modele = opt('modele');
-  console.log(GRIS(`claude -p ${modele ? `--model ${modele} ` : ''}· prompt ${path.basename(fichierPrompt)} · cible ${cibleRel}`));
+  const moteur = moteurOutil();
+  console.log(GRIS(`${moteur === 'api' ? `API · ${modeleApi(modele)}` : `claude -p${modele ? ` --model ${modele}` : ''}`} · prompt ${path.basename(fichierPrompt)} · cible ${cibleRel}`));
   const debut = Date.now();
   let j;
   try {
-    j = claudeP(prompt, { modele });
+    j = await appeler(moteur, prompt, { modele });
+    if (j.cout !== undefined) console.log(GRIS(`coût de l’appel : ${j.cout.toFixed(4)} $`));
   } catch (e) {
     ko(e.message);
     process.exit(1);
@@ -807,7 +879,7 @@ function noter(id, sortie, attendu, schema) {
 COMMANDES.eval = async () => {
   const nomPrompt = opt('prompt', 'extraction');
   const modele = opt('modele');
-  const moteur = opt('moteur', process.env.MOTEUR === 'simu' ? 'simu' : 'claude-cli');
+  const moteur = opt('moteur', process.env.MOTEUR === 'simu' ? 'simu' : process.env.MOTEUR === 'api' ? 'api' : 'claude-cli');
   const schema = lireJson(R('contrats', 'demande.schema.json'));
   const attendus = lireJson(R('donnees', 'attendus.json'));
   const demandes = DEMANDES();
@@ -866,7 +938,7 @@ COMMANDES.eval = async () => {
 };
 
 // ─── Juge ───────────────────────────────────────────────────────────────────
-COMMANDES.juger = () => {
+COMMANDES.juger = async () => {
   const S = stackActive();
   const cible = positionnels[0];
   if (!cible) {
@@ -886,9 +958,10 @@ COMMANDES.juger = () => {
     code += bloc;
   }
   const prompt = fs.readFileSync(R('prompts', 'juge.md'), 'utf8').replace('{{code}}', code);
-  console.log(GRIS(`Juge · ${fichiers.length} fichier(s) · claude -p`));
+  const moteur = moteurOutil();
+  console.log(GRIS(`Juge · ${fichiers.length} fichier(s) · ${moteur === 'api' ? `API · ${modeleApi(opt('modele'))}` : 'claude -p'}`));
   try {
-    const j = claudeP(prompt, { schema: lireJson(R('contrats', 'verdict.schema.json')), modele: opt('modele') });
+    const j = await appeler(moteur, prompt, { schema: lireJson(R('contrats', 'verdict.schema.json')), modele: opt('modele') });
     const v = j.structured_output ?? JSON.parse(j.result);
     for (const c of v.criteres) console.log(`${'★'.repeat(c.note)}${'☆'.repeat(4 - c.note)}  ${GRAS(c.critere)}\n      ${c.justification}`);
     console.log(`\n${v.synthese}`);
@@ -909,6 +982,31 @@ COMMANDES.boucle = () => {
   const [cmd, args] = S.boucle(R(tache));
   const r = executer(cmd, args, { cwd: R(S.dossier), env: envStack(''), afficher: true, temps: 1_800_000 });
   process.exitCode = r.code;
+};
+
+COMMANDES.budget = () => {
+  const csv = R('couts-api.csv');
+  const plafond = Number(process.env.GUICHET_PLAFOND_USD || 10);
+  if (!existe(csv)) {
+    console.log(GRIS(`Aucun appel API enregistré (couts-api.csv absent). Plafond surveillé : ${plafond} $.`));
+    return;
+  }
+  const lignes = fs.readFileSync(csv, 'utf8').trim().split(/\r?\n/).slice(1).map((l) => l.split(';'));
+  const parCommande = {};
+  let total = 0;
+  for (const l of lignes) {
+    const c = Number(l[7]) || 0;
+    total += c;
+    const k = `${l[1]} · ${l[2]}`;
+    parCommande[k] = parCommande[k] ?? { n: 0, cout: 0 };
+    parCommande[k].n++;
+    parCommande[k].cout += c;
+  }
+  for (const [k, v] of Object.entries(parCommande).sort((a, b) => b[1].cout - a[1].cout)) console.log(`  ${k.padEnd(36)} ${String(v.n).padStart(4)} appel(s)  ${v.cout.toFixed(3).padStart(8)} $`);
+  const part = total / plafond;
+  console.log(`\n${GRAS(`Total estimé : ${total.toFixed(3)} $`)} sur ${plafond} $ (${Math.round(part * 100)} %)`);
+  if (part > 0.7) ko('Plus de 70 % du plafond : passez à Haiku (--modele haiku) ou au moteur claude-cli.');
+  console.log(GRIS('Estimation aux prix publics ; la console Anthropic fait foi.'));
 };
 
 COMMANDES.contrat = () => {

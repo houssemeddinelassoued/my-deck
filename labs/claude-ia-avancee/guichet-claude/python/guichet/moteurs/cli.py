@@ -18,7 +18,9 @@ def _lancer(args: list[str], entree: str) -> dict[str, Any]:
     exe = shutil.which("claude")
     if not exe:
         raise RuntimeError("claude introuvable : installez Claude Code et connectez-vous (claude, puis /login).")
-    r = subprocess.run([exe, *args], input=entree, capture_output=True, text=True, encoding="utf-8", cwd=tempfile.gettempdir(), timeout=300)
+    # Sans la clé API : Claude Code reste sur votre abonnement (sinon il facturerait la clé).
+    env = {k: v for k, v in os.environ.items() if k not in ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "ANTHROPIC_BASE_URL")}
+    r = subprocess.run([exe, *args], input=entree, capture_output=True, text=True, encoding="utf-8", cwd=tempfile.gettempdir(), timeout=300, env=env)
     if r.returncode != 0:
         raise RuntimeError(f"claude -p a échoué : {(r.stderr or r.stdout)[:300]}")
     sortie = json.loads(r.stdout)

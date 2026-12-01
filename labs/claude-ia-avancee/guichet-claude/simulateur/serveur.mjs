@@ -237,6 +237,8 @@ const serveur = http.createServer((req, res) => {
   const url = new URL(req.url, 'http://localhost');
   if (req.method === 'GET' && url.pathname === '/__sante') return envoyer(200, { ok: true, simulateur: 'guichet' });
   if (req.method === 'GET' && url.pathname === '/__journal') return envoyer(200, journal);
+  if (req.method === 'GET' && url.pathname === '/v1/models')
+    return envoyer(200, { data: ['claude-haiku-5-5', 'claude-sonnet-5-5', 'claude-opus-5-5', 'claude-fable-5-2'].map((id) => ({ type: 'model', id, display_name: id })), has_more: false });
   if (req.method === 'DELETE' && url.pathname === '/__journal') {
     journal.length = 0;
     return envoyer(200, { ok: true });

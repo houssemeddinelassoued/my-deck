@@ -5,3 +5,8 @@ dist
 # Local tooling output
 .ia134-build/check/
 .claude/*.lock
+
+# Documents personnels et commerciaux (ne jamais publier)
+Formateur/CV-*.pdf
+propositions/
+.tel-prop/

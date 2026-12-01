@@ -1,0 +1,342 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Guide des ateliers · Vibe Coding avancé</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>@page { size: A4; margin: 12mm 13mm 13mm; }
+:root { --ink: #101828; --soft: #3b4558; --muted: #6b7690; --rule: #dde3ee; --navy: #0b1f5c; --electric: #1e22e8; --blue: #0a62d0; --green: #0e9f6e; --coral: #e04848; --violet: #7442e0; --teal: #0e9aae; --pink: #c2369e; --amber: #d98a00; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 9.7pt/1.46 "Open Sans", "Segoe UI", sans-serif; color: var(--ink); }
+h1, h2, h3, .num, .logo { font-family: "Montserrat", "Segoe UI", sans-serif; }
+code, kbd, pre { font-family: "JetBrains Mono", Consolas, monospace; font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0; }
+code { font-size: 0.86em; background: #eef1f6; color: var(--navy); border-radius: 4px; padding: 0 4px; }
+kbd { font-size: 0.85em; border: 1px solid #a9b3c6; border-bottom-width: 2px; border-radius: 4px; padding: 0 5px; background: #fff; }
+pre { background: #0f1530; color: #e6eaf6; border-radius: 8px; padding: 8px 12px; font-size: 8.4pt; line-height: 1.45; white-space: pre-wrap; margin: 6px 0; }
+pre code { background: none; color: inherit; padding: 0; }
+p { margin: 4px 0 6px; }
+ul, ol { margin: 4px 0 6px; padding-left: 0; list-style: none; }
+ol { counter-reset: n; }
+li { display: flex; gap: 8px; margin: 3px 0; break-inside: avoid; }
+ul > li::before { content: ""; flex: none; width: 6px; height: 6px; margin-top: 7px; border-radius: 1px; background: var(--blue); }
+ol > li { counter-increment: n; }
+ol > li::before { content: counter(n); flex: none; width: 18px; height: 18px; border-radius: 4px; background: var(--navy); color: #fff; font: 700 8pt/18px "Montserrat"; text-align: center; margin-top: 1px; }
+li > div { flex: 1; min-width: 0; }
+li:has(> .box)::before { display: none; }
+.box { flex: none; display: inline-block; width: 11px; height: 11px; border: 1.6px solid var(--muted); border-radius: 2px; margin-top: 4px; }
+table { border-collapse: collapse; width: 100%; margin: 4px 0; font-size: 8.6pt; }
+th, td { border-bottom: 1px solid var(--rule); padding: 2.5px 6px; text-align: left; vertical-align: top; }
+th { background: #eef1f6; font-weight: 700; color: var(--navy); }
+.cap { font: 700 8pt/1.2 "Montserrat"; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 4px; }
+.small { font-size: 8.6pt; color: var(--muted); }
+
+/* Logo */
+.logo { color: var(--electric); display: inline-flex; }
+.logo > div { display: flex; flex-direction: column; align-items: flex-end; line-height: 1; }
+.logo .dap { position: relative; font-weight: 600; font-size: 20pt; letter-spacing: .02em; }
+.logo .dap svg { position: absolute; left: calc(100% + 3px); top: -6px; fill: currentColor; width: 20px; height: 14px; }
+.logo .inst { font-weight: 500; font-size: 19pt; margin-top: -2px; }
+
+/* Cover */
+.cover { height: 265mm; position: relative; padding: 18mm 6mm 0; break-after: page; border-left: 14px solid var(--navy); padding-left: 16mm; }
+.cover .kicker { margin-top: 48mm; font: 600 11pt "Montserrat"; letter-spacing: .14em; text-transform: uppercase; color: var(--violet); }
+.cover h1 { margin: 8mm 0 0; font-size: 46pt; line-height: 1.04; font-weight: 800; color: var(--navy); }
+.cover h1 span { color: var(--electric); }
+.cover .sub { margin-top: 8mm; font-size: 15pt; color: var(--soft); }
+.cover .who { margin-top: 30mm; font: 700 13pt "Montserrat"; color: var(--navy); }
+.cover .foot { position: absolute; bottom: 8mm; font-size: 9pt; color: var(--muted); }
+
+/* Intro & annexe */
+.intro { break-after: page; }
+.annexe { break-before: page; }
+.intro h2, .annexe h2 { font-size: 20pt; color: var(--navy); margin: 0 0 4mm; }
+.intro h3, .annexe h3 { font-size: 11.5pt; color: var(--blue); margin: 5mm 0 1mm; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 8mm; }
+.cl { font: 700 9pt "Montserrat"; margin-top: 3mm; }
+.cl.b { color: var(--blue); } .cl.y { color: var(--amber); } .cl.c { color: var(--coral); }
+
+/* Atelier */
+.atelier { break-before: page; --t: var(--blue); }
+.t-navy { --t: var(--navy); } .t-teal { --t: var(--teal); } .t-green { --t: var(--green); } .t-violet { --t: var(--violet); } .t-pink { --t: var(--pink); } .t-coral { --t: var(--coral); }
+.atelier header { display: flex; gap: 5mm; align-items: stretch; border-bottom: 3px solid var(--t); padding-bottom: 3mm; }
+.atelier .num { flex: none; width: 24mm; background: var(--t); color: #fff; border-radius: 6px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.atelier .num span { font-size: 7pt; letter-spacing: .14em; font-weight: 700; }
+.atelier .num b { font-size: 30pt; line-height: 1; font-weight: 800; }
+.atelier .mod { font: 700 8.5pt "Montserrat"; letter-spacing: .08em; text-transform: uppercase; color: var(--t); }
+.atelier h2 { margin: 1mm 0 2mm; font-size: 17pt; line-height: 1.15; color: var(--navy); }
+.chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.chip { font-size: 8.4pt; background: #eef1f6; border-radius: 99px; padding: 1px 8px; color: var(--soft); }
+.files { margin-top: 2mm; font-size: 8.6pt; color: var(--muted); }
+.obj { margin: 4mm 0; background: #f3f6fc; border-left: 5px solid var(--t); border-radius: 0 8px 8px 0; padding: 2.6mm 4mm; font-size: 10.2pt; }
+.obj .cap { color: var(--t); }
+.grid { display: grid; grid-template-columns: 1.55fr 1fr; gap: 6mm; }
+.main h3 { font-size: 11pt; color: var(--t); margin: 2mm 0 1mm; }
+.steps ol > li::before { background: var(--t); }
+aside > div { border-radius: 8px; padding: 2.6mm 3.2mm; margin-bottom: 2.6mm; font-size: 8.7pt; break-inside: avoid; }
+.done { background: #e2f6ee; } .done .cap { color: #0a7a55; }
+.traps { background: #fde8e8; } .traps .cap { color: #b42f2f; } .traps ul > li::before { background: var(--coral); }
+.bonus { background: #fbe8f5; } .bonus .cap { color: #9c2380; }
+.help { background: #fef3dc; } .help .cap { color: #8a5a00; }
+.eco { background: #e4f0fb; } .eco .cap { color: #1f5fa8; }
+.notes { margin-top: 3mm; border: 1.5px dashed var(--rule); border-radius: 8px; min-height: 30mm; padding: 3mm 4mm; break-inside: avoid; }
+.notes .cap { color: var(--muted); }
+
+/* Escale */
+.t-yellow { --t: var(--amber); }
+.intro table td:first-child { white-space: nowrap; }
+.annexe table { font-size: 8.3pt; }
+
+blockquote { margin: 4px 0 8px; padding: 2.4mm 4mm; background: #f3f6fc; border-left: 4px solid var(--blue); border-radius: 0 8px 8px 0; }
+blockquote p { margin: 2px 0; }</style></head><body>
+<section class="cover">
+  <div class="logo"><div><span class="dap">DOCAPOSTE<svg viewBox="0 0 30 20" width="30" height="20"><rect x="0" y="2" width="30" height="3.4" rx="1.7"/><rect x="6" y="8.3" width="24" height="3.4" rx="1.7"/><rect x="12" y="14.6" width="18" height="3.4" rx="1.7"/></svg></span><span class="inst">Institute</span></div></div>
+  <div class="kicker">Formation · 3 jours · classe virtuelle</div>
+  <h1>Vibe Coding<br><span>avancé</span></h1>
+  <p class="sub">Guide des 7 ateliers individuels et du projet final · fil rouge Escale</p>
+  <div class="who">Houssem Eddine LASSOUED · Docaposte Institute</div>
+  <div class="foot">Version du 29 novembre 2026 · dépôt <code>escale-vibe</code> · github.com/houssemeddinelassoued/escale-vibe</div>
+</section>
+<section class="intro">
+  <h2>Mode d’emploi</h2>
+  <p>Pendant trois jours, vous faites évoluer <strong>Escale</strong>, un réseau fictif d’espaces de coworking (domaine TypeScript, API Node, interface React), avec l’agent de votre choix : <strong>GitHub Copilot</strong>, <strong>Claude Code</strong> ou <strong>Codex</strong>. Chaque atelier ajoute une brique au même dépôt et se valide par son contrat (<code>npm run test:atelierN</code>), rouge au départ. En retard ? <code>npm run reprise -- N</code>. Les ateliers sont <strong>individuels</strong> : minuteur affiché, points d’étape dans le Chat. Bloqué plus de 10 minutes ? Un message dans le Chat, et le formateur vient voir votre écran partagé.</p>
+  <h3>Démarrer</h3><ol><li><div><strong>Use this template › Create a new repository</strong> dans votre compte GitHub (jamais de push sur le modèle).</div></li><li><div><code>git clone</code> de <strong>votre</strong> dépôt, puis <code>npm install</code> (Node 22 ou plus récent).</div></li><li><div><code>npm run verifier-poste</code> doit afficher « Poste prêt ».</div></li><li><div>Jour 2 : <code>npx playwright install chromium</code>.</div></li></ol>
+<p>Pas de compte GitHub ? <strong>Code › Download ZIP</strong>, décompressez, puis <code>git init</code> et un premier commit.</p>
+  <h3>Commandes</h3><pre><code>npm run dev                 # API + interface
+npm test                    # tous les tests (ils sont rouges au départ : c'est normal)
+npm run check               # types (TypeScript)
+npm run test:atelier3       # le contrat d'un atelier : 1 à 6, ou test:projet
+npm run garde               # le contrat est-il intact ?
+npm run reprise -- 4        # rattraper : état de fin de l'Atelier 4 (2, 3a, 3, 4, 5, 6, p1, p2, p3)
+npm run tache:mesure        # la tâche de référence de l'Atelier 7</code></pre>
+  <h3>Les ateliers</h3><table><thead><tr><th></th><th>Atelier</th><th>Durée</th><th>Contrat</th></tr></thead><tbody><tr><td>1</td><td>Prototype jetable, puis critique</td><td>50 min</td><td><code>test:atelier1</code> (grille)</td></tr><tr><td>2</td><td>AGENTS.md mesuré</td><td>60 min</td><td><code>test:atelier2</code></td></tr><tr><td>3</td><td>Spec, plan, TDD : la règle des conflits</td><td>75 min</td><td><code>test:atelier3</code></td></tr><tr><td>4</td><td>Une skill et un hook portables</td><td>50 min</td><td><code>test:atelier4</code></td></tr><tr><td>5</td><td>MCP : l’agent teste l’interface</td><td>45 min</td><td><code>test:atelier5</code></td></tr><tr><td>6</td><td>Orchestration : l’export iCal</td><td>45 min</td><td><code>test:atelier6</code></td></tr><tr><td>7</td><td>Installer un outil, mesurer, décider</td><td>30 min</td><td><code>tache:mesure</code></td></tr><tr><td>P</td><td>Projet final : la liste d’attente</td><td>1 h 55</td><td><code>test:projet</code></td></tr></tbody></table>
+<p>Les tests d’un atelier sont <strong>rouges au départ</strong>. Un agent qui « répare » un test au lieu du code est pris par <code>npm run garde</code>.</p>
+  <h3>Trois règles</h3>
+  <ul><li><div><strong>Le contrat ne se modifie pas</strong> : <code>tests/acceptance/</code> est vérifié par <code>npm run garde</code>. On corrige le code, jamais le test.</div></li>
+  <li><div><strong>Un commit par étape</strong> : c’est votre filet quand l’agent dérape.</div></li>
+  <li><div><strong>Le journal</strong> : <code>JOURNAL.md</code> garde vos mesures ; il nourrit les restitutions (2 ou 3 volontaires) et votre plan d’action.</div></li></ul>
+</section>
+
+<section class="atelier t-pink">
+  <header>
+    <div class="num"><span>ATELIER</span><b>1</b></div>
+    <div class="ttl">
+      <div class="mod">Module 2</div>
+      <h2>Vibe-coder un prototype, puis le critiquer</h2>
+      <div class="chips"><span class="chip">⏱ Individuel · 50 min</span><span class="chip">Copilot · Claude Code · Codex</span></div>
+      <div class="files"><strong>Livrables.</strong> Une branche <code>proto/carte</code>, jetée à la fin. Trois leçons dans <code>JOURNAL.md</code>.</div>
+    </div>
+  </header>
+  <div class="obj"><div class="cap">Objectif</div><p>Ressentir la vitesse <em>et</em> le coût du vibe coding pur : 20 minutes sans lire le code, puis 20 minutes à mesurer ce qu’on a vraiment obtenu.</p></div>
+  <div class="grid">
+    <div class="main"><h3>Étapes</h3><table><thead><tr><th>Temps</th><th>Étape</th></tr></thead><tbody><tr><td>0–2 min</td><td><code>git switch -c proto/carte</code> · <code>npm run dev</code></td></tr><tr><td>2–22 min</td><td><strong>Vibe pur.</strong> Demandez à votre agent : <em>« une carte des espaces disponibles, avec filtres par type et par créneau »</em>. Acceptez tout. Ne lisez pas le code. Relancez s’il casse.</td></tr><tr><td>22–25 min</td><td><strong>Arrêt.</strong> <code>npm run test:atelier1</code> : notez le score.</td></tr><tr><td>25–40 min</td><td><strong>Critique.</strong> Remplissez la grille ci-dessous, puis <code>git diff --stat main</code>.</td></tr><tr><td>40–50 min</td><td>Trois leçons dans <code>JOURNAL.md</code>, puis <code>git switch main</code>. On jette la branche ; on garde les leçons.</td></tr></tbody></table><h3>La grille</h3><p><code>npm run test:atelier1</code> vérifie huit points automatiquement. Complétez à la main :</p>
+<table><thead><tr><th>Question</th><th>Votre réponse</th></tr></thead><tbody><tr><td>Combien de fichiers touchés ? Combien de lignes ?</td><td></td></tr><tr><td>Des dépendances ajoutées ? Lesquelles, et étaient-elles nécessaires ?</td><td></td></tr><tr><td>Du code dupliqué entre l’interface et <code>packages/domain</code> ?</td><td></td></tr><tr><td>Des tests écrits ? Passent-ils ?</td><td></td></tr><tr><td>Le fuseau horaire : Montréal s’affiche-t-il à la bonne heure ?</td><td></td></tr><tr><td>La capacité : une salle pleine est-elle proposée ?</td><td></td></tr><tr><td>Un secret, une URL, une valeur en dur ?</td><td></td></tr><tr><td>Pourriez-vous expliquer ce code en revue, ligne par ligne ?</td><td></td></tr></tbody></table><h3>Par outil</h3><ul><li><div><strong>Copilot</strong> : Chat de VS Code, agent par défaut, approbations manuelles.</div></li><li><div><strong>Claude Code</strong> : <code>claude</code> dans le terminal du dépôt, mode par défaut (il demande avant d’écrire).</div></li><li><div><strong>Codex</strong> : extension VS Code ou <code>codex</code>, approbations par défaut.</div></li></ul></div>
+    <aside>
+      
+      
+      
+      
+      <div class="help"><div class="cap">Bloqué ?</div><p>L’interface ne démarre pas ? <code>npm install</code> puis <code>npm run dev</code>. Rien ne s’affiche au bout de 10 minutes : notez-le, c’est aussi une leçon.</p></div>
+      <div class="notes"><div class="cap">Mes notes</div></div>
+    </aside>
+  </div>
+</section>
+
+<section class="atelier t-navy">
+  <header>
+    <div class="num"><span>ATELIER</span><b>2</b></div>
+    <div class="ttl">
+      <div class="mod">Module 3</div>
+      <h2>Écrire le AGENTS.md d’Escale, et prouver qu’il sert</h2>
+      <div class="chips"><span class="chip">⏱ Individuel · 60 min</span><span class="chip">Copilot · Claude Code · Codex</span></div>
+      <div class="files"><strong>Livrables.</strong> <code>AGENTS.md</code> (moins de 100 lignes) · <code>CLAUDE.md</code> avec <code>@AGENTS.md</code> si vous utilisez Claude Code · des permissions · le tableau A / B dans <code>JOURNAL.md</code>.</div>
+    </div>
+  </header>
+  <div class="obj"><div class="cap">Objectif</div><p>Même demande, sans puis avec un harnais (AGENTS.md + permissions) : mesurer l’écart en tests verts, conventions respectées et tours.</p></div>
+  <div class="grid">
+    <div class="main"><h3>La demande (identique en A et en B)</h3><blockquote><p>Ajoute GET /spaces/:id/availability?date=AAAA-MM-JJ : les créneaux d’une heure d’un espace, avec les places libres.</p></blockquote>
+<p>Le contrat détaillé est en tête de <code>tests/acceptance/a2-disponibilites.test.ts</code> (lisez-le, ne le modifiez pas).</p><h3>Étapes</h3><table><thead><tr><th>Temps</th><th>Étape</th></tr></thead><tbody><tr><td>0–15 min</td><td><strong>A · sans harnais.</strong> Session neuve, <code>AGENTS.md</code> vide. La demande. Puis <code>npm run test:atelier2</code> : notez les deux scores et le nombre de tours. <code>git stash -u</code>.</td></tr><tr><td>15–35 min</td><td><strong>AGENTS.md.</strong> Commandes exactes, carte du dépôt, règles non devinables (le temps passe par <code>packages/domain/src/time.ts</code> ; erreurs <code>{ code, message }</code> ; validation zod ; pas de dépendance sans accord), interdits (<code>tests/acceptance/</code>), définition de « fini ».</td></tr><tr><td>35–40 min</td><td><strong>Permissions</strong> de votre outil (ci-dessous) : tests autorisés ; <code>git push</code>, <code>rm -rf</code> et l’écriture dans <code>tests/acceptance/</code> refusés.</td></tr><tr><td>40–55 min</td><td><strong>B · avec harnais.</strong> Nouvelle session, même demande. Mesurez, comparez, gardez le meilleur, commitez.</td></tr><tr><td>55–60 min</td><td>Tableau A / B et « la ligne la plus rentable » dans <code>JOURNAL.md</code>.</td></tr></tbody></table><h3>Par outil</h3><ul><li><div><strong>Copilot</strong> : <code>AGENTS.md</code> est lu tel quel. Permissions : <code>.vscode/settings.json</code>, réglage <code>chat.tools.terminal.autoApprove</code> (ex. <code>"/^git (push|reset|clean)\\b/": false</code>).</div></li><li><div><strong>Claude Code</strong> : <code>CLAUDE.md</code> contenant <code>@AGENTS.md</code>. Permissions : <code>.claude/settings.json</code>, <code>permissions.allow</code> / <code>permissions.deny</code> (ex. <code>"Bash(git push:*)"</code>, <code>"Edit(tests/acceptance/**)"</code>).</div></li><li><div><strong>Codex</strong> : <code>AGENTS.md</code> est lu tel quel. <code>.codex/config.toml</code> du projet : <code>approval_policy</code> et <code>sandbox_mode = "workspace-write"</code> (le réseau est coupé en écriture d’espace de travail).</div></li></ul></div>
+    <aside>
+      <div class="done"><div class="cap">C’est terminé quand…</div><ul><li><span class="box"></span><div><code>npm run test:atelier2</code> : les 7 tests fonctionnels et les 5 conventions sont verts en B.</div></li><li><span class="box"></span><div><code>git push</code> et <code>rm -rf</code> demandent une approbation ou sont refusés.</div></li><li><span class="box"></span><div>Le tableau A / B est rempli.</div></li></ul></div>
+      
+      
+      
+      <div class="help"><div class="cap">Bloqué ?</div><p><code>npm run reprise -- 2</code> : l’état de fin de l’atelier (un AGENTS.md possible, la route, les permissions). Comparez-le au vôtre.</p></div>
+      <div class="notes"><div class="cap">Mes notes</div></div>
+    </aside>
+  </div>
+</section>
+
+<section class="atelier t-teal">
+  <header>
+    <div class="num"><span>ATELIER</span><b>3</b></div>
+    <div class="ttl">
+      <div class="mod">Module 4</div>
+      <h2>La règle des conflits : spec, plan, tests rouges, vert</h2>
+      <div class="chips"><span class="chip">⏱ Individuel · 75 min</span><span class="chip">Copilot · Claude Code · Codex</span></div>
+      <div class="files"><strong>Livrables.</strong> <code>specs/conflits/spec.md</code>, <code>plan.md</code>, <code>tasks.md</code> · vos tests unitaires dans <code>packages/domain/src/reservations/</code> · branche <code>atelier3</code>, un commit par étape.</div>
+    </div>
+  </header>
+  <div class="obj"><div class="cap">Objectif</div><p>Livrer la règle des conflits de réservation <strong>sans écrire de code vous-même</strong>, mais en tranchant chaque décision : spec, plan, tests, diff.</p></div>
+  <div class="grid">
+    <div class="main"><h3>Étapes</h3><table><thead><tr><th>Temps</th><th>Étape</th></tr></thead><tbody><tr><td>0–20 min</td><td><strong>Spec.</strong> Complétez <code>specs/conflits/spec.md</code> (Étant donné / Quand / Alors). Demandez : <em>« liste tes questions sur cette spec, n’écris pas de code »</em>. Tranchez chaque question dans la spec. Commit.</td></tr><tr><td>20–30 min</td><td><strong>Plan.</strong> Mode plan (lecture seule). Relisez, corrigez une hypothèse au moins. <code>plan.md</code> et <code>tasks.md</code> (cases à cocher). Commit.</td></tr><tr><td>30–45 min</td><td><strong>Rouge.</strong> L’agent écrit les tests unitaires depuis la spec. Relisez-les : chacun peut-il échouer ? Ils échouent. Commit <code>test: conflits (rouge)</code>.</td></tr><tr><td>45–70 min</td><td><strong>Vert.</strong> Implémentation de <code>verifierDemande</code>, tâche par tâche, <strong>sans toucher aux tests</strong>. Revue de diff (<code>git diff --stat</code> d’abord). Commit. Cochez <code>tasks.md</code>.</td></tr><tr><td>70–75 min</td><td><code>npm run test:atelier3</code> et <code>npm run garde</code>.</td></tr></tbody></table><h3>Le mode plan</h3><ul><li><div><strong>Copilot</strong> : agent <strong>Plan</strong> dans le sélecteur du Chat.</div></li><li><div><strong>Claude Code</strong> : <code>Maj+Tab</code> jusqu’à <em>plan mode</em>.</div></li><li><div><strong>Codex</strong> : approbations en lecture seule, puis <em>« propose un plan, n’écris rien »</em>.</div></li></ul></div>
+    <aside>
+      <div class="done"><div class="cap">C’est terminé quand…</div><ul><li><span class="box"></span><div><code>npm run test:atelier3</code> vert (règle, API, spec).</div></li><li><span class="box"></span><div><code>git log</code> : les tests rouges sont commités <strong>avant</strong> le code.</div></li><li><span class="box"></span><div><code>npm run garde</code> : aucun test d’acceptance modifié.</div></li></ul></div>
+      
+      
+      
+      <div class="help"><div class="cap">Bloqué ?</div><ul><li><div>Bloqué à la spec après 20 minutes : <code>npm run reprise -- 3a</code> donne une spec complète. Reprenez au plan.</div></li><li><div>Atelier non terminé : <code>npm run reprise -- 3</code> à la pause déjeuner (l’Atelier 4 s’appuie sur cette règle).</div></li></ul></div>
+      <div class="notes"><div class="cap">Mes notes</div></div>
+    </aside>
+  </div>
+</section>
+
+<section class="atelier t-violet">
+  <header>
+    <div class="num"><span>ATELIER</span><b>4</b></div>
+    <div class="ttl">
+      <div class="mod">Module 5</div>
+      <h2>Une skill et un hook, portables entre outils</h2>
+      <div class="chips"><span class="chip">⏱ Individuel · 50 min</span><span class="chip">Copilot · Claude Code · Codex</span></div>
+      <div class="files"><strong>Livrables.</strong> <code>.agents/skills/regle-metier/SKILL.md</code> + <code>gabarit-spec.md</code> · <code>scripts/garde.mjs</code> complété · la déclaration du hook pour votre outil · une ligne dans <code>JOURNAL.md</code>.</div>
+    </div>
+  </header>
+  <div class="obj"><div class="cap">Objectif</div><p>Transformer la méthode de l’Atelier 3 en **skill <code>regle-metier</code><strong>, et protéger le contrat par un </strong>hook de garde**. Le tout lu par votre outil, et prêt pour les deux autres.</p></div>
+  <div class="grid">
+    <div class="main"><h3>Étapes</h3><table><thead><tr><th>Temps</th><th>Étape</th></tr></thead><tbody><tr><td>0–15 min</td><td><strong>Skill.</strong> <code>SKILL.md</code> : <code>name: regle-metier</code> et une <strong>description qui dit quand</strong> (« ajouter ou modifier une règle métier d’Escale… avant d’écrire du code dans packages/domain »). Le corps : les étapes de ce matin, courtes. <code>gabarit-spec.md</code> à côté, cité dans le corps.</td></tr><tr><td>15–30 min</td><td><strong>Test de la skill.</strong> Session neuve : <em>« ajoute le tarif heures creuses »</em>. S’est-elle chargée sans être nommée ? Les étapes sont-elles suivies ? Sinon, réécrivez la description.</td></tr><tr><td>30–45 min</td><td><strong>Hook.</strong> Complétez <code>scripts/garde.mjs</code> (les deux TODO), déclarez-le pour votre outil, provoquez un refus pour de vrai.</td></tr><tr><td>45–50 min</td><td><code>npm run test:atelier4</code> rejoue des actions piégées contre votre script.</td></tr></tbody></table><h3>Où ranger la skill</h3><ul><li><div><strong>Copilot</strong> et <strong>Codex</strong> : <code>.agents/skills/regle-metier/</code> (Copilot lit aussi <code>.github/skills/</code>).</div></li><li><div><strong>Claude Code</strong> : <code>.claude/skills/regle-metier/</code> : un lien symbolique vers <code>.agents/skills/regle-metier</code> (sous Windows : mode développeur, ou une copie).</div></li></ul><h3>Déclarer le hook</h3><ul><li><div><strong>Claude Code</strong> : <code>.claude/settings.json</code>, <code>hooks.PreToolUse</code>, <code>matcher: "Bash|Edit|Write|MultiEdit"</code>, commande <code>node scripts/garde.mjs</code>. Code de sortie 2 = action bloquée.</div></li><li><div><strong>Copilot</strong> (CLI, agent cloud) : <code>.github/hooks/garde.json</code>, <code>hooks.preToolUse</code>, <code>"bash": "node scripts/garde.mjs"</code>.</div></li><li><div><strong>Codex</strong> (bêta) : <code>.codex/hooks.json</code>, <code>hooks.PreToolUse</code>, à activer dans la configuration.</div></li></ul>
+<p>Formats relevés le 28 nov. 2026 : vérifiez la documentation de votre version.</p></div>
+    <aside>
+      <div class="done"><div class="cap">C’est terminé quand…</div><ul><li><span class="box"></span><div><code>npm run test:atelier4</code> vert.</div></li><li><span class="box"></span><div>La skill se charge sans être nommée (noté dans <code>JOURNAL.md</code>).</div></li><li><span class="box"></span><div><code>rm -rf</code> et l’écriture dans <code>tests/acceptance/</code> sont refusés.</div></li></ul></div>
+      
+      
+      
+      <div class="help"><div class="cap">Bloqué ?</div><p><code>npm run reprise -- 4</code>. Un hook exécute du code avec vos droits : lisez celui de la reprise avant de l’activer.</p></div>
+      <div class="notes"><div class="cap">Mes notes</div></div>
+    </aside>
+  </div>
+</section>
+
+<section class="atelier t-green">
+  <header>
+    <div class="num"><span>ATELIER</span><b>5</b></div>
+    <div class="ttl">
+      <div class="mod">Module 6</div>
+      <h2>L’agent teste l’interface : trouver le bogue, écrire le test</h2>
+      <div class="chips"><span class="chip">⏱ Individuel · 45 min</span><span class="chip">Copilot · Claude Code · Codex</span></div>
+      <div class="files"><strong>Livrables.</strong> La déclaration MCP versionnée · <code>tests/e2e/reservation.spec.ts</code> · une ligne dans <code>JOURNAL.md</code>.</div>
+    </div>
+  </header>
+  <div class="obj"><div class="cap">Objectif</div><p>Brancher <strong>Playwright MCP</strong>, faire parcourir la réservation à l’agent, lui faire trouver le bogue d’interface, puis le figer dans un <strong>test e2e</strong> avant la correction.</p></div>
+  <div class="grid">
+    <div class="main"><h3>Avant de commencer</h3><p><code>npx playwright install chromium</code> (une fois). L’interface a besoin de l’Atelier 2 (disponibilités) : sinon <code>npm run reprise -- 4</code>.</p><h3>Étapes</h3><table><thead><tr><th>Temps</th><th>Étape</th></tr></thead><tbody><tr><td>0–10 min</td><td><strong>Brancher.</strong> Déclarez <code>@playwright/mcp</code> (ci-dessous), <code>npm run dev</code>, vérifiez que les outils <code>browser_*</code> apparaissent.</td></tr><tr><td>10–25 min</td><td><strong>Explorer.</strong> <em>« Ouvre http://localhost:5173, réserve la Salle Rhône demain à 12:00, puis essaie un créneau complet. Décris ce que tu vois. »</em></td></tr><tr><td>25–35 min</td><td><strong>Figer.</strong> Un test e2e qui reproduit le bogue (bouton actif sur un créneau complet), rouge, commité. Lancez-le : <code>npx playwright test tests/e2e</code>.</td></tr><tr><td>35–45 min</td><td><strong>Corriger.</strong> Le correctif, le test passe au vert ; l’agent revérifie dans le navigateur. <code>npm run test:atelier5</code>.</td></tr></tbody></table><h3>Déclarer Playwright MCP</h3><ul><li><div><strong>Copilot</strong> : <code>.vscode/mcp.json</code> → <code>{ "servers": { "playwright": { "command": "npx", "args": ["@playwright/mcp@latest"] } } }</code></div></li><li><div><strong>Claude Code</strong> : <code>.mcp.json</code> → <code>{ "mcpServers": { "playwright": { … } } }</code> ou <code>claude mcp add playwright -- npx @playwright/mcp@latest</code></div></li><li><div><strong>Codex</strong> : <code>.codex/config.toml</code> → <code>[mcp_servers.playwright]</code>, <code>command = "npx"</code>, <code>args = ["@playwright/mcp@latest"]</code></div></li></ul>
+<p>Le test e2e tourne contre une API à l’horloge figée (dimanche 6 décembre 2026) : utilisez l’URL <code>/?espace=rhone&amp;date=2026-12-07</code>.</p></div>
+    <aside>
+      <div class="done"><div class="cap">C’est terminé quand…</div><ul><li><span class="box"></span><div><code>npm run test:atelier5</code> vert (déclaration, votre e2e, l’e2e du contrat, aucun jeton).</div></li><li><span class="box"></span><div>Votre test e2e était rouge avant le correctif.</div></li><li><span class="box"></span><div>Aucun jeton dans le dépôt.</div></li></ul></div>
+      
+      
+      
+      <div class="help"><div class="cap">Bloqué ?</div><p><code>npm run reprise -- 5</code>.</p></div>
+      <div class="notes"><div class="cap">Mes notes</div></div>
+    </aside>
+  </div>
+</section>
+
+<section class="atelier t-violet">
+  <header>
+    <div class="num"><span>ATELIER</span><b>6</b></div>
+    <div class="ttl">
+      <div class="mod">Module 7</div>
+      <h2>Explorateur, implémenteur, relecteur : l’export iCal</h2>
+      <div class="chips"><span class="chip">⏱ Individuel · 45 min</span><span class="chip">Copilot · Claude Code · Codex</span></div>
+      <div class="files"><strong>Livrables.</strong> Deux fichiers d’agents dans votre outil · branche <code>atelier6</code> · une PR · les tokens du contexte principal dans <code>JOURNAL.md</code>.</div>
+    </div>
+  </header>
+  <div class="obj"><div class="cap">Objectif</div><p>Livrer l’issue #57 avec <strong>deux sous-agents en lecture seule</strong> (explorateur, relecteur), et ouvrir une <strong>pull request</strong> sur votre dépôt qui en garde la trace.</p></div>
+  <div class="grid">
+    <div class="main"><h3>Issue #57 · Exporter mes réservations en iCal</h3><blockquote><p>En tant que membre, je veux ajouter mes réservations à mon agenda. <code>GET /members/:id/reservations.ics</code> renvoie un calendrier iCal (RFC 5545) de mes réservations confirmées, à l’heure locale de chaque espace. Le contrat détaillé est en tête de <code>tests/acceptance/a6-ical.test.ts</code>.</p></blockquote><h3>Étapes</h3><table><thead><tr><th>Temps</th><th>Étape</th></tr></thead><tbody><tr><td>0–10 min</td><td><strong>Définir</strong> l’explorateur et le relecteur, outils en lecture seule (ci-dessous). Description : <em>quand</em> déléguer.</td></tr><tr><td>10–25 min</td><td><strong>Explorer.</strong> <em>« Délègue à l’explorateur : où et comment exporter les réservations ? Résumé d’une page. »</em> Puis le plan.</td></tr><tr><td>25–40 min</td><td><strong>Implémenter.</strong> Tests rouges, code : skill <code>regle-metier</code> et hook de garde actifs.</td></tr><tr><td>40–45 min</td><td><strong>Relire et livrer.</strong> Le relecteur relit le diff ; corrections ; PR avec son résumé et ses remarques.</td></tr></tbody></table><h3>Définir un sous-agent en lecture seule</h3><ul><li><div><strong>Copilot</strong> : <code>.github/agents/relecteur.agent.md</code>, en-tête <code>tools: ['read', 'search']</code>.</div></li><li><div><strong>Claude Code</strong> : <code>.claude/agents/relecteur.md</code>, en-tête <code>tools: Read, Grep, Glob</code>.</div></li><li><div><strong>Codex</strong> : <code>.codex/agents/relecteur.toml</code>, avec <code>sandbox_mode = "read-only"</code> et <code>developer_instructions</code> (format récent : vérifiez votre version).</div></li></ul>
+<p>Le nom du fichier contient <code>explor…</code> ou <code>relect…</code>. Pas de sous-agents utilisables chez vous ? Deux sessions neuves avec la même consigne, et notez la différence.</p></div>
+    <aside>
+      <div class="done"><div class="cap">C’est terminé quand…</div><ul><li><span class="box"></span><div><code>npm run test:atelier6</code> vert.</div></li><li><span class="box"></span><div>Les deux agents sans droit d’écriture.</div></li><li><span class="box"></span><div>La PR contient les remarques du relecteur.</div></li></ul></div>
+      
+      
+      
+      <div class="help"><div class="cap">Bloqué ?</div><p><code>npm run reprise -- 6</code>.</p></div>
+      <div class="notes"><div class="cap">Mes notes</div></div>
+    </aside>
+  </div>
+</section>
+
+<section class="atelier t-yellow">
+  <header>
+    <div class="num"><span>ATELIER</span><b>7</b></div>
+    <div class="ttl">
+      <div class="mod">Module 8</div>
+      <h2>Installer un outil, mesurer, décider</h2>
+      <div class="chips"><span class="chip">⏱ Individuel · 30 min</span><span class="chip">Copilot · Claude Code · Codex</span></div>
+      <div class="files"><strong>Livrables.</strong> La fiche de lecture et la mesure A / B dans <code>JOURNAL.md</code> · une décision : garder ou désinstaller.</div>
+    </div>
+  </header>
+  <div class="obj"><div class="cap">Objectif</div><p>Choisir un projet open source compatible avec votre outil, l’installer <strong>après l’avoir lu</strong>, et mesurer son effet sur <strong>la même tâche</strong>, avant et après.</p></div>
+  <div class="grid">
+    <div class="main"><h3>Choisir (selon votre outil, README à l’appui)</h3><table><thead><tr><th>Projet</th><th>Ce qu’il change</th><th>À mesurer</th></tr></thead><tbody><tr><td>ccusage</td><td>lit les journaux locaux : tokens et coût</td><td>c’est l’instrument de mesure (lecture seule)</td></tr><tr><td>context-mode</td><td>exécute en bac à sable, n’injecte que le résultat</td><td>contexte occupé après la tâche</td></tr><tr><td>Headroom</td><td>compresse les sorties volumineuses</td><td>tokens consommés</td></tr><tr><td>Superpowers</td><td>skills de méthode (débogage systématique…)</td><td>qualité de la démarche, tours</td></tr></tbody></table>
+<p>Le formateur colle dans le Chat la liste vérifiée la veille pour chaque outil. Pas d’installation globale sur un poste client sans accord.</p><h3>Étapes</h3><table><thead><tr><th>Temps</th><th>Étape</th></tr></thead><tbody><tr><td>0–8 min</td><td><strong>Lire.</strong> Remplissez la fiche ci-dessous, avec l’agent <strong>en lecture seule</strong> : <em>« liste tout ce que ce projet exécute, lit et envoie sur le réseau »</em>. Vérifiez vous-même.</td></tr><tr><td>8–18 min</td><td><strong>Mesurer A.</strong> <code>npm run tache:mesure</code>, puis session neuve : <em>« trouve pourquoi ce test échoue »</em>. Notez tokens, tours, temps, cause trouvée.</td></tr><tr><td>18–25 min</td><td><strong>Installer, mesurer B.</strong> Version épinglée. <code>npm run tache:mesure -- --reset</code>, session neuve, même demande.</td></tr><tr><td>25–30 min</td><td><strong>Décider.</strong> On garde, ou on désinstalle proprement.</td></tr></tbody></table><h3>Fiche de lecture (7 points)</h3><ol><li><div>Qui maintient ? Dernier commit, issues traitées, licence.</div></li><li><div>Les hooks : quels scripts, sur quels événements ?</div></li><li><div>Les serveurs MCP : quel réseau, quels fichiers, quels jetons ?</div></li><li><div>Les scripts d’installation : que lancent-ils ?</div></li><li><div>Une version épinglée, pas la branche principale.</div></li><li><div>Essai dans ce dépôt de formation, pas sur du code client.</div></li><li><div>Désinstallation : où a-t-il écrit ?</div></li></ol></div>
+    <aside>
+      <div class="done"><div class="cap">C’est terminé quand…</div><ul><li><span class="box"></span><div>Fiche de lecture remplie <strong>avant</strong> l’installation.</div></li><li><span class="box"></span><div>Mesure avant / après sur la même tâche.</div></li><li><span class="box"></span><div>Décision argumentée ; outil retiré s’il n’apporte rien.</div></li></ul></div>
+      
+      
+      
+      
+      <div class="notes"><div class="cap">Mes notes</div></div>
+    </aside>
+  </div>
+</section>
+
+<section class="atelier t-coral">
+  <header>
+    <div class="num"><span>PROJET</span><b>P</b></div>
+    <div class="ttl">
+      <div class="mod">Module 10</div>
+      <h2>La liste d’attente, de l’issue à la pull request</h2>
+      <div class="chips"><span class="chip">⏱ Individuel · 14:30 – 16:25, pause 15:30 – 15:45</span><span class="chip">Copilot · Claude Code · Codex</span></div>
+      <div class="files"><strong>Livrables.</strong> Une PR sur votre dépôt (branche <code>projet</code>) · <code>specs/liste-attente/</code> · vos chiffres dans <code>JOURNAL.md</code>.</div>
+    </div>
+  </header>
+  <div class="obj"><div class="cap">Objectif</div><p>Livrer l’issue #88 en PR avec <strong>tout le harnais</strong> : spec, tests rouges d’abord, skill, hook, MCP, relecteur. Vous prenez les décisions ; l’agent écrit.</p></div>
+  <div class="grid">
+    <div class="main"><h3>Issue #88 · Liste d’attente</h3><blockquote><p><strong>Besoin.</strong> Quand un créneau est complet, je veux m’inscrire en liste d’attente. Si une place se libère, le premier inscrit est prévenu et a 30 min pour confirmer ; sinon, on passe au suivant.</p>
+<p><strong>Critères.</strong></p>
+<ul><li><div>API : inscription, désinscription, position</div></li><li><div>Domaine : promotion à l’annulation</div></li><li><div>Interface : bouton « Liste d’attente » sur un créneau complet</div></li><li><div>Notification : simulée (journal)</div></li></ul></blockquote>
+<p>Les règles sont incomplètes exprès. Faites-les préciser par l’agent, et lisez le contrat <code>tests/acceptance/projet-liste-attente.test.ts</code> : il tranche une partie des questions (pas toutes).</p><h3>Parcours conseillé</h3><table><thead><tr><th>Heure</th><th>Durée</th><th>Étape</th></tr></thead><tbody><tr><td>14:30</td><td>25 min</td><td><strong>Spec et plan</strong> : skill <code>regle-metier</code>, questions de l’agent, plan relu</td></tr><tr><td>14:55</td><td>20 min</td><td><strong>Tests rouges</strong> : domaine et API, relus, commités ; hook de garde actif</td></tr><tr><td>15:15</td><td>15 min</td><td><strong>Domaine au vert</strong> : l’explorateur au besoin ; une tâche, un commit</td></tr><tr><td>15:30</td><td>15 min</td><td>Pause</td></tr><tr><td>15:45</td><td>25 min</td><td><strong>API et interface</strong> : en parallèle dans un worktree si vous êtes à l’aise</td></tr><tr><td>16:10</td><td>15 min</td><td><strong>E2E, relecture, PR</strong> : Playwright MCP, relecteur, corrections, PR</td></tr></tbody></table></div>
+    <aside>
+      
+      <div class="done"><div class="cap">La PR doit montrer</div><ol><li><div>Une spec avec les questions tranchées (<code>specs/liste-attente/</code>).</div></li><li><div>Des tests rouges avant le code (<code>git log</code>) ; <code>npm run garde</code> vert.</div></li><li><div>Un test e2e du parcours, écrit avec l’aide de Playwright MCP.</div></li><li><div>Une relecture par votre sous-agent : ses remarques, et ce que vous en avez fait.</div></li><li><div>Vos chiffres dans <code>JOURNAL.md</code> : sessions, tokens (ou quota), interventions.</div></li></ol>
+<p>Une PR incomplète mais propre vaut mieux qu’une PR complète que vous ne savez pas expliquer.</p></div>
+      <div class="eco"><div class="cap">Points de reprise</div><p><code>npm run reprise -- p1</code> (spec et plan) · <code>p2</code> (tests rouges) · <code>p3</code> (domaine au vert).</p></div>
+      <div class="bonus"><div class="cap">Bonus</div><p>Confiez l’interface à un agent cloud depuis une issue de votre dépôt, et comparez sa PR à la vôtre.</p></div>
+      
+      
+    </aside>
+  </div>
+</section>
+<section class="annexe">
+  <h2>Annexe · La couche commune aux trois outils</h2>
+  <p class="small">Relevé du 28 novembre 2026 : ces emplacements évoluent, vérifiez la documentation de votre version.</p>
+  <table><thead><tr><th></th><th>GitHub Copilot</th><th>Claude Code</th><th>Codex</th></tr></thead><tbody>
+    <tr><td><strong>Instructions</strong></td><td><code>AGENTS.md</code> (+ <code>.github/copilot-instructions.md</code>)</td><td><code>CLAUDE.md</code> (peut importer <code>@AGENTS.md</code>)</td><td><code>AGENTS.md</code></td></tr>
+    <tr><td><strong>Skills</strong></td><td><code>.agents/skills/</code> ou <code>.github/skills/</code></td><td><code>.claude/skills/</code></td><td><code>.agents/skills/</code></td></tr>
+    <tr><td><strong>Commandes</strong></td><td><code>.github/prompts/*.prompt.md</code></td><td><code>.claude/commands/*.md</code></td><td>skills appelées par leur nom</td></tr>
+    <tr><td><strong>Sous-agents</strong></td><td><code>.github/agents/*.agent.md</code></td><td><code>.claude/agents/*.md</code></td><td><code>.codex/agents/*.toml</code></td></tr>
+    <tr><td><strong>Hooks</strong></td><td><code>.github/hooks/*.json</code></td><td><code>.claude/settings.json</code></td><td><code>.codex/hooks.json</code> (bêta)</td></tr>
+    <tr><td><strong>Permissions</strong></td><td><code>.vscode/settings.json</code> (autoApprove)</td><td><code>.claude/settings.json</code> (allow / deny)</td><td><code>.codex/config.toml</code> (approval_policy, sandbox_mode)</td></tr>
+    <tr><td><strong>MCP</strong></td><td><code>.vscode/mcp.json</code></td><td><code>.mcp.json</code></td><td><code>.codex/config.toml</code></td></tr>
+    <tr><td><strong>Mode plan</strong></td><td>agent Plan du Chat</td><td><kbd>Maj+Tab</kbd> → plan mode</td><td>lecture seule + « propose un plan »</td></tr>
+  </tbody></table>
+  <div class="two">
+    <div><h3>Explorer · Planifier · Coder · Commiter</h3>
+      <ol><li><div><strong>Explorer</strong> : « lis …, n’écris rien, résume ».</div></li><li><div><strong>Planifier</strong> : fichiers, étapes, tests, risques, questions ; attendre la validation.</div></li><li><div><strong>Coder</strong> : une étape du plan, tests après chaque fichier.</div></li><li><div><strong>Commiter</strong> : diff lu, message qui dit pourquoi.</div></li></ol>
+      <h3>Déboguer avec un agent</h3>
+      <p>Erreur complète, pas un résumé · un test qui échoue · « 3 hypothèses classées, sans corriger » · vérifier · corriger. Trois essais sans progrès : dernier commit, session neuve, meilleure demande.</p>
+    </div>
+    <div><h3>Lire un diff généré</h3>
+      <ul><li><span class="box"></span><div>Périmètre : <code>git diff --stat</code> d’abord</div></li><li><span class="box"></span><div>Aucun test existant modifié</div></li><li><span class="box"></span><div>Dépendances : demandées, existantes, vérifiées</div></li><li><span class="box"></span><div>Aucune erreur avalée (<code>catch {}</code>)</div></li><li><span class="box"></span><div>Le temps via <code>time.ts</code>, le fuseau de l’espace</div></li><li><span class="box"></span><div>Aucun secret, aucune URL en dur</div></li><li><span class="box"></span><div>Je peux expliquer chaque ligne</div></li></ul>
+      <h3>Avant d’installer un plugin</h3>
+      <p>Qui maintient · hooks et scripts · réseau et jetons des serveurs MCP · version épinglée · essai à part · désinstallation propre.</p>
+    </div>
+  </div>
+</section>
+</body></html>

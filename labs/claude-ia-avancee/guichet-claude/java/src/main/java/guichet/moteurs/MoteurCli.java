@@ -28,6 +28,12 @@ public final class MoteurCli implements MoteurClaude {
     return false;
   }
 
+  /** Dossier temporaire, et sans la clé API : Claude Code reste sur votre abonnement (sinon il facturerait la clé). */
+  private static ProcessBuilder sansCle(ProcessBuilder pb) {
+    pb.environment().keySet().removeAll(List.of("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "ANTHROPIC_BASE_URL"));
+    return pb.directory(Path.of(System.getProperty("java.io.tmpdir")).toFile());
+  }
+
   /** Lance claude -p et renvoie sa sortie JSON. Repli « cmd /c » pour une installation npm (claude.cmd). */
   public static Map<String, Object> lancer(List<String> args, String entree) {
     List<String> commande = new ArrayList<>(List.of("claude"));
@@ -35,11 +41,11 @@ public final class MoteurCli implements MoteurClaude {
     try {
       Process p;
       try {
-        p = new ProcessBuilder(commande).directory(Path.of(System.getProperty("java.io.tmpdir")).toFile()).start();
+        p = sansCle(new ProcessBuilder(commande)).start();
       } catch (IOException introuvable) {
         List<String> viaCmd = new ArrayList<>(List.of("cmd", "/c"));
         viaCmd.addAll(commande);
-        p = new ProcessBuilder(viaCmd).directory(Path.of(System.getProperty("java.io.tmpdir")).toFile()).start();
+        p = sansCle(new ProcessBuilder(viaCmd)).start();
       }
       p.getOutputStream().write(entree.getBytes(StandardCharsets.UTF_8));
       p.getOutputStream().close();

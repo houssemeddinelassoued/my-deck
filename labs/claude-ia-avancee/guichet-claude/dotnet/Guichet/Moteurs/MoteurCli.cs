@@ -21,6 +21,8 @@ public sealed class MoteurCli : IMoteurClaude
         {
             var psi = new ProcessStartInfo(fichier) { RedirectStandardInput = true, RedirectStandardOutput = true, RedirectStandardError = true, UseShellExecute = false, WorkingDirectory = Path.GetTempPath() };
             foreach (var a in arguments) psi.ArgumentList.Add(a);
+            // Sans la clé API : Claude Code reste sur votre abonnement (sinon il facturerait la clé).
+            foreach (var k in new[] { "ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "ANTHROPIC_BASE_URL" }) psi.Environment.Remove(k);
             return Process.Start(psi)!;
         }
         Process p;

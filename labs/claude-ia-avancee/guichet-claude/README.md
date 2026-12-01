@@ -11,24 +11,26 @@ La même application existe en **4 stacks**, avec les mêmes étapes, les mêmes
 | `java/` | Java 21+ (Maven) | JDK, Maven |
 | `dotnet/` | .NET 8+ (C#, ASP.NET Core) | SDK .NET |
 
-Pour toutes les stacks : Git, Node.js 22.18+ (outil commun et simulateur), Claude Code (`claude`) connecté à votre compte.
+Pour toutes les stacks : Git, Node.js 22.18+ (outil commun et simulateur), Claude Code connecté à votre compte : l’extension VS Code ou le plugin JetBrains (IntelliJ), et la commande `claude` dans le terminal.
 
 ## Démarrer
 
 ```bash
-node guichet.mjs init python      # votre stack : ts, python, java ou dotnet
-node guichet.mjs poste            # tout doit être vert
-node guichet.mjs simu             # terminal 1 : simulateur de l’API (http://localhost:8787)
-node guichet.mjs lancer           # terminal 2 : application (http://localhost:3000)
+node guichet.mjs init java     # ou ts, python, dotnet
+node guichet.mjs poste         # tout doit être vert
+node guichet.mjs simu          # terminal 1 : simulateur :8787
+node guichet.mjs lancer        # terminal 2 : appli :3000
 ```
 
-## Pas de clé API ? Trois moteurs
+## Trois moteurs interchangeables
 
 | `MOTEUR=` | Ce qui répond | Coût |
 |---|---|---|
-| `simu` (défaut) | le simulateur local : même format que l’API Messages, le SDK officiel est pointé dessus | gratuit, hors ligne |
-| `claude-cli` | le vrai modèle, par `claude -p` et votre licence Claude | inclus dans la licence |
-| `api` | l’API réelle, avec `ANTHROPIC_API_KEY` | facturé à l’usage |
+| `simu` (défaut) | le simulateur local : même format que l’API Messages, le SDK officiel est pointé dessus | gratuit, hors ligne, déterministe |
+| `api` | l’API réelle, avec **votre clé personnelle** `ANTHROPIC_API_KEY` (fichier `.env`) | facturé à l’usage, sur votre plafond |
+| `claude-cli` | le vrai modèle, par `claude -p` et votre abonnement Claude Code | inclus dans l’abonnement |
+
+La clé va **uniquement** dans `.env` (copie de `.env.exemple`) : exportée dans le terminal, Claude Code l’utiliserait à la place de votre abonnement. `node guichet.mjs poste` le vérifie, et `node guichet.mjs budget` affiche votre dépense estimée (fichier `couts-api.csv`). Pour économiser la clé : Haiku par défaut (`--modele haiku`), Sonnet pour le juge et la génération de code.
 
 ## Les ateliers
 
