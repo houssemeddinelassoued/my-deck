@@ -4600,7 +4600,7 @@ new file mode 100644
 index 0000000..3b5221c
 --- /dev/null
 +++ b/src/app/lib/folder-lock.ts
-@@ -0,0 +1,221 @@
+@@ -0,0 +1,226 @@
 +import config from 'virtual:open-slide/config';
 +import { useMemo, useSyncExternalStore } from 'react';
 +import type { Folder, FoldersManifest } from './sdk';
@@ -4773,7 +4773,12 @@ index 0000000..3b5221c
 +// ─── Site-wide lock ─────────────────────────────────────────────────────────
 +// Overridable from open-slide.config.ts → `siteLock.password`. Empty by
 +// default: the site stays open unless a password is configured.
-+export const SITE_PASSWORD = config.siteLock?.password || '';
++// Never asked on this machine: a page opened on localhost / 127.0.0.1 / ::1
++// skips the gate; any other host (LAN IP, tunnel, deployed site) still needs it.
++const IS_LOCAL_HOST =
++  typeof window !== 'undefined' &&
++  ['localhost', '127.0.0.1', '[::1]', '::1'].includes(window.location.hostname);
++export const SITE_PASSWORD = IS_LOCAL_HOST ? '' : config.siteLock?.password || '';
 +
 +const SITE_STORAGE_KEY = 'open-slide:site-unlocked';
 +
