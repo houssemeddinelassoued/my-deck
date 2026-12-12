@@ -1,0 +1,526 @@
+diff --git a/dist/index.d.ts b/dist/index.d.ts
+index bd6f305..1959b78 100644
+--- a/dist/index.d.ts
++++ b/dist/index.d.ts
+@@ -93,6 +93,13 @@ type SlideMeta = {
+    * buttons then open a menu to choose which one.
+    */
+   labs?: string | { label: string; url: string }[];
++  /**
++   * URL of a downloadable BONUS file (e.g. a complete PDF guide) meant for
++   * AFTER the training — shown as a « Bonus » button, separate from « Labs »
++   * (which are used during the session). Import the file with `?url`.
++   * Several files: an array of `{ label, url }`.
++   */
++  bonus?: string | { label: string; url: string }[];
+ };
+ type SlideModule = {
+   default: Page[];
+diff --git a/src/app/components/links-toolbar-button.tsx b/src/app/components/links-toolbar-button.tsx
+index 10f51aa..fb5cc82 100644
+--- a/src/app/components/links-toolbar-button.tsx
++++ b/src/app/components/links-toolbar-button.tsx
+@@ -1,7 +1,7 @@
+ // Project patch — bouton « Liens » de la barre d'outils de l'éditeur : un menu des
+ // liens utiles (un clic = copié pour le Chat) et « Gérer les liens… » (fenêtre).
+ import { BookMarked, Copy, ExternalLink, Settings2 } from 'lucide-react';
+-import { useState } from 'react';
++import { type ReactNode, useState } from 'react';
+ import { toast } from 'sonner';
+ import { buttonVariants } from '@/components/ui/button';
+ import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+@@ -19,7 +19,14 @@ import { cn } from '@/lib/utils';
+ import { CAN_EDIT_LINKS, DEFAULT_GROUP, hostOf, linksToChat, useLinks } from '../lib/links';
+ import { LinksManager } from './links-manager';
+ 
+-export function LinksToolbarButton({ slideId }: { slideId: string }) {
++export function LinksToolbarButton({
++  slideId,
++  leadingSeparator,
++}: {
++  slideId: string;
++  /** Drawn before the button only when the button itself shows (toolbar zones). */
++  leadingSeparator?: ReactNode;
++}) {
+   const t = useLocale().toolbox;
+   const { groups, count } = useLinks(slideId);
+   const [manageOpen, setManageOpen] = useState(false);
+@@ -38,6 +45,7 @@ export function LinksToolbarButton({ slideId }: { slideId: string }) {
+ 
+   return (
+     <>
++      {leadingSeparator}
+       <DropdownMenu>
+         <DropdownMenuTrigger
+           type="button"
+diff --git a/src/app/lib/sdk.ts b/src/app/lib/sdk.ts
+index 3946335..c1ac3f4 100644
+--- a/src/app/lib/sdk.ts
++++ b/src/app/lib/sdk.ts
+@@ -16,6 +16,13 @@ export type SlideMeta = {
+    * buttons then open a menu to choose which one.
+    */
+   labs?: string | { label: string; url: string }[];
++  /**
++   * URL of a downloadable BONUS file (e.g. a complete PDF guide) meant for
++   * AFTER the training — shown as a « Bonus » button, separate from « Labs »
++   * (which are used during the session). Import the file with `?url`.
++   * Several files: an array of `{ label, url }`.
++   */
++  bonus?: string | { label: string; url: string }[];
+ };
+ 
+ export type SlideModule = {
+diff --git a/src/app/routes/slide.tsx b/src/app/routes/slide.tsx
+index 459406c..59c3587 100644
+--- a/src/app/routes/slide.tsx
++++ b/src/app/routes/slide.tsx
+@@ -9,6 +9,7 @@ import {
+   FileMinus,
+   FileText,
+   FlaskConical,
++  Gift,
+   Link2,
+   Loader2,
+   Maximize,
+@@ -19,7 +20,9 @@ import {
+   Terminal,
+ } from 'lucide-react';
+ import {
++  Fragment,
+   type ReactElement,
++  type ReactNode,
+   type RefObject,
+   useCallback,
+   useEffect,
+@@ -48,7 +51,9 @@ import { Button, buttonVariants } from '@/components/ui/button';
+ import {
+   DropdownMenu,
+   DropdownMenuContent,
++  DropdownMenuGroup,
+   DropdownMenuItem,
++  DropdownMenuLabel,
+   DropdownMenuSeparator,
+   DropdownMenuShortcut,
+   DropdownMenuTrigger,
+@@ -128,6 +133,7 @@ export function Slide() {
+   const [exporting, setExporting] = useState(false);
+   const [linkCopied, setLinkCopied] = useState(false);
+   const [labsCopied, setLabsCopied] = useState(false);
++  const [bonusCopied, setBonusCopied] = useState(false);
+   const linkCopiedTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+   const [designOpen, setDesignOpen] = useState(false);
+   const [overviewOpen, setOverviewOpen] = useState(false);
+@@ -571,6 +577,36 @@ export function Slide() {
+     a.click();
+   };
+ 
++  // meta.bonus: a file for AFTER the training (complete guide…), kept apart from the Labs
++  // (used during the session). One URL, or several `{ label, url }` → menus.
++  const bonusItems: { label: string; url: string }[] = (() => {
++    const b = slide?.meta?.bonus;
++    if (Array.isArray(b)) return b.filter((x) => x && typeof x.url === 'string' && x.url);
++    return typeof b === 'string' && b ? [{ label: '', url: b }] : [];
++  })();
++  const bonusMulti = bonusItems.length > 1;
++
++  const copyBonusLink = async (href: string | undefined = bonusItems[0]?.url) => {
++    if (!href) return;
++    try {
++      await navigator.clipboard.writeText(new URL(href, window.location.href).toString());
++      const local = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(window.location.hostname);
++      toast.success(local ? t.share.copiedLocal : t.slide.bonusLinkCopied);
++      setBonusCopied(true);
++      setTimeout(() => setBonusCopied(false), 1200);
++    } catch (err) {
++      console.error('[open-slide] copy bonus link failed', err);
++      toast.error(t.slide.toastCopyLinkFailed);
++    }
++  };
++
++  const downloadBonus = (href: string | undefined = bonusItems[0]?.url) => {
++    const a = document.createElement('a');
++    a.href = href ?? '';
++    a.download = '';
++    a.click();
++  };
++
+   const exportHtml = async () => {
+     if (!slide || exporting) return;
+     setExporting(true);
+@@ -688,6 +724,59 @@ export function Slide() {
+     </>
+   );
+ 
++  // Toolbar zones (project patch): Diapos (share + download) | Labs | Bonus | Liens,
++  // split by hairlines. Labs and Bonus are one menu each: copy the link for the Chat,
++  // or download — one section per pack when there are several (one per client…).
++  const toolbarSep = <span aria-hidden className="mx-1 hidden h-5 w-px bg-hairline md:block" />;
++  const resourceMenu = (o: {
++    items: { label: string; url: string }[];
++    icon: ReactNode;
++    label: string;
++    hint: string;
++    copied: boolean;
++    onCopy: (url: string) => void;
++    onDownload: (url: string) => void;
++    className?: string;
++  }) => (
++    <DropdownMenu>
++      <DropdownMenuTrigger
++        type="button"
++        aria-label={o.label}
++        title={o.hint}
++        className={cn(
++          buttonVariants({ variant: 'ghost', size: 'sm' }),
++          'hidden h-7 gap-1.5 rounded-md px-2 text-[12px] md:inline-flex',
++          o.className,
++        )}
++      >
++        {o.copied ? <Check className="size-3.5" /> : o.icon}
++        {o.label}
++        <ChevronDown className="size-3 opacity-60" />
++      </DropdownMenuTrigger>
++      <DropdownMenuContent align="end" className="min-w-[260px]">
++        <DropdownMenuGroup>
++          <DropdownMenuLabel className="font-normal text-muted-foreground">{o.hint}</DropdownMenuLabel>
++        </DropdownMenuGroup>
++        {o.items.map((it) => (
++          <Fragment key={it.url}>
++            <DropdownMenuSeparator />
++            <DropdownMenuGroup>
++              {o.items.length > 1 && <DropdownMenuLabel>{it.label || it.url}</DropdownMenuLabel>}
++              <DropdownMenuItem onClick={() => o.onCopy(it.url)}>
++                <Link2 className="size-4" />
++                {t.slide.labsCopyLink}
++              </DropdownMenuItem>
++              <DropdownMenuItem onClick={() => o.onDownload(it.url)}>
++                <Download className="size-4" />
++                {t.slide.labsDownload}
++              </DropdownMenuItem>
++            </DropdownMenuGroup>
++          </Fragment>
++        ))}
++      </DropdownMenuContent>
++    </DropdownMenu>
++  );
++
+   return (
+     <HistoryProvider>
+       <InspectorProvider
+@@ -745,9 +834,8 @@ export function Slide() {
+ 
+             <div className="flex shrink-0 items-center justify-end gap-1">
+               {view === 'slides' && <InspectModeSwitcher />}
+-              {import.meta.env.DEV && view === 'slides' && (
+-                <span aria-hidden className="mx-0.5 hidden h-5 w-px bg-hairline md:block" />
+-              )}
++              {view === 'slides' && toolbarSep}
++              {/* Zone « Diapos » : partager / télécharger le support lui-même. */}
+               {view === 'slides' && (
+                 <DropdownMenu>
+                   <DropdownMenuTrigger
+@@ -755,24 +843,25 @@ export function Slide() {
+                     aria-label={t.share.menu}
+                     title={t.share.menu}
+                     className={cn(
+-                      buttonVariants({ variant: 'ghost', size: 'icon-sm' }),
+-                      'hidden md:inline-flex',
++                      buttonVariants({ variant: 'ghost', size: 'sm' }),
++                      'hidden h-7 gap-1.5 rounded-md px-2 text-[12px] md:inline-flex',
+                     )}
+                   >
+-                  <span className="relative grid size-4 place-items-center">
+-                    <Link2
+-                      className={cn(
+-                        'col-start-1 row-start-1 size-4 transition-opacity duration-200',
+-                        linkCopied ? 'opacity-0' : 'opacity-100',
+-                      )}
+-                    />
+-                    <Check
+-                      className={cn(
+-                        'col-start-1 row-start-1 size-4 transition-opacity duration-200',
+-                        linkCopied ? 'opacity-100' : 'opacity-0',
+-                      )}
+-                    />
+-                  </span>
++                    <span className="relative grid size-3.5 place-items-center">
++                      <Link2
++                        className={cn(
++                          'col-start-1 row-start-1 size-3.5 transition-opacity duration-200',
++                          linkCopied ? 'opacity-0' : 'opacity-100',
++                        )}
++                      />
++                      <Check
++                        className={cn(
++                          'col-start-1 row-start-1 size-3.5 transition-opacity duration-200',
++                          linkCopied ? 'opacity-100' : 'opacity-0',
++                        )}
++                      />
++                    </span>
++                    {t.share.menu}
+                   </DropdownMenuTrigger>
+                   <DropdownMenuContent align="end" className="min-w-[260px]">
+                     <DropdownMenuItem onClick={() => copyLink('deck')}>
+@@ -791,78 +880,6 @@ export function Slide() {
+                   </DropdownMenuContent>
+                 </DropdownMenu>
+               )}
+-              {view === 'slides' && <LinksToolbarButton slideId={slideId} />}
+-              {view === 'slides' && labsItems.length > 0 && (
+-                <div className="mx-1 hidden items-center gap-0.5 rounded-lg border border-hairline bg-muted/40 py-0.5 pr-0.5 pl-2 md:inline-flex">
+-                  <FlaskConical className="size-3.5 opacity-70" aria-hidden />
+-                  <span className="mr-1 text-[12px] font-medium">{t.slide.labs}</span>
+-                  {labsMulti ? (
+-                    <>
+-                      <DropdownMenu>
+-                        <DropdownMenuTrigger
+-                          type="button"
+-                          aria-label={t.slide.labsCopyLinkTitle}
+-                          title={t.slide.labsCopyLinkTitle}
+-                          className={cn(buttonVariants({ variant: 'ghost', size: 'sm' }), 'h-7 gap-1.5 rounded-md px-2 text-[12px]')}
+-                        >
+-                          {labsCopied ? <Check className="size-3.5" /> : <Link2 className="size-3.5" />}
+-                          {t.slide.labsCopyLink}
+-                        </DropdownMenuTrigger>
+-                        <DropdownMenuContent align="end" className="min-w-[200px]">
+-                          {labsItems.map((it) => (
+-                            <DropdownMenuItem key={it.url} onClick={() => copyLabsLink(it.url)}>
+-                              <Link2 className="size-4" />
+-                              {it.label || it.url}
+-                            </DropdownMenuItem>
+-                          ))}
+-                        </DropdownMenuContent>
+-                      </DropdownMenu>
+-                      <DropdownMenu>
+-                        <DropdownMenuTrigger
+-                          type="button"
+-                          aria-label={t.slide.downloadLabs}
+-                          title={t.slide.downloadLabs}
+-                          className={cn(buttonVariants({ variant: 'ghost', size: 'sm' }), 'h-7 gap-1.5 rounded-md px-2 text-[12px]')}
+-                        >
+-                          <Download className="size-3.5" />
+-                          {t.slide.labsDownload}
+-                        </DropdownMenuTrigger>
+-                        <DropdownMenuContent align="end" className="min-w-[200px]">
+-                          {labsItems.map((it) => (
+-                            <DropdownMenuItem key={it.url} onClick={() => downloadLabs(it.url)}>
+-                              <Download className="size-4" />
+-                              {it.label || it.url}
+-                            </DropdownMenuItem>
+-                          ))}
+-                        </DropdownMenuContent>
+-                      </DropdownMenu>
+-                    </>
+-                  ) : (
+-                    <>
+-                      <button
+-                        type="button"
+-                        onClick={() => copyLabsLink()}
+-                        aria-label={t.slide.labsCopyLinkTitle}
+-                        title={t.slide.labsCopyLinkTitle}
+-                        className={cn(buttonVariants({ variant: 'ghost', size: 'sm' }), 'h-7 gap-1.5 rounded-md px-2 text-[12px]')}
+-                      >
+-                        {labsCopied ? <Check className="size-3.5" /> : <Link2 className="size-3.5" />}
+-                        {t.slide.labsCopyLink}
+-                      </button>
+-                      <a
+-                        href={labsItems[0].url}
+-                        download
+-                        aria-label={t.slide.downloadLabs}
+-                        title={t.slide.downloadLabs}
+-                        className={cn(buttonVariants({ variant: 'ghost', size: 'sm' }), 'h-7 gap-1.5 rounded-md px-2 text-[12px]')}
+-                      >
+-                        <Download className="size-3.5" />
+-                        {t.slide.labsDownload}
+-                      </a>
+-                    </>
+-                  )}
+-                </div>
+-              )}
+               {view === 'slides' && allowHtmlDownload && (
+                 <DropdownMenu>
+                   <DropdownMenuTrigger
+@@ -871,21 +888,52 @@ export function Slide() {
+                     aria-label={t.slide.download}
+                     title={t.slide.download}
+                     className={cn(
+-                      buttonVariants({ variant: 'ghost', size: 'icon-sm' }),
+-                      'hidden md:inline-flex',
++                      buttonVariants({ variant: 'ghost', size: 'sm' }),
++                      'hidden h-7 gap-1.5 rounded-md px-2 text-[12px] md:inline-flex',
+                     )}
+                   >
+                     {exporting ? (
+-                      <Loader2 className="size-4 animate-spin motion-reduce:animate-none" />
++                      <Loader2 className="size-3.5 animate-spin motion-reduce:animate-none" />
+                     ) : (
+-                      <Download className="size-4" />
++                      <Download className="size-3.5" />
+                     )}
++                    {t.slide.download}
+                   </DropdownMenuTrigger>
+                   <DropdownMenuContent align="end" className="min-w-[200px]">
+                     {exportMenuItems}
+                   </DropdownMenuContent>
+                 </DropdownMenu>
+               )}
++              {/* Zone « Labs » : fichiers utilisés PENDANT la formation. */}
++              {view === 'slides' && labsItems.length > 0 && toolbarSep}
++              {view === 'slides' &&
++                labsItems.length > 0 &&
++                resourceMenu({
++                  items: labsItems,
++                  icon: <FlaskConical className="size-3.5" />,
++                  label: t.slide.labs,
++                  hint: t.slide.labsHint,
++                  copied: labsCopied,
++                  onCopy: (url) => copyLabsLink(url),
++                  onDownload: (url) => downloadLabs(url),
++                })}
++              {/* Zone « Bonus » : à remettre APRÈS la formation. */}
++              {view === 'slides' && bonusItems.length > 0 && toolbarSep}
++              {view === 'slides' &&
++                bonusItems.length > 0 &&
++                resourceMenu({
++                  items: bonusItems,
++                  icon: <Gift className="size-3.5 text-amber-600" />,
++                  label: t.slide.bonus,
++                  hint: t.slide.bonusHint,
++                  copied: bonusCopied,
++                  onCopy: (url) => copyBonusLink(url),
++                  onDownload: (url) => downloadBonus(url),
++                  className: 'bg-amber-500/10 ring-1 ring-amber-500/40 ring-inset hover:bg-amber-500/20',
++                })}
++              {/* Zone « Liens » : liens utiles (global + deck). Draws its own separator. */}
++              {view === 'slides' && <LinksToolbarButton slideId={slideId} leadingSeparator={toolbarSep} />}
++              {view === 'slides' && toolbarSep}
+               {view === 'slides' && (
+                 <DropdownMenu>
+                   <DropdownMenuTrigger
+@@ -927,6 +975,13 @@ export function Slide() {
+                         {it.label ? ` · ${it.label}` : ''}
+                       </DropdownMenuItem>
+                     ))}
++                    {bonusItems.map((it) => (
++                      <DropdownMenuItem key={`b-${it.url}`} onClick={() => downloadBonus(it.url)}>
++                        <Gift />
++                        {t.slide.bonusDownloadTitle}
++                        {it.label ? ` · ${it.label}` : ''}
++                      </DropdownMenuItem>
++                    ))}
+                     {allowHtmlDownload && <DropdownMenuSeparator />}
+                     {allowHtmlDownload && exportMenuItems}
+                   </DropdownMenuContent>
+diff --git a/src/locale/en.ts b/src/locale/en.ts
+index ead46f8..731fd6a 100644
+--- a/src/locale/en.ts
++++ b/src/locale/en.ts
+@@ -159,10 +159,16 @@ export const en: Locale = {
+     download: 'Download',
+     downloadLabs: 'Download the lab files',
+     labs: 'Labs',
+-    labsCopyLink: 'Copy link',
++    labsCopyLink: 'Copy link for the Chat',
+     labsCopyLinkTitle: 'Copy the lab files link to give to participants',
+     labsLinkCopied: 'Labs link copied: share it with the participants',
+     labsDownload: 'Download',
++    labsHint: 'Labs: files used during the training',
++    bonus: 'Bonus',
++    bonusCopyLinkTitle: 'Copy the bonus guide link (to read after the training)',
++    bonusLinkCopied: 'Bonus guide link copied: share it with the participants',
++    bonusDownloadTitle: 'Download the bonus guide',
++    bonusHint: 'Bonus: to use after the training, not during it',
+     copyLink: 'Copy link',
+     moreActions: 'More actions',
+     toastCopyLinkSuccess: 'Link copied to clipboard',
+diff --git a/src/locale/fr.ts b/src/locale/fr.ts
+index 263610d..aaf5a60 100644
+--- a/src/locale/fr.ts
++++ b/src/locale/fr.ts
+@@ -166,10 +166,16 @@ export const fr: Locale = {
+     download: 'Télécharger',
+     downloadLabs: 'Télécharger les fichiers des labs',
+     labs: 'Labs',
+-    labsCopyLink: 'Copier le lien',
++    labsCopyLink: 'Copier le lien pour le Chat',
+     labsCopyLinkTitle: 'Copier le lien des fichiers des labs à donner aux participants',
+     labsLinkCopied: 'Lien des labs copié : partagez-le avec les participants',
+     labsDownload: 'Télécharger',
++    labsHint: 'Labs : fichiers utilisés pendant la formation',
++    bonus: 'Bonus',
++    bonusCopyLinkTitle: 'Copier le lien du guide bonus (à utiliser après la formation)',
++    bonusLinkCopied: 'Lien du guide bonus copié : partagez-le avec les participants',
++    bonusDownloadTitle: 'Télécharger le guide bonus',
++    bonusHint: 'Bonus : à utiliser après la formation, pas pendant',
+     copyLink: 'Copier le lien',
+     moreActions: 'Plus d’actions',
+     toastCopyLinkSuccess: 'Lien copié dans le presse-papiers',
+diff --git a/src/locale/ja.ts b/src/locale/ja.ts
+index 28b2a43..2d4ea4e 100644
+--- a/src/locale/ja.ts
++++ b/src/locale/ja.ts
+@@ -163,6 +163,12 @@ export const ja: Locale = {
+     labsCopyLinkTitle: '参加者に渡す演習ファイルのリンクをコピー',
+     labsLinkCopied: '演習ファイルのリンクをコピーしました',
+     labsDownload: 'ダウンロード',
++    labsHint: 'ラボ：研修中に使用するファイル',
++    bonus: 'ボーナス',
++    bonusCopyLinkTitle: 'ボーナスガイドのリンクをコピー（研修後に使用）',
++    bonusLinkCopied: 'ボーナスガイドのリンクをコピーしました',
++    bonusDownloadTitle: 'ボーナスガイドをダウンロード',
++    bonusHint: 'ボーナス：研修中ではなく研修後に使用',
+     copyLink: 'リンクをコピー',
+     moreActions: 'その他の操作',
+     toastCopyLinkSuccess: 'リンクをクリップボードにコピーしました',
+diff --git a/src/locale/types.ts b/src/locale/types.ts
+index 1798c83..6be112e 100644
+--- a/src/locale/types.ts
++++ b/src/locale/types.ts
+@@ -165,6 +165,12 @@ export type Locale = {
+     labsCopyLinkTitle: string;
+     labsLinkCopied: string;
+     labsDownload: string;
++    labsHint: string;
++    bonus: string;
++    bonusCopyLinkTitle: string;
++    bonusLinkCopied: string;
++    bonusDownloadTitle: string;
++    bonusHint: string;
+     copyLink: string;
+     moreActions: string;
+     toastCopyLinkSuccess: string;
+diff --git a/src/locale/zh-cn.ts b/src/locale/zh-cn.ts
+index 27fdeee..68b1989 100644
+--- a/src/locale/zh-cn.ts
++++ b/src/locale/zh-cn.ts
+@@ -162,6 +162,12 @@ export const zhCN: Locale = {
+     labsCopyLinkTitle: '复制实验文件链接，分享给学员',
+     labsLinkCopied: '已复制实验文件链接',
+     labsDownload: '下载',
++    labsHint: '实验：培训期间使用的文件',
++    bonus: '赠品',
++    bonusCopyLinkTitle: '复制赠品指南链接（培训结束后使用）',
++    bonusLinkCopied: '已复制赠品指南链接',
++    bonusDownloadTitle: '下载赠品指南',
++    bonusHint: '赠品：培训结束后使用，而非培训期间',
+     copyLink: '复制链接',
+     moreActions: '更多操作',
+     toastCopyLinkSuccess: '已复制链接到剪贴板',
+diff --git a/src/locale/zh-tw.ts b/src/locale/zh-tw.ts
+index cde368f..62f3c3c 100644
+--- a/src/locale/zh-tw.ts
++++ b/src/locale/zh-tw.ts
+@@ -162,6 +162,12 @@ export const zhTW: Locale = {
+     labsCopyLinkTitle: '複製實作檔案連結，分享給學員',
+     labsLinkCopied: '已複製實作檔案連結',
+     labsDownload: '下載',
++    labsHint: '實驗：培訓期間使用的檔案',
++    bonus: '贈品',
++    bonusCopyLinkTitle: '複製贈品指南連結（培訓結束後使用）',
++    bonusLinkCopied: '已複製贈品指南連結',
++    bonusDownloadTitle: '下載贈品指南',
++    bonusHint: '贈品：培訓結束後使用，而非培訓期間',
+     copyLink: '複製連結',
+     moreActions: '更多動作',
+     toastCopyLinkSuccess: '已複製連結到剪貼簿',

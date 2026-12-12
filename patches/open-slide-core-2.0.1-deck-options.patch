@@ -1,0 +1,354 @@
+diff --git a/dist/index.d.ts b/dist/index.d.ts
+index 1959b78..1cd96ea 100644
+--- a/dist/index.d.ts
++++ b/dist/index.d.ts
+@@ -81,6 +81,20 @@ type MorphTransition = {
+ type Page = ComponentType & {
+   transition?: SlideTransition;
+ };
++/** A deck option shown as a switch in the presenter view (project patch). */
++type DeckOption = {
++  key: string;
++  /** Switch label in the presenter view. */
++  label: string;
++  /** Short state texts shown on the switch, e.g. « GoDeploy » / « Covoit ». */
++  on?: string;
++  off?: string;
++  /** Tooltip. */
++  hint?: string;
++  /** Value when the trainer has not chosen yet. */
++  default?: boolean;
++};
++
+ type SlideMeta = {
+   title?: string;
+   theme?: string;
+@@ -100,6 +114,13 @@ type SlideMeta = {
+    * Several files: an array of `{ label, url }`.
+    */
+   bonus?: string | { label: string; url: string }[];
++  /**
++   * Deck options switched from the presenter view (project patch): each one is a
++   * switch in the presenter top bar, stored per browser and shared with the
++   * projection; the deck reads `--osd-opt-<kebab-key>: on | off` with a CSS
++   * container style query.
++   */
++  options?: DeckOption[];
+ };
+ type SlideModule = {
+   default: Page[];
+@@ -123,4 +144,4 @@ type InternalStepProps = StepProps & {
+ };
+ declare function Step({ children, duration, _revealed }: InternalStepProps): import("react").JSX.Element;
+ //#endregion
+-export { CANVAS_HEIGHT, CANVAS_WIDTH, type DesignFonts, type DesignPalette, type DesignSystem, type DesignTypeScale, ImagePlaceholder, type ImagePlaceholderProps, type Locale, MorphElement, type MorphElementProps, type MorphTransition, type OpenSlideConfig, type Page, type Plural, type SlideMeta, type SlideModule, type SlideTransition, Step, type StepProps, Steps, type StepsProps, type TransitionPhase, cssVarsToString, defaultDesign, designToCssVars, useIsActivePage, useSlidePageNumber };
+\ No newline at end of file
++export { CANVAS_HEIGHT, CANVAS_WIDTH, type DeckOption, type DesignFonts, type DesignPalette, type DesignSystem, type DesignTypeScale, ImagePlaceholder, type ImagePlaceholderProps, type Locale, MorphElement, type MorphElementProps, type MorphTransition, type OpenSlideConfig, type Page, type Plural, type SlideMeta, type SlideModule, type SlideTransition, Step, type StepProps, Steps, type StepsProps, type TransitionPhase, cssVarsToString, defaultDesign, designToCssVars, useIsActivePage, useSlidePageNumber };
+\ No newline at end of file
+diff --git a/src/app/components/present/deck-option-switches.tsx b/src/app/components/present/deck-option-switches.tsx
+new file mode 100644
+index 0000000..bf3e8c8
+--- /dev/null
++++ b/src/app/components/present/deck-option-switches.tsx
+@@ -0,0 +1,51 @@
++import type { DeckOptionsState } from '../../lib/deck-options';
++
++// Project patch: the deck's `meta.options` as switches in the presenter top bar.
++// Each option is a two-way segmented control (off text | on text); the choice
++// reaches the projection window at once (localStorage + `storage` event).
++export function DeckOptionSwitches({ state }: { state: DeckOptionsState }) {
++  if (state.options.length === 0) return null;
++  return (
++    <div className="flex shrink-0 items-center gap-3">
++      {state.options.map((o) => {
++        const on = state.values[o.key] === true;
++        const seg = (value: boolean, text: string) => {
++          const active = on === value;
++          return (
++            <button
++              type="button"
++              aria-pressed={active}
++              onClick={() => {
++                if (!active) state.set(o.key, value);
++              }}
++              className={
++                active
++                  ? 'rounded-[2px] bg-teal-300/90 px-2 py-0.5 font-semibold text-black'
++                  : 'rounded-[2px] px-2 py-0.5 text-white/60 hover:bg-white/10 hover:text-white'
++              }
++            >
++              {text}
++            </button>
++          );
++        };
++        return (
++          <div
++            key={o.key}
++            role="group"
++            aria-label={o.label}
++            title={o.hint ?? o.label}
++            className="flex items-center gap-2 rounded-[3px] border border-white/15 bg-white/[0.04] py-0.5 pr-0.5 pl-2 text-[11px]"
++          >
++            <span className="font-mono text-[10px] tracking-[0.06em] uppercase text-white/50">
++              {o.label}
++            </span>
++            <span className="flex items-center gap-0.5 rounded-[3px] bg-black/30 p-0.5">
++              {seg(false, o.off ?? 'Non')}
++              {seg(true, o.on ?? 'Oui')}
++            </span>
++          </div>
++        );
++      })}
++    </div>
++  );
++}
+diff --git a/src/app/lib/deck-options.ts b/src/app/lib/deck-options.ts
+new file mode 100644
+index 0000000..b4753c5
+--- /dev/null
++++ b/src/app/lib/deck-options.ts
+@@ -0,0 +1,111 @@
++import { useCallback, useEffect, useState } from 'react';
++import type { DeckOption, SlideMeta } from './sdk';
++
++// Project patch: deck options switched from the presenter view.
++//
++// A deck declares `meta.options` (e.g. « Labs GoDeploy officiels »). The
++// presenter top bar shows one switch per option; the choice lives in
++// localStorage (`osd-options:<deck>`), so the projection and presenter windows
++// (same origin) share it and react at once through the `storage` event. Every
++// window showing the deck writes `--osd-opt-<kebab-key>: on | off` on <html>;
++// the deck adapts with a CSS container style query, e.g.
++//   @container style(--osd-opt-godeploy: on) { … }
++// Unset in localStorage = the option's `default`. Thumbnails on the home page
++// and read-only share links get the defaults.
++
++const EVENT = 'open-slide:deck-options';
++const storageKey = (slideId: string) => `osd-options:${slideId}`;
++const kebab = (key: string) => key.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`);
++export const deckOptionVar = (key: string) => `--osd-opt-${kebab(key)}`;
++
++export function readDeckOptions(slideId: string): Record<string, boolean> {
++  if (typeof window === 'undefined') return {};
++  try {
++    const raw = JSON.parse(window.localStorage.getItem(storageKey(slideId)) ?? 'null');
++    if (!raw || typeof raw !== 'object') return {};
++    const out: Record<string, boolean> = {};
++    for (const [k, v] of Object.entries(raw)) if (typeof v === 'boolean') out[k] = v;
++    return out;
++  } catch {
++    return {};
++  }
++}
++
++export function writeDeckOption(slideId: string, key: string, on: boolean) {
++  const next = { ...readDeckOptions(slideId), [key]: on };
++  try {
++    window.localStorage.setItem(storageKey(slideId), JSON.stringify(next));
++  } catch {}
++  // `storage` only reaches the OTHER windows; this one hears its own event.
++  window.dispatchEvent(new CustomEvent(EVENT, { detail: { slideId } }));
++}
++
++export function deckOptionsOf(meta: SlideMeta | undefined): DeckOption[] {
++  return Array.isArray(meta?.options) ? meta.options.filter((o) => o && o.key) : [];
++}
++
++export type DeckOptionsState = {
++  options: DeckOption[];
++  values: Record<string, boolean>;
++  set: (key: string, on: boolean) => void;
++};
++
++/**
++ * Current values of the deck's options, kept in step across windows, and
++ * mirrored as CSS variables on <html> while `apply` is true. `slideId`
++ * undefined = defaults only, nothing stored (read-only share viewer).
++ */
++export function useDeckOptions(
++  slideId: string | undefined,
++  meta: SlideMeta | undefined,
++  apply = true,
++): DeckOptionsState {
++  const options = deckOptionsOf(meta);
++  const [stored, setStored] = useState<Record<string, boolean>>(() =>
++    slideId ? readDeckOptions(slideId) : {},
++  );
++
++  useEffect(() => {
++    if (!slideId) {
++      setStored({});
++      return;
++    }
++    const sync = () => setStored(readDeckOptions(slideId));
++    sync();
++    const onStorage = (e: StorageEvent) => {
++      if (e.key === null || e.key === storageKey(slideId)) sync();
++    };
++    const onLocal = (e: Event) => {
++      if ((e as CustomEvent<{ slideId?: string }>).detail?.slideId === slideId) sync();
++    };
++    window.addEventListener('storage', onStorage);
++    window.addEventListener(EVENT, onLocal);
++    return () => {
++      window.removeEventListener('storage', onStorage);
++      window.removeEventListener(EVENT, onLocal);
++    };
++  }, [slideId]);
++
++  const values: Record<string, boolean> = {};
++  for (const o of options) values[o.key] = stored[o.key] ?? o.default === true;
++  const signature = options.map((o) => `${o.key}=${values[o.key] ? 1 : 0}`).join('&');
++
++  // biome-ignore lint/correctness/useExhaustiveDependencies: `signature` encodes options + values
++  useEffect(() => {
++    if (!apply || options.length === 0) return;
++    const root = document.documentElement.style;
++    for (const o of options) root.setProperty(deckOptionVar(o.key), values[o.key] ? 'on' : 'off');
++    return () => {
++      for (const o of options) root.removeProperty(deckOptionVar(o.key));
++    };
++  }, [apply, signature]);
++
++  const set = useCallback(
++    (key: string, on: boolean) => {
++      if (slideId) writeDeckOption(slideId, key, on);
++    },
++    [slideId],
++  );
++
++  return { options, values, set };
++}
+diff --git a/src/app/lib/sdk.ts b/src/app/lib/sdk.ts
+index c1ac3f4..a093a0a 100644
+--- a/src/app/lib/sdk.ts
++++ b/src/app/lib/sdk.ts
+@@ -4,6 +4,20 @@ import type { SlideTransition } from './transition.ts';
+ 
+ export type Page = ComponentType & { transition?: SlideTransition };
+ 
++/** A deck option shown as a switch in the presenter view (project patch). */
++export type DeckOption = {
++  key: string;
++  /** Switch label in the presenter view. */
++  label: string;
++  /** Short state texts shown on the switch, e.g. « GoDeploy » / « Covoit ». */
++  on?: string;
++  off?: string;
++  /** Tooltip. */
++  hint?: string;
++  /** Value when the trainer has not chosen yet. */
++  default?: boolean;
++};
++
+ export type SlideMeta = {
+   title?: string;
+   theme?: string;
+@@ -23,6 +37,13 @@ export type SlideMeta = {
+    * Several files: an array of `{ label, url }`.
+    */
+   bonus?: string | { label: string; url: string }[];
++  /**
++   * Deck options switched from the presenter view (project patch): each one is a
++   * switch in the presenter top bar, stored per browser and shared with the
++   * projection; the deck reads `--osd-opt-<kebab-key>: on | off` with a CSS
++   * container style query.
++   */
++  options?: DeckOption[];
+ };
+ 
+ export type SlideModule = {
+diff --git a/src/app/routes/presenter.tsx b/src/app/routes/presenter.tsx
+index 5ff43aa..3618d43 100644
+--- a/src/app/routes/presenter.tsx
++++ b/src/app/routes/presenter.tsx
+@@ -74,11 +74,15 @@ import { CANVAS_HEIGHT, CANVAS_WIDTH, type SlideModule } from '../lib/sdk';
+ import { loadSlide, slideIds } from '../lib/slides';
+ import { type StepController, StepHost } from '../lib/step-context';
+ import { useSlideModule } from '../lib/use-slide-module';
++import { useDeckOptions } from '../lib/deck-options';
++import { DeckOptionSwitches } from '../components/present/deck-option-switches';
+ 
+ export function Presenter() {
+   const { slideId = '' } = useParams();
+   const { slide, error } = useSlideModule(slideId);
+   useDocumentTitle(slide?.meta?.title);
++  // Project patch: deck options (meta.options), switched here, mirrored on the projection.
++  const deckOptions = useDeckOptions(slideId, slide?.meta);
+ 
+   // Presenter view is a passive mirror of the projection window. It only
+   // tracks the index it last heard about; navigation buttons send commands
+@@ -327,6 +331,7 @@ export function Presenter() {
+         connected={hasProjection}
+         onSwitchDeck={switchDeck}
+         layoutMenu={<PresenterLayoutMenu layout={layout} setLayout={setLayout} />}
++        optionsBar={<DeckOptionSwitches state={deckOptions} />}
+         hiddenBadge={
+           hiddenCount > 0 ? (
+             <button
+@@ -1262,6 +1267,7 @@ function PresenterTopBar({
+   onSwitchDeck,
+   layoutMenu,
+   hiddenBadge,
++  optionsBar,
+ }: {
+   index: number;
+   total: number;
+@@ -1275,6 +1281,7 @@ function PresenterTopBar({
+   onSwitchDeck: (slideId: string) => void;
+   layoutMenu: ReactNode;
+   hiddenBadge?: ReactNode;
++  optionsBar?: ReactNode;
+ }) {
+   const t = useLocale();
+   return (
+@@ -1294,6 +1301,7 @@ function PresenterTopBar({
+           </span>
+         )}
+         {hiddenBadge}
++        {optionsBar}
+       </div>
+       <div className="flex items-center gap-6">
+         {layoutMenu}
+diff --git a/src/app/routes/share-viewer.tsx b/src/app/routes/share-viewer.tsx
+index aba1288..ec2702f 100644
+--- a/src/app/routes/share-viewer.tsx
++++ b/src/app/routes/share-viewer.tsx
+@@ -9,6 +9,7 @@ import { type StepController, StepHost } from '../lib/step-context';
+ import { useDocumentTitle } from '../lib/use-document-title';
+ import { format, useLocale } from '../lib/use-locale';
+ import { useSlideModule } from '../lib/use-slide-module';
++import { useDeckOptions } from '../lib/deck-options';
+ 
+ // ─── Share links ──────────────────────────────────────────────────────────
+ // A share link is `<base>v/<code>`: an opaque code instead of the deck id, so
+@@ -81,6 +82,8 @@ function SharedDeck({ slideId, lockedPage }: { slideId: string; lockedPage: numb
+   const t = useLocale();
+   const { slide, error } = useSlideModule(slideId);
+   useDocumentTitle(slide?.meta?.title);
++  // Project patch: read-only link = the deck options' defaults.
++  useDeckOptions(undefined, slide?.meta);
+   const pages = slide?.default ?? [];
+   const [index, setIndex] = useState(0);
+   const [playing, setPlaying] = useState(false);
+diff --git a/src/app/routes/slide.tsx b/src/app/routes/slide.tsx
+index 59c3587..836bb2a 100644
+--- a/src/app/routes/slide.tsx
++++ b/src/app/routes/slide.tsx
+@@ -97,6 +97,7 @@ import { remapNotesSessionCacheAfterReorder } from '../lib/inspector/use-notes';
+ import type { SlideModule } from '../lib/sdk';
+ import { usePrefersReducedMotion } from '../lib/use-prefers-reduced-motion';
+ import { useSlideModule } from '../lib/use-slide-module';
++import { useDeckOptions } from '../lib/deck-options';
+ import { shareUrl } from './share-viewer';
+ 
+ const { showSlideUi, showSlideBrowser, allowHtmlDownload } = config.build;
+@@ -119,6 +120,8 @@ export function Slide() {
+   }, [navigate]);
+   const { slide, error } = useSlideModule(slideId);
+   useDocumentTitle(slide?.meta?.title);
++  // Project patch: deck options chosen in the presenter view (--osd-opt-*).
++  useDeckOptions(slideId, slide?.meta);
+   const [playMode, setPlayMode] = useState<'window' | 'fullscreen' | null>(null);
+   // Last deck the Player showed. During a presenter-driven deck switch the
+   // route's slideId changes while the new module loads and warms; rendering

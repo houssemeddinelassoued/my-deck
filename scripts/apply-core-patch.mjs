@@ -35,21 +35,63 @@ if (version !== EXPECTED_VERSION) {
   process.exit(1);
 }
 
-const gitApply = (...args) =>
+// Applied in order, each one on top of the previous ones:
+//   1. folders… (everything up to 2026-11)
+//   2. bonus — the « Bonus » toolbar button: `meta.bonus`, a file for AFTER the
+//      training, separate from « Labs »
+//   3. presenter-browse — the presenter's « Parcourir » / « Grille » view (browse
+//      without moving the projection, one click back to the projected slide) and
+//      pages hidden for the session only (lib/hidden-pages.ts; the projection
+//      skips them, numbering unchanged)
+//   4. deck-options — `meta.options`: switches in the presenter top bar (e.g. the
+//      labs mode of a deck), stored per browser, mirrored on the projection as
+//      `--osd-opt-<key>: on | off` on <html> (lib/deck-options.ts)
+const PATCHES = [
+  PATCH,
+  'patches/open-slide-core-2.0.1-bonus.patch',
+  'patches/open-slide-core-2.0.1-presenter-browse.patch',
+  'patches/open-slide-core-2.0.1-deck-options.patch',
+];
+const LABELS = ['folders…', 'bonus', 'presenter-browse', 'deck-options'];
+
+const gitApply = (patch, ...args) =>
   // autocrlf off: npm ships LF files, so keep them LF on Windows too.
   execFileSync(
     'git',
-    ['-c', 'core.autocrlf=false', 'apply', '-p1', `--directory=${PKG_DIR}`, ...args, PATCH],
+    ['-c', 'core.autocrlf=false', 'apply', '-p1', `--directory=${PKG_DIR}`, ...args, patch],
     { cwd: ROOT, stdio: 'pipe' },
   );
 
-try {
-  gitApply('--reverse', '--check');
-  console.log('open-slide core patch: already applied.');
-} catch {
+const isApplied = (patch) => {
   try {
-    gitApply();
-    console.log('open-slide core patch: applied.');
+    gitApply(patch, '--reverse', '--check');
+    return true;
+  } catch {
+    return false;
+  }
+};
+
+// Each patch sits on top of the previous ones: when one is applied, so are all
+// before it (an earlier one alone may no longer reverse cleanly, so it must not
+// be checked then). Find the last applied one, then apply the rest in order.
+let applied = -1;
+for (let i = PATCHES.length - 1; i >= 0; i--) {
+  if (isApplied(PATCHES[i])) {
+    applied = i;
+    break;
+  }
+}
+if (applied === PATCHES.length - 1) {
+  console.log('open-slide core patch: already applied.');
+} else {
+  try {
+    if (applied >= 0) {
+      console.log(`open-slide core patch (up to ${LABELS[applied]}): already applied.`);
+    }
+    for (let i = applied + 1; i < PATCHES.length; i++) {
+      gitApply(PATCHES[i]);
+      console.log(`open-slide core patch (${LABELS[i]}): applied.`);
+    }
   } catch (err) {
     console.error('open-slide core patch: failed to apply.\n' + String(err.stderr ?? err));
     process.exit(1);

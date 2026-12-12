@@ -1,0 +1,1377 @@
+diff --git a/src/app/components/overview-grid.tsx b/src/app/components/overview-grid.tsx
+index d563c8c..ff4ac6c 100644
+--- a/src/app/components/overview-grid.tsx
++++ b/src/app/components/overview-grid.tsx
+@@ -1,4 +1,4 @@
+-import { ListOrdered, type LucideIcon, Sparkles, X } from 'lucide-react';
++import { EyeOff, ListOrdered, type LucideIcon, Sparkles, X } from 'lucide-react';
+ import { type Ref, useEffect, useRef, useState } from 'react';
+ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
+ import { isTypingTarget } from '@/lib/keys';
+@@ -28,6 +28,8 @@ type Props = {
+   tooltipContainer?: HTMLElement | null;
+   /** Project patch: pages that have a session note (small dot by the number). */
+   marks?: ReadonlySet<number>;
++  /** Project patch: pages hidden for this session (dimmed, still selectable). */
++  hidden?: ReadonlySet<number>;
+ };
+ 
+ export function OverviewGrid({
+@@ -41,6 +43,7 @@ export function OverviewGrid({
+   moduleTransition,
+   tooltipContainer,
+   marks,
++  hidden,
+ }: Props) {
+   const [focused, setFocused] = useState(current);
+   const gridRef = useRef<HTMLDivElement>(null);
+@@ -162,6 +165,7 @@ export function OverviewGrid({
+                   isFocused={isFocused}
+                   isCurrent={isCurrent}
+                   marked={marks?.has(i) ?? false}
++                  isHidden={hidden?.has(i) ?? false}
+                   styles={styles}
+                   moduleTransition={moduleTransition}
+                   tooltipContainer={tooltipContainer}
+@@ -188,6 +192,7 @@ function OverviewThumb({
+   isFocused,
+   isCurrent,
+   marked,
++  isHidden = false,
+   styles,
+   moduleTransition,
+   tooltipContainer,
+@@ -202,6 +207,7 @@ function OverviewThumb({
+   isFocused: boolean;
+   isCurrent: boolean;
+   marked: boolean;
++  isHidden?: boolean;
+   styles: OverviewStyles;
+   moduleTransition?: SlideTransition;
+   tooltipContainer?: HTMLElement | null;
+@@ -242,6 +248,7 @@ function OverviewThumb({
+         )}
+         style={{ height: THUMB_H }}
+       >
++        <div className={cn('h-full w-full', isHidden && 'opacity-30 grayscale')}>
+         <SlideCanvas
+           scale={THUMB_W / CANVAS_WIDTH}
+           center={false}
+@@ -253,6 +260,15 @@ function OverviewThumb({
+             <PageComp />
+           </SlidePageProvider>
+         </SlideCanvas>
++        </div>
++        {isHidden && (
++          <span
++            aria-hidden
++            className="pointer-events-none absolute top-1.5 left-1.5 flex items-center gap-1 rounded-[3px] bg-black/75 px-1.5 py-0.5 font-mono text-[9.5px] tracking-[0.06em] uppercase text-white/85"
++          >
++            <EyeOff className="size-3" /> {t.presenter.hiddenBadge}
++          </span>
++        )}
+         {isCurrent && (
+           <span
+             aria-hidden
+diff --git a/src/app/components/player.tsx b/src/app/components/player.tsx
+index f380357..5320eec 100644
+--- a/src/app/components/player.tsx
++++ b/src/app/components/player.tsx
+@@ -23,6 +23,7 @@ import {
+ import { PresentProgressBar } from './present/progress-bar';
+ import { ProjectionToolbox } from './present/toolbox';
+ import { useSessionNoteMarks } from '../lib/toolbox';
++import { nextVisiblePage, useHiddenPages } from '../lib/hidden-pages';
+ import { useIdle } from './present/use-idle';
+ import { usePointerNearBottom } from './present/use-pointer-near-bottom';
+ import {
+@@ -100,8 +101,13 @@ export function Player({
+   const windowedRef = useRef(windowed);
+   windowedRef.current = windowed;
+ 
+-  const canPrev = index > 0;
+-  const canNext = index < pages.length - 1;
++  // Project patch: pages the trainer hid for this session (presenter view) are
++  // skipped by Next / Previous / Home / End. An explicit jump still reaches them.
++  const { hidden: hiddenPages } = useHiddenPages(controls ? slideId : undefined);
++  const prevVisible = nextVisiblePage(index, -1, pages.length, hiddenPages);
++  const nextVisible = nextVisiblePage(index, 1, pages.length, hiddenPages);
++  const canPrev = prevVisible >= 0;
++  const canNext = nextVisible >= 0;
+ 
+   const stepControllerRef = useRef<StepController | null>(null);
+   const [entryDirection, setEntryDirection] = useState<EntryDirection>('jump');
+@@ -118,9 +124,11 @@ export function Player({
+   // Every navigation funnels through here so entryDirection is settled
+   // synchronously, before the incoming page's <Steps> reads it on mount.
+   const handleIndexChange = useCallback(
+-    (next: number) => {
++    (next: number, direction?: EntryDirection) => {
+       const delta = next - index;
+-      setEntryDirection(delta === 1 ? 'forward' : delta === -1 ? 'backward' : 'jump');
++      setEntryDirection(
++        direction ?? (delta === 1 ? 'forward' : delta === -1 ? 'backward' : 'jump'),
++      );
+       onIndexChange(next);
+     },
+     [index, onIndexChange],
+@@ -128,12 +136,12 @@ export function Player({
+ 
+   const goPrev = useCallback(() => {
+     if (stepControllerRef.current?.retreat()) return;
+-    if (index > 0) handleIndexChange(index - 1);
+-  }, [index, handleIndexChange]);
++    if (prevVisible >= 0) handleIndexChange(prevVisible, 'backward');
++  }, [prevVisible, handleIndexChange]);
+   const goNext = useCallback(() => {
+     if (stepControllerRef.current?.advance()) return;
+-    if (index < pages.length - 1) handleIndexChange(index + 1);
+-  }, [index, pages.length, handleIndexChange]);
++    if (nextVisible >= 0) handleIndexChange(nextVisible, 'forward');
++  }, [nextVisible, handleIndexChange]);
+ 
+   // Project patch: a slide can jump to a page (e.g. clickable module chips) with
+   // window.dispatchEvent(new CustomEvent('open-slide:goto', { detail: { index } })).
+@@ -358,12 +366,17 @@ export function Player({
+       }
+       if (e.key === 'Home') {
+         setKeyboardDriven(true);
+-        handleIndexChange(0);
++        const first = hiddenPages.has(0) ? nextVisiblePage(0, 1, pages.length, hiddenPages) : 0;
++        handleIndexChange(first >= 0 ? first : 0);
+         return;
+       }
+       if (e.key === 'End') {
+         setKeyboardDriven(true);
+-        handleIndexChange(pages.length - 1);
++        const lastIndex = pages.length - 1;
++        const last = hiddenPages.has(lastIndex)
++          ? nextVisiblePage(lastIndex, -1, pages.length, hiddenPages)
++          : lastIndex;
++        handleIndexChange(last >= 0 ? last : lastIndex);
+         return;
+       }
+ 
+@@ -406,6 +419,7 @@ export function Player({
+     goPrev,
+     handleIndexChange,
+     pages.length,
++    hiddenPages,
+     slideId,
+   ]);
+ 
+@@ -497,8 +511,9 @@ export function Player({
+             open={overviewOpen}
+             current={index}
+             onClose={() => setOverviewOpen(false)}
+-            onSelect={handleIndexChange}
++            onSelect={(i) => handleIndexChange(i)}
+             marks={noteMarks}
++            hidden={hiddenPages}
+             variant="present"
+             moduleTransition={transition}
+             tooltipContainer={rootEl}
+diff --git b/src/app/components/present/presenter-browser.tsx b/src/app/components/present/presenter-browser.tsx
+new file mode 100644
+index 0000000..c1a4f25
+--- /dev/null
++++ b/src/app/components/present/presenter-browser.tsx
+@@ -0,0 +1,400 @@
++import { ChevronLeft, ChevronRight, Eye, EyeOff, GalleryHorizontal, LayoutGrid, Undo2 } from 'lucide-react';
++import { type ReactNode, type RefObject, useEffect, useRef } from 'react';
++import { Button } from '@/components/ui/button';
++import { hasModifier, isTypingTarget } from '@/lib/keys';
++import { format, useLocale } from '@/lib/use-locale';
++import { cn, pad2 } from '@/lib/utils';
++import type { DesignSystem } from '../../lib/design';
++import { SlidePageProvider } from '../../lib/page-context';
++import { CANVAS_HEIGHT, CANVAS_WIDTH, type Page } from '../../lib/sdk';
++import { type StepController, StepHost } from '../../lib/step-context';
++import { SlideCanvas } from '../slide-canvas';
++
++// Project patch: browsing the deck from the presenter window. Nothing is sent
++// to the projection, except the explicit « Projeter cette diapo ».
++//   - 'slide': the « Ensuite » pane becomes a navigable preview (‹ › arrows,
++//     ← → keys); the rest of the presenter layout is unchanged.
++//   - 'grid': every page in a grid, in place of the panes.
++// « Masquer » writes the shared hidden-pages list (lib/hidden-pages.ts), which
++// the projection reads at once.
++
++export type BrowseMode = 'slide' | 'grid';
++export type BrowseState = { mode: BrowseMode; cursor: number };
++
++const THUMB_W = 232;
++const THUMB_H = (THUMB_W * CANVAS_HEIGHT) / CANVAS_WIDTH;
++export const ALL_STEPS = 9999;
++
++type BrowseKeyOptions = {
++  state: BrowseState | null;
++  total: number;
++  onChange: (next: BrowseState) => void;
++  onToggleHidden: (index: number) => void;
++  onProject: (index: number) => void;
++  onClose: () => void;
++  gridRef?: RefObject<HTMLDivElement | null>;
++};
++
++// Capture phase + stopPropagation: while browsing, these keys must not reach
++// the presenter's own handler (which drives the projection). PageDown / PageUp /
++// Space are left alone, so a presenter remote keeps advancing the projection.
++export function useBrowseKeys(options: BrowseKeyOptions) {
++  const live = useRef(options);
++  live.current = options;
++  const active = options.state !== null;
++  useEffect(() => {
++    if (!active) return;
++    const onKey = (e: KeyboardEvent) => {
++      if (isTypingTarget(e.target) || hasModifier(e)) return;
++      const { state, total, onChange, onToggleHidden, onProject, onClose, gridRef } = live.current;
++      if (!state) return;
++      const cursor = state.cursor;
++      const move = (i: number) =>
++        onChange({ ...state, cursor: Math.max(0, Math.min(total - 1, i)) });
++      const cols = state.mode === 'grid' ? computeCols(gridRef?.current ?? null) : 1;
++      let handled = true;
++      switch (e.key) {
++        case 'ArrowRight':
++          move(cursor + 1);
++          break;
++        case 'ArrowLeft':
++          move(cursor - 1);
++          break;
++        case 'ArrowDown':
++          move(cursor + cols);
++          break;
++        case 'ArrowUp':
++          move(cursor - cols);
++          break;
++        case 'Home':
++          move(0);
++          break;
++        case 'End':
++          move(total - 1);
++          break;
++        case 'g':
++        case 'G':
++          onChange({ mode: state.mode === 'grid' ? 'slide' : 'grid', cursor });
++          break;
++        case 'v':
++        case 'V':
++          if (state.mode === 'grid') onChange({ mode: 'slide', cursor });
++          else onClose();
++          break;
++        case 'm':
++        case 'M':
++          onToggleHidden(cursor);
++          break;
++        case 'Enter':
++          if (state.mode === 'grid') onChange({ mode: 'slide', cursor });
++          else onProject(cursor);
++          break;
++        case 'Escape':
++          onClose();
++          break;
++        default:
++          handled = false;
++      }
++      if (handled) {
++        e.preventDefault();
++        e.stopPropagation();
++      }
++    };
++    window.addEventListener('keydown', onKey, true);
++    return () => window.removeEventListener('keydown', onKey, true);
++  }, [active]);
++}
++
++type GridProps = {
++  pages: readonly Page[];
++  design?: DesignSystem;
++  current: number;
++  state: BrowseState;
++  onChange: (next: BrowseState) => void;
++  hidden: ReadonlySet<number>;
++  onToggleHidden: (index: number) => void;
++  onShowAll: () => void;
++  onProject: (index: number) => void;
++  onClose: () => void;
++};
++
++export function PresenterBrowser({
++  pages,
++  design,
++  current,
++  state,
++  onChange,
++  hidden,
++  onToggleHidden,
++  onShowAll,
++  onProject,
++  onClose,
++}: GridProps) {
++  const t = useLocale();
++  const total = pages.length;
++  const cursor = Math.max(0, Math.min(total - 1, state.cursor));
++  const gridRef = useRef<HTMLDivElement | null>(null);
++
++  useBrowseKeys({ state, total, onChange, onToggleHidden, onProject, onClose, gridRef });
++
++  // Keep the cursor's thumbnail in view.
++  useEffect(() => {
++    gridRef.current
++      ?.querySelector(`[data-browse-index="${cursor}"]`)
++      ?.scrollIntoView({ block: 'nearest', behavior: 'auto' });
++  }, [cursor]);
++
++  const hiddenCount = hidden.size;
++
++  return (
++    <div className="mx-6 mb-4 flex min-h-0 flex-1 flex-col gap-3">
++      <div className="flex shrink-0 flex-wrap items-center justify-between gap-3">
++        <div className="flex min-w-0 items-center gap-3">
++          <span className="eyebrow text-amber-200/85">{t.presenter.browseEyebrow}</span>
++          <div className="flex items-center rounded-[6px] border border-border bg-card p-0.5">
++            <SegmentButton
++              active={false}
++              onClick={() => onChange({ mode: 'slide', cursor })}
++              title={t.presenter.browseHint}
++            >
++              <GalleryHorizontal className="size-3.5" /> {t.presenter.browseSlideView}
++            </SegmentButton>
++            <SegmentButton active onClick={() => {}} title={t.presenter.gridHint}>
++              <LayoutGrid className="size-3.5" /> {t.presenter.grid}
++            </SegmentButton>
++          </div>
++          <span className="font-mono text-[12px] tabular-nums text-muted-foreground">
++            {pad2(cursor + 1)} / {pad2(total)}
++          </span>
++        </div>
++        <div className="flex items-center gap-2">
++          {hiddenCount > 0 && (
++            <>
++              <span
++                className="flex items-center gap-1 rounded-[4px] border border-amber-300/30 bg-amber-300/10 px-1.5 py-0.5 font-mono text-[10.5px] tracking-[0.04em] uppercase text-amber-200/85"
++                title={t.presenter.hiddenHelp}
++              >
++                <EyeOff className="size-3" />
++                {hiddenCount === 1
++                  ? t.presenter.hiddenCountOne
++                  : format(t.presenter.hiddenCountMany, { n: hiddenCount })}
++              </span>
++              <Button variant="ghost" size="xs" onClick={onShowAll} title={t.presenter.hiddenHelp}>
++                <Eye className="size-3.5" /> {t.presenter.showAllSlides}
++              </Button>
++            </>
++          )}
++          <Button variant="brand" size="sm" onClick={onClose} title={t.presenter.backToCurrentHint}>
++            <Undo2 className="size-4" /> {t.presenter.backToCurrent} · {pad2(current + 1)}
++          </Button>
++        </div>
++      </div>
++
++      <div ref={gridRef} className="min-h-0 flex-1 overflow-auto pr-1">
++        <div
++          className="grid justify-center gap-4"
++          style={{ gridTemplateColumns: `repeat(auto-fill, ${THUMB_W + 12}px)` }}
++        >
++          {pages.map((PageComp, i) => {
++            const isHidden = hidden.has(i);
++            const isCursor = i === cursor;
++            const isCurrent = i === current;
++            const toggleLabel = isHidden ? t.presenter.showSlide : t.presenter.hideSlide;
++            return (
++              <div
++                // biome-ignore lint/suspicious/noArrayIndexKey: pages list is render-stable
++                key={i}
++                data-browse-index={i}
++                className={cn(
++                  'group/thumb relative rounded-[6px] p-1.5 transition-colors',
++                  isCursor ? 'bg-white/10' : 'hover:bg-white/5',
++                )}
++              >
++                <button
++                  type="button"
++                  onClick={() => onChange({ mode: 'slide', cursor: i })}
++                  onFocus={() => i !== cursor && onChange({ ...state, cursor: i })}
++                  aria-current={isCurrent ? 'true' : undefined}
++                  className="flex w-full flex-col items-start gap-1.5 outline-none"
++                >
++                  <div
++                    className={cn(
++                      'relative w-full overflow-hidden rounded-[4px] bg-black',
++                      isCurrent
++                        ? 'ring-2 ring-brand'
++                        : isCursor
++                          ? 'ring-2 ring-amber-300/70'
++                          : 'ring-1 ring-white/10',
++                    )}
++                    style={{ height: THUMB_H }}
++                  >
++                    <div className={cn('h-full w-full', isHidden && 'opacity-30 grayscale')}>
++                      <SlideCanvas
++                        scale={THUMB_W / CANVAS_WIDTH}
++                        center={false}
++                        flat
++                        freezeMotion
++                        design={design}
++                      >
++                        <SlidePageProvider index={i} total={total}>
++                          <PageComp />
++                        </SlidePageProvider>
++                      </SlideCanvas>
++                    </div>
++                    {isCurrent && (
++                      <span className="pointer-events-none absolute bottom-1.5 left-1.5">
++                        <Badge tone="brand">{t.present.nowBadge}</Badge>
++                      </span>
++                    )}
++                    {isHidden && (
++                      <span className="pointer-events-none absolute top-1.5 left-1.5">
++                        <Badge tone="amber">
++                          <EyeOff className="size-3" /> {t.presenter.hiddenBadge}
++                        </Badge>
++                      </span>
++                    )}
++                  </div>
++                  <span
++                    className={cn(
++                      'font-mono text-[10.5px] tracking-[0.08em] tabular-nums',
++                      isCursor || isCurrent ? 'text-white/85' : 'text-white/45',
++                      isHidden && 'line-through',
++                    )}
++                  >
++                    {pad2(i + 1)}
++                  </span>
++                </button>
++                <button
++                  type="button"
++                  onClick={() => onToggleHidden(i)}
++                  title={toggleLabel}
++                  aria-label={`${toggleLabel} · ${i + 1}`}
++                  aria-pressed={isHidden}
++                  className={cn(
++                    'absolute top-3 right-3 flex size-7 items-center justify-center rounded-[5px] bg-black/75 text-white/85 outline-none ring-1 ring-white/15 transition-opacity hover:bg-black hover:text-white focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-white/50',
++                    isHidden ? 'opacity-100' : 'opacity-0 group-hover/thumb:opacity-100',
++                  )}
++                >
++                  {isHidden ? <Eye className="size-4" /> : <EyeOff className="size-4" />}
++                </button>
++              </div>
++            );
++          })}
++        </div>
++      </div>
++
++      <div className="shrink-0 text-[11px] text-muted-foreground">{t.presenter.browseKeys}</div>
++    </div>
++  );
++}
++
++/** A page with all its steps revealed (or `revealed` of them). */
++export function PagePreview({
++  page: PageComp,
++  index,
++  total,
++  design,
++  revealed,
++}: {
++  page: Page;
++  index: number;
++  total: number;
++  design?: DesignSystem;
++  revealed: number;
++}) {
++  const controllerRef = useRef<StepController | null>(null);
++  return (
++    <SlideCanvas flat freezeMotion design={design}>
++      <SlidePageProvider index={index} total={total}>
++        <StepHost
++          isActivePage={false}
++          entryDirection="jump"
++          controllerRef={controllerRef}
++          controlledRevealed={revealed}
++        >
++          <PageComp />
++        </StepHost>
++      </SlidePageProvider>
++    </SlideCanvas>
++  );
++}
++
++function SegmentButton({
++  active,
++  onClick,
++  title,
++  children,
++}: {
++  active: boolean;
++  onClick: () => void;
++  title: string;
++  children: ReactNode;
++}) {
++  return (
++    <button
++      type="button"
++      onClick={onClick}
++      title={title}
++      aria-pressed={active}
++      className={cn(
++        'flex h-7 items-center gap-1.5 rounded-[4px] px-2.5 text-[12px] outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring/40',
++        active ? 'bg-muted text-foreground' : 'text-muted-foreground hover:text-foreground',
++      )}
++    >
++      {children}
++    </button>
++  );
++}
++
++export function Badge({ tone, children }: { tone?: 'brand' | 'amber'; children: ReactNode }) {
++  return (
++    <span
++      className={cn(
++        'flex items-center gap-1 rounded-[3px] px-1.5 py-0.5 font-mono text-[9.5px] tracking-[0.06em] uppercase',
++        tone === 'brand'
++          ? 'bg-brand text-white'
++          : tone === 'amber'
++            ? 'bg-amber-300/90 text-black'
++            : 'bg-black/70 text-white/85',
++      )}
++    >
++      {children}
++    </span>
++  );
++}
++
++/** ‹ › buttons laid over a preview box. */
++export function NavArrow({
++  side,
++  disabled,
++  label,
++  onClick,
++}: {
++  side: 'left' | 'right';
++  disabled: boolean;
++  label: string;
++  onClick: () => void;
++}) {
++  const Icon = side === 'left' ? ChevronLeft : ChevronRight;
++  return (
++    <button
++      type="button"
++      onClick={onClick}
++      disabled={disabled}
++      title={label}
++      aria-label={label}
++      className={cn(
++        'absolute top-1/2 z-10 flex size-9 -translate-y-1/2 items-center justify-center rounded-full bg-black/65 text-white/90 outline-none ring-1 ring-white/20 transition-[opacity,background-color] hover:bg-black/90 hover:text-white focus-visible:ring-2 focus-visible:ring-white/60 disabled:pointer-events-none disabled:opacity-0',
++        side === 'left' ? 'left-2' : 'right-2',
++      )}
++    >
++      <Icon className="size-5" />
++    </button>
++  );
++}
++
++function computeCols(grid: HTMLDivElement | null) {
++  const inner = grid?.firstElementChild as HTMLElement | null;
++  if (!inner) return 4;
++  return Math.max(1, getComputedStyle(inner).gridTemplateColumns.split(' ').filter(Boolean).length);
++}
+diff --git b/src/app/lib/hidden-pages.ts b/src/app/lib/hidden-pages.ts
+new file mode 100644
+index 0000000..e4fe5f4
+--- /dev/null
++++ b/src/app/lib/hidden-pages.ts
+@@ -0,0 +1,130 @@
++import { useCallback, useEffect, useMemo, useState } from 'react';
++
++// Project patch: pages hidden for the current training session only.
++//
++// The trainer hides pages from the presenter view (late, a part to skip…). The
++// projection then skips them on Next / Previous; the deck file, the editor,
++// exports and page numbers are untouched. The list lives in localStorage, so
++// the projection and presenter windows (same origin) share it and react at
++// once through the `storage` event — no reload. It expires on its own
++// HIDDEN_TTL_MS after the last change (the longest training is 3 days), so the
++// next training starts with every page visible; « Tout réafficher » clears it
++// sooner.
++
++export const HIDDEN_TTL_MS = 3 * 24 * 60 * 60 * 1000;
++const EVENT = 'open-slide:hidden-pages';
++const storageKey = (slideId: string) => `osd-hidden:${slideId}`;
++
++type Stored = { pages: number[]; updatedAt: number };
++
++export function readHiddenPages(slideId: string): number[] {
++  if (typeof window === 'undefined') return [];
++  try {
++    const raw = JSON.parse(window.localStorage.getItem(storageKey(slideId)) ?? 'null') as
++      | Stored
++      | null;
++    if (!raw || !Array.isArray(raw.pages)) return [];
++    if (!Number.isFinite(raw.updatedAt) || Date.now() - raw.updatedAt > HIDDEN_TTL_MS) {
++      window.localStorage.removeItem(storageKey(slideId));
++      return [];
++    }
++    return [...new Set(raw.pages.filter((n) => Number.isInteger(n) && n >= 0))].sort(
++      (a, b) => a - b,
++    );
++  } catch {
++    return [];
++  }
++}
++
++export function writeHiddenPages(slideId: string, pages: Iterable<number>) {
++  const list = [...new Set(pages)].filter((n) => Number.isInteger(n) && n >= 0).sort((a, b) => a - b);
++  try {
++    if (list.length === 0) window.localStorage.removeItem(storageKey(slideId));
++    else {
++      const value: Stored = { pages: list, updatedAt: Date.now() };
++      window.localStorage.setItem(storageKey(slideId), JSON.stringify(value));
++    }
++  } catch {}
++  // `storage` only reaches the OTHER windows; this one hears its own event.
++  window.dispatchEvent(new CustomEvent(EVENT, { detail: { slideId } }));
++}
++
++/** Next page in `dir` that is not hidden, or -1. */
++export function nextVisiblePage(
++  from: number,
++  dir: 1 | -1,
++  total: number,
++  hidden: ReadonlySet<number>,
++): number {
++  for (let i = from + dir; i >= 0 && i < total; i += dir) {
++    if (!hidden.has(i)) return i;
++  }
++  return -1;
++}
++
++export type HiddenPages = {
++  hidden: ReadonlySet<number>;
++  toggle: (index: number) => void;
++  setHidden: (index: number, hide: boolean) => void;
++  clear: () => void;
++};
++
++const EMPTY: ReadonlySet<number> = new Set();
++
++/** `slideId` undefined = feature off (read-only share viewer, editor). */
++export function useHiddenPages(slideId: string | undefined): HiddenPages {
++  const [list, setList] = useState<number[]>(() => (slideId ? readHiddenPages(slideId) : []));
++
++  useEffect(() => {
++    if (!slideId) {
++      setList([]);
++      return;
++    }
++    const sync = () =>
++      setList((cur) => {
++        const next = readHiddenPages(slideId);
++        return cur.length === next.length && cur.every((n, i) => n === next[i]) ? cur : next;
++      });
++    sync();
++    const onStorage = (e: StorageEvent) => {
++      if (e.key === null || e.key === storageKey(slideId)) sync();
++    };
++    const onLocal = (e: Event) => {
++      if ((e as CustomEvent<{ slideId?: string }>).detail?.slideId === slideId) sync();
++    };
++    window.addEventListener('storage', onStorage);
++    window.addEventListener(EVENT, onLocal);
++    // Expiry is checked on read: re-check now and then for a long-open window.
++    const id = window.setInterval(sync, 10 * 60 * 1000);
++    return () => {
++      window.removeEventListener('storage', onStorage);
++      window.removeEventListener(EVENT, onLocal);
++      window.clearInterval(id);
++    };
++  }, [slideId]);
++
++  const hidden = useMemo(() => (list.length ? new Set(list) : EMPTY), [list]);
++
++  const setHidden = useCallback(
++    (index: number, hide: boolean) => {
++      if (!slideId) return;
++      const cur = new Set(readHiddenPages(slideId));
++      if (hide) cur.add(index);
++      else cur.delete(index);
++      writeHiddenPages(slideId, cur);
++    },
++    [slideId],
++  );
++  const toggle = useCallback(
++    (index: number) => {
++      if (!slideId) return;
++      setHidden(index, !readHiddenPages(slideId).includes(index));
++    },
++    [slideId, setHidden],
++  );
++  const clear = useCallback(() => {
++    if (slideId) writeHiddenPages(slideId, []);
++  }, [slideId]);
++
++  return { hidden, toggle, setHidden, clear };
++}
+diff --git a/src/app/routes/presenter.tsx b/src/app/routes/presenter.tsx
+index 44c029b..5ff43aa 100644
+--- a/src/app/routes/presenter.tsx
++++ b/src/app/routes/presenter.tsx
+@@ -12,12 +12,16 @@ import {
+   Crosshair,
+   Eye,
+   EyeOff,
++  GalleryHorizontal,
+   GripVertical,
++  LayoutGrid,
+   LayoutPanelLeft,
++  MonitorPlay,
+   Pencil,
+   RotateCcw,
+   Square,
+   Sun,
++  Undo2,
+ } from 'lucide-react';
+ import {
+   type CSSProperties,
+@@ -43,6 +47,16 @@ import { cn, pad2 } from '@/lib/utils';
+ import { NoteMarkdown } from '../components/note-markdown';
+ import { StartPunctuality } from '../components/present/start-punctuality';
+ import { PresenterToolbox } from '../components/present/toolbox';
++import {
++  ALL_STEPS,
++  Badge,
++  type BrowseState,
++  NavArrow,
++  PagePreview,
++  PresenterBrowser,
++  useBrowseKeys,
++} from '../components/present/presenter-browser';
++import { nextVisiblePage, useHiddenPages } from '../lib/hidden-pages';
+ import type { DeckTimer } from '../lib/deck-timers';
+ import {
+   type LaserRemote,
+@@ -78,6 +92,13 @@ export function Presenter() {
+   const t = useLocale();
+ 
+   const [layout, setLayout] = usePresenterLayout();
++  // Project patch: browse the deck here without moving the projection, and
++  // hide pages for this session (the projection skips them at once).
++  const [browse, setBrowse] = useState<BrowseState | null>(null);
++  const hiddenPages = useHiddenPages(slideId);
++  const indexRef = useRef(0);
++  // The page the « Ensuite » pane shows: browsing starts from there.
++  const upNextRef = useRef(0);
+   // The now-showing preview box; the laser maps slide coordinates onto it.
+   const nowSurfaceRef = useRef<HTMLDivElement | null>(null);
+   const laserRemoteRef = useRef<LaserRemote | null>(null);
+@@ -110,6 +131,7 @@ export function Presenter() {
+     setState(null);
+     setHasProjection(false);
+     requestedRef.current = false;
++    setBrowse(null);
+   }
+ 
+   // Hydrate from the projection window once.
+@@ -136,6 +158,29 @@ export function Presenter() {
+   const toggleBlack = useCallback(() => send({ type: 'toggle-blackout', mode: 'black' }), [send]);
+   const toggleWhite = useCallback(() => send({ type: 'toggle-blackout', mode: 'white' }), [send]);
+   const toggleLaser = useCallback(() => send({ type: 'toggle-laser' }), [send]);
++  const openBrowse = useCallback(
++    (mode: BrowseState['mode'], cursor?: number) => {
++      // The slide preview lives in the « Ensuite » pane: show it if hidden.
++      if (mode === 'slide') {
++        setLayout((l) =>
++          l.hidden.includes('next') ? { ...l, hidden: l.hidden.filter((h) => h !== 'next') } : l,
++        );
++      }
++      setBrowse({
++        mode,
++        cursor: cursor ?? (mode === 'slide' ? upNextRef.current : indexRef.current),
++      });
++    },
++    [setLayout],
++  );
++  const closeBrowse = useCallback(() => setBrowse(null), []);
++  const projectAndClose = useCallback(
++    (i: number) => {
++      goTo(i);
++      setBrowse(null);
++    },
++    [goTo],
++  );
+ 
+   // Local-window key bindings mirror the projection's main shortcuts so the
+   // presenter can drive without the mouse.
+@@ -160,11 +205,29 @@ export function Presenter() {
+       } else if (e.key === 'l' || e.key === 'L') {
+         e.preventDefault();
+         toggleLaser();
++      } else if (e.key === 'g' || e.key === 'G') {
++        // While browsing, the browser's own capture-phase handler owns G / V.
++        e.preventDefault();
++        openBrowse('grid');
++      } else if (e.key === 'v' || e.key === 'V') {
++        e.preventDefault();
++        openBrowse('slide');
+       }
+     };
+     window.addEventListener('keydown', onKey);
+     return () => window.removeEventListener('keydown', onKey);
+-  }, [goNext, goPrev, toggleBlack, toggleWhite, toggleLaser]);
++  }, [goNext, goPrev, toggleBlack, toggleWhite, toggleLaser, openBrowse]);
++
++  // Browsing in the « Ensuite » pane: ← → move the preview, not the projection.
++  // (The grid view runs its own copy of these keys.)
++  useBrowseKeys({
++    state: browse?.mode === 'slide' ? browse : null,
++    total: slide?.default.length ?? 0,
++    onChange: setBrowse,
++    onToggleHidden: hiddenPages.toggle,
++    onProject: projectAndClose,
++    onClose: closeBrowse,
++  });
+ 
+   if (error) {
+     return (
+@@ -205,15 +268,46 @@ export function Presenter() {
+   const stepIndex = Math.max(0, state?.stepIndex ?? 0);
+   const stepCount = Math.max(0, state?.stepCount ?? 0);
+   const laser = hasProjection && !!state?.laser;
++  indexRef.current = index;
++  const hidden = hiddenPages.hidden;
+ 
++  // Hidden pages are skipped by the projection, so « Ensuite » skips them too.
+   const stepsRemaining = stepIndex < stepCount;
+-  const hasNextSlide = index < total - 1;
++  const nextVisible = nextVisiblePage(index, 1, total, hidden);
++  const hasNextSlide = nextVisible >= 0;
+   const hasNext = stepsRemaining || hasNextSlide;
+-  const nextPageIndex = stepsRemaining ? index : Math.min(total - 1, index + 1);
++  const nextPageIndex = stepsRemaining ? index : hasNextSlide ? nextVisible : index;
+   const nextRevealed = stepsRemaining ? stepIndex + 1 : 0;
++  const hasPrev = stepIndex > 0 || nextVisiblePage(index, -1, total, hidden) >= 0;
++  const hiddenCount = hidden.size;
+ 
+   const CurrentPage = pages[index];
+   const NextPage = hasNext ? pages[nextPageIndex] : null;
++  upNextRef.current = hasNext ? nextPageIndex : index;
++
++  // « Ensuite » as a navigable preview: ‹ › start browsing from the page it
++  // shows, and keep moving the preview (never the projection).
++  const slideBrowse = browse?.mode === 'slide' ? browse : null;
++  const cursor = slideBrowse ? Math.max(0, Math.min(total - 1, slideBrowse.cursor)) : -1;
++  const browseFrom = slideBrowse ? cursor : hasNext ? nextPageIndex : total;
++  const browseTo = (i: number) => openBrowse('slide', Math.max(0, Math.min(total - 1, i)));
++  const navArrows = (
++    <>
++      <NavArrow
++        side="left"
++        disabled={browseFrom - 1 < 0}
++        label={t.presenter.browsePrev}
++        onClick={() => browseTo(browseFrom - 1)}
++      />
++      <NavArrow
++        side="right"
++        disabled={browseFrom + 1 >= total}
++        label={t.presenter.browseNext}
++        onClick={() => browseTo(browseFrom + 1)}
++      />
++    </>
++  );
++  const cursorHidden = slideBrowse ? hidden.has(cursor) : false;
+ 
+   // No whole-deck warm-up gate here: this window is a fresh document, so it
+   // would re-mount every page before showing anything (~25 s of loader on a
+@@ -233,8 +327,41 @@ export function Presenter() {
+         connected={hasProjection}
+         onSwitchDeck={switchDeck}
+         layoutMenu={<PresenterLayoutMenu layout={layout} setLayout={setLayout} />}
++        hiddenBadge={
++          hiddenCount > 0 ? (
++            <button
++              type="button"
++              onClick={() => openBrowse('grid')}
++              title={t.presenter.hiddenHelp}
++              className="flex shrink-0 items-center gap-1 rounded-[3px] border border-amber-300/30 bg-amber-300/10 px-1.5 py-0.5 font-mono text-[10px] tracking-[0.06em] uppercase text-amber-200/85 outline-none hover:bg-amber-300/20 focus-visible:ring-2 focus-visible:ring-amber-200/40"
++            >
++              <EyeOff className="size-3" />
++              {hiddenCount === 1
++                ? t.presenter.hiddenCountOne
++                : format(t.presenter.hiddenCountMany, { n: hiddenCount })}
++            </button>
++          ) : null
++        }
+       />
+ 
++      {browse?.mode === 'grid' && (
++        <PresenterBrowser
++          pages={pages}
++          design={slide.design}
++          current={index}
++          state={browse}
++          onChange={(next) => (next.mode === 'slide' ? openBrowse('slide', next.cursor) : setBrowse(next))}
++          hidden={hidden}
++          onToggleHidden={hiddenPages.toggle}
++          onShowAll={hiddenPages.clear}
++          onProject={projectAndClose}
++          onClose={closeBrowse}
++        />
++      )}
++
++      {/* Kept mounted (hidden) under the grid so the live preview keeps its
++          state and comes back instantly. */}
++      <div className={cn('flex min-h-0 flex-1 flex-col', browse?.mode === 'grid' && 'hidden')}>
+       <PresenterPanels
+         layout={layout}
+         setLayout={setLayout}
+@@ -263,20 +390,102 @@ export function Presenter() {
+             )}
+           </>
+         }
+-        nextTitle={hasNext ? t.presenter.upNext : t.presenter.lastSlide}
++        nextTitle={
++          slideBrowse
++            ? format(t.presenter.previewTitle, { n: pad2(cursor + 1), total: pad2(total) })
++            : hasNext
++              ? t.presenter.upNext
++              : t.presenter.lastSlide
++        }
++        nextActions={
++          slideBrowse ? (
++            <>
++              <Button
++                variant={cursorHidden ? 'brand' : 'ghost'}
++                size="xs"
++                onClick={() => hiddenPages.toggle(cursor)}
++                aria-pressed={cursorHidden}
++                title={`${cursorHidden ? t.presenter.showSlide : t.presenter.hideSlide} (M) — ${t.presenter.hiddenHelp}`}
++              >
++                {cursorHidden ? <Eye className="size-3.5" /> : <EyeOff className="size-3.5" />}
++                {cursorHidden ? t.presenter.showSlide : t.presenter.hideShort}
++              </Button>
++              <Button
++                variant="ghost"
++                size="icon-xs"
++                onClick={() => projectAndClose(cursor)}
++                disabled={cursor === index}
++                title={`${t.presenter.projectThis} (Entrée)`}
++                aria-label={t.presenter.projectThis}
++              >
++                <MonitorPlay className="size-3.5" />
++              </Button>
++              <Button
++                variant="brand"
++                size="xs"
++                onClick={closeBrowse}
++                title={t.presenter.backToCurrentHint}
++              >
++                <Undo2 className="size-3.5" /> {t.presenter.backShort}
++              </Button>
++            </>
++          ) : !stepsRemaining && hasNextSlide ? (
++            <Button
++              variant="ghost"
++              size="xs"
++              onClick={() => hiddenPages.setHidden(nextPageIndex, true)}
++              title={`${t.presenter.hideSlide} · ${nextPageIndex + 1} — ${t.presenter.hiddenHelp}`}
++            >
++              <EyeOff className="size-3.5" /> {t.presenter.hideShort}
++            </Button>
++          ) : null
++        }
+         nextContent={
+-          NextPage ? (
+-            <SlideCanvas flat freezeMotion design={slide.design}>
+-              <SlidePageProvider index={nextPageIndex} total={total}>
+-                <PreviewStepHost revealed={nextRevealed}>
+-                  <NextPage />
+-                </PreviewStepHost>
+-              </SlidePageProvider>
+-            </SlideCanvas>
++          slideBrowse ? (
++            <>
++              <div className={cn('h-full w-full', cursorHidden && 'opacity-35 grayscale')}>
++                <PagePreview
++                  key={cursor}
++                  page={pages[cursor]}
++                  index={cursor}
++                  total={total}
++                  design={slide.design}
++                  revealed={ALL_STEPS}
++                />
++              </div>
++              <div
++                aria-hidden
++                className="pointer-events-none absolute inset-0 rounded-[8px] ring-2 ring-amber-300/60 ring-inset"
++              />
++              <div className="pointer-events-none absolute top-2 left-2 flex items-center gap-1.5">
++                <Badge tone="amber">{t.presenter.browseEyebrow}</Badge>
++                {cursor === index && <Badge tone="brand">{t.present.nowBadge}</Badge>}
++                {cursorHidden && (
++                  <Badge tone="amber">
++                    <EyeOff className="size-3" /> {t.presenter.hiddenBadge}
++                  </Badge>
++                )}
++              </div>
++              {navArrows}
++            </>
++          ) : NextPage ? (
++            <>
++              <SlideCanvas flat freezeMotion design={slide.design}>
++                <SlidePageProvider index={nextPageIndex} total={total}>
++                  <PreviewStepHost revealed={nextRevealed}>
++                    <NextPage />
++                  </PreviewStepHost>
++                </SlidePageProvider>
++              </SlideCanvas>
++              {navArrows}
++            </>
+           ) : (
+-            <div className="grid h-full place-items-center text-[11.5px] text-muted-foreground">
+-              {t.presenter.endOfDeck}
+-            </div>
++            <>
++              <div className="grid h-full place-items-center text-[11.5px] text-muted-foreground">
++                {t.presenter.endOfDeck}
++              </div>
++              {navArrows}
++            </>
+           )
+         }
+         slideId={slideId}
+@@ -285,6 +494,7 @@ export function Presenter() {
+         step={stepIndex}
+         stepCount={stepCount}
+       />
++      </div>
+ 
+       <SyncedLaserPointer
+         enabled={laser}
+@@ -301,12 +511,34 @@ export function Presenter() {
+         blackout={blackout}
+         laser={laser}
+         connected={hasProjection}
++        canPrev={hasPrev}
++        canNext={hasNext}
+         onPrev={goPrev}
+         onNext={goNext}
+         onBlackout={toggleBlack}
+         onWhiteout={toggleWhite}
+         onLaser={toggleLaser}
+         jump={<PresenterJumpControl total={total} current={index} onJump={goTo} />}
++        browse={
++          <div className="ml-2 flex items-center gap-1">
++            <Button
++              variant={browse?.mode === 'slide' ? 'brand' : 'ghost'}
++              onClick={() => (browse?.mode === 'slide' ? closeBrowse() : openBrowse('slide'))}
++              aria-pressed={browse?.mode === 'slide'}
++              title={t.presenter.browseHint}
++            >
++              <GalleryHorizontal className="size-4" /> {t.presenter.browse}
++            </Button>
++            <Button
++              variant={browse?.mode === 'grid' ? 'brand' : 'ghost'}
++              onClick={() => (browse?.mode === 'grid' ? closeBrowse() : openBrowse('grid'))}
++              aria-pressed={browse?.mode === 'grid'}
++              title={t.presenter.gridHint}
++            >
++              <LayoutGrid className="size-4" /> {t.presenter.grid}
++            </Button>
++          </div>
++        }
+       />
+ 
+       <PresenterToolbox
+@@ -405,6 +637,7 @@ function PresenterPanels({
+   nowContent,
+   nextTitle,
+   nextContent,
++  nextActions,
+   slideId,
+   index,
+   note,
+@@ -418,6 +651,7 @@ function PresenterPanels({
+   nowContent: ReactNode;
+   nextTitle: string;
+   nextContent: ReactNode;
++  nextActions?: ReactNode;
+   slideId: string;
+   index: number;
+   note: string | undefined;
+@@ -516,6 +750,7 @@ function PresenterPanels({
+           {nextContent}
+         </div>
+       );
++      actions = nextActions ?? null;
+     } else {
+       body = (
+         <NotesBody
+@@ -1026,6 +1261,7 @@ function PresenterTopBar({
+   connected,
+   onSwitchDeck,
+   layoutMenu,
++  hiddenBadge,
+ }: {
+   index: number;
+   total: number;
+@@ -1038,6 +1274,7 @@ function PresenterTopBar({
+   connected: boolean;
+   onSwitchDeck: (slideId: string) => void;
+   layoutMenu: ReactNode;
++  hiddenBadge?: ReactNode;
+ }) {
+   const t = useLocale();
+   return (
+@@ -1056,6 +1293,7 @@ function PresenterTopBar({
+             {t.presenter.notLinked}
+           </span>
+         )}
++        {hiddenBadge}
+       </div>
+       <div className="flex items-center gap-6">
+         {layoutMenu}
+@@ -1243,36 +1481,43 @@ function PresenterBottomBar({
+   blackout,
+   laser,
+   connected,
++  canPrev,
++  canNext,
+   onPrev,
+   onNext,
+   onBlackout,
+   onWhiteout,
+   onLaser,
+   jump,
++  browse,
+ }: {
+   index: number;
+   total: number;
+   blackout: 'black' | 'white' | null;
+   laser: boolean;
+   connected: boolean;
++  canPrev: boolean;
++  canNext: boolean;
+   onPrev: () => void;
+   onNext: () => void;
+   onBlackout: () => void;
+   onWhiteout: () => void;
+   onLaser: () => void;
+   jump: ReactNode;
++  browse?: ReactNode;
+ }) {
+   const t = useLocale();
+   return (
+     <footer className="flex shrink-0 items-center justify-between gap-3 border-t border-hairline px-6 py-3">
+       <div className="flex items-center gap-2">
+-        <Button variant="outline" onClick={onPrev} disabled={index === 0}>
++        <Button variant="outline" onClick={onPrev} disabled={!canPrev}>
+           <ChevronLeft className="size-4" /> {t.presenter.prev}
+         </Button>
+-        <Button variant="outline" onClick={onNext} disabled={index >= total - 1}>
++        <Button variant="outline" onClick={onNext} disabled={!canNext}>
+           {t.presenter.next} <ChevronRight className="size-4" />
+         </Button>
+         <div className="ml-4">{jump}</div>
++        {browse}
+       </div>
+       <div className="flex items-center gap-2">
+         <Button
+diff --git a/src/locale/en.ts b/src/locale/en.ts
+index 731fd6a..1135307 100644
+--- a/src/locale/en.ts
++++ b/src/locale/en.ts
+@@ -247,6 +247,28 @@ export const en: Locale = {
+     switchDeck: 'Switch presentation',
+     searchDecks: 'Search presentations…',
+     noDecksFound: 'No presentations match',
++    browse: 'Browse',
++    browseHint: 'Browse the slides in the « Up next » pane, without changing the projection (V)',
++    grid: 'Grid',
++    gridHint: 'All the slides in a grid, without changing the projection (G)',
++    browseSlideView: 'Slide',
++    browseEyebrow: 'Preview · the projection does not change',
++    browseKeys: '← → or ‹ › browse · G grid · M hide · Enter project · Esc back · PgDn / Space still drive the projection',
++    backToCurrent: 'Back to the current slide',
++    backToCurrentHint: 'Close the preview and return to the projected slide (Esc)',
++    projectThis: 'Project this slide',
++    hideSlide: 'Hide for this session',
++    showSlide: 'Show again',
++    hiddenBadge: 'Hidden',
++    hiddenCountOne: '1 hidden',
++    hiddenCountMany: '{n} hidden',
++    showAllSlides: 'Show all again',
++    hiddenHelp: 'Hidden slides are skipped by Next / Previous for this session only (cleared after 3 days, or with « Show all again »). The deck, exports and page numbers do not change.',
++    browsePrev: 'Previous slide (preview)',
++    browseNext: 'Next slide (preview)',
++    previewTitle: 'Preview · {n} / {total}',
++    hideShort: 'Hide',
++    backShort: 'Back to current',
+   },
+ 
+   present: {
+diff --git a/src/locale/fr.ts b/src/locale/fr.ts
+index aaf5a60..af6a165 100644
+--- a/src/locale/fr.ts
++++ b/src/locale/fr.ts
+@@ -256,6 +256,28 @@ export const fr: Locale = {
+     switchDeck: 'Changer de présentation',
+     searchDecks: 'Rechercher une présentation…',
+     noDecksFound: 'Aucune présentation ne correspond',
++    browse: 'Parcourir',
++    browseHint: 'Parcourir les diapos dans la zone « Ensuite », sans changer la projection (V)',
++    grid: 'Grille',
++    gridHint: 'Toutes les diapos en grille, sans changer la projection (G)',
++    browseSlideView: 'Diapo',
++    browseEyebrow: 'Aperçu · la projection ne change pas',
++    browseKeys: '← → ou ‹ › parcourir · G grille · M masquer · Entrée projeter · Échap revenir · Page↓ / Espace font toujours avancer la projection',
++    backToCurrent: 'Revenir à la diapo en cours',
++    backToCurrentHint: 'Fermer l’aperçu et revenir à la diapo projetée (Échap)',
++    projectThis: 'Projeter cette diapo',
++    hideSlide: 'Masquer pour cette session',
++    showSlide: 'Réafficher',
++    hiddenBadge: 'Masquée',
++    hiddenCountOne: '1 masquée',
++    hiddenCountMany: '{n} masquées',
++    showAllSlides: 'Tout réafficher',
++    hiddenHelp: 'Les diapos masquées sont sautées par Suivant / Précédent pour cette session seulement (effacé après 3 jours, ou avec « Tout réafficher »). Le deck, les exports et la numérotation ne changent pas.',
++    browsePrev: 'Diapo précédente (aperçu)',
++    browseNext: 'Diapo suivante (aperçu)',
++    previewTitle: 'Aperçu · {n} / {total}',
++    hideShort: 'Masquer',
++    backShort: 'Revenir',
+   },
+ 
+   present: {
+diff --git a/src/locale/ja.ts b/src/locale/ja.ts
+index 2d4ea4e..3c7c6dd 100644
+--- a/src/locale/ja.ts
++++ b/src/locale/ja.ts
+@@ -247,6 +247,28 @@ export const ja: Locale = {
+     switchDeck: 'デッキを切り替え',
+     searchDecks: 'デッキを検索…',
+     noDecksFound: '一致するデッキがありません',
++    browse: 'Browse',
++    browseHint: 'Browse the slides in the « Up next » pane, without changing the projection (V)',
++    grid: 'Grid',
++    gridHint: 'All the slides in a grid, without changing the projection (G)',
++    browseSlideView: 'Slide',
++    browseEyebrow: 'Preview · the projection does not change',
++    browseKeys: '← → or ‹ › browse · G grid · M hide · Enter project · Esc back · PgDn / Space still drive the projection',
++    backToCurrent: 'Back to the current slide',
++    backToCurrentHint: 'Close the preview and return to the projected slide (Esc)',
++    projectThis: 'Project this slide',
++    hideSlide: 'Hide for this session',
++    showSlide: 'Show again',
++    hiddenBadge: 'Hidden',
++    hiddenCountOne: '1 hidden',
++    hiddenCountMany: '{n} hidden',
++    showAllSlides: 'Show all again',
++    hiddenHelp: 'Hidden slides are skipped by Next / Previous for this session only (cleared after 3 days, or with « Show all again »). The deck, exports and page numbers do not change.',
++    browsePrev: 'Previous slide (preview)',
++    browseNext: 'Next slide (preview)',
++    previewTitle: 'Preview · {n} / {total}',
++    hideShort: 'Hide',
++    backShort: 'Back to current',
+   },
+ 
+   present: {
+diff --git a/src/locale/types.ts b/src/locale/types.ts
+index 6be112e..c2b5484 100644
+--- a/src/locale/types.ts
++++ b/src/locale/types.ts
+@@ -249,6 +249,28 @@ export type Locale = {
+     switchDeck: string;
+     searchDecks: string;
+     noDecksFound: string;
++    browse: string;
++    browseHint: string;
++    grid: string;
++    gridHint: string;
++    browseSlideView: string;
++    browseEyebrow: string;
++    browseKeys: string;
++    backToCurrent: string;
++    backToCurrentHint: string;
++    projectThis: string;
++    hideSlide: string;
++    showSlide: string;
++    hiddenBadge: string;
++    hiddenCountOne: string;
++    hiddenCountMany: string;
++    showAllSlides: string;
++    hiddenHelp: string;
++    browsePrev: string;
++    browseNext: string;
++    previewTitle: string;
++    hideShort: string;
++    backShort: string;
+   };
+ 
+   present: {
+diff --git a/src/locale/zh-cn.ts b/src/locale/zh-cn.ts
+index 68b1989..2eda9eb 100644
+--- a/src/locale/zh-cn.ts
++++ b/src/locale/zh-cn.ts
+@@ -246,6 +246,28 @@ export const zhCN: Locale = {
+     switchDeck: '切换演示文稿',
+     searchDecks: '搜索演示文稿…',
+     noDecksFound: '没有匹配的演示文稿',
++    browse: 'Browse',
++    browseHint: 'Browse the slides in the « Up next » pane, without changing the projection (V)',
++    grid: 'Grid',
++    gridHint: 'All the slides in a grid, without changing the projection (G)',
++    browseSlideView: 'Slide',
++    browseEyebrow: 'Preview · the projection does not change',
++    browseKeys: '← → or ‹ › browse · G grid · M hide · Enter project · Esc back · PgDn / Space still drive the projection',
++    backToCurrent: 'Back to the current slide',
++    backToCurrentHint: 'Close the preview and return to the projected slide (Esc)',
++    projectThis: 'Project this slide',
++    hideSlide: 'Hide for this session',
++    showSlide: 'Show again',
++    hiddenBadge: 'Hidden',
++    hiddenCountOne: '1 hidden',
++    hiddenCountMany: '{n} hidden',
++    showAllSlides: 'Show all again',
++    hiddenHelp: 'Hidden slides are skipped by Next / Previous for this session only (cleared after 3 days, or with « Show all again »). The deck, exports and page numbers do not change.',
++    browsePrev: 'Previous slide (preview)',
++    browseNext: 'Next slide (preview)',
++    previewTitle: 'Preview · {n} / {total}',
++    hideShort: 'Hide',
++    backShort: 'Back to current',
+   },
+ 
+   present: {
+diff --git a/src/locale/zh-tw.ts b/src/locale/zh-tw.ts
+index 62f3c3c..4f2c11e 100644
+--- a/src/locale/zh-tw.ts
++++ b/src/locale/zh-tw.ts
+@@ -246,6 +246,28 @@ export const zhTW: Locale = {
+     switchDeck: '切換簡報',
+     searchDecks: '搜尋簡報…',
+     noDecksFound: '沒有符合的簡報',
++    browse: 'Browse',
++    browseHint: 'Browse the slides in the « Up next » pane, without changing the projection (V)',
++    grid: 'Grid',
++    gridHint: 'All the slides in a grid, without changing the projection (G)',
++    browseSlideView: 'Slide',
++    browseEyebrow: 'Preview · the projection does not change',
++    browseKeys: '← → or ‹ › browse · G grid · M hide · Enter project · Esc back · PgDn / Space still drive the projection',
++    backToCurrent: 'Back to the current slide',
++    backToCurrentHint: 'Close the preview and return to the projected slide (Esc)',
++    projectThis: 'Project this slide',
++    hideSlide: 'Hide for this session',
++    showSlide: 'Show again',
++    hiddenBadge: 'Hidden',
++    hiddenCountOne: '1 hidden',
++    hiddenCountMany: '{n} hidden',
++    showAllSlides: 'Show all again',
++    hiddenHelp: 'Hidden slides are skipped by Next / Previous for this session only (cleared after 3 days, or with « Show all again »). The deck, exports and page numbers do not change.',
++    browsePrev: 'Previous slide (preview)',
++    browseNext: 'Next slide (preview)',
++    previewTitle: 'Preview · {n} / {total}',
++    hideShort: 'Hide',
++    backShort: 'Back to current',
+   },
+ 
+   present: {
