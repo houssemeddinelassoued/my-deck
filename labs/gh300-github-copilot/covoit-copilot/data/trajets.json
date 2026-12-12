@@ -1,0 +1,10 @@
+[
+  { "id": "T1", "conducteur": "nadia", "depart": "Lyon", "arrivee": "Grenoble", "date": "2027-01-11", "heureDepart": "07:45", "heureArrivee": "09:00", "placesTotal": 3, "placesLibres": 1, "prixTotal": 24, "passagers": [{ "passager": "karim", "places": 2 }] },
+  { "id": "T2", "conducteur": "paul", "depart": "Grenoble", "arrivee": "Lyon", "date": "2027-01-11", "heureDepart": "17:30", "heureArrivee": "18:50", "placesTotal": 3, "placesLibres": 3, "prixTotal": 24, "passagers": [] },
+  { "id": "T3", "conducteur": "sarah", "depart": "Nantes", "arrivee": "Rennes", "date": "2027-01-12", "heureDepart": "08:10", "heureArrivee": "09:25", "placesTotal": 4, "placesLibres": 0, "prixTotal": 20, "passagers": [{ "passager": "lucie", "places": 1 }, { "passager": "marc", "places": 3 }] },
+  { "id": "T4", "conducteur": "ines", "depart": "Lille", "arrivee": "Arras", "date": "2027-01-12", "heureDepart": "07:00", "heureArrivee": "07:50", "placesTotal": 2, "placesLibres": 2, "prixTotal": 0, "passagers": [] },
+  { "id": "T5", "conducteur": "theo", "depart": "Saint-Étienne", "arrivee": "Lyon", "date": "2027-01-13", "heureDepart": "06:50", "heureArrivee": "07:55", "placesTotal": 3, "placesLibres": 2, "prixTotal": 15, "passagers": [{ "passager": "ana", "places": 1 }] },
+  { "id": "T6", "conducteur": "nadia", "depart": "Lyon", "arrivee": "Grenoble", "date": "2027-01-14", "heureDepart": "07:45", "heureArrivee": "09:00", "placesTotal": 3, "placesLibres": 3, "prixTotal": 24, "passagers": [] },
+  { "id": "T7", "conducteur": "yanis", "depart": "Bordeaux", "arrivee": "Arcachon", "date": "2027-01-15", "heureDepart": "23:20", "heureArrivee": "00:25", "placesTotal": 4, "placesLibres": 4, "prixTotal": 18, "passagers": [] },
+  { "id": "T8", "conducteur": "sarah", "depart": "Rennes", "arrivee": "Nantes", "date": "2027-01-15", "heureDepart": "18:00", "heureArrivee": "19:15", "placesTotal": 4, "placesLibres": 3, "prixTotal": 20, "passagers": [{ "passager": "lucie", "places": 1 }] }
+]

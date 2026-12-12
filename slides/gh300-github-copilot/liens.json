@@ -1,0 +1,82 @@
+[
+  {
+    "label": "Bienvenue Formateur (planning, émargement · session 26202178)",
+    "url": "https://formateur.bienvenue.pro/v2",
+    "groupe": "Formateur ib Cegos"
+  },
+  {
+    "label": "Portail formateurs ib Cegos (Fil Rouge)",
+    "url": "https://ibgroupecegos.sharepoint.com/sites/Portailformateurs",
+    "groupe": "Formateur ib Cegos"
+  },
+  {
+    "label": "Dépôt modèle Covoit (labs de la formation)",
+    "url": "https://github.com/houssemeddinelassoued/covoit-copilot",
+    "groupe": "Labs Covoit"
+  },
+  {
+    "label": "GoDeploy · Lab 1 : getting-started-with-github-copilot",
+    "url": "https://github.com/skills/getting-started-with-github-copilot",
+    "groupe": "Labs GoDeploy (officiels)"
+  },
+  {
+    "label": "GoDeploy · Lab 2 : build-applications-w-copilot-agent-mode",
+    "url": "https://github.com/skills/build-applications-w-copilot-agent-mode",
+    "groupe": "Labs GoDeploy (officiels)"
+  },
+  {
+    "label": "GoDeploy · Lab 3 : Codespace mslearn-advanced-copilot",
+    "url": "https://codespaces.new/MicrosoftDocs/mslearn-advanced-copilot",
+    "groupe": "Labs GoDeploy (officiels)"
+  },
+  {
+    "label": "GoDeploy · Lab 4 : mslearn-github-copilot-dev (tests unitaires C#)",
+    "url": "https://github.com/MicrosoftLearning/mslearn-github-copilot-dev",
+    "groupe": "Labs GoDeploy (officiels)"
+  },
+  {
+    "label": "GoDeploy · Bonus : integrate-mcp-with-copilot",
+    "url": "https://github.com/skills/integrate-mcp-with-copilot",
+    "groupe": "Labs GoDeploy (officiels)"
+  },
+  {
+    "label": "GoDeploy · Bonus : copilot-code-review",
+    "url": "https://github.com/skills/copilot-code-review",
+    "groupe": "Labs GoDeploy (officiels)"
+  },
+  {
+    "label": "Activer Copilot Free (réglages Copilot du compte)",
+    "url": "https://github.com/settings/copilot",
+    "groupe": "Mise en route"
+  },
+  {
+    "label": "Télécharger Node.js (LTS)",
+    "url": "https://nodejs.org/",
+    "groupe": "Mise en route"
+  },
+  {
+    "label": "Certification GitHub Copilot (GH-300) sur Microsoft Learn",
+    "url": "https://learn.microsoft.com/credentials/certifications/github-copilot/",
+    "groupe": "Examen GH-300"
+  },
+  {
+    "label": "Guide d’étude officiel GH-300",
+    "url": "https://aka.ms/GH300-StudyGuide",
+    "groupe": "Examen GH-300"
+  },
+  {
+    "label": "Démo de l’environnement d’examen",
+    "url": "https://GHCertDemo.starttest.com",
+    "groupe": "Examen GH-300"
+  },
+  {
+    "label": "Documentation GitHub Copilot",
+    "url": "https://docs.github.com/copilot",
+    "groupe": "Examen GH-300"
+  },
+  {
+    "label": "Offres GitHub Copilot",
+    "url": "https://docs.github.com/copilot/get-started/plans",
+    "groupe": "Examen GH-300"
+  }
+]
