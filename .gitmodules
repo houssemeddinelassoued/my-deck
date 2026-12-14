@@ -1,0 +1,3 @@
+[submodule "labs/vibe-coding-avance/escale-vibe"]
+	path = labs/vibe-coding-avance/escale-vibe
+	url = https://github.com/houssemeddinelassoued/escale-vibe.git
