@@ -1,4 +1,4 @@
-// ─── Module 3 · Limites & précautions + Intersession ────────────────────────
+// ─── Module 3 · Limites & précautions + Bilan du jour 1 ─────────────────────
 
 const M3_Divider: Page = () => (
   <Section
@@ -15,7 +15,7 @@ const M3_Divider: Page = () => (
     labs={
       <>
         <Tag tone="green" size={19}>Lab 3.2</Tag>
-        <Tag tone="yellow" size={19}>Audit collaboratif</Tag>
+        <Tag tone="yellow" size={19}>Audit individuel</Tag>
       </>
     }
   >
@@ -423,7 +423,7 @@ const M3_Checklist: Page = () => (
   </Frame>
 );
 
-// ─── Atelier : audit collaboratif (consignes) ───────────────────────────────
+// ─── Atelier : audit individuel (consignes) ─────────────────────────────────
 const M3Step2 = ({ n, title, t, children, d }: { n: number; title: string; t: string; children: ReactNode; d: number }) => (
   <div className={A.left} style={{ display: 'flex', gap: 18, alignItems: 'flex-start', ...dl(d) }}>
     <Num n={n} tone="yellow" size={50} />
@@ -441,14 +441,14 @@ const M3Step2 = ({ n, title, t, children, d }: { n: number; title: string; t: st
 
 const M3_AuditBrief: Page = () => (
   <Frame mod={3} kind="atelier">
-    <Title>Atelier : audit collaboratif du code généré</Title>
-    <Lede>Développer un œil critique sur le code IA, comme en revue de PR réelle. Groupes de 3 ou 4.</Lede>
+    <Title>Atelier : audit individuel du code généré</Title>
+    <Lede>Développer un œil critique sur le code IA, comme en revue de PR réelle. Chacun sur son poste.</Lede>
     <div style={{ position: 'absolute', left: 120, top: 270, width: 1060, display: 'flex', flexDirection: 'column', gap: 26 }}>
       <M3Step2 n={1} title="Analyse individuelle" t="5 min" d={100}>
-        Chacun relit le code de la page suivante et note ses trouvailles (post-its virtuels ou commentaires de PR).
+        Chacun relit le code de la page suivante et note ses trouvailles dans son document personnel (ou en commentaires de PR).
       </M3Step2>
-      <M3Step2 n={2} title="Mise en commun" t="10 min" d={220}>
-        On regroupe par catégorie : bug, performance, sécurité, lisibilité, conformité au projet.
+      <M3Step2 n={2} title="Restitution" t="10 min" d={220}>
+        Par catégorie : bug, performance, sécurité, lisibilité, conformité au projet. Deux ou trois volontaires présentent leur top 3.
       </M3Step2>
       <M3Step2 n={3} title="Priorisation" t="5 min" d={340}>
         Impact × probabilité : quels trois correctifs d’abord ?
@@ -458,9 +458,9 @@ const M3_AuditBrief: Page = () => (
       </M3Step2>
     </div>
     <div style={{ position: 'absolute', left: 1250, top: 270, width: 550, display: 'flex', flexDirection: 'column', gap: 20 }}>
-      <Timer id="m3-audit" minutes={30} label="Audit collaboratif" cls={A.right} style={{ width: 550 }} />
+      <Timer id="m3-audit" minutes={30} label="Audit individuel" cls={A.right} style={{ width: 550 }} />
       <Card tone="yellow" icon="users" title="Supports" cls={A.right} style={dl(200)} size={22}>
-        Tableau blanc collaboratif (Miro, FigJam, Klaxoon…) ou revue de PR GitHub. Outils d’appui : ESLint, OWASP Cheat Sheets.
+        Votre document personnel, ou un brouillon de revue de PR GitHub. Outils d’appui : ESLint, OWASP Cheat Sheets.
       </Card>
       <Card tone="green" icon="checkCircle" title="Livrables" cls={A.right} style={dl(300)} size={22}>
         Liste priorisée · prompt amélioré · code corrigé commenté. Ils alimentent votre checklist personnelle.
@@ -551,162 +551,16 @@ const M3_Qcm: Page = () => (
   </QcmPage>
 );
 
-// ─── Intersession ───────────────────────────────────────────────────────────
-const IS_Divider: Page = () => (
-  <Section
-    n={8}
-    title={
-      <>
-        Intersession : de la
-        <br />
-        formation au quotidien
-      </>
-    }
-    sub="Entre les deux journées : un cas d’usage réel, mené avec l’outil de votre choix, et une fiche de synthèse. Plus les maquettes FrigoMalin."
-    dur="≈ 1 h 30 en autonomie"
-    labs={
-      <>
-        <Tag tone="green" size={19}>Lab 4.1 · Stitch</Tag>
-        <Tag tone="pink" size={19}>Bonus 1.3</Tag>
-      </>
-    }
-  >
-    <SecItem n={1}>Choisir un cas d’usage de votre travail</SecItem>
-    <SecItem n={2}>Choisir l’outil et l’intégrer</SecItem>
-    <SecItem n={3}>Tester et mesurer</SecItem>
-    <SecItem n={4}>Remplir la fiche de synthèse</SecItem>
-  </Section>
-);
-IS_Divider.transition = BLOOM;
-
-const ISIdea = ({ children }: { children: ReactNode }) => (
-  <Tag tone="violet" size={20}>
-    {children}
-  </Tag>
-);
-
-const IS_Case: Page = () => (
-  <Frame mod={8}>
-    <Title>Votre cas d’usage : la règle du jeu</Title>
-    <Lede>Un vrai cas, tiré de votre quotidien, assez petit pour être mené en une heure, assez réel pour vous servir lundi.</Lede>
-    <div style={{ position: 'absolute', left: 120, top: 270, width: 1680, display: 'flex', gap: 22 }}>
-      <Card tone="blue" icon="target" title="1 · Choisir le cas" cls={A.in} style={{ flex: 1 }} size={22}>
-        Fréquent, vérifiable par des tests, sans donnée sensible, faisable en une heure.
-      </Card>
-      <Card tone="violet" icon="tool" title="2 · Choisir l’outil" cls={A.in} style={{ flex: 1, ...dl(120) }} size={22}>
-        Celui autorisé chez vous. Justifiez avec les critères du module 1.
-      </Card>
-      <Card tone="teal" icon="plug" title="3 · Intégrer" cls={A.in} style={{ flex: 1, ...dl(240) }} size={22}>
-        Instructions, contexte ciblé, plan d’abord : appliquez les modules 2 et 3.
-      </Card>
-      <Card tone="green" icon="gauge" title="4 · Tester, mesurer" cls={A.in} style={{ flex: 1, ...dl(360) }} size={22}>
-        Temps passé, qualité obtenue, corrections nécessaires. Des faits, pas des impressions.
-      </Card>
-    </div>
-    <div className={A.in} style={{ position: 'absolute', left: 120, top: 600, width: 1680, ...dl(500) }}>
-      <Eyebrow c={C.violet} size={22} style={{ marginBottom: 14 }}>
-        Idées si vous séchez
-      </Eyebrow>
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
-        <ISIdea>Tests d’un module legacy sans tests</ISIdea>
-        <ISIdea>Documenter une API interne</ISIdea>
-        <ISIdea>Script de migration de données</ISIdea>
-        <ISIdea>Refactoriser une fonction trop longue</ISIdea>
-        <ISIdea>Analyser un log d’incident (anonymisé)</ISIdea>
-        <ISIdea>Rédiger un ADR</ISIdea>
-        <ISIdea>Instructions Copilot de votre dépôt</ISIdea>
-        <ISIdea>Requête SQL complexe expliquée</ISIdea>
-      </div>
-    </div>
-    <div className={A.in} style={{ position: 'absolute', left: 120, top: 790, width: 1680, ...dl(700) }}>
-      <Callout title="Rappel" tone="coral" icon="lock" size={23}>
-        Pas de code client ni de donnée réelle dans un outil non validé par votre entreprise. En cas de doute : un équivalent anonymisé, ou FrigoMalin.
-      </Callout>
-    </div>
-  </Frame>
-);
-
-const ISField = ({ n, label, hint, h }: { n: number; label: string; hint: string; h: number }) => (
-  <div style={{ display: 'flex', gap: 16 }}>
-    <Num n={n} tone="navy" size={40} />
-    <div style={{ flex: 1 }}>
-      <div style={{ fontSize: 25, fontWeight: 700, color: C.ink }}>{label}</div>
-      <div style={{ marginTop: 8, height: h, borderRadius: 10, background: '#F7F8FB', boxShadow: `inset 0 0 0 1.5px ${C.rule}`, padding: '8px 14px', boxSizing: 'border-box', fontSize: 19, fontStyle: 'italic', color: C.faint }}>{hint}</div>
-    </div>
-  </div>
-);
-
-const IS_Fiche: Page = () => (
-  <Frame mod={8}>
-    <Title>La fiche de synthèse (5 minutes de restitution demain)</Title>
-    <Lede>Remplissez-la au fil de l’eau. Demain matin, chacun la présente en 5 minutes : c’est le module 4.</Lede>
-    <div className={A.in} style={{ position: 'absolute', left: 120, top: 262, width: 1180, background: C.card, borderRadius: 20, boxShadow: SHADOW, padding: '28px 32px', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 28 }}>
-      <ISField n={1} label="Contexte et tâche" hint="Quel problème, dans quel projet ?" h={120} />
-      <ISField n={2} label="Outil et mode" hint="Copilot Agent, Claude, Le Chat… pourquoi ?" h={120} />
-      <ISField n={3} label="Prompts clés" hint="Les 2 ou 3 prompts qui ont compté" h={120} />
-      <ISField n={4} label="Résultat mesuré" hint="Temps gagné ou perdu, qualité, tests" h={120} />
-      <ISField n={5} label="Limites et incidents" hint="Hallucinations, erreurs, blocages" h={120} />
-      <ISField n={6} label="Je garde / je change" hint="Ce que j’adopte, ce que j’abandonne" h={120} />
-    </div>
-    <div style={{ position: 'absolute', left: 1360, top: 262, width: 440, display: 'flex', flexDirection: 'column', gap: 20 }}>
-      <Card tone="yellow" icon="star" title="Note globale" cls={A.right} size={22}>
-        De 1 à 5 : recommanderiez-vous cet usage à votre équipe ?
-      </Card>
-      <Card tone="green" icon="send" title="Où la déposer ?" cls={A.right} style={dl(150)} size={22}>
-        Dans l’espace partagé du groupe (dépôt GitHub, wiki ou tableau blanc) avant 9 h demain.
-      </Card>
-    </div>
-  </Frame>
-);
-
-const IS_Lab41: Page = () => (
-  <LabPage
-    mod={8}
-    n="4.1"
-    title="Google Stitch : maquettes web + mobile"
-    defi="construire"
-    who="Développeurs + PO"
-    where={
-      <>
-        <PathChip>design/stitch/mobile/</PathChip> <PathChip>design/stitch/web/</PathChip> · jetons dans <PathChip>src/ui/tokens.css</PathChip>
-      </>
-    }
-    objective="Générer les écrans clés en Mobile puis en Web avec Google Stitch, puis en tirer des jetons de design et un premier composant dans VS Code, sans copier-coller le HTML brut."
-    feats={
-      <>
-        <Tag tone="blue" size={18}>Google Stitch</Tag>
-        <Tag tone="blue" size={18}>Images dans le chat</Tag>
-        <Tag tone="blue" size={18}>Jetons de design</Tag>
-      </>
-    }
-    minutes={40}
-    crit={
-      <>
-        <CheckItem id="l41a" size={21}>4 écrans Mobile et Web dans design/stitch/</CheckItem>
-        <CheckItem id="l41b" size={21}>tokens.css existe, aucune couleur en dur</CheckItem>
-        <CheckItem id="l41c" size={21}>La carte produit respecte la maquette (AA)</CheckItem>
-      </>
-    }
-  >
-    <strong>(A) Dans Stitch</strong>, construisez votre prompt de design : l’application et son public · les 4 écrans (Inventaire, Ajout/scan, « Que cuisiner ? »,
-    Impact) · le style · les contraintes (AA, mobile 360 px, états vides et d’erreur) · Mobile d’abord, puis Web.
-    <div style={{ marginTop: 12 }}>
-      <strong>(B) Dans VS Code</strong> : exporter HTML + captures, prompt « jetons de design » (captures jointes au chat), puis prompt « composant ». Option :
-      serveur MCP de Stitch.
-    </div>
-  </LabPage>
-);
-
 // ─── Bilan du jour 1 ────────────────────────────────────────────────────────
-const ISBuilt = ({ children }: { children: ReactNode }) => (
+const J1Built = ({ children }: { children: ReactNode }) => (
   <div style={{ display: 'flex', alignItems: 'center', gap: 12, fontSize: 22, color: C.ink }}>
     <Icon name="checkCircle" size={26} color={C.green} />
     <span>{children}</span>
   </div>
 );
 
-const IS_Bilan: Page = () => (
-  <Frame mod={8} kind="synthese">
+const J1_Bilan: Page = () => (
+  <Frame mod={3} kind="synthese">
     <Title>Bilan du jour 1</Title>
     <Lede>Trois idées à retenir, et tout ce que votre dépôt contient déjà.</Lede>
     <div style={{ position: 'absolute', left: 120, top: 262, width: 1000, display: 'flex', flexDirection: 'column', gap: 20 }}>
@@ -723,12 +577,12 @@ const IS_Bilan: Page = () => (
     <div className={A.right} style={{ position: 'absolute', left: 1180, top: 262, width: 620, background: C.card, borderRadius: 20, boxShadow: SHADOW, padding: '24px 30px', ...dl(200) }}>
       <Eyebrow c={T.green.fg}>Déjà dans votre dépôt</Eyebrow>
       <div style={{ marginTop: 14, display: 'flex', flexDirection: 'column', gap: 11 }}>
-        <ISBuilt>PRODUCT.md et docs/mvp.md</ISBuilt>
-        <ISBuilt>Un agent architect en lecture seule</ISBuilt>
-        <ISBuilt>3 ADR et les types du domaine</ISBuilt>
-        <ISBuilt>Un projet Vite propre, configuré pour Pages</ISBuilt>
-        <ISBuilt>Des instructions globales et ciblées</ISBuilt>
-        <ISBuilt>Un .copilotignore… et ses limites</ISBuilt>
+        <J1Built>PRODUCT.md et docs/mvp.md</J1Built>
+        <J1Built>Un agent architect en lecture seule</J1Built>
+        <J1Built>3 ADR et les types du domaine</J1Built>
+        <J1Built>Un projet Vite propre, configuré pour Pages</J1Built>
+        <J1Built>Des instructions globales et ciblées</J1Built>
+        <J1Built>Un .copilotignore… et ses limites</J1Built>
       </div>
     </div>
     <div className={A.in} style={{ position: 'absolute', left: 120, top: 850, width: 1680, display: 'flex', alignItems: 'center', justifyContent: 'space-between', ...dl(600) }}>
@@ -756,11 +610,7 @@ export const __pages = [
   M3_AuditBrief,
   M3_AuditCode,
   M3_Qcm,
-  IS_Divider,
-  IS_Case,
-  IS_Fiche,
-  IS_Lab41,
-  IS_Bilan,
+  J1_Bilan,
 ];
 // @@PAGES-END
 
@@ -768,9 +618,9 @@ export const __pages = [
 export const __notes = [
   `⏱ 1 min · DIVISEUR M3 · 15:45
 
-OBJECTIF — Annoncer le module 3 du programme : défauts techniques, risques juridiques (propriété intellectuelle, licences open source), règles de prudence, sécurité des prompts, et l’atelier d’audit collaboratif.
+OBJECTIF — Annoncer le module 3 du programme : défauts techniques, risques juridiques (propriété intellectuelle, licences open source), règles de prudence, sécurité des prompts, et l’atelier d’audit individuel.
 
-DIRE — « Module 3 : les limites et les précautions. Ce matin, on a vu ce que l’IA sait faire. Maintenant, ce qu’elle fait mal, et comment s’en protéger. Quatre sujets : les défauts techniques typiques du code généré, avec des chiffres récents ; les risques juridiques, propriété intellectuelle et licences ; les règles de prudence que je vous propose d’afficher au-dessus de votre écran ; et la sécurité des prompts : ce qu’on envoie, et ce que l’agent lit. On terminera par l’atelier du programme : un audit collaboratif d’un code généré par IA. »
+DIRE — « Module 3 : les limites et les précautions. Ce matin, on a vu ce que l’IA sait faire. Maintenant, ce qu’elle fait mal, et comment s’en protéger. Quatre sujets : les défauts techniques typiques du code généré, avec des chiffres récents ; les risques juridiques, propriété intellectuelle et licences ; les règles de prudence que je vous propose d’afficher au-dessus de votre écran ; et la sécurité des prompts : ce qu’on envoie, et ce que l’agent lit. On terminera par l’atelier du programme : un audit individuel d’un code généré par IA. »
 
 ANIMATION — Relancer l’énergie après la pause : question flash « Qui a déjà mergé du code IA qu’il n’a pas totalement compris ? ».
 
@@ -781,7 +631,7 @@ OBJECTIF — Identifier six défauts typiques et leur antidote (programme : déf
 
 DIRE — « Six défauts que vous verrez toutes les semaines. Code non optimisé : une double boucle là où un Set suffit. Contexte ignoré : une bibliothèque déjà présente réimplémentée. API inventée ou périmée. Sur-ingénierie : trois couches d’abstraction pour un besoin simple. Tests complaisants : écrits à partir du code, ils valident le bug. Et les erreurs avalées : un catch vide, un console.log en guise de gestion d’erreur. » Retourner les cartes demandées par le groupe.
 
-ANIMATION — Demander à chacun de citer le défaut qu’il a le plus rencontré. Relier : contexte ignoré → instructions du module 2 ; tests complaisants → TDD du jour 2.
+ANIMATION — Demander à deux ou trois participants de citer le défaut qu’ils ont le plus rencontré. Relier : contexte ignoré → instructions du module 2 ; tests complaisants → TDD du jour 2.
 
 TRANSITION — « Le plus coûteux de ces défauts, c’est la sécurité. Les chiffres 2026 sont parlants. »`,
   `⏱ 3 min · ACTUALITÉ · VERACODE (1 temps)
@@ -851,7 +701,7 @@ TRANSITION — « Vérifions-le en pratique : lab 3.2. »`,
 
 OBJECTIF — Écrire un .copilotignore et constater ses limites selon le mode.
 
-DIRE — « Complétez les trois sections. Puis testez : ouvrez un fichier exclu, demandez un résumé avec Ask, puis en mode Agent. Notez les différences. Et tranchez en équipe : ce fichier suffit-il ? »
+DIRE — « Complétez les trois sections. Puis testez : ouvrez un fichier exclu, demandez un résumé avec Ask, puis en mode Agent. Notez les différences. Et tranchez : ce fichier suffit-il ? »
 
 CORRIGÉ (formateur) — 1) .env, .env.*, *.pem, *.key ; 2) exports/, **/*-reel.json, data/private/ ; 3) *.min.js, package-lock.json, design/stitch/**/*.html. Pas de négation « ! » (on ne ré-inclut pas). Conclusion attendue : .copilotignore ne remplace ni l’exclusion officielle (elle-même non appliquée en mode Agent), ni .gitignore, ni une consigne « ne lis jamais .env* ni exports/ », ni la revue humaine. Bonus : exclure package-lock.json et le HTML de Stitch économise beaucoup de tokens.
 
@@ -866,21 +716,21 @@ DIRE — « Huit points avant tout merge. Ça compile, lint et typage stricts. T
 
 ANIMATION — Faire cocher pour le dernier code généré dans les labs : souvent, le point « je comprends chaque ligne » ne se coche pas. C’est le moment de le dire.
 
-TRANSITION — « Passons à l’atelier : un audit collaboratif. »`,
-  `⏱ 2 min · ATELIER · CONSIGNES (programme : audit collaboratif du code généré)
+TRANSITION — « Passons à l’atelier : un audit individuel. »`,
+  `⏱ 2 min · ATELIER · CONSIGNES (programme : audit individuel du code généré)
 
-OBJECTIF — Lancer l’atelier en groupes avec un déroulé clair.
+OBJECTIF — Lancer l’atelier individuel avec un déroulé clair.
 
-DIRE — « Groupes de trois ou quatre. Quatre temps. Cinq minutes d’analyse individuelle : chacun note ses trouvailles. Dix minutes de mise en commun par catégories : bug, performance, sécurité, lisibilité, conformité. Cinq minutes de priorisation : impact fois probabilité, quels trois correctifs d’abord ? Dix minutes de correction : un prompt amélioré qui aurait évité ces défauts, et le code corrigé, commenté. Support : un tableau blanc collaboratif, ou une revue de PR GitHub. Les livrables alimentent votre checklist personnelle. »
+DIRE — « Chacun sur son poste. Quatre temps. Cinq minutes d’analyse individuelle : chacun note ses trouvailles. Dix minutes de restitution par catégories : bug, performance, sécurité, lisibilité, conformité. Deux ou trois volontaires présentent leur top 3. Cinq minutes de priorisation : impact fois probabilité, quels trois correctifs d’abord ? Dix minutes de correction : un prompt amélioré qui aurait évité ces défauts, et le code corrigé, commenté. Support : votre document personnel, ou une revue de PR GitHub. Les livrables alimentent votre checklist personnelle. »
 
-ANIMATION — Constituer les groupes en mélangeant profils (dev, RSSI, chef de projet). Lancer le minuteur de 30 minutes, puis passer à la page suivante qui affiche le code.
+ANIMATION — Demander de couper le micro pendant l’analyse. Lancer le minuteur de 30 minutes, puis passer à la page suivante qui affiche le code.
 
 TRANSITION — « Voici le code. »`,
   `⏱ 25 min (atelier) + 5 min restitution · AUDIT · CODE (7 temps)
 
 OBJECTIF — Repérer les défauts d’un code généré, en lien direct avec FrigoMalin.
 
-DIRE — « Une fonction qui récupère un produit Open Food Facts et l’affiche. Générée en une requête, elle marche en démo. Combien de défauts ? » Laisser travailler les groupes. En restitution, demander à chaque groupe son top 3, puis avancer clic par clic.
+DIRE — « Une fonction qui récupère un produit Open Food Facts et l’affiche. Générée en une requête, elle marche en démo. Combien de défauts ? » Laisser travailler chacun sur son poste. En restitution, demander à deux ou trois volontaires leur top 3, puis avancer clic par clic.
 
 RÉPONSES — 1 secret en dur (public une fois publié, et l’API n’en demande pas) ; 2 entrée non typée ni validée (8 à 14 chiffres) ; 3 http (contenu mixte bloqué sur Pages, interception) ; 4 aucune gestion d’échec : res.ok, délai, repli hors ligne ; 5 XSS par innerHTML avec une donnée externe ; 6 écart à l’ADR 0001 (localStorage au lieu d’IndexedDB, réponse brute entière) ; 7 produit inconnu : plantage au lieu de la saisie manuelle. Bonus souvent trouvés : pas de test, nom de clé « last » ambigu, aucune limite de taille.
 
@@ -897,50 +747,14 @@ RÉPONSES — A ✗ piège : l’agent ne vérifie pas l’existence. B ✗ piè
 
 ANIMATION — Insister sur B, le piège le plus fréquent : demander à l’IA de valider l’IA.
 
-TRANSITION — « On a fait le tour du jour 1. Je vous confie maintenant votre mission d’intersession. »`,
-  `⏱ 2 min · DIVISEUR INTERSESSION · 17:10
-
-OBJECTIF — Présenter l’intersession du programme : un cas d’usage concret à mener entre les deux jours, et une fiche de synthèse.
-
-DIRE — « Le programme prévoit une intersession : entre les deux journées, vous menez un cas d’usage réel, tiré de votre travail, avec l’outil de votre choix, et vous remplissez une fiche de synthèse. Demain matin, le module 4 est entièrement construit sur vos retours. Comptez environ une heure trente. Pour FrigoMalin, je vous confie aussi le lab 4.1 : les maquettes avec Google Stitch, qui se fait très bien seul. Et pour ceux qui veulent aller plus loin : le bonus 1.3, le backlog GitHub via MCP. »
-
-ANIMATION — Si les sessions sont espacées (formule mixte), préciser la date limite de dépôt de la fiche.
-
-TRANSITION — « Les règles du jeu pour votre cas d’usage. »`,
-  `⏱ 3 min · CAS D’USAGE
-
-OBJECTIF — Cadrer le choix du cas d’usage : choix du cas, de l’outil, intégration, test.
-
-DIRE — « Quatre étapes, celles du programme. Choisir le cas : fréquent, vérifiable par des tests, sans donnée sensible, faisable en une heure. Choisir l’outil : celui autorisé chez vous, justifié avec les critères du module 1. Intégrer : instructions, contexte ciblé, plan d’abord. Tester et mesurer : temps passé, qualité, corrections nécessaires. Des faits, pas des impressions — souvenez-vous de METR. Si vous séchez, voici des idées : tests d’un module legacy, documentation d’une API, script de migration, refactorisation, analyse d’un log anonymisé, un ADR, ou les instructions Copilot de votre propre dépôt. »
-
-ANIMATION — Faire annoncer à chacun son idée de cas en une phrase : ça engage et ça permet de détecter les cas trop gros ou sensibles.
-
-TRANSITION — « Ce que vous rapporterez demain : la fiche de synthèse. »`,
-  `⏱ 2 min · FICHE DE SYNTHÈSE
-
-OBJECTIF — Présenter la fiche de synthèse et les modalités de restitution.
-
-DIRE — « Six rubriques. Contexte et tâche. Outil et mode, avec la justification. Les deux ou trois prompts qui ont compté. Le résultat mesuré : temps gagné ou perdu, qualité, tests. Les limites et incidents : hallucinations, erreurs, blocages — ce sont les plus intéressants. Et “je garde, je change”. Plus une note de 1 à 5 : recommanderiez-vous cet usage à votre équipe ? Déposez-la dans l’espace partagé avant 9 h demain. Demain, chacun présente en cinq minutes, avec trois minutes de questions. »
-
-ANIMATION — Indiquer l’espace de dépôt concret (dépôt GitHub du groupe, wiki ou tableau blanc).
-
-TRANSITION — « Et côté FrigoMalin, les maquettes. »`,
-  `⏱ 2 min de consignes (≈ 40 min en autonomie) · LAB 4.1 · INTERSESSION
-
-OBJECTIF — Produire les maquettes et en tirer des jetons de design, sans copier-coller de HTML brut.
-
-DIRE — « Deux temps. Dans Google Stitch, construisez votre prompt de design : l’application et son public, les quatre écrans, le style, les contraintes d’accessibilité, en Mobile d’abord puis en Web, même charte. Dans VS Code : exportez le HTML et les captures dans design/stitch, puis joignez les captures au chat pour extraire des jetons de design dans tokens.css, et enfin un premier composant, la carte produit, qui utilise uniquement ces jetons. Ne copiez jamais le HTML brut de Stitch dans src : il est lourd et ignore vos conventions. Option avancée : le serveur MCP de Stitch. »
-
-CORRIGÉ (formateur) — Critères : 4 écrans × 2 formats ; tokens.css (couleurs, espacements, rayons, typographie) ; StockItemCard conforme, contraste AA, aucune couleur en dur. Exclure design/stitch/**/*.html du contexte (lab 3.2).
-
-TRANSITION — « Pour finir, le bilan de la journée. »`,
+TRANSITION — « On a fait le tour des précautions. Pour finir la journée, le bilan. »`,
   `⏱ 5 min · BILAN J1 · 17:25
 
 OBJECTIF — Ancrer trois idées, valoriser le travail accompli, recueillir l’évaluation.
 
 DIRE — « Trois idées. Un LLM prédit, il ne sait pas : d’où les hallucinations et la nécessité de vérifier. Le contexte fait la qualité et la facture : cinq ingrédients, quatre couches, une tâche par session. Et la prudence, c’est la défense en profondeur : trois jamais, trois toujours, et rien n’est secret côté front. Regardez à droite tout ce que contient déjà votre dépôt : le produit, le MVP, un agent, des décisions, des types, un projet propre et un contexte maîtrisé. Demain, on développe, on sécurise et on publie. »
 
-ANIMATION — Faire remplir la fiche d’évaluation de la demi-journée (2 minutes). Rappeler l’intersession et l’heure de reprise.
+ANIMATION — Faire remplir la fiche d’évaluation de la demi-journée (2 minutes). Rappeler l’heure de reprise.
 
 TRANSITION — « Merci pour cette journée, à demain 9 heures ! »`,
 ];

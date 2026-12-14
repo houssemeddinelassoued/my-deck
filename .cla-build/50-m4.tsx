@@ -470,7 +470,7 @@ const M4_A3: Page = () => (
     }
     suivi="Points d’étape à 10 h 05, 10 h 30 et 10 h 55 : « A3.1, A3.2, A3.3, A3.4 ou A3.5 ? »"
   >
-    <WStep n="3.1">Simulateur + appli ; premier appel ; lire content, stop_reason, usage.</WStep>
+    <WStep n="3.1">MOTEUR=simu, simulateur + appli ; premier appel ; lire content, stop_reason, usage.</WStep>
     <WStep n="3.2">Extraction structurée avec le contrat d’hier ; validation.</WStep>
     <WStep n="3.3">Boucle d’outils : chercher_client, verifier_contrat, enregistrer_demande.</WStep>
     <WStep n="3.4">Neutraliser l’injection de la n° 11 ; priorité calculée en code.</WStep>
@@ -484,7 +484,7 @@ const M4_A3Etapes: Page = () => (
     <Lede>Énoncé complet dans <Ic>ateliers/A3.md</Ic>. Deux terminaux : <Ic>node guichet.mjs simu</Ic> et <Ic>node guichet.mjs lancer</Ic>.</Lede>
     <div style={{ position: 'absolute', left: 120, top: 250, width: 1680, display: 'flex', flexDirection: 'column', gap: 12 }}>
       <LabStep id="A3.1" title="Premier appel" min={10} d={100}>
-        Soumettez une demande dans le formulaire ; lisez la requête reçue dans <Ic>localhost:8787/__journal</Ic> et la réponse brute.
+        <Ic>MOTEUR=simu</Ic> dans <Ic>.env</Ic> ; soumettez une demande dans le formulaire ; lisez la requête reçue dans <Ic>localhost:8787/__journal</Ic> et la réponse brute.
       </LabStep>
       <LabStep id="A3.2" title="Extraction structurée" min={20} d={180}>
         <Ic>output_config.format</Ic> avec <Ic>contrats/demande.schema.json</Ic> ; validation ; une demande invalide affiche un message dans l’interface.
@@ -496,7 +496,7 @@ const M4_A3Etapes: Page = () => (
         Soumettez la n° 11 : elle doit rester une question en P3. Balises, consigne, priorité calculée par <Ic>calculerPriorite</Ic>.
       </LabStep>
       <LabStep id="A3.5" title="Idempotence et bonus" min={15} d={420}>
-        Soumettez deux fois la même demande : une seule ligne. Puis <Ic>MOTEUR=api</Ic> : rejouez les n° 4, 10 et 11 avec le vrai modèle. Bonus : <Ic>STOCKAGE=notion</Ic>.
+        Soumettez deux fois la même demande : une seule ligne. Puis <Ic>MOTEUR=api</Ic> dans <Ic>.env</Ic> et relance : rejouez les n° 4, 10 et 11 avec le vrai modèle. Bonus : <Ic>STOCKAGE=notion</Ic>.
       </LabStep>
     </div>
   </Frame>
@@ -638,9 +638,9 @@ TRANSITION — « À vous : Atelier 3. »`,
 
 OBJECTIF — Lancer l’atelier sur le simulateur.
 
-DIRE — « Objectif : une demande saisie dans l’interface web arrive qualifiée dans le tableau de bord. Cinq étapes. Deux terminaux ouverts : le simulateur et l’appli. Points d’étape à 10 h 05, 10 h 30 et 10 h 55. »
+DIRE — « Objectif : une demande saisie dans l’interface web arrive qualifiée dans le tableau de bord. Cinq étapes. Première chose : dans votre .env, MOTEUR=api devient MOTEUR=simu, puis deux terminaux : le simulateur et l’appli ; la console de l’appli doit afficher MOTEUR=simu. Vous repasserez à api à la dernière étape. Points d’étape à 10 h 05, 10 h 30 et 10 h 55. »
 
-ANIMATION — Lancer le minuteur. Blocages fréquents : port 3000 ou 8787 déjà pris (variables PORT / SIMU_PORT) ; résultats d’outils envoyés en plusieurs messages (le simulateur renvoie une erreur 400 explicite, comme l’API) ; oubli de pousser rep.content en assistant.
+ANIMATION — Lancer le minuteur. Blocages fréquents : MOTEUR=api resté dans .env (journal du simulateur vide : changer la ligne, Ctrl+C, relancer) ; port 3000 ou 8787 déjà pris (PORT / SIMU_PORT dans .env) ; résultats d’outils envoyés en plusieurs messages (le simulateur renvoie une erreur 400 explicite, comme l’API) ; oubli de pousser rep.content en assistant.
 
 TRANSITION — « Le détail des étapes. »`,
   `⏱ 1 min · ÉTAPES DE L’ATELIER 3

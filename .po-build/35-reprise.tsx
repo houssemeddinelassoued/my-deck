@@ -48,7 +48,7 @@ export const __notes = [
 
 OBJECTIF — Réactiver les notions de la matinée après la pause déjeuner.
 
-DIRE — « Bon retour ! Avant d’attaquer l’après-midi, six questions pour réveiller la matinée. Votez à main levée, je clique la réponse majoritaire. Le score du premier coup s’affiche à droite. »
+DIRE — « Bon retour ! Avant d’attaquer l’après-midi, six questions pour réveiller la matinée. Votez à voix haute (A à D), je clique la réponse majoritaire. Le score du premier coup s’affiche à droite. »
 
 INTERACTION — Une question à la fois : lire, faire voter, cliquer. Si la majorité se trompe, ne pas donner la réponse : cliquer la mauvaise option, laisser le groupe se corriger, puis cliquer la bonne. Bouton « Suivante » pour avancer.
 

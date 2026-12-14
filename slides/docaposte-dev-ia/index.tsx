@@ -22,6 +22,7 @@ import {
   useState,
 } from 'react';
 import formateur from '@assets/houssem-formateur.png';
+import labsPack from './assets/guide-labs-boostez-ia.pdf?url';
 import logoNationalQuantum from '@assets/national-quantum/logo-national-quantum.png';
 
 export const design: DesignSystem = {
@@ -139,25 +140,24 @@ const SLIDE_ID = 'docaposte-dev-ia';
 const P = 'dap'; // CSS class prefix, unique per deck
 const DAY: number = 1;
 // Combined 2-day deck: pages after DAY_SPLIT belong to day 2 (0 = single-day deck).
-const DAY_SPLIT: number = 71;
+const DAY_SPLIT: number = 68;
 const useDay = (): number => {
   const { current } = useSlidePageNumber();
   return DAY_SPLIT > 0 && current > DAY_SPLIT ? 2 : DAY;
 };
 const COURSE = "Développeurs · Boostez vos performances grâce à l'IA";
 const AUTHOR = 'Houssem Eddine LASSOUED';
-const LABS_URL = 'houssemeddinelassoued.github.io/ai-labs/frigomalin.html';
+const LABS_URL = 'github.com/houssemeddinelassoued/frigomalin-labs';
 
-// Module numbers: 0 = ouverture / clôture, 1–3 = Jour 1, 8 = intersession, 4–7 = Jour 2.
+// Module numbers: 0 = ouverture / clôture, 1–3 = Jour 1, 4–7 = Jour 2.
 const MOD_TITLES: Record<number, string> = {
   1: 'Panorama des outils IA',
   2: 'Intégrer l’IA dans le workflow',
   3: 'Limites & précautions',
-  4: 'Exploitation de l’intersession',
+  4: 'Skills & sprint FrigoMalin',
   5: 'Cybersécurité & IA',
   6: 'Évaluer & fiabiliser le code',
   7: 'Synthèse & plan d’action',
-  8: 'Intersession',
 };
 
 // ─── Palette (Docaposte: navy + electric blue, violet accent, light ground) ─
@@ -1036,7 +1036,7 @@ const KindBadge = ({ kind }: { kind: Kind }) => {
 };
 
 const ProgSq = ({ n, mod, text }: { n: number; mod: number; text?: string }) => {
-  const order = [0, 1, 2, 3, 8, 4, 5, 6, 7];
+  const order = [0, 1, 2, 3, 4, 5, 6, 7];
   const now = n === mod;
   const past = mod !== 0 && order.indexOf(mod) > order.indexOf(n);
   // Click = jump to the module's opening page (MOD_START, appended by the build);
@@ -1119,7 +1119,6 @@ const Progress = ({ mod }: { mod: number }) => {
           <ProgSq n={1} mod={mod} />
           <ProgSq n={2} mod={mod} />
           <ProgSq n={3} mod={mod} />
-          <ProgSq n={8} mod={mod} text="IS" />
         </>
       ) : (
         <>
@@ -1159,13 +1158,11 @@ const Header = ({ mod, label, kind }: { mod: number; label?: string; kind?: Kind
         }}
       >
         {label ??
-          (mod === 8
-            ? 'Intersession'
-            : mod >= 1 && mod <= 7
-              ? `Module ${mod} · ${MOD_TITLES[mod]}`
-              : mod === 0
-                ? 'Ouverture'
-                : 'Clôture')}
+          (mod >= 1 && mod <= 7
+            ? `Module ${mod} · ${MOD_TITLES[mod]}`
+            : mod === 0
+              ? 'Ouverture'
+              : 'Clôture')}
       </span>
       {kind ? <KindBadge kind={kind} /> : null}
     </div>
@@ -2184,10 +2181,10 @@ const Qcm = ({
               <Eyebrow c={C.violet}>À vous de jouer</Eyebrow>
               <div style={{ marginTop: 16, display: 'flex', flexDirection: 'column', gap: 14, fontSize: 25, lineHeight: 1.35, color: C.soft }}>
                 <div style={{ display: 'flex', gap: 14 }}>
-                  <Num n={1} tone="violet" size={36} /> Votez à main levée (ou dans le chat).
+                  <Num n={1} tone="violet" size={36} /> Votez à voix haute ; le formateur clique la réponse.
                 </div>
                 <div style={{ display: 'flex', gap: 14 }}>
-                  <Num n={2} tone="violet" size={36} /> {multi ? 'Cochez vos réponses, puis validez.' : 'Cliquez sur une réponse.'}
+                  <Num n={2} tone="violet" size={36} /> {multi ? 'Le formateur coche vos réponses, puis valide.' : 'Le formateur clique la réponse donnée.'}
                 </div>
                 <div style={{ display: 'flex', gap: 14 }}>
                   <Num n={3} tone="violet" size={36} /> Cliquez les autres options pour découvrir les pièges.
@@ -3027,7 +3024,7 @@ const Section = ({
     <Slab x={-60} y={-60} w={700} h={1200} r={56} cls={A.left}>
       <div style={{ position: 'absolute', left: 150, top: 240 }}>
         <div className={A.in} style={{ fontFamily: display, fontWeight: 700, fontSize: 26, letterSpacing: '0.24em', color: '#AEB9E6', ...dl(300) }}>
-          {n === 8 ? 'ENTRE J1 ET J2' : `MODULE · JOUR ${n <= 3 ? 1 : 2}`}
+          {`MODULE · JOUR ${n <= 3 ? 1 : 2}`}
         </div>
         <div
           className={A.pop}
@@ -3035,14 +3032,14 @@ const Section = ({
             marginTop: 6,
             fontFamily: display,
             fontWeight: 800,
-            fontSize: n === 8 ? 200 : 300,
+            fontSize: 300,
             lineHeight: 1,
             letterSpacing: '-0.04em',
             color: '#fff',
             ...dl(450),
           }}
         >
-          {n === 8 ? 'IS' : pad(n)}
+          {pad(n)}
         </div>
         <div className={A.grow} style={{ marginTop: 26, width: 150, height: 8, borderRadius: 4, background: G.violet, ...dl(650) }} />
       </div>
@@ -3298,7 +3295,8 @@ const LabPage = ({
       ) : null}
     </div>
     <div style={{ position: 'absolute', left: 120, bottom: 84, display: 'flex', alignItems: 'center', gap: 10, fontSize: 19, color: C.muted }}>
-      <Icon name="link" size={20} color={C.electric} /> Énoncé et indices : <span style={{ fontFamily: mono, color: C.electric }}>{LABS_URL}</span>
+      <Icon name="link" size={20} color={C.electric} /> Énoncé et fichiers : <span style={{ fontFamily: mono, color: C.electric }}>{LABS_URL}</span> ·{' '}
+      <span style={{ fontFamily: mono, color: C.ink }}>npm run lab {n}</span> · <span style={{ fontFamily: mono, color: C.ink }}>npm run verifier {n}</span>
     </div>
   </Frame>
 );
@@ -3406,7 +3404,7 @@ const QuizQ = ({ q, explain, children, qi = 0, active = false }: { q: ReactNode;
               <strong style={{ color: T.coral.fg }}>✗ Pas tout à fait. </strong>Relisez la situation : quel choix coûte le moins pour le même résultat ? Réessayez.
             </>
           ) : (
-            <span style={{ color: C.muted }}>Votez à main levée, puis cliquez sur une réponse.</span>
+            <span style={{ color: C.muted }}>Votez à voix haute ; le formateur clique la réponse.</span>
           )}
         </div>
       </div>
@@ -3675,8 +3673,8 @@ const O_Orga: Page = () => (
       <ORule icon="chat" tone="blue" title="Vos questions sont bienvenues" d={200}>
         À tout moment. Celles qui nous éloignent du fil vont au « parking » et sont traitées avant la fin.
       </ORule>
-      <ORule icon="users" tone="green" title="On travaille en binôme" d={320}>
-        Un pilote au clavier, un copilote qui relit le prompt et le diff. On inverse à chaque lab.
+      <ORule icon="users" tone="green" title="Chacun sur son poste" d={320}>
+        Tous les labs se font seul, sur votre poste. En cas de blocage, un partage d’écran de deux minutes.
       </ORule>
       <ORule icon="note" tone="violet" title="Évaluation à chaque demi-journée" d={440}>
         Une fiche courte : ce qui est clair, ce qui ne l’est pas encore. Elle ajuste la suite.
@@ -3688,11 +3686,11 @@ const O_Orga: Page = () => (
   </Frame>
 );
 
-// ─── Tour de table : sondages ───────────────────────────────────────────────
+// ─── Sondages : où en êtes-vous ─────────────────────────────────────────────
 const O_Poll: Page = () => (
   <Frame mod={0} kind="exercice">
-    <Title>Tour de table : où en êtes-vous avec l’IA ?</Title>
-    <Lede>Main levée (ou réaction dans le chat) : cliquez une ligne par vote. Le « − » retire un vote.</Lede>
+    <Title>Où en êtes-vous avec l’IA ?</Title>
+    <Lede>Répondez à voix haute : le formateur clique la ligne de chaque réponse. Le « − » retire un vote.</Lede>
     <div className={A.in} style={{ position: 'absolute', left: 120, top: 270, width: 900 }}>
       <Eyebrow c={C.navy} style={{ marginBottom: 14 }}>
         Mon usage actuel de l’IA pour coder
@@ -3820,8 +3818,8 @@ const O_Programme: Page = () => (
         <OSlot t="9:00" title="Ouverture · fil rouge FrigoMalin" tone="grey" d={150} />
         <OSlot t="9:30" mod="M1" title="Panorama des outils IA" sub="Comprendre les LLM · typologie · critères · atelier comparatif · labs 1.1–1.2" tone="blue" d={250} />
         <OSlot t="11:30" mod="M2" title="Intégrer l’IA dans le workflow" sub="Modes, prompting, contexte · labs 2.1 → 3.4" tone="violet" d={350} />
-        <OSlot t="15:45" mod="M3" title="Limites & précautions" sub="Défauts, licences, sécurité des prompts · lab 3.2 · audit collaboratif" tone="coral" d={450} />
-        <OSlot t="17:10" mod="IS" title="Lancement de l’intersession" sub="Votre cas d’usage + maquettes Stitch (lab 4.1)" tone="yellow" d={550} />
+        <OSlot t="15:45" mod="M3" title="Limites & précautions" sub="Défauts, licences, sécurité des prompts · lab 3.2 · audit individuel" tone="coral" d={450} />
+        <OSlot t="17:10" title="Bilan du jour 1" sub="Trois idées à retenir · fiche d’évaluation" tone="grey" d={550} />
       </div>
     </div>
     <div className={A.in} style={{ position: 'absolute', left: 990, top: 190, width: 810, background: C.card, borderRadius: 20, boxShadow: SHADOW, padding: '24px 30px', ...dl(200) }}>
@@ -3833,16 +3831,16 @@ const O_Programme: Page = () => (
         </div>
       </div>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
-        <OSlot t="9:00" mod="M4" title="Exploitation de l’intersession" sub="Retours d’expérience · sprint skills & features · labs 4.2 → 5.4" tone="teal" d={350} />
+        <OSlot t="9:00" mod="M4" title="Skills & sprint FrigoMalin" sub="Maquettes Stitch · skills · de l’issue au code · TDD · labs 4.1 → 5.4" tone="teal" d={350} />
         <OSlot t="11:15" mod="M5" title="Cybersécurité & IA" sub="Risques, secrets, données, journalisation, cadre légal · analyse d’incidents" tone="coral" d={450} />
-        <OSlot t="14:00" mod="M6" title="Évaluer & fiabiliser le code" sub="Agents spécialisés, hooks, tests, optimisation · labs 6.1 → 8.2 · binômes" tone="green" d={550} />
+        <OSlot t="14:00" mod="M6" title="Évaluer & fiabiliser le code" sub="Agents spécialisés, hooks, tests, optimisation · labs 6.1 → 8.2 · atelier individuel" tone="green" d={550} />
         <OSlot t="16:55" mod="M7" title="Synthèse & plan d’action" sub="CI/CD et mise en ligne · lab 9.1 · votre feuille de route" tone="navy" d={650} />
         <OSlot t="17:30" title="Fin · évaluation à chaud" tone="grey" d={750} />
       </div>
     </div>
     <div className={A.fade} style={{ position: 'absolute', left: 120, top: 900, display: 'flex', alignItems: 'center', gap: 12, fontSize: 21, color: C.muted, ...dl(900) }}>
       <Icon name="map" size={24} color={C.electric} />
-      Le bandeau en haut à droite indique toujours où nous en sommes : M1 → M3, intersession (IS), puis M4 → M7.
+      Le bandeau en haut à droite indique toujours où nous en sommes : le jour 1 (M1 → M3), puis le jour 2 (M4 → M7).
     </div>
   </Frame>
 );
@@ -3851,7 +3849,7 @@ const O_Programme: Page = () => (
 const O_AutoPos: Page = () => (
   <Frame mod={0} kind="exercice">
     <Title>Auto-positionnement : votre point de départ</Title>
-    <Lede>Cochez ce que vous savez déjà faire aujourd’hui, honnêtement. On refera l’exercice à la fin du jour 2.</Lede>
+    <Lede>Notez-vous honnêtement sur ce que vous savez déjà faire aujourd’hui. On refera l’exercice à la fin du jour 2.</Lede>
     <Checklist>
       <div className={A.in} style={{ position: 'absolute', left: 120, top: 270, width: 1150, display: 'flex', flexDirection: 'column', gap: 16 }}>
         <CheckItem id="ap1" size={28}>Expliquer pourquoi un LLM peut « halluciner » une API ou un paquet</CheckItem>
@@ -3972,7 +3970,7 @@ const O_Parcours: Page = () => (
       <OStep n={1} tone="blue" when="J1" d={100}>Idée & PRODUCT.md</OStep>
       <OStep n={2} tone="blue" when="J1" d={160}>Architecture & ADR</OStep>
       <OStep n={3} tone="blue" when="J1" d={220}>Contexte Copilot</OStep>
-      <OStep n={4} tone="yellow" when="IS + J2" d={280}>Stitch & skills</OStep>
+      <OStep n={4} tone="violet" when="J2" d={280}>Stitch & skills</OStep>
       <OStep n={5} tone="violet" when="J2" d={340}>Features en TDD</OStep>
       <OStep n={6} tone="violet" when="J2" d={400}>Agents spécialisés</OStep>
       <OStep n={7} tone="violet" when="J2" d={460}>Orchestration</OStep>
@@ -4048,8 +4046,8 @@ const O_Repo: Page = () => (
         Les instructions, skills et agents deviennent du <strong>code d’équipe</strong> : relus, améliorés, identiques pour tous, et réutilisables
         dans vos vrais projets dès lundi.
       </Card>
-      <Card tone="green" icon="layers" title="Stack recommandée" cls={A.in} style={dl(500)} size={23}>
-        React + TypeScript (Vite) · IndexedDB (Dexie) · Vitest · Playwright. Vue 3 ou Svelte possibles.
+      <Card tone="green" icon="layers" title="Vous ne partez pas de zéro" cls={A.in} style={dl(500)} size={23}>
+        Un dépôt modèle : React + TypeScript (Vite) · Dexie · Vitest · Playwright déjà installés, et un dossier par lab.
       </Card>
     </div>
   </Frame>
@@ -4089,11 +4087,70 @@ const O_Defis: Page = () => (
   </Frame>
 );
 
+// ─── Le dépôt modèle : le point de départ ───────────────────────────────────
+const REPO_MODELE = 'github.com/houssemeddinelassoued/frigomalin-labs';
+const ODep = ({ n, tone, title, children, d }: { n: number; tone: Tone; title: ReactNode; children: ReactNode; d: number }) => (
+  <div className={A.left} style={{ display: 'flex', alignItems: 'flex-start', gap: 22, background: C.card, borderRadius: 16, boxShadow: SHADOW_SM, padding: '16px 26px', ...dl(d) }}>
+    <Num n={n} tone={tone} size={50} />
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+      <div style={{ fontFamily: display, fontWeight: 700, fontSize: 27, color: C.ink }}>{title}</div>
+      <div style={{ fontSize: 23, lineHeight: 1.4, color: C.soft }}>{children}</div>
+    </div>
+  </div>
+);
+
+const O_Depart: Page = () => (
+  <Frame mod={0}>
+    <Title>Votre point de départ : le dépôt modèle</Title>
+    <Lede>L’application tourne déjà, les outils sont installés : vous passez votre temps sur les prompts, pas sur la plomberie.</Lede>
+    <div style={{ position: 'absolute', left: 120, top: 258, width: 960, display: 'flex', flexDirection: 'column', gap: 14 }}>
+      <ODep n={1} tone="blue" title="« Use this template »" d={100}>
+        Sur <span style={{ fontFamily: mono, color: C.electric }}>{REPO_MODELE}</span>, créez <strong>votre</strong> dépôt : nommé{' '}
+        <strong>frigomalin</strong>, public (pour GitHub Pages).
+      </ODep>
+      <ODep n={2} tone="blue" title="Clonez, installez, lancez" d={220}>
+        Ouvrez-le dans VS Code (Workspace Trust), puis <Kbd>npm install</Kbd> et <Kbd>npm run dev</Kbd> : la coquille FrigoMalin s’affiche.
+      </ODep>
+      <ODep n={3} tone="green" title="Un lab = un dossier" d={340}>
+        <Kbd>npm run lab 2.1</Kbd> installe les fichiers de départ du lab, sans rien écraser. L’énoncé et votre <strong>prompt.md</strong> sont dans{' '}
+        <span style={{ fontFamily: mono }}>labs/</span>.
+      </ODep>
+      <ODep n={4} tone="green" title="La preuve, tout de suite" d={460}>
+        <Kbd>npm run verifier 2.1</Kbd> contrôle les critères vérifiables. Vos tests, le lint et la relecture du diff restent les vôtres.
+      </ODep>
+    </div>
+    <div style={{ position: 'absolute', left: 1130, top: 262, width: 670, display: 'flex', flexDirection: 'column', gap: 22 }}>
+      <CodeDark file="terminal" size={22} cls={A.right} style={dl(300)}>
+        <Cc>$</Cc> npm run verifier{'\n\n'}
+        {'  Lab 1.1    '}
+        <Cs>✓ OK</Cs>
+        {'\n  Lab 1.2    '}
+        <Cs>✓ OK</Cs>
+        {'\n  Lab 2.1    '}
+        <Cn>⚠ 1 à relire</Cn>
+        {'\n  Lab 2.2    '}
+        <span style={{ color: '#FF8A80' }}>✗ 2 à reprendre</span>
+        {'\n  Lab 2.3    '}
+        <Cc>· à faire</Cc>
+        {'\n  …'}
+      </CodeDark>
+      <Callout title="Ce qui est déjà prêt" tone="green" icon="checkCircle" size={22} cls={A.right} style={dl(550)}>
+        React + TypeScript (Vite), Dexie, Vitest, Playwright, ESLint, Prettier · 12 recettes pour le lab 5.2 · les icônes de la PWA · un fichier de
+        notes par lab pour garder vos prompts.
+      </Callout>
+    </div>
+    <div className={A.fade} style={{ position: 'absolute', left: 120, top: 932, width: 1680, fontSize: 21, color: C.muted, display: 'flex', gap: 12, alignItems: 'center', ...dl(700) }}>
+      <Icon name="link" size={22} color={C.electric} />
+      Le lien est dans le Chat et dans l’onglet « Liens ». Pas de prompt à copier dans le dépôt non plus : les coups de pouce y sont repliés, dans l’ordre.
+    </div>
+  </Frame>
+);
+
 // ─── Check technique ────────────────────────────────────────────────────────
 const O_Setup: Page = () => (
   <Frame mod={0} kind="exercice">
     <Title>Check technique : 10 minutes pour être prêts</Title>
-    <Lede>Cochez au fur et à mesure. Un point bloquant ? Levez la main : on règle tout avant le premier lab.</Lede>
+    <Lede>Vérifiez votre poste point par point. Un point bloquant ? Écrivez-le dans le Chat : on règle tout avant le premier lab.</Lede>
     <Checklist>
       <div className={A.in} style={{ position: 'absolute', left: 120, top: 270, width: 1100, display: 'flex', flexDirection: 'column', gap: 14 }}>
         <CheckItem id="st1" size={26}>VS Code à jour + extension GitHub Copilot connectée à votre compte</CheckItem>
@@ -4104,7 +4161,9 @@ const O_Setup: Page = () => (
         <CheckItem id="st4" size={26}>
           Git configuré : <Kbd>git config user.name</Kbd>
         </CheckItem>
-        <CheckItem id="st5" size={26}>Compte GitHub et dépôt « frigomalin » créé (Pages activable)</CheckItem>
+        <CheckItem id="st5" size={26}>
+          Dépôt « frigomalin » créé depuis le modèle, cloné, <Kbd>npm run dev</Kbd> OK
+        </CheckItem>
         <CheckItem id="st6" size={26}>Compte Google pour Google Stitch (maquettes)</CheckItem>
         <CheckItem id="st7" size={26}>Dossier du projet approuvé dans VS Code (Workspace Trust)</CheckItem>
         <CheckItem id="st8" size={26}>Un téléphone pour tester la PWA et le scan</CheckItem>
@@ -5375,7 +5434,7 @@ const M1_Paradox: Page = () => (
     <Title>Le paradoxe de la productivité</Title>
     <Lede>Étude METR (2025) : 16 développeurs open source expérimentés, 246 tâches réelles, avec ou sans IA.</Lede>
     <div className={A.in} style={{ position: 'absolute', left: 120, top: 270, width: 1680, fontSize: 30, fontWeight: 600, color: C.ink }}>
-      À votre avis, avec l’IA, ont-ils été plus rapides ? Main levée : plus rapides · pareil · plus lents.
+      À votre avis, avec l’IA, ont-ils été plus rapides ? Votez à voix haute : plus rapides · pareil · plus lents.
     </div>
     <div style={{ position: 'absolute', left: 120, top: 370, display: 'flex', flexDirection: 'column', gap: 34 }}>
       <M1Bar label="Gain attendu (avant)" v={24} tone="blue" beat={1} d={0} />
@@ -5760,8 +5819,8 @@ const M1_Compare: Page = () => {
           <div style={{ display: 'flex', flexDirection: 'column', gap: 10, fontSize: 21, lineHeight: 1.4, color: C.soft }}>
             <div>1 · Même prompt, mot pour mot, dans les deux outils.</div>
             <div>2 · Outil B : ChatGPT, Claude, Gemini ou Le Chat.</div>
-            <div>3 · Notez sans vous concerter, puis comparez en binôme.</div>
-            <div>4 · Une phrase pour le groupe : « on garde A pour…, B pour… ».</div>
+            <div>3 · Notez chaque critère seul, puis comparez les deux réponses.</div>
+            <div>4 · Une phrase de conclusion : « je garde A pour…, B pour… ».</div>
           </div>
         </div>
       </div>
@@ -5776,7 +5835,7 @@ const M1_Lab12: Page = () => (
     n="1.2"
     title="Périmètre du MVP & critères de succès"
     defi="trous"
-    who="Product Owners · binômes"
+    who="Product Owners · individuel"
     label="Fil rouge · Sprint 1 — De l’idée au produit"
     where={
       <>
@@ -6544,16 +6603,16 @@ const M2_Lab31: Page = () => (
   <LabPage
     mod={2}
     n="3.1"
-    title="Créer le projet, exclure ce qui pollue"
+    title="Configurer le projet, exclure ce qui pollue"
     defi="trous"
     who="Développeurs"
     label="Fil rouge · Sprint 3 — Workspace & context engineering"
     where={
       <>
-        <PathChip>.gitignore</PathChip> <PathChip>vite.config.ts</PathChip> <PathChip>.vscode/settings.json</PathChip>
+        <PathChip>package.json</PathChip> <PathChip>vite.config.ts</PathChip> <PathChip>.gitignore</PathChip> <PathChip>.vscode/settings.json</PathChip> : déjà là, à compléter.
       </>
     }
-    objective="Créer le projet Vite + TypeScript en mode Agent, puis exclure les dossiers générés de l’index et des recherches de Copilot."
+    objective="Le projet Vite + React + TS est fourni : en mode Agent, branchez les scripts qualité, réglez la base GitHub Pages et excluez les dossiers générés des recherches de Copilot."
     feats={
       <>
         <Tag tone="blue" size={18}>Mode Agent</Tag>
@@ -6564,15 +6623,15 @@ const M2_Lab31: Page = () => (
     crit={
       <>
         <CheckItem id="l31a" size={22}>npm run dev affiche la page</CheckItem>
-        <CheckItem id="l31b" size={22}>Scripts lint, test et build présents</CheckItem>
+        <CheckItem id="l31b" size={22}>Scripts lint, test et test:e2e présents, lint et test passent</CheckItem>
         <CheckItem id="l31c" size={22}>Aucune recherche ne renvoie dist/</CheckItem>
       </>
     }
   >
-    Complétez le prompt. Vérifiez ensuite que l’agent n’est pas resté bloqué sur une commande interactive.
+    Complétez le prompt. Vérifiez ensuite que l’agent n’a rien recréé ni réinstallé, et qu’il n’est pas resté bloqué sur une commande interactive.
     <CodeDark size={21} wrap style={{ marginTop: 12 }}>
-      Crée le projet FrigoMalin dans le dossier courant avec <Hole>outil</Hole> et le modèle <Hole>framework + TS</Hole>.{'\n'}Ajoute <Hole>outils qualité</Hole> et les
-      scripts npm : <Hole>liste</Hole>.{'\n'}Configure Vite pour GitHub Pages : <Hole>réglage</Hole>.{'\n'}Mets à jour .gitignore et .vscode/settings.json pour exclure{' '}
+      Le projet FrigoMalin (Vite + React + TS) existe déjà : ne recrée rien.{'\n'}Ajoute dans package.json les scripts npm : <Hole>liste</Hole>,{'\n'}avec{' '}
+      <Hole>outils qualité déjà configurés</Hole>.{'\n'}Configure Vite pour GitHub Pages : <Hole>réglage</Hole>.{'\n'}Mets à jour .gitignore et .vscode/settings.json pour exclure{' '}
       <Hole>dossiers</Hole> de <Hole>…</Hole>.{'\n'}Utilise uniquement des commandes <Hole>…</Hole>.
     </CodeDark>
   </LabPage>
@@ -6683,9 +6742,9 @@ const M2_Qcm: Page = () => (
   </QcmPage>
 );
 
-// ═══ j1-30-m3is ════════════════════════════════════════════════════════
+// ═══ j1-30-m3 ══════════════════════════════════════════════════════════
 
-// ─── Module 3 · Limites & précautions + Intersession ────────────────────────
+// ─── Module 3 · Limites & précautions + Bilan du jour 1 ─────────────────────
 
 const M3_Divider: Page = () => (
   <Section
@@ -6702,7 +6761,7 @@ const M3_Divider: Page = () => (
     labs={
       <>
         <Tag tone="green" size={19}>Lab 3.2</Tag>
-        <Tag tone="yellow" size={19}>Audit collaboratif</Tag>
+        <Tag tone="yellow" size={19}>Audit individuel</Tag>
       </>
     }
   >
@@ -7110,7 +7169,7 @@ const M3_Checklist: Page = () => (
   </Frame>
 );
 
-// ─── Atelier : audit collaboratif (consignes) ───────────────────────────────
+// ─── Atelier : audit individuel (consignes) ─────────────────────────────────
 const M3Step2 = ({ n, title, t, children, d }: { n: number; title: string; t: string; children: ReactNode; d: number }) => (
   <div className={A.left} style={{ display: 'flex', gap: 18, alignItems: 'flex-start', ...dl(d) }}>
     <Num n={n} tone="yellow" size={50} />
@@ -7128,14 +7187,14 @@ const M3Step2 = ({ n, title, t, children, d }: { n: number; title: string; t: st
 
 const M3_AuditBrief: Page = () => (
   <Frame mod={3} kind="atelier">
-    <Title>Atelier : audit collaboratif du code généré</Title>
-    <Lede>Développer un œil critique sur le code IA, comme en revue de PR réelle. Groupes de 3 ou 4.</Lede>
+    <Title>Atelier : audit individuel du code généré</Title>
+    <Lede>Développer un œil critique sur le code IA, comme en revue de PR réelle. Chacun sur son poste.</Lede>
     <div style={{ position: 'absolute', left: 120, top: 270, width: 1060, display: 'flex', flexDirection: 'column', gap: 26 }}>
       <M3Step2 n={1} title="Analyse individuelle" t="5 min" d={100}>
-        Chacun relit le code de la page suivante et note ses trouvailles (post-its virtuels ou commentaires de PR).
+        Chacun relit le code de la page suivante et note ses trouvailles dans son document personnel (ou en commentaires de PR).
       </M3Step2>
-      <M3Step2 n={2} title="Mise en commun" t="10 min" d={220}>
-        On regroupe par catégorie : bug, performance, sécurité, lisibilité, conformité au projet.
+      <M3Step2 n={2} title="Restitution" t="10 min" d={220}>
+        Par catégorie : bug, performance, sécurité, lisibilité, conformité au projet. Deux ou trois volontaires présentent leur top 3.
       </M3Step2>
       <M3Step2 n={3} title="Priorisation" t="5 min" d={340}>
         Impact × probabilité : quels trois correctifs d’abord ?
@@ -7145,9 +7204,9 @@ const M3_AuditBrief: Page = () => (
       </M3Step2>
     </div>
     <div style={{ position: 'absolute', left: 1250, top: 270, width: 550, display: 'flex', flexDirection: 'column', gap: 20 }}>
-      <Timer id="m3-audit" minutes={30} label="Audit collaboratif" cls={A.right} style={{ width: 550 }} />
+      <Timer id="m3-audit" minutes={30} label="Audit individuel" cls={A.right} style={{ width: 550 }} />
       <Card tone="yellow" icon="users" title="Supports" cls={A.right} style={dl(200)} size={22}>
-        Tableau blanc collaboratif (Miro, FigJam, Klaxoon…) ou revue de PR GitHub. Outils d’appui : ESLint, OWASP Cheat Sheets.
+        Votre document personnel, ou un brouillon de revue de PR GitHub. Outils d’appui : ESLint, OWASP Cheat Sheets.
       </Card>
       <Card tone="green" icon="checkCircle" title="Livrables" cls={A.right} style={dl(300)} size={22}>
         Liste priorisée · prompt amélioré · code corrigé commenté. Ils alimentent votre checklist personnelle.
@@ -7238,162 +7297,16 @@ const M3_Qcm: Page = () => (
   </QcmPage>
 );
 
-// ─── Intersession ───────────────────────────────────────────────────────────
-const IS_Divider: Page = () => (
-  <Section
-    n={8}
-    title={
-      <>
-        Intersession : de la
-        <br />
-        formation au quotidien
-      </>
-    }
-    sub="Entre les deux journées : un cas d’usage réel, mené avec l’outil de votre choix, et une fiche de synthèse. Plus les maquettes FrigoMalin."
-    dur="≈ 1 h 30 en autonomie"
-    labs={
-      <>
-        <Tag tone="green" size={19}>Lab 4.1 · Stitch</Tag>
-        <Tag tone="pink" size={19}>Bonus 1.3</Tag>
-      </>
-    }
-  >
-    <SecItem n={1}>Choisir un cas d’usage de votre travail</SecItem>
-    <SecItem n={2}>Choisir l’outil et l’intégrer</SecItem>
-    <SecItem n={3}>Tester et mesurer</SecItem>
-    <SecItem n={4}>Remplir la fiche de synthèse</SecItem>
-  </Section>
-);
-IS_Divider.transition = BLOOM;
-
-const ISIdea = ({ children }: { children: ReactNode }) => (
-  <Tag tone="violet" size={20}>
-    {children}
-  </Tag>
-);
-
-const IS_Case: Page = () => (
-  <Frame mod={8}>
-    <Title>Votre cas d’usage : la règle du jeu</Title>
-    <Lede>Un vrai cas, tiré de votre quotidien, assez petit pour être mené en une heure, assez réel pour vous servir lundi.</Lede>
-    <div style={{ position: 'absolute', left: 120, top: 270, width: 1680, display: 'flex', gap: 22 }}>
-      <Card tone="blue" icon="target" title="1 · Choisir le cas" cls={A.in} style={{ flex: 1 }} size={22}>
-        Fréquent, vérifiable par des tests, sans donnée sensible, faisable en une heure.
-      </Card>
-      <Card tone="violet" icon="tool" title="2 · Choisir l’outil" cls={A.in} style={{ flex: 1, ...dl(120) }} size={22}>
-        Celui autorisé chez vous. Justifiez avec les critères du module 1.
-      </Card>
-      <Card tone="teal" icon="plug" title="3 · Intégrer" cls={A.in} style={{ flex: 1, ...dl(240) }} size={22}>
-        Instructions, contexte ciblé, plan d’abord : appliquez les modules 2 et 3.
-      </Card>
-      <Card tone="green" icon="gauge" title="4 · Tester, mesurer" cls={A.in} style={{ flex: 1, ...dl(360) }} size={22}>
-        Temps passé, qualité obtenue, corrections nécessaires. Des faits, pas des impressions.
-      </Card>
-    </div>
-    <div className={A.in} style={{ position: 'absolute', left: 120, top: 600, width: 1680, ...dl(500) }}>
-      <Eyebrow c={C.violet} size={22} style={{ marginBottom: 14 }}>
-        Idées si vous séchez
-      </Eyebrow>
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
-        <ISIdea>Tests d’un module legacy sans tests</ISIdea>
-        <ISIdea>Documenter une API interne</ISIdea>
-        <ISIdea>Script de migration de données</ISIdea>
-        <ISIdea>Refactoriser une fonction trop longue</ISIdea>
-        <ISIdea>Analyser un log d’incident (anonymisé)</ISIdea>
-        <ISIdea>Rédiger un ADR</ISIdea>
-        <ISIdea>Instructions Copilot de votre dépôt</ISIdea>
-        <ISIdea>Requête SQL complexe expliquée</ISIdea>
-      </div>
-    </div>
-    <div className={A.in} style={{ position: 'absolute', left: 120, top: 790, width: 1680, ...dl(700) }}>
-      <Callout title="Rappel" tone="coral" icon="lock" size={23}>
-        Pas de code client ni de donnée réelle dans un outil non validé par votre entreprise. En cas de doute : un équivalent anonymisé, ou FrigoMalin.
-      </Callout>
-    </div>
-  </Frame>
-);
-
-const ISField = ({ n, label, hint, h }: { n: number; label: string; hint: string; h: number }) => (
-  <div style={{ display: 'flex', gap: 16 }}>
-    <Num n={n} tone="navy" size={40} />
-    <div style={{ flex: 1 }}>
-      <div style={{ fontSize: 25, fontWeight: 700, color: C.ink }}>{label}</div>
-      <div style={{ marginTop: 8, height: h, borderRadius: 10, background: '#F7F8FB', boxShadow: `inset 0 0 0 1.5px ${C.rule}`, padding: '8px 14px', boxSizing: 'border-box', fontSize: 19, fontStyle: 'italic', color: C.faint }}>{hint}</div>
-    </div>
-  </div>
-);
-
-const IS_Fiche: Page = () => (
-  <Frame mod={8}>
-    <Title>La fiche de synthèse (5 minutes de restitution demain)</Title>
-    <Lede>Remplissez-la au fil de l’eau. Demain matin, chacun la présente en 5 minutes : c’est le module 4.</Lede>
-    <div className={A.in} style={{ position: 'absolute', left: 120, top: 262, width: 1180, background: C.card, borderRadius: 20, boxShadow: SHADOW, padding: '28px 32px', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 28 }}>
-      <ISField n={1} label="Contexte et tâche" hint="Quel problème, dans quel projet ?" h={120} />
-      <ISField n={2} label="Outil et mode" hint="Copilot Agent, Claude, Le Chat… pourquoi ?" h={120} />
-      <ISField n={3} label="Prompts clés" hint="Les 2 ou 3 prompts qui ont compté" h={120} />
-      <ISField n={4} label="Résultat mesuré" hint="Temps gagné ou perdu, qualité, tests" h={120} />
-      <ISField n={5} label="Limites et incidents" hint="Hallucinations, erreurs, blocages" h={120} />
-      <ISField n={6} label="Je garde / je change" hint="Ce que j’adopte, ce que j’abandonne" h={120} />
-    </div>
-    <div style={{ position: 'absolute', left: 1360, top: 262, width: 440, display: 'flex', flexDirection: 'column', gap: 20 }}>
-      <Card tone="yellow" icon="star" title="Note globale" cls={A.right} size={22}>
-        De 1 à 5 : recommanderiez-vous cet usage à votre équipe ?
-      </Card>
-      <Card tone="green" icon="send" title="Où la déposer ?" cls={A.right} style={dl(150)} size={22}>
-        Dans l’espace partagé du groupe (dépôt GitHub, wiki ou tableau blanc) avant 9 h demain.
-      </Card>
-    </div>
-  </Frame>
-);
-
-const IS_Lab41: Page = () => (
-  <LabPage
-    mod={8}
-    n="4.1"
-    title="Google Stitch : maquettes web + mobile"
-    defi="construire"
-    who="Développeurs + PO"
-    where={
-      <>
-        <PathChip>design/stitch/mobile/</PathChip> <PathChip>design/stitch/web/</PathChip> · jetons dans <PathChip>src/ui/tokens.css</PathChip>
-      </>
-    }
-    objective="Générer les écrans clés en Mobile puis en Web avec Google Stitch, puis en tirer des jetons de design et un premier composant dans VS Code, sans copier-coller le HTML brut."
-    feats={
-      <>
-        <Tag tone="blue" size={18}>Google Stitch</Tag>
-        <Tag tone="blue" size={18}>Images dans le chat</Tag>
-        <Tag tone="blue" size={18}>Jetons de design</Tag>
-      </>
-    }
-    minutes={40}
-    crit={
-      <>
-        <CheckItem id="l41a" size={21}>4 écrans Mobile et Web dans design/stitch/</CheckItem>
-        <CheckItem id="l41b" size={21}>tokens.css existe, aucune couleur en dur</CheckItem>
-        <CheckItem id="l41c" size={21}>La carte produit respecte la maquette (AA)</CheckItem>
-      </>
-    }
-  >
-    <strong>(A) Dans Stitch</strong>, construisez votre prompt de design : l’application et son public · les 4 écrans (Inventaire, Ajout/scan, « Que cuisiner ? »,
-    Impact) · le style · les contraintes (AA, mobile 360 px, états vides et d’erreur) · Mobile d’abord, puis Web.
-    <div style={{ marginTop: 12 }}>
-      <strong>(B) Dans VS Code</strong> : exporter HTML + captures, prompt « jetons de design » (captures jointes au chat), puis prompt « composant ». Option :
-      serveur MCP de Stitch.
-    </div>
-  </LabPage>
-);
-
 // ─── Bilan du jour 1 ────────────────────────────────────────────────────────
-const ISBuilt = ({ children }: { children: ReactNode }) => (
+const J1Built = ({ children }: { children: ReactNode }) => (
   <div style={{ display: 'flex', alignItems: 'center', gap: 12, fontSize: 22, color: C.ink }}>
     <Icon name="checkCircle" size={26} color={C.green} />
     <span>{children}</span>
   </div>
 );
 
-const IS_Bilan: Page = () => (
-  <Frame mod={8} kind="synthese">
+const J1_Bilan: Page = () => (
+  <Frame mod={3} kind="synthese">
     <Title>Bilan du jour 1</Title>
     <Lede>Trois idées à retenir, et tout ce que votre dépôt contient déjà.</Lede>
     <div style={{ position: 'absolute', left: 120, top: 262, width: 1000, display: 'flex', flexDirection: 'column', gap: 20 }}>
@@ -7410,12 +7323,12 @@ const IS_Bilan: Page = () => (
     <div className={A.right} style={{ position: 'absolute', left: 1180, top: 262, width: 620, background: C.card, borderRadius: 20, boxShadow: SHADOW, padding: '24px 30px', ...dl(200) }}>
       <Eyebrow c={T.green.fg}>Déjà dans votre dépôt</Eyebrow>
       <div style={{ marginTop: 14, display: 'flex', flexDirection: 'column', gap: 11 }}>
-        <ISBuilt>PRODUCT.md et docs/mvp.md</ISBuilt>
-        <ISBuilt>Un agent architect en lecture seule</ISBuilt>
-        <ISBuilt>3 ADR et les types du domaine</ISBuilt>
-        <ISBuilt>Un projet Vite propre, configuré pour Pages</ISBuilt>
-        <ISBuilt>Des instructions globales et ciblées</ISBuilt>
-        <ISBuilt>Un .copilotignore… et ses limites</ISBuilt>
+        <J1Built>PRODUCT.md et docs/mvp.md</J1Built>
+        <J1Built>Un agent architect en lecture seule</J1Built>
+        <J1Built>3 ADR et les types du domaine</J1Built>
+        <J1Built>Un projet Vite propre, configuré pour Pages</J1Built>
+        <J1Built>Des instructions globales et ciblées</J1Built>
+        <J1Built>Un .copilotignore… et ses limites</J1Built>
       </div>
     </div>
     <div className={A.in} style={{ position: 'absolute', left: 120, top: 850, width: 1680, display: 'flex', alignItems: 'center', justifyContent: 'space-between', ...dl(600) }}>
@@ -7429,7 +7342,7 @@ const IS_Bilan: Page = () => (
 
 // ═══ j2-00-open-m4 ═════════════════════════════════════════════════════
 
-// ─── Ouverture Jour 2 + Module 4 · Exploitation de l'intersession ──────────
+// ─── Ouverture Jour 2 + Module 4 · Skills et sprint FrigoMalin ─────────────
 
 const J2_Cover: Page = () => (
   <Frame mod={0} chrome={false}>
@@ -7463,7 +7376,7 @@ const J2_Cover: Page = () => (
         Hier, on a posé les fondations. Aujourd’hui, on développe, on sécurise, on fiabilise… et on publie FrigoMalin.
       </p>
       <div style={{ marginTop: 36, display: 'flex', flexDirection: 'column', gap: 16 }}>
-        <SecItem n={1}>M4 · Exploitation de l’intersession</SecItem>
+        <SecItem n={1}>M4 · Skills et sprint FrigoMalin</SecItem>
         <SecItem n={2}>M5 · Cybersécurité et IA</SecItem>
         <SecItem n={3}>M6 · Évaluer et fiabiliser le code</SecItem>
         <SecItem n={4}>M7 · Synthèse et plan d’action</SecItem>
@@ -7478,7 +7391,7 @@ J2_Cover.transition = BLOOM;
 const J2_Quiz: Page = () => (
   <Frame mod={4} kind="quiz" label="Réactivation · ce qu’il faut retenir d’hier">
     <Title>Quiz flash : cinq questions sur le jour 1</Title>
-    <Lede>Main levée, puis on clique. Objectif : 5 sur 5 du premier coup pour le groupe.</Lede>
+    <Lede>Vote à voix haute, puis on clique. Objectif : 5 sur 5 du premier coup pour le groupe.</Lede>
     <QuizSeries y={260}>
       <QuizQ q="Pourquoi un LLM peut-il proposer un paquet npm qui n’existe pas ?" explain="Il produit la suite la plus probable, sans vérifier qu’elle existe. D’où le slopsquatting.">
         <QOpt ok>Il génère la suite la plus probable, sans vérifier qu’elle existe</QOpt>
@@ -7532,11 +7445,11 @@ const J2Slot = ({ t, mod, tone, title, sub, labs, d }: { t: string; mod: string;
 const J2_Programme: Page = () => (
   <Frame mod={4} label="Programme du jour 2">
     <Title>Le programme du jour 2</Title>
-    <Lede>Un jour très pratique : 13 labs FrigoMalin, deux ateliers, et une mise en ligne à 17 h.</Lede>
+    <Lede>Un jour très pratique : 14 labs FrigoMalin, deux ateliers, et une mise en ligne à 17 h.</Lede>
     <div style={{ position: 'absolute', left: 120, top: 262, width: 1680, display: 'flex', flexDirection: 'column', gap: 18 }}>
-      <J2Slot t="9:15" mod="M4" tone="teal" title="Exploitation de l’intersession, puis sprint fil rouge" sub="Vos cas d’usage · skills · de l’issue au code · TDD · micro-tâches" labs="4.2 · 5.1 · 4.3 · 5.2 · 5.4" d={100} />
+      <J2Slot t="9:15" mod="M4" tone="teal" title="Maquettes, skills et sprint fil rouge" sub="Maquettes Stitch · skills · de l’issue au code · TDD · micro-tâches" labs="4.1 · 4.2 · 5.1 · 4.3 · 5.2 · 5.4" d={100} />
       <J2Slot t="11:15" mod="M5" tone="coral" title="Cybersécurité et IA" sub="Risques, secrets, données envoyées, journalisation, RGPD et AI Act · analyse d’incidents" labs="7.1 en démo" d={200} />
-      <J2Slot t="14:00" mod="M6" tone="green" title="Évaluer et fiabiliser le code" sub="Agents spécialisés et orchestration · hooks · tests · optimisation · atelier en binômes" labs="6.1 → 6.3 · 8.1 · 8.2 · 7.2 · 7.3" d={300} />
+      <J2Slot t="14:00" mod="M6" tone="green" title="Évaluer et fiabiliser le code" sub="Agents spécialisés et orchestration · hooks · tests · optimisation · atelier individuel" labs="6.1 → 6.3 · 8.1 · 8.2 · 7.2 · 7.3" d={300} />
       <J2Slot t="16:55" mod="M7" tone="navy" title="Synthèse et plan d’action" sub="CI/CD et publication sur GitHub Pages · votre feuille de route · évaluation" labs="9.1" d={400} />
     </div>
     <div className={A.fade} style={{ position: 'absolute', left: 120, top: 860, width: 1680, display: 'flex', alignItems: 'center', gap: 14, fontSize: 23, color: C.muted, ...dl(700) }}>
@@ -7551,15 +7464,16 @@ const M4_Divider: Page = () => (
     n={4}
     title={
       <>
-        Exploitation de
+        Skills et sprint
         <br />
-        l’intersession
+        FrigoMalin
       </>
     }
-    sub="Vos cas d’usage, analysés ensemble : bénéfices, limites, ajustements. Puis on accélère sur FrigoMalin."
+    sub="Des maquettes Stitch aux savoir-faire de l’agent, puis on accélère sur FrigoMalin : de l’issue au code, en TDD."
     dur="9:15 – 11:15 · sprint inclus"
     labs={
       <>
+        <Tag tone="green" size={19}>4.1</Tag>
         <Tag tone="green" size={19}>4.2</Tag>
         <Tag tone="green" size={19}>5.1</Tag>
         <Tag tone="green" size={19}>4.3</Tag>
@@ -7569,116 +7483,51 @@ const M4_Divider: Page = () => (
       </>
     }
   >
-    <SecItem n={1}>Présentation des cas d’usage</SecItem>
-    <SecItem n={2}>Analyse collective : bénéfices et limites</SecItem>
-    <SecItem n={3}>La matrice de bonnes pratiques du groupe</SecItem>
-    <SecItem n={4}>Sprint FrigoMalin : skills et features</SecItem>
+    <SecItem n={1}>Maquettes avec Google Stitch</SecItem>
+    <SecItem n={2}>Skills : écrire et tester un savoir-faire</SecItem>
+    <SecItem n={3}>De l’issue au code, en TDD</SecItem>
+    <SecItem n={4}>Micro-tâches : contrôle final du module</SecItem>
   </Section>
 );
 M4_Divider.transition = BLOOM;
 
-// ─── Tour de table : grille d'écoute ────────────────────────────────────────
-const M4_Format: Page = () => (
-  <Frame mod={4} kind="atelier">
-    <Title>Tour de table : 5 minutes de présentation, 3 de questions</Title>
-    <Lede>Pendant chaque présentation, le groupe compte ce qu’il entend : un clic par bénéfice ou limite cité.</Lede>
-    <Timer id="m4-talk" minutes={8} label="Présentation + Q/R" cls={A.in} style={{ position: 'absolute', left: 120, top: 262, width: 440 }} />
-    <div className={A.in} style={{ position: 'absolute', left: 120, top: 560, width: 440, background: C.card, borderRadius: 18, boxShadow: SHADOW, padding: '20px 24px', ...dl(150) }}>
-      <PanelTitle icon="note">Pour chaque cas</PanelTitle>
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 10, fontSize: 22, lineHeight: 1.4, color: C.soft }}>
-        <div>1 · Contexte, outil, prompts clés</div>
-        <div>2 · Résultat mesuré</div>
-        <div>3 · Limites et incidents</div>
-        <div>4 · Je garde / je change</div>
-      </div>
+// ─── Lab 4.1 · Google Stitch ────────────────────────────────────────────────
+const M4_Lab41: Page = () => (
+  <LabPage
+    mod={4}
+    n="4.1"
+    title="Google Stitch : maquettes web + mobile"
+    defi="construire"
+    who="Développeurs + PO"
+    where={
+      <>
+        <PathChip>design/stitch/mobile/</PathChip> <PathChip>design/stitch/web/</PathChip> · jetons dans <PathChip>src/ui/tokens.css</PathChip>
+      </>
+    }
+    objective="Générer les écrans clés en Mobile puis en Web avec Google Stitch, puis en tirer des jetons de design et un premier composant dans VS Code, sans copier-coller le HTML brut."
+    feats={
+      <>
+        <Tag tone="blue" size={18}>Google Stitch</Tag>
+        <Tag tone="blue" size={18}>Images dans le chat</Tag>
+        <Tag tone="blue" size={18}>Jetons de design</Tag>
+      </>
+    }
+    minutes={40}
+    crit={
+      <>
+        <CheckItem id="l41a" size={21}>4 écrans Mobile et Web dans design/stitch/</CheckItem>
+        <CheckItem id="l41b" size={21}>tokens.css existe, aucune couleur en dur</CheckItem>
+        <CheckItem id="l41c" size={21}>La carte produit respecte la maquette (AA)</CheckItem>
+      </>
+    }
+  >
+    <strong>(A) Dans Stitch</strong>, construisez votre prompt de design : l’application et son public · les 4 écrans (Inventaire, Ajout/scan, « Que cuisiner ? »,
+    Impact) · le style · les contraintes (AA, mobile 360 px, états vides et d’erreur) · Mobile d’abord, puis Web.
+    <div style={{ marginTop: 12 }}>
+      <strong>(B) Dans VS Code</strong> : exporter HTML + captures, prompt « jetons de design » (captures jointes au chat), puis prompt « composant ». Option :
+      serveur MCP de Stitch.
     </div>
-    <div className={A.in} style={{ position: 'absolute', left: 620, top: 262, width: 570, ...dl(200) }}>
-      <Eyebrow c={T.green.fg} style={{ marginBottom: 12 }}>
-        Bénéfices observés
-      </Eyebrow>
-      <Poll>
-        <PollRow id="m4-b1" label="Gain de temps réel" tone="green" icon="bolt" />
-        <PollRow id="m4-b2" label="Meilleure qualité / tests" tone="green" icon="checkCircle" />
-        <PollRow id="m4-b3" label="Solution non envisagée" tone="green" icon="bulb" />
-        <PollRow id="m4-b4" label="Montée en compétence" tone="green" icon="book" />
-      </Poll>
-    </div>
-    <div className={A.in} style={{ position: 'absolute', left: 1230, top: 262, width: 570, ...dl(300) }}>
-      <Eyebrow c={T.coral.fg} style={{ marginBottom: 12 }}>
-        Limites rencontrées
-      </Eyebrow>
-      <Poll>
-        <PollRow id="m4-l1" label="Contexte insuffisant" tone="coral" icon="eyeOff" />
-        <PollRow id="m4-l2" label="Hallucinations, erreurs" tone="coral" icon="bug" />
-        <PollRow id="m4-l3" label="Règles internes, confidentialité" tone="coral" icon="lock" />
-        <PollRow id="m4-l4" label="Coût, quotas, lenteur" tone="coral" icon="euro" />
-      </Poll>
-    </div>
-    <Hint cls={A.fade} style={{ position: 'absolute', left: 620, top: 680, width: 1180, ...dl(500) }}>
-      Les compteurs alimentent l’analyse collective : on part des limites les plus citées.
-    </Hint>
-  </Frame>
-);
-
-// ─── Matrice valeur × effort ────────────────────────────────────────────────
-const M4Quad = ({ x, y, title, sub, tone }: { x: number; y: number; title: string; sub: string; tone: Tone }) => (
-  <div style={{ position: 'absolute', left: x, top: y, width: 600, height: 300, boxSizing: 'border-box', borderRadius: 18, background: T[tone].bg, boxShadow: `inset 0 0 0 2px ${T[tone].bd}`, padding: '14px 20px' }}>
-    <div style={{ fontFamily: display, fontWeight: 800, fontSize: 24, color: T[tone].fg }}>{title}</div>
-    <div style={{ fontSize: 19, color: C.soft }}>{sub}</div>
-  </div>
-);
-
-const M4_Matrix: Page = () => (
-  <Frame mod={4} kind="exercice">
-    <Title>Analyse collective : valeur × effort</Title>
-    <Lede>Placez les cas présentés (et ceux-ci) dans la matrice. Glisser-déposer, double-clic pour remettre en place.</Lede>
-    <M4Quad x={560} y={262} title="Quick wins" sub="forte valeur, faible effort : à généraliser" tone="green" />
-    <M4Quad x={1180} y={262} title="Projets" sub="forte valeur, effort élevé : à cadrer" tone="blue" />
-    <M4Quad x={560} y={582} title="Bonus" sub="faible valeur, faible effort : à volonté" tone="grey" />
-    <M4Quad x={1180} y={582} title="À éviter" sub="faible valeur, effort élevé" tone="coral" />
-    <div style={{ position: 'absolute', left: 520, top: 262, width: 30, height: 620, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-      <span style={{ transform: 'rotate(-90deg)', whiteSpace: 'nowrap', fontSize: 19, fontWeight: 700, letterSpacing: '0.1em', color: C.muted }}>VALEUR ↑</span>
-    </div>
-    <div style={{ position: 'absolute', left: 560, top: 890, width: 1220, textAlign: 'center', fontSize: 19, fontWeight: 700, letterSpacing: '0.1em', color: C.muted }}>EFFORT →</div>
-    <Drag x={120} y={262} w={370} tone="violet" size={21}>Tests d’un module legacy</Drag>
-    <Drag x={120} y={330} w={370} tone="violet" size={21}>Documentation d’API</Drag>
-    <Drag x={120} y={398} w={370} tone="violet" size={21}>Refactorisation d’un monolithe</Drag>
-    <Drag x={120} y={466} w={370} tone="violet" size={21}>Script de migration</Drag>
-    <Drag x={120} y={534} w={370} tone="violet" size={21}>Analyse de logs anonymisés</Drag>
-    <Drag x={120} y={602} w={370} tone="violet" size={21}>Revue de PR assistée</Drag>
-    <Drag x={120} y={670} w={370} tone="violet" size={21}>Prototype d’écran</Drag>
-    <Drag x={120} y={738} w={370} tone="violet" size={21}>Agent qui merge seul en prod</Drag>
-    <Drag x={120} y={806} w={370} tone="violet" size={21}>Messages de commit</Drag>
-  </Frame>
-);
-
-// ─── Matrice de bonnes pratiques ────────────────────────────────────────────
-const M4Row = ({ sit, tool, tech, guard, beat }: { sit: string; tool: string; tech: string; guard: string; beat: number }) => (
-  <div className={beat ? b.on(beat) : A.in} style={{ display: 'grid', gridTemplateColumns: '330px 1fr 1fr 1fr', gap: 18, alignItems: 'stretch' }}>
-    <div style={{ background: G.navy, color: '#fff', borderRadius: 14, padding: '16px 20px', fontSize: 23, fontWeight: 700, display: 'flex', alignItems: 'center' }}>{sit}</div>
-    <div style={{ background: C.card, borderRadius: 14, boxShadow: SHADOW_SM, padding: '14px 18px', fontSize: 21, lineHeight: 1.38, color: C.ink }}>{tool}</div>
-    <div style={{ background: C.card, borderRadius: 14, boxShadow: SHADOW_SM, padding: '14px 18px', fontSize: 21, lineHeight: 1.38, color: C.ink }}>{tech}</div>
-    <div style={{ background: T.green.bg, borderRadius: 14, padding: '14px 18px', fontSize: 21, lineHeight: 1.38, color: C.ink }}>{guard}</div>
-  </div>
-);
-
-const M4_Practices: Page = () => (
-  <Frame mod={4} kind="synthese" beats={3}>
-    <Title>La matrice de bonnes pratiques du groupe</Title>
-    <Lede>Ce que l’on retient des retours : pour chaque situation, l’outil, la technique et le garde-fou. À compléter ensemble.</Lede>
-    <div style={{ position: 'absolute', left: 120, top: 262, width: 1680, display: 'flex', flexDirection: 'column', gap: 16 }}>
-      <div style={{ display: 'grid', gridTemplateColumns: '330px 1fr 1fr 1fr', gap: 18, fontSize: 18, fontWeight: 700, letterSpacing: '0.08em', color: C.muted }}>
-        <span>SITUATION</span>
-        <span>OUTIL / MODE</span>
-        <span>TECHNIQUE DE PROMPT</span>
-        <span>GARDE-FOU</span>
-      </div>
-      <M4Row sit="Tâche répétitive" tool="Complétion, chat inline ou skill dédié" tech="Exemples (few-shot), format imposé" guard="Lint + tests automatiques" beat={0} />
-      <M4Row sit="Code legacy" tool="Ask pour comprendre, Plan pour migrer" tech="Expliquer d’abord, migrer par lots" guard="Tests de caractérisation avant tout changement" beat={1} />
-      <M4Row sit="Besoin flou" tool="Ask (sparring partner)" tech="« Pose-moi tes questions d’abord »" guard="Validation par le PO, critères Gherkin" beat={2} />
-      <M4Row sit="Code ou données sensibles" tool="Offre entreprise ou modèle local" tech="Abstraire, anonymiser, données fictives" guard="Exclusions, revue, aucune donnée réelle" beat={3} />
-    </div>
-  </Frame>
+  </LabPage>
 );
 
 // ─── Skills ─────────────────────────────────────────────────────────────────
@@ -8410,7 +8259,7 @@ const M5_AIAct: Page = () => (
 const M5_Charter: Page = () => (
   <Frame mod={5} kind="exercice">
     <Title>Directives internes : votre charte d’usage de l’IA</Title>
-    <Lede>Cochez ce qui existe déjà chez vous. Ce qui manque devient une action de votre plan au module 7.</Lede>
+    <Lede>Repérez ce qui existe déjà chez vous. Ce qui manque devient une action de votre plan au module 7.</Lede>
     <Checklist>
       <div className={A.in} style={{ position: 'absolute', left: 120, top: 262, width: 1180, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 18 }}>
         <CheckItem id="ch1" size={25}>Liste des outils et offres autorisés</CheckItem>
@@ -8453,7 +8302,7 @@ const M5Q = ({ n, children }: { n: number; children: ReactNode }) => (
 const M5_IncBrief: Page = () => (
   <Frame mod={5} kind="atelier">
     <Title>Atelier : analyse d’incidents liés à l’IA</Title>
-    <Lede>Six incidents réels, 2023-2026. Un incident par groupe, cinq questions, deux minutes de restitution.</Lede>
+    <Lede>Six incidents réels, 2023-2026. Un incident chacun, cinq questions, deux minutes de restitution pour deux ou trois volontaires.</Lede>
     <div className={A.in} style={{ position: 'absolute', left: 120, top: 262, width: 1060, background: C.card, borderRadius: 20, boxShadow: SHADOW, padding: '30px 36px', display: 'flex', flexDirection: 'column', gap: 32 }}>
       <Eyebrow c={T.yellow.fg}>La grille d’analyse</Eyebrow>
       <M5Q n={1}>Que s’est-il passé ? (en trois phrases)</M5Q>
@@ -8463,9 +8312,9 @@ const M5_IncBrief: Page = () => (
       <M5Q n={5}>Et chez nous : le même scénario est-il possible ?</M5Q>
     </div>
     <div style={{ position: 'absolute', left: 1240, top: 262, width: 560, display: 'flex', flexDirection: 'column', gap: 20 }}>
-      <Timer id="m5-inc" minutes={15} label="Analyse en groupe" cls={A.right} style={{ width: 560 }} />
+      <Timer id="m5-inc" minutes={15} label="Analyse individuelle" cls={A.right} style={{ width: 560 }} />
       <Card tone="yellow" icon="users" title="Organisation" cls={A.right} style={dl(200)} size={22}>
-        Groupes de 3. Le rapporteur présente en 2 minutes, le groupe suivant complète. On garde les contrôles dans la charte.
+        Individuel. Chacun prend un incident. Deux ou trois volontaires le présentent en 2 minutes ; les autres déposent leur point dans le Chat. On garde les contrôles dans la charte.
       </Card>
     </div>
   </Frame>
@@ -8646,7 +8495,7 @@ const M6_Divider: Page = () => (
       </>
     }
     sub="Méthodes d’évaluation, équipe d’agents, garde-fous, optimisation, maintenabilité et rétro-ingénierie des prompts."
-    dur="14:00 – 16:55 · atelier en binômes"
+    dur="14:00 – 16:55 · atelier individuel"
     kind="atelier"
     labs={
       <>
@@ -9333,7 +9182,7 @@ const M6_Retro: Page = () => (
   </Frame>
 );
 
-// ─── Atelier en binômes ─────────────────────────────────────────────────────
+// ─── Atelier individuel ─────────────────────────────────────────────────────
 const M6Step = ({ n, title, t, children, d }: { n: number; title: string; t: string; children: ReactNode; d: number }) => (
   <div className={A.left} style={{ display: 'flex', gap: 18, alignItems: 'flex-start', ...dl(d) }}>
     <Num n={n} tone="yellow" size={50} />
@@ -9351,8 +9200,8 @@ const M6Step = ({ n, title, t, children, d }: { n: number; title: string; t: str
 
 const M6_AtelierBrief: Page = () => (
   <Frame mod={6} kind="atelier">
-    <Title>Atelier en binômes : améliorer un code produit par IA</Title>
-    <Lede>Un pilote, un navigateur, on échange à mi-parcours. Un code plus sûr, lisible, testé… et son prompt.</Lede>
+    <Title>Atelier individuel : améliorer un code produit par IA</Title>
+    <Lede>Chacun sur son poste, avec un point d’étape à mi-parcours. Un code plus sûr, lisible, testé… et son prompt.</Lede>
     <div style={{ position: 'absolute', left: 120, top: 262, width: 1080, display: 'flex', flexDirection: 'column', gap: 24 }}>
       <M6Step n={1} title="Caractériser" t="5 min" d={100}>
         Écrire des tests qui figent le comportement actuel, y compris les bugs repérés.
@@ -9371,7 +9220,7 @@ const M6_AtelierBrief: Page = () => (
       </M6Step>
     </div>
     <div style={{ position: 'absolute', left: 1260, top: 262, width: 540, display: 'flex', flexDirection: 'column', gap: 20 }}>
-      <Timer id="m6-binome" minutes={30} label="Atelier binômes" cls={A.right} style={{ width: 540 }} />
+      <Timer id="m6-binome" minutes={30} label="Atelier individuel" cls={A.right} style={{ width: 540 }} />
       <Card tone="green" icon="checkCircle" title="Livrables" cls={A.right} style={dl(200)} size={22}>
         Code amélioré et testé · liste priorisée · prompt amélioré · une règle capitalisée.
       </Card>
@@ -9830,7 +9679,7 @@ const M7_AutoPos: Page = () => {
   return (
     <Frame mod={7} kind="exercice">
       <Title>Auto-positionnement final : mesurez le chemin parcouru</Title>
-      <Lede>Les huit affirmations d’hier matin : cochez ce que vous savez faire, puis réglez votre score de départ.</Lede>
+      <Lede>Les huit affirmations d’hier matin : notez-vous honnêtement, puis retrouvez votre score de départ.</Lede>
       <Checklist>
         <div className={A.in} style={{ position: 'absolute', left: 120, top: 262, width: 1150, display: 'flex', flexDirection: 'column', gap: 12 }}>
           <CheckItem id="fp1" size={25}>Expliquer pourquoi un LLM peut « halluciner » une API ou un paquet</CheckItem>
@@ -9882,8 +9731,8 @@ const M7_Resources: Page = () => (
     <Title>Pour aller plus loin</Title>
     <Lede>Des sources fiables et à jour. Les outils changent tous les mois : revenez aux documentations officielles.</Lede>
     <div style={{ position: 'absolute', left: 120, top: 262, width: 1680, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 20 }}>
-      <M7Res icon="code" tone="green" title="Le cahier de TP FrigoMalin" d={100}>
-        23 labs + 8 bonus, indices et auto-évaluation : <span style={{ fontFamily: mono, color: C.electric }}>{LABS_URL}</span>
+      <M7Res icon="code" tone="green" title="Le dépôt des labs FrigoMalin" d={100}>
+        Projet de départ, énoncés, coups de pouce et vérification automatique : <span style={{ fontFamily: mono, color: C.electric }}>{LABS_URL}</span>
       </M7Res>
       <M7Res icon="book" tone="blue" title="Documentation GitHub Copilot et VS Code" d={170}>
         Personnalisation (instructions, skills, agents, hooks), modes du chat, MCP, facturation à l’usage.
@@ -9987,10 +9836,11 @@ if (typeof document !== 'undefined') {
 export const meta: SlideMeta = {
   title: "Développeurs · Boostez vos performances grâce à l'IA — Docaposte (2 jours)",
   createdAt: '2026-10-10T21:03:30.431Z',
+  labs: labsPack,
 };
 
 // Module → index of its opening page (written by scripts/deck-features.mjs).
-const MOD_START: Record<number, number> = {0:0,1:12,2:31,3:52,4:74,5:86,6:100,7:119,8:66};
+const MOD_START: Record<number, number> = {0:0,1:13,2:32,3:53,4:71,5:81,6:95,7:114};
 
 export default [
   O_Cover,
@@ -10004,6 +9854,7 @@ export default [
   O_Parcours,
   O_Repo,
   O_Defis,
+  O_Depart,
   O_Setup,
   M1_Divider,
   M1_Timeline,
@@ -10059,18 +9910,12 @@ export default [
   M3_AuditBrief,
   M3_AuditCode,
   M3_Qcm,
-  IS_Divider,
-  IS_Case,
-  IS_Fiche,
-  IS_Lab41,
-  IS_Bilan,
+  J1_Bilan,
   J2_Cover,
   J2_Quiz,
   J2_Programme,
   M4_Divider,
-  M4_Format,
-  M4_Matrix,
-  M4_Practices,
+  M4_Lab41,
   M4_Skills,
   M4_Lab42,
   M4_IssueToCode,
@@ -10149,7 +9994,7 @@ TRANSITION — « Côté organisation, quelques règles du jeu. »`,
 
 OBJECTIF — Horaires, pauses, règles de fonctionnement.
 
-DIRE — « Nous travaillons de 9 h à 12 h 30, puis de 14 h à 17 h 30, avec deux pauses de quinze minutes vers 10 h 30 et 15 h 30. J’ajusterai selon le rythme des labs. Quatre règles. Un : vos questions sont bienvenues tout le temps ; si elles nous emmènent trop loin, je les note dans un “parking” et on les traite avant la fin. Deux : on travaille en binôme, un pilote au clavier, un copilote qui relit le prompt et le diff, et on inverse à chaque lab. Trois : une fiche d’évaluation courte à chaque demi-journée, elle m’aide à ajuster. Quatre, la plus importante : zéro donnée réelle dans les prompts. Pas de code client, pas de secret, pas de donnée personnelle. FrigoMalin existe précisément pour qu’on puisse tout essayer sans risque. »
+DIRE — « Nous travaillons de 9 h à 12 h 30, puis de 14 h à 17 h 30, avec deux pauses de quinze minutes vers 10 h 30 et 15 h 30. J’ajusterai selon le rythme des labs. Quatre règles. Un : vos questions sont bienvenues tout le temps ; si elles nous emmènent trop loin, je les note dans un “parking” et on les traite avant la fin. Deux : chacun travaille seul sur son poste, et en cas de blocage, je partage mon écran deux minutes. Trois : une fiche d’évaluation courte à chaque demi-journée, elle m’aide à ajuster. Quatre, la plus importante : zéro donnée réelle dans les prompts. Pas de code client, pas de secret, pas de donnée personnelle. FrigoMalin existe précisément pour qu’on puisse tout essayer sans risque. »
 
 ANIMATION — En distanciel, insister sur caméras et micros.
 
@@ -10158,9 +10003,9 @@ TRANSITION — « Faisons connaissance avec un petit sondage. »`,
 
 OBJECTIF — Mesurer le niveau d’usage réel et les attentes ; créer l’interaction dès le départ.
 
-DIRE — « Deux questions, main levée. Première : votre usage actuel de l’IA pour coder. Jamais ou presque ? Un chat de temps en temps ? Un assistant dans l’IDE tous les jours ? Des agents qui modifient votre code ? Des agents orchestrés jusqu’en CI ? » Compter, cliquer une fois par vote. « Deuxième question : votre attente numéro un. »
+DIRE — « Deux questions, à voix haute. Première : votre usage actuel de l’IA pour coder. Jamais ou presque ? Un chat de temps en temps ? Un assistant dans l’IDE tous les jours ? Des agents qui modifient votre code ? Des agents orchestrés jusqu’en CI ? » Compter, cliquer une fois par vote. « Deuxième question : votre attente numéro un. »
 
-ANIMATION — Cliquer chaque ligne autant de fois qu’il y a de mains (le « − » corrige). En distanciel : réactions dans le chat. Faire un tour de table rapide : prénom, rôle, contexte technique, en une phrase. Repérer les profils PO / RSSI / chefs de projet : leur donner un rôle de copilote attentif sur les sujets sécurité et cadrage.
+ANIMATION — Cliquer chaque ligne autant de fois qu’il y a de réponses (le « − » corrige). Faire un tour de table rapide : prénom, rôle, contexte technique, en une phrase. Repérer les profils PO / RSSI / chefs de projet : leur donner un rôle de copilote attentif sur les sujets sécurité et cadrage.
 
 RÉPONSES TYPES — Souvent : beaucoup de « chat de temps en temps », peu d’agents. C’est normal : la formation va de l’un à l’autre.
 
@@ -10178,7 +10023,7 @@ TRANSITION — « Voyons comment ces objectifs se répartissent sur les deux jou
 
 OBJECTIF — Donner la carte des deux jours, alignée sur le programme officiel.
 
-DIRE — « Jour 1 : découvrir et intégrer. Module 1, le panorama des outils, avec ce qu’il faut comprendre d’un LLM pour bien choisir, et un atelier de comparaison. Module 2, l’intégration dans le workflow : les modes de l’assistant, le prompting, le contexte. C’est là que FrigoMalin prend forme. Module 3, les limites et les précautions, avec un audit collaboratif de code généré. En fin de journée, je vous lance l’intersession : un cas d’usage à mener chez vous et les maquettes Stitch. Jour 2 : sécurité, optimisation et mise en pratique. On exploite vos retours d’intersession, on développe les features, puis le module cybersécurité, le module évaluer et fiabiliser avec les agents spécialisés, et la synthèse avec la mise en ligne. »
+DIRE — « Jour 1 : découvrir et intégrer. Module 1, le panorama des outils, avec ce qu’il faut comprendre d’un LLM pour bien choisir, et un atelier de comparaison. Module 2, l’intégration dans le workflow : les modes de l’assistant, le prompting, le contexte. C’est là que FrigoMalin prend forme. Module 3, les limites et les précautions, avec un audit individuel de code généré. En fin de journée, le bilan. Jour 2 : sécurité, optimisation et mise en pratique. On fait les maquettes avec Google Stitch, on développe les features, puis le module cybersécurité, le module évaluer et fiabiliser avec les agents spécialisés, et la synthèse avec la mise en ligne. »
 
 ANIMATION — Pointer le bandeau de progression en haut à droite : il suit le module courant.
 
@@ -10187,9 +10032,9 @@ TRANSITION — « Avant d’entrer dans le module 1, je vous propose de mesurer 
 
 OBJECTIF — Chaque participant mesure son niveau de départ sur 8 compétences visées.
 
-DIRE — « Huit affirmations. Cochez ce que vous savez faire aujourd’hui, pas ce que vous avez déjà entendu. Personne ne vous juge, c’est votre point de départ. Notez votre score : on refait exactement le même exercice à la fin du jour 2, et la différence, c’est ce que la formation vous a apporté. »
+DIRE — « Huit affirmations. Notez-vous sur ce que vous savez faire aujourd’hui, pas sur ce que vous avez déjà entendu. Personne ne vous juge, c’est votre point de départ. Notez votre score : on refait exactement le même exercice à la fin du jour 2, et la différence, c’est ce que la formation vous a apporté. »
 
-ANIMATION — Faire cocher par un volontaire à l’écran (ou lire chaque ligne et demander « qui sait déjà faire ? »). Le score s’affiche avec un niveau : découverte, pratiquant, avancé. Aux « avancés » : annoncer qu’ils auront des labs bonus et des rôles de référents en binôme.
+ANIMATION — Cocher les lignes à l’écran pendant qu’on lit chaque affirmation et qu’on demande à voix haute « qui sait déjà faire ? ». Le score s’affiche avec un niveau : découverte, pratiquant, avancé. Aux « avancés » : annoncer qu’ils auront des labs bonus et pourront aider les autres dans le Chat.
 
 TRANSITION — « Passons au projet qui va nous accompagner pendant deux jours. »`,
   `⏱ 3 min · FIL ROUGE
@@ -10198,23 +10043,23 @@ OBJECTIF — Présenter FrigoMalin et ses contraintes, qui justifient beaucoup d
 
 DIRE — « FrigoMalin, c’est une application anti-gaspillage pour le foyer. On scanne un produit, l’application récupère sa fiche sur Open Food Facts, une base ouverte et gratuite, sans clé d’API. Elle suit les dates — DLC pour les produits frais, DDM pour le reste —, propose “Que cuisiner ?” avec ce qui expire, une liste de courses qui évite les doublons et un tableau du gaspillage évité. Contrainte forte : c’est une PWA 100 % navigateur, publiée sur GitHub Pages. Pas de backend, pas de base serveur, pas de comptes. Ça nous simplifie la vie… et ça pose des questions d’architecture et de sécurité intéressantes, qu’on verra. »
 
-ANIMATION — La maquette de téléphone apparaît : montrer le tri par urgence (rouge, orange, vert). Question au groupe : « Qui jette encore des yaourts périmés ? » pour détendre.
+ANIMATION — La maquette de téléphone apparaît : montrer le tri par urgence (rouge, orange, vert). Question à voix haute : « Qui jette encore des yaourts périmés ? » pour détendre.
 
 TRANSITION — « Comment allons-nous construire ça en deux jours ? »`,
   `⏱ 2 min · PARCOURS
 
 OBJECTIF — Montrer la progression en 12 étapes et le partage des rôles.
 
-DIRE — « Douze étapes. Le jour 1, on pose les fondations : le pourquoi dans PRODUCT.md, l’architecture et ses décisions, puis le contexte que Copilot verra à chaque requête. Pendant l’intersession, vous ferez les maquettes avec Google Stitch. Le jour 2, on développe les features en TDD, on crée une équipe d’agents spécialisés, on les orchestre, on optimise la consommation, on pose des garde-fous, puis la CI/CD et la publication sur GitHub Pages. La recette et la V2 sont en bonus. Les labs sont pensés à 80 % pour les développeurs et à 20 % pour les profils PO et architectes : si vous êtes PO, vous aurez votre partition. »
+DIRE — « Douze étapes. Le jour 1, on pose les fondations : le pourquoi dans PRODUCT.md, l’architecture et ses décisions, puis le contexte que Copilot verra à chaque requête. Le jour 2, on fait les maquettes avec Google Stitch, puis on développe les features en TDD, on crée une équipe d’agents spécialisés, on les orchestre, on optimise la consommation, on pose des garde-fous, puis la CI/CD et la publication sur GitHub Pages. La recette et la V2 sont en bonus. Les labs sont pensés à 80 % pour les développeurs et à 20 % pour les profils PO et architectes : si vous êtes PO, vous aurez votre partition. »
 
-ANIMATION — Les cartes apparaissent dans l’ordre. Les couleurs indiquent le moment : bleu J1, jaune intersession, violet J2, vert mise en ligne, rose bonus.
+ANIMATION — Les cartes apparaissent dans l’ordre. Les couleurs indiquent le moment : bleu J1, violet J2, vert mise en ligne, rose bonus.
 
 TRANSITION — « Concrètement, à la fin, votre dépôt ressemblera à ceci. »`,
   `⏱ 2 min · DÉPÔT
 
 OBJECTIF — Ancrer la règle d’or : la configuration de l’IA est du code d’équipe, versionné.
 
-DIRE — « Regardez la structure. À la racine : PRODUCT.md, le contexte produit ; .copilotignore, ce que l’IA ne doit pas lire ; .mcp.json, les serveurs MCP partagés. Dans .github : les instructions globales, toujours chargées ; les instructions ciblées par type de fichier ; les skills, chargés à la demande ; vos agents ; un hook de qualité ; et le workflow de déploiement. Règle d’or : rien dans votre profil VS Code personnel. Si c’est dans le dépôt, c’est relu en PR, partagé et identique pour toute l’équipe. C’est exactement ce que vous pourrez transposer dans vos projets réels. »
+DIRE — « Regardez la structure. À la racine : PRODUCT.md, le contexte produit ; .copilotignore, ce que l’IA ne doit pas lire ; .mcp.json, les serveurs MCP partagés. Dans .github : les instructions globales, toujours chargées ; les instructions ciblées par type de fichier ; les skills, chargés à la demande ; vos agents ; un hook de qualité ; et le workflow de déploiement. Vous ne partez pas de zéro : un dépôt modèle contient déjà l’application et les outils, je vous le montre dans deux minutes. Règle d’or : rien dans votre profil VS Code personnel. Si c’est dans le dépôt, c’est relu en PR, partagé et identique pour toute l’équipe. C’est exactement ce que vous pourrez transposer dans vos projets réels. »
 
 ANIMATION — Pointer les commentaires à droite de l’arbre (toujours / à la demande / votre équipe) : ce vocabulaire reviendra au module 2.
 
@@ -10227,14 +10072,23 @@ DIRE — « Vous ne trouverez pas de prompt prêt à copier dans les labs. C’e
 
 ANIMATION — Les badges de couleur sont ceux que vous retrouverez en haut de chaque page de lab.
 
+TRANSITION — « Et tout ça, vous ne le démarrez pas d’une page blanche. »`,
+  `⏱ 3 min · DÉPÔT MODÈLE
+
+OBJECTIF — Chacun sait créer son dépôt depuis le modèle et utiliser les deux commandes des labs : npm run lab et npm run verifier.
+
+DIRE — « Votre point de départ, c’est un dépôt modèle sur GitHub. Je colle le lien dans le Chat. Première étape : le bouton “Use this template”. Vous créez votre propre dépôt, nommé frigomalin, en public pour pouvoir le publier sur GitHub Pages. Deuxième étape : vous le clonez, vous l’ouvrez dans VS Code, npm install puis npm run dev. La coquille de FrigoMalin s’affiche, avec ses quatre écrans vides : c’est normal, c’est vous qui allez les remplir. Troisième étape : chaque lab a son dossier dans labs/. npm run lab suivi du numéro installe les fichiers de départ du lab, sans jamais écraser ce que vous avez déjà fait. Dans chaque dossier, un fichier prompt.md pour garder vos prompts : ils sont versionnés avec le reste, et un bon prompt est un futur skill. Quatrième étape : npm run verifier suivi du numéro contrôle les critères vérifiables. Sans numéro, il affiche votre tableau de bord. Attention : un vert du vérificateur veut dire “rien d’évident ne manque”, pas “c’est parfait”. Vos tests, le lint et la relecture du diff restent les vôtres. »
+
+ANIMATION — Coller le lien du dépôt modèle dans le Chat (onglet Liens de la boîte à outils, « Copier pour le Chat »). Montrer le terminal à droite : c’est ce que je regarderai aux points d’étape, à la place de « où en êtes-vous ? ».
+
 TRANSITION — « Avant de commencer, assurons-nous que tous les postes sont prêts. »`,
   `⏱ 5 min (minuteur 10 min, en parallèle de M1 si besoin) · CHECK TECHNIQUE
 
 OBJECTIF — Lever les blocages techniques avant le premier lab.
 
-DIRE — « Dix minutes de check technique. VS Code avec l’extension Copilot connectée. Une licence active : si vous êtes sur une licence Business ou Enterprise, les serveurs MCP doivent être autorisés par votre administrateur, ils sont désactivés par défaut. Node 22, Git, un dépôt “frigomalin” sur GitHub, un compte Google pour Stitch, le dossier approuvé dans VS Code, et un téléphone. Un mot sur le coût : depuis le 1er juin 2026, Copilot est facturé à l’usage, en crédits IA calculés sur les tokens. Les sessions d’agent longues coûtent plus que les questions courtes. On apprendra au module 6 à réduire la facture. »
+DIRE — « Dix minutes de check technique. VS Code avec l’extension Copilot connectée. Une licence active : si vous êtes sur une licence Business ou Enterprise, les serveurs MCP doivent être autorisés par votre administrateur, ils sont désactivés par défaut. Node 22, Git, votre dépôt “frigomalin” créé depuis le modèle, avec npm run dev qui affiche la coquille, un compte Google pour Stitch, le dossier approuvé dans VS Code, et un téléphone. Un mot sur le coût : depuis le 1er juin 2026, Copilot est facturé à l’usage, en crédits IA calculés sur les tokens. Les sessions d’agent longues coûtent plus que les questions courtes. On apprendra au module 6 à réduire la facture. »
 
-ANIMATION — Lancer le minuteur. Faire cocher à voix haute. Les points bloquants (licence, proxy, MCP) : les noter et proposer un binôme avec un poste fonctionnel pour ne perdre personne.
+ANIMATION — Lancer le minuteur. Cocher à l’écran au fil des réponses à voix haute. Les points bloquants (licence, proxy, MCP) : les noter et proposer un partage d’écran de deux minutes pour ne perdre personne.
 
 TRANSITION — « Les postes sont prêts : entrons dans le module 1, le panorama des outils. »`,
   `⏱ 1 min · DIVISEUR M1 · 9:30
@@ -10333,7 +10187,7 @@ OBJECTIF — Montrer l’écart entre productivité ressentie et mesurée ; inst
 
 DIRE — « L’étude METR, 2025 : 16 développeurs open source expérimentés, sur leurs propres projets, 246 tâches réelles, tirées au sort avec ou sans IA. Votez : plus rapides, pareil, plus lents ? » Compter. → clic 1. « Avant, ils pensaient gagner 24 %. » → clic 2. « Après, ils estimaient avoir gagné 20 %. » → clic 3. « Mesuré : 19 % plus lents. Pourquoi ? Des experts sur un code qu’ils connaissent par cœur ; du temps passé à formuler, attendre, relire, corriger. Trois leçons : mesurez au lieu de ressentir ; le gain dépend fortement de la tâche et du contexte ; et c’est un résultat daté — METR le qualifie lui-même d’historique, les outils ont beaucoup progressé. Mais la leçon de méthode reste : on va définir des indicateurs au module 2. »
 
-ANIMATION — Laisser le groupe réagir après la révélation du −19 %.
+ANIMATION — Laisser réagir à voix haute après la révélation du −19 %.
 
 TRANSITION — « Si on veut mesurer et choisir, il faut des critères. »`,
   `⏱ 5 min · EXERCICE INTERACTIF
@@ -10391,16 +10245,16 @@ DIRE — « Tout commence par un problème, pas par du code. Le prompt de dépar
 
 CORRIGÉ (formateur) — Rôle (PO senior anti-gaspillage) ; contexte (PWA 100 % navigateur, GitHub Pages, pas de backend, pas de comptes) ; « pose-moi au maximum 5 questions » ; structure imposée : problème chiffré et sourcé ou « à vérifier », 3 personas (objectif, frustration, moment d’usage), proposition de valeur en 1 phrase et 3 parcours, hors périmètre, glossaire DLC/DDM ; 2 pages max, ton factuel.
 
-ANIMATION — Lancer le minuteur. Circuler : vérifier que les binômes laissent Copilot poser ses questions. Ce même prompt servira à l’atelier comparatif juste après : demander de le garder.
+ANIMATION — Lancer le minuteur. Point d’étape à voix haute à mi-parcours : vérifier que chacun laisse Copilot poser ses questions. Ce même prompt servira à l’atelier comparatif juste après : demander de le garder.
 
 TRANSITION — « Prompt prêt ? Lancez-le maintenant dans un second outil. »`,
   `⏱ 10 min (minuteur) · ATELIER COMPARATIF (programme : test comparatif de deux outils)
 
 OBJECTIF — Comparer deux outils sur une tâche réelle avec une grille commune ; recalibrer les critères de choix.
 
-DIRE — « L’atelier du programme : tester deux outils sur la même tâche. Vous prenez votre prompt amélioré, mot pour mot, et vous le lancez dans Copilot Chat et dans un second assistant : ChatGPT, Claude, Gemini ou Le Chat de Mistral. Notez chaque critère de 1 à 5 sans vous concerter, puis comparez en binôme. Attention au critère “factualité” : vérifiez que les chiffres cités existent. Et au critère “confidentialité” : quel compte utilisez-vous, avec quelles conditions ? »
+DIRE — « L’atelier du programme : tester deux outils sur la même tâche. Vous prenez votre prompt amélioré, mot pour mot, et vous le lancez dans Copilot Chat et dans un second assistant : ChatGPT, Claude, Gemini ou Le Chat de Mistral. Notez chaque critère de 1 à 5, seul, puis comparez les deux réponses. Attention au critère “factualité” : vérifiez que les chiffres cités existent. Et au critère “confidentialité” : quel compte utilisez-vous, avec quelles conditions ? »
 
-ANIMATION — Lancer le minuteur. La grille est cliquable : un clic sur une pastille note, un second clic annule. En restitution, chaque binôme donne sa phrase « on garde A pour…, B pour… ». Constat fréquent : l’assistant de l’IDE gagne sur l’intégration, le chat externe sur la rédaction, et beaucoup ont inventé un chiffre de gaspillage.
+ANIMATION — Lancer le minuteur. La grille est cliquable : un clic sur une pastille note, un second clic annule. En restitution, deux ou trois volontaires donnent leur phrase « je garde A pour…, B pour… ». Constat fréquent : l’assistant de l’IDE gagne sur l’intégration, le chat externe sur la rédaction, et beaucoup ont inventé un chiffre de gaspillage.
 
 TRANSITION — « Vous avez le pourquoi. Passons au périmètre : le MVP. »`,
   `⏱ 15 min (minuteur) · LAB 1.2
@@ -10581,14 +10435,14 @@ DIRE — « Avant d’écrire du code métier, on prépare le contexte. Trois qu
 
 ANIMATION — Relier les trois cartes aux couches de contexte vues tout à l’heure.
 
-TRANSITION — « Lab 3.1 : créer le projet proprement. »`,
+TRANSITION — « Lab 3.1 : configurer le projet proprement. »`,
   `⏱ 15 min (minuteur) · LAB 3.1
 
-OBJECTIF — Créer le projet en mode Agent sans blocage, configurer Vite pour Pages, exclure ce qui pollue.
+OBJECTIF — Compléter la configuration du projet fourni en mode Agent, sans rien recréer : scripts, base Vite pour Pages, exclusions.
 
-DIRE — « Prompt à trous. Attention au piège numéro un : l’outil de création pose des questions au clavier, et l’agent reste bloqué. Exigez des commandes non interactives et demandez à voir chaque commande avant exécution. »
+DIRE — « Le projet est déjà dans votre dépôt modèle, les outils sont installés et configurés : ESLint, Prettier, Vitest, Playwright. Il vous reste trois choses : les scripts npm, la base de Vite pour GitHub Pages, et les exclusions. Prompt à trous. Premier garde-fou d’un projet existant : écrivez “ne recrée rien, n’installe rien”, sinon l’agent repart d’un npm create. Et le piège numéro un reste valable : un outil d’initialisation pose des questions au clavier, et l’agent reste bloqué. Exigez des commandes non interactives et demandez à voir chaque commande avant exécution. Terminez par npm run verifier 3.1. »
 
-CORRIGÉ (formateur) — « Crée le projet avec Vite et le modèle react-ts. Ajoute ESLint, Prettier, Vitest et Testing Library, scripts dev, build, preview, lint, lint:fix, test, test:e2e. Configure Vite pour GitHub Pages : base: '/frigomalin/'. Mets à jour .gitignore (dist, coverage, playwright-report, test-results) et .vscode/settings.json (files.exclude et search.exclude, + node_modules). Commandes non interactives (--yes), montre chaque commande avant de l’exécuter. » Sans base, page blanche garantie sur Pages. files.exclude masque aussi dans l’explorateur ; search.exclude laisse visible mais hors recherche.
+CORRIGÉ (formateur) — « Le projet FrigoMalin (Vite + React + TS) existe déjà : ne recrée rien, n’installe rien. Ajoute dans package.json les scripts lint (eslint .), format (prettier --write .), test (vitest run), test:e2e (playwright test), avec ESLint, Prettier, Vitest et Playwright déjà configurés. Configure Vite pour GitHub Pages : base: '/frigomalin/'. Mets à jour .gitignore (dist, coverage, playwright-report, test-results) et .vscode/settings.json (files.exclude et search.exclude, + node_modules). Commandes non interactives (--yes), montre chaque commande avant de l’exécuter. » Sans base, page blanche garantie sur Pages. files.exclude masque aussi dans l’explorateur ; search.exclude laisse visible mais hors recherche.
 
 TRANSITION — « Le projet tourne. Écrivons ce que Copilot lira à chaque requête. »`,
   `⏱ 20 min (minuteur) · LAB 3.3
@@ -10611,9 +10465,9 @@ CORRIGÉ (formateur) — tests : applyTo "**/*.test.ts,**/*.test.tsx" ; figer la
 TRANSITION — « Pause de quinze minutes. Ensuite, module 3 : les limites et les précautions. »`,
   `⏱ 1 min · DIVISEUR M3 · 15:45
 
-OBJECTIF — Annoncer le module 3 du programme : défauts techniques, risques juridiques (propriété intellectuelle, licences open source), règles de prudence, sécurité des prompts, et l’atelier d’audit collaboratif.
+OBJECTIF — Annoncer le module 3 du programme : défauts techniques, risques juridiques (propriété intellectuelle, licences open source), règles de prudence, sécurité des prompts, et l’atelier d’audit individuel.
 
-DIRE — « Module 3 : les limites et les précautions. Ce matin, on a vu ce que l’IA sait faire. Maintenant, ce qu’elle fait mal, et comment s’en protéger. Quatre sujets : les défauts techniques typiques du code généré, avec des chiffres récents ; les risques juridiques, propriété intellectuelle et licences ; les règles de prudence que je vous propose d’afficher au-dessus de votre écran ; et la sécurité des prompts : ce qu’on envoie, et ce que l’agent lit. On terminera par l’atelier du programme : un audit collaboratif d’un code généré par IA. »
+DIRE — « Module 3 : les limites et les précautions. Ce matin, on a vu ce que l’IA sait faire. Maintenant, ce qu’elle fait mal, et comment s’en protéger. Quatre sujets : les défauts techniques typiques du code généré, avec des chiffres récents ; les risques juridiques, propriété intellectuelle et licences ; les règles de prudence que je vous propose d’afficher au-dessus de votre écran ; et la sécurité des prompts : ce qu’on envoie, et ce que l’agent lit. On terminera par l’atelier du programme : un audit individuel d’un code généré par IA. »
 
 ANIMATION — Relancer l’énergie après la pause : question flash « Qui a déjà mergé du code IA qu’il n’a pas totalement compris ? ».
 
@@ -10624,7 +10478,7 @@ OBJECTIF — Identifier six défauts typiques et leur antidote (programme : déf
 
 DIRE — « Six défauts que vous verrez toutes les semaines. Code non optimisé : une double boucle là où un Set suffit. Contexte ignoré : une bibliothèque déjà présente réimplémentée. API inventée ou périmée. Sur-ingénierie : trois couches d’abstraction pour un besoin simple. Tests complaisants : écrits à partir du code, ils valident le bug. Et les erreurs avalées : un catch vide, un console.log en guise de gestion d’erreur. » Retourner les cartes demandées par le groupe.
 
-ANIMATION — Demander à chacun de citer le défaut qu’il a le plus rencontré. Relier : contexte ignoré → instructions du module 2 ; tests complaisants → TDD du jour 2.
+ANIMATION — Demander à deux ou trois participants de citer le défaut qu’ils ont le plus rencontré. Relier : contexte ignoré → instructions du module 2 ; tests complaisants → TDD du jour 2.
 
 TRANSITION — « Le plus coûteux de ces défauts, c’est la sécurité. Les chiffres 2026 sont parlants. »`,
   `⏱ 3 min · ACTUALITÉ · VERACODE (1 temps)
@@ -10694,7 +10548,7 @@ TRANSITION — « Vérifions-le en pratique : lab 3.2. »`,
 
 OBJECTIF — Écrire un .copilotignore et constater ses limites selon le mode.
 
-DIRE — « Complétez les trois sections. Puis testez : ouvrez un fichier exclu, demandez un résumé avec Ask, puis en mode Agent. Notez les différences. Et tranchez en équipe : ce fichier suffit-il ? »
+DIRE — « Complétez les trois sections. Puis testez : ouvrez un fichier exclu, demandez un résumé avec Ask, puis en mode Agent. Notez les différences. Et tranchez : ce fichier suffit-il ? »
 
 CORRIGÉ (formateur) — 1) .env, .env.*, *.pem, *.key ; 2) exports/, **/*-reel.json, data/private/ ; 3) *.min.js, package-lock.json, design/stitch/**/*.html. Pas de négation « ! » (on ne ré-inclut pas). Conclusion attendue : .copilotignore ne remplace ni l’exclusion officielle (elle-même non appliquée en mode Agent), ni .gitignore, ni une consigne « ne lis jamais .env* ni exports/ », ni la revue humaine. Bonus : exclure package-lock.json et le HTML de Stitch économise beaucoup de tokens.
 
@@ -10709,21 +10563,21 @@ DIRE — « Huit points avant tout merge. Ça compile, lint et typage stricts. T
 
 ANIMATION — Faire cocher pour le dernier code généré dans les labs : souvent, le point « je comprends chaque ligne » ne se coche pas. C’est le moment de le dire.
 
-TRANSITION — « Passons à l’atelier : un audit collaboratif. »`,
-  `⏱ 2 min · ATELIER · CONSIGNES (programme : audit collaboratif du code généré)
+TRANSITION — « Passons à l’atelier : un audit individuel. »`,
+  `⏱ 2 min · ATELIER · CONSIGNES (programme : audit individuel du code généré)
 
-OBJECTIF — Lancer l’atelier en groupes avec un déroulé clair.
+OBJECTIF — Lancer l’atelier individuel avec un déroulé clair.
 
-DIRE — « Groupes de trois ou quatre. Quatre temps. Cinq minutes d’analyse individuelle : chacun note ses trouvailles. Dix minutes de mise en commun par catégories : bug, performance, sécurité, lisibilité, conformité. Cinq minutes de priorisation : impact fois probabilité, quels trois correctifs d’abord ? Dix minutes de correction : un prompt amélioré qui aurait évité ces défauts, et le code corrigé, commenté. Support : un tableau blanc collaboratif, ou une revue de PR GitHub. Les livrables alimentent votre checklist personnelle. »
+DIRE — « Chacun sur son poste. Quatre temps. Cinq minutes d’analyse individuelle : chacun note ses trouvailles. Dix minutes de restitution par catégories : bug, performance, sécurité, lisibilité, conformité. Deux ou trois volontaires présentent leur top 3. Cinq minutes de priorisation : impact fois probabilité, quels trois correctifs d’abord ? Dix minutes de correction : un prompt amélioré qui aurait évité ces défauts, et le code corrigé, commenté. Support : votre document personnel, ou une revue de PR GitHub. Les livrables alimentent votre checklist personnelle. »
 
-ANIMATION — Constituer les groupes en mélangeant profils (dev, RSSI, chef de projet). Lancer le minuteur de 30 minutes, puis passer à la page suivante qui affiche le code.
+ANIMATION — Demander de couper le micro pendant l’analyse. Lancer le minuteur de 30 minutes, puis passer à la page suivante qui affiche le code.
 
 TRANSITION — « Voici le code. »`,
   `⏱ 25 min (atelier) + 5 min restitution · AUDIT · CODE (7 temps)
 
 OBJECTIF — Repérer les défauts d’un code généré, en lien direct avec FrigoMalin.
 
-DIRE — « Une fonction qui récupère un produit Open Food Facts et l’affiche. Générée en une requête, elle marche en démo. Combien de défauts ? » Laisser travailler les groupes. En restitution, demander à chaque groupe son top 3, puis avancer clic par clic.
+DIRE — « Une fonction qui récupère un produit Open Food Facts et l’affiche. Générée en une requête, elle marche en démo. Combien de défauts ? » Laisser travailler chacun sur son poste. En restitution, demander à deux ou trois volontaires leur top 3, puis avancer clic par clic.
 
 RÉPONSES — 1 secret en dur (public une fois publié, et l’API n’en demande pas) ; 2 entrée non typée ni validée (8 à 14 chiffres) ; 3 http (contenu mixte bloqué sur Pages, interception) ; 4 aucune gestion d’échec : res.ok, délai, repli hors ligne ; 5 XSS par innerHTML avec une donnée externe ; 6 écart à l’ADR 0001 (localStorage au lieu d’IndexedDB, réponse brute entière) ; 7 produit inconnu : plantage au lieu de la saisie manuelle. Bonus souvent trouvés : pas de test, nom de clé « last » ambigu, aucune limite de taille.
 
@@ -10740,66 +10594,30 @@ RÉPONSES — A ✗ piège : l’agent ne vérifie pas l’existence. B ✗ piè
 
 ANIMATION — Insister sur B, le piège le plus fréquent : demander à l’IA de valider l’IA.
 
-TRANSITION — « On a fait le tour du jour 1. Je vous confie maintenant votre mission d’intersession. »`,
-  `⏱ 2 min · DIVISEUR INTERSESSION · 17:10
-
-OBJECTIF — Présenter l’intersession du programme : un cas d’usage concret à mener entre les deux jours, et une fiche de synthèse.
-
-DIRE — « Le programme prévoit une intersession : entre les deux journées, vous menez un cas d’usage réel, tiré de votre travail, avec l’outil de votre choix, et vous remplissez une fiche de synthèse. Demain matin, le module 4 est entièrement construit sur vos retours. Comptez environ une heure trente. Pour FrigoMalin, je vous confie aussi le lab 4.1 : les maquettes avec Google Stitch, qui se fait très bien seul. Et pour ceux qui veulent aller plus loin : le bonus 1.3, le backlog GitHub via MCP. »
-
-ANIMATION — Si les sessions sont espacées (formule mixte), préciser la date limite de dépôt de la fiche.
-
-TRANSITION — « Les règles du jeu pour votre cas d’usage. »`,
-  `⏱ 3 min · CAS D’USAGE
-
-OBJECTIF — Cadrer le choix du cas d’usage : choix du cas, de l’outil, intégration, test.
-
-DIRE — « Quatre étapes, celles du programme. Choisir le cas : fréquent, vérifiable par des tests, sans donnée sensible, faisable en une heure. Choisir l’outil : celui autorisé chez vous, justifié avec les critères du module 1. Intégrer : instructions, contexte ciblé, plan d’abord. Tester et mesurer : temps passé, qualité, corrections nécessaires. Des faits, pas des impressions — souvenez-vous de METR. Si vous séchez, voici des idées : tests d’un module legacy, documentation d’une API, script de migration, refactorisation, analyse d’un log anonymisé, un ADR, ou les instructions Copilot de votre propre dépôt. »
-
-ANIMATION — Faire annoncer à chacun son idée de cas en une phrase : ça engage et ça permet de détecter les cas trop gros ou sensibles.
-
-TRANSITION — « Ce que vous rapporterez demain : la fiche de synthèse. »`,
-  `⏱ 2 min · FICHE DE SYNTHÈSE
-
-OBJECTIF — Présenter la fiche de synthèse et les modalités de restitution.
-
-DIRE — « Six rubriques. Contexte et tâche. Outil et mode, avec la justification. Les deux ou trois prompts qui ont compté. Le résultat mesuré : temps gagné ou perdu, qualité, tests. Les limites et incidents : hallucinations, erreurs, blocages — ce sont les plus intéressants. Et “je garde, je change”. Plus une note de 1 à 5 : recommanderiez-vous cet usage à votre équipe ? Déposez-la dans l’espace partagé avant 9 h demain. Demain, chacun présente en cinq minutes, avec trois minutes de questions. »
-
-ANIMATION — Indiquer l’espace de dépôt concret (dépôt GitHub du groupe, wiki ou tableau blanc).
-
-TRANSITION — « Et côté FrigoMalin, les maquettes. »`,
-  `⏱ 2 min de consignes (≈ 40 min en autonomie) · LAB 4.1 · INTERSESSION
-
-OBJECTIF — Produire les maquettes et en tirer des jetons de design, sans copier-coller de HTML brut.
-
-DIRE — « Deux temps. Dans Google Stitch, construisez votre prompt de design : l’application et son public, les quatre écrans, le style, les contraintes d’accessibilité, en Mobile d’abord puis en Web, même charte. Dans VS Code : exportez le HTML et les captures dans design/stitch, puis joignez les captures au chat pour extraire des jetons de design dans tokens.css, et enfin un premier composant, la carte produit, qui utilise uniquement ces jetons. Ne copiez jamais le HTML brut de Stitch dans src : il est lourd et ignore vos conventions. Option avancée : le serveur MCP de Stitch. »
-
-CORRIGÉ (formateur) — Critères : 4 écrans × 2 formats ; tokens.css (couleurs, espacements, rayons, typographie) ; StockItemCard conforme, contraste AA, aucune couleur en dur. Exclure design/stitch/**/*.html du contexte (lab 3.2).
-
-TRANSITION — « Pour finir, le bilan de la journée. »`,
+TRANSITION — « On a fait le tour des précautions. Pour finir la journée, le bilan. »`,
   `⏱ 5 min · BILAN J1 · 17:25
 
 OBJECTIF — Ancrer trois idées, valoriser le travail accompli, recueillir l’évaluation.
 
 DIRE — « Trois idées. Un LLM prédit, il ne sait pas : d’où les hallucinations et la nécessité de vérifier. Le contexte fait la qualité et la facture : cinq ingrédients, quatre couches, une tâche par session. Et la prudence, c’est la défense en profondeur : trois jamais, trois toujours, et rien n’est secret côté front. Regardez à droite tout ce que contient déjà votre dépôt : le produit, le MVP, un agent, des décisions, des types, un projet propre et un contexte maîtrisé. Demain, on développe, on sécurise et on publie. »
 
-ANIMATION — Faire remplir la fiche d’évaluation de la demi-journée (2 minutes). Rappeler l’intersession et l’heure de reprise.
+ANIMATION — Faire remplir la fiche d’évaluation de la demi-journée (2 minutes). Rappeler l’heure de reprise.
 
 TRANSITION — « Merci pour cette journée, à demain 9 heures ! »`,
   `⏱ 2 min · COUVERTURE JOUR 2 · 9:00
 
 OBJECTIF — Relancer la dynamique, annoncer la journée.
 
-DIRE — « Bonjour à toutes et à tous ! Hier, on a posé les fondations : comprendre les modèles, choisir les outils, construire le contexte, connaître les limites. Aujourd’hui, le programme s’intitule “sécurité, optimisation et mise en pratique”. On commence par vos retours d’intersession, puis on développe les vraies fonctionnalités de FrigoMalin. Ensuite, la cybersécurité, puis l’évaluation et la fiabilisation du code, avec une équipe d’agents spécialisés. Et à 17 heures, si tout va bien, FrigoMalin sera en ligne. »
+DIRE — « Bonjour à toutes et à tous ! Hier, on a posé les fondations : comprendre les modèles, choisir les outils, construire le contexte, connaître les limites. Aujourd’hui, le programme s’intitule “sécurité, optimisation et mise en pratique”. On commence par la mémoire d’hier, puis on développe les vraies fonctionnalités de FrigoMalin. Ensuite, la cybersécurité, puis l’évaluation et la fiabilisation du code, avec une équipe d’agents spécialisés. Et à 17 heures, si tout va bien, FrigoMalin sera en ligne. »
 
-ANIMATION — Demander en un mot comment s’est passée l’intersession (chat ou tour rapide).
+ANIMATION — Demander en un mot, à voix haute, à deux ou trois participants, comment s’est passée la veille.
 
 TRANSITION — « D’abord, réveillons la mémoire d’hier : cinq questions flash. »`,
   `⏱ 6 min · QUIZ DE RÉACTIVATION
 
 OBJECTIF — Réactiver les notions clés du jour 1 (évaluation formative).
 
-DIRE — « Cinq questions. Main levée d’abord, puis un volontaire clique. Objectif : cinq sur cinq du premier coup. »
+DIRE — « Cinq questions. Vote à voix haute d’abord, puis je clique. Objectif : cinq sur cinq du premier coup. »
 
 RÉPONSES — Q1 : suite la plus probable, sans vérification (slopsquatting). Q2 : copilot-instructions.md, toujours chargé. Q3 : le critère de fin vérifiable. Q4 : l’exclusion officielle n’est pas appliquée en mode Agent, d’où la défense en profondeur. Q5 : le contenu lu est une donnée, jamais une consigne.
 
@@ -10810,52 +10628,31 @@ TRANSITION — « Bonne mémoire ! Voici le programme de la journée. »`,
 
 OBJECTIF — Donner la carte de la journée, alignée sur le programme officiel.
 
-DIRE — « Module 4 : l’exploitation de l’intersession, vos cas d’usage. Puis un sprint FrigoMalin : skills, de l’issue au code, TDD, micro-tâches. Module 5, juste avant le déjeuner : la cybersécurité, avec l’analyse d’incidents réels. Module 6, tout l’après-midi : évaluer et fiabiliser le code. On y crée une équipe d’agents spécialisés pilotée par un lead, on pose des garde-fous déterministes, on écrit des tests et on optimise la consommation. Module 7 : la synthèse, avec la mise en ligne sur GitHub Pages et votre plan d’action. Treize labs aujourd’hui : on va garder un bon rythme. »
+DIRE — « Module 4 : les maquettes avec Google Stitch, puis un sprint FrigoMalin : skills, de l’issue au code, TDD, micro-tâches. Module 5, juste avant le déjeuner : la cybersécurité, avec l’analyse d’incidents réels. Module 6, tout l’après-midi : évaluer et fiabiliser le code. On y crée une équipe d’agents spécialisés pilotée par un lead, on pose des garde-fous déterministes, on écrit des tests et on optimise la consommation. Module 7 : la synthèse, avec la mise en ligne sur GitHub Pages et votre plan d’action. Quatorze labs aujourd’hui : on va garder un bon rythme. »
 
 ANIMATION — Pointer les labs de chaque bloc.
 
 TRANSITION — « Commençons par vous : module 4. »`,
   `⏱ 1 min · DIVISEUR M4 · 9:15
+OBJECTIF — Annoncer le module 4 : skills et sprint sur FrigoMalin.
 
-OBJECTIF — Annoncer le module 4 du programme : exploitation de l’intersession.
+DIRE — « Module 4. On applique tout de suite sur FrigoMalin. D’abord les maquettes avec Google Stitch : c’est le lab 4.1 de votre guide. Puis les skills : des savoir-faire réutilisables, que l’agent charge seul quand la tâche correspond. Ensuite le passage de l’issue au code, en TDD, avec des micro-tâches. C’est là que le projet prend sa forme finale. »
 
-DIRE — « Module 4. Le programme dit : présentation et analyse collective des cas réalisés. C’est le moment le plus riche de la formation, parce que vos cas sont réels. On va les écouter, compter ce qu’on entend, les placer dans une matrice valeur-effort, et en tirer une matrice de bonnes pratiques du groupe. Ensuite, on applique tout de suite sur FrigoMalin avec le sprint skills et features. »
+ANIMATION — Annoncer le déroulé du module sur le programme, lab par lab.
 
-ANIMATION — Annoncer l’ordre de passage (volontaires d’abord).
+TRANSITION — « Commençons par les maquettes. »`,
+  `⏱ 2 min de consignes + 40 min (minuteur) · LAB 4.1 · 9:17
 
-TRANSITION — « Les règles du tour de table. »`,
-  `⏱ 25 min (8 min par cas, 3 cas en plénière, le reste en sous-groupes) · ATELIER
+OBJECTIF — Produire les maquettes et en tirer des jetons de design, sans copier-coller de HTML brut.
 
-OBJECTIF — Faire présenter les cas d’usage et recueillir bénéfices et limites de façon structurée.
+DIRE — « Lab 4.1 de votre guide. Deux temps. Dans Google Stitch, construisez votre prompt de design : l’application et son public, les quatre écrans, le style, les contraintes d’accessibilité, en Mobile d’abord puis en Web, même charte. Dans VS Code : exportez le HTML et les captures dans design/stitch, puis joignez les captures au chat pour extraire des jetons de design dans tokens.css, et enfin un premier composant, la carte produit, qui utilise uniquement ces jetons. Ne copiez jamais le HTML brut de Stitch dans src : il est lourd et ignore vos conventions. Option avancée : le serveur MCP de Stitch. »
 
-DIRE — « Cinq minutes de présentation, trois minutes de questions : je lance le minuteur pour chacun. Suivez la fiche : contexte et outil, résultat mesuré, limites et incidents, ce que vous gardez. Pendant ce temps, le groupe écoute et compte : chaque fois qu’un bénéfice ou une limite est cité, un clic. »
+ANIMATION — Lancer le minuteur de 40 minutes. Point d’étape à voix haute toutes les 15 minutes : « Où en êtes-vous : maquettes, export, jetons, composant ? ». Quelqu’un est bloqué : partage d’écran de deux minutes.
 
-ANIMATION — Réinitialiser le minuteur entre deux présentations (bouton de remise à zéro). Si le groupe est grand : trois cas en plénière, les autres en sous-groupes de trois avec un rapporteur. Relever les incidents (hallucinations, blocages) : ce sont les meilleurs exemples pour la suite.
+CORRIGÉ (formateur) — Critères : 4 écrans × 2 formats ; tokens.css (couleurs, espacements, rayons, typographie) ; StockItemCard conforme, contraste AA, aucune couleur en dur. Exclure design/stitch/**/*.html du contexte (lab 3.2).
 
-RÉPONSES TYPES — Bénéfices : gain de temps sur tests et docs, découverte d’une API. Limites : contexte insuffisant, règles internes floues sur les outils autorisés, quotas.
-
-TRANSITION — « Plaçons ces cas dans une matrice. »`,
-  `⏱ 5 min · EXERCICE · MATRICE VALEUR × EFFORT
-
-OBJECTIF — Analyser collectivement les cas pour identifier les quick wins.
-
-DIRE — « Quatre zones. Quick wins : forte valeur, faible effort, à généraliser dans l’équipe. Projets : forte valeur, effort élevé, à cadrer. Bonus : faible valeur, faible effort. À éviter. Placez les cas présentés, et ceux de la liste. »
-
-RÉPONSES TYPES — Quick wins : tests d’un module legacy, documentation d’API, messages de commit, revue de PR assistée. Projets : refactorisation d’un monolithe, script de migration. Bonus : prototype d’écran. À éviter : un agent qui merge seul en production. Débat fréquent : l’analyse de logs (valeur forte, mais anonymisation coûteuse).
-
-ANIMATION — Faire glisser les pastilles par les participants dont c’était le cas. Double-clic pour remettre.
-
-TRANSITION — « On consolide tout ça en une matrice de bonnes pratiques. »`,
-  `⏱ 4 min · SYNTHÈSE · MATRICE DE BONNES PRATIQUES (3 temps)
-
-OBJECTIF — Produire une synthèse collective réutilisable (programme : synthèse collective des enseignements).
-
-DIRE — « Quatre situations typiques, trois colonnes : l’outil ou le mode, la technique de prompt, le garde-fou. Tâche répétitive : complétion, chat inline ou skill ; exemples et format imposé ; lint et tests. » → clic. « Code legacy : Ask pour comprendre, Plan pour migrer ; expliquer d’abord, migrer par lots ; et surtout des tests de caractérisation avant tout changement. » → clic. « Besoin flou : Ask en sparring partner ; “pose-moi tes questions d’abord” ; validation par le PO. » → clic. « Code ou données sensibles : offre entreprise ou modèle local ; abstraire et anonymiser ; exclusions et revue. »
-
-ANIMATION — Compléter à l’oral avec les apports du groupe ; proposer de recopier la matrice dans le wiki de l’équipe.
-
-TRANSITION — « Place à la pratique : sprint 4 de FrigoMalin, et d’abord les skills. »`,
-  `⏱ 3 min · SKILLS (2 temps) · 9:50
+TRANSITION — « Des maquettes au code : passons aux skills. »`,
+  `⏱ 3 min · SKILLS (2 temps) · 10:00
 
 OBJECTIF — Comprendre la structure et le chargement progressif des skills.
 
@@ -10893,7 +10690,7 @@ DIRE — « Pas d’amorce, des ingrédients : les critères de la feature, les 
 CORRIGÉ (formateur) — Plan (agent Plan) : « À partir de #docs/mvp.md (ligne Inventaire), #PRODUCT.md, #docs/adr/0001-stockage.md et #src/domain/types.ts, propose un plan en 3 à 5 lots de 1 à 3 fichiers, tests d’abord, sans écrire de code. » Lots typiques : 1) règles de dates dans src/domain (isExpired, daysLeft, DLC/DDM) + tests ; 2) dépôt Dexie dans src/data + tests avec fake-indexeddb ; 3) écran Inventory avec StockItemCard (skill create-component), tri par urgence ; 4) ajout/suppression. Après chaque lot : npm test, npm run lint, relecture, commit. Nouvelle session si le contexte dépasse.
 
 TRANSITION — « L’écran d’ajout existe : branchons le scan de code-barres. »`,
-  `⏱ 15 min (minuteur) · LAB 4.3 · 10:45
+  `⏱ 15 min (minuteur) · LAB 4.3 · 10:55
 
 OBJECTIF — Emballer une documentation externe dans un skill et implémenter le scan proprement.
 
@@ -10922,7 +10719,7 @@ CORRIGÉ (formateur) — suggestRecipes(stock, recipes, today) renvoie les recet
 ANIMATION — Bonus 5.3 pour les plus rapides : la liste de courses en autonomie, avec le cas « en stock mais expire avant les courses ».
 
 TRANSITION — « Dernier lab du sprint : un QCM éclair sur les micro-tâches. »`,
-  `⏱ 5 min · LAB 5.4 (QCM) · fin vers 11:15
+  `⏱ 5 min · LAB 5.4 (QCM) · fin vers 11:25
 
 OBJECTIF — Choisir le niveau d’assistance le moins coûteux qui fait le travail.
 
@@ -10950,7 +10747,7 @@ OBJECTIF — Présenter les trois risques du programme et le risque agentique.
 
 DIRE — « Un : la fuite de données. Ce que vous collez dans un prompt, ce que l’agent lit, ce qu’une injection lui fait exfiltrer. » → clic. « Deux : le code malveillant. Un paquet inventé ou piégé, une extension compromise, ou simplement une faille dans le code généré. » → clic. « Trois : la dépendance aux services externes. Une panne, un changement de prix — on l’a vécu en juin avec la facturation à l’usage —, un modèle retiré, l’enfermement chez un fournisseur. La parade : des formats ouverts comme AGENTS.md et MCP, des tests qui ne dépendent pas de l’outil, un plan B. » → clic. « Quatre, apparu avec les agents : l’agentivité excessive. Un agent qui exécute, supprime ou publie avec trop de droits. C’est le risque qui a produit les incidents les plus spectaculaires. »
 
-ANIMATION — Demander quel risque inquiète le plus le groupe.
+ANIMATION — Demander à voix haute quel risque inquiète le plus.
 
 TRANSITION — « Pour nommer ces risques avec précision, il existe une référence : l’OWASP. »`,
   `⏱ 4 min · OWASP TOP 10 LLM (cartes)
@@ -11029,7 +10826,7 @@ TRANSITION — « Dernier élément du cadre : vos directives internes. »`,
 
 OBJECTIF — Évaluer la maturité du cadre interne et repérer les manques (programme : directives internes, open source).
 
-DIRE — « Dix éléments d’une charte d’usage de l’IA pour une équipe de développement. Cochez ce qui existe déjà chez vous. » Lire les dix points. « Ce qui manque deviendra une action de votre plan personnel au module 7. Si vous ne devez retenir que trois points pour démarrer : la liste des outils autorisés, la classification des données qui peuvent sortir, et la règle de revue du code IA. Et n’oubliez pas l’open source : la charte fixe aussi les règles de contribution à des projets publics avec du code généré. »
+DIRE — « Dix éléments d’une charte d’usage de l’IA pour une équipe de développement. Pour chacun, dites à voix haute s’il existe déjà chez vous. » Lire les dix points, et cocher à l’écran ce qui est confirmé. « Ce qui manque deviendra une action de votre plan personnel au module 7. Si vous ne devez retenir que trois points pour démarrer : la liste des outils autorisés, la classification des données qui peuvent sortir, et la règle de revue du code IA. Et n’oubliez pas l’open source : la charte fixe aussi les règles de contribution à des projets publics avec du code généré. »
 
 ANIMATION — Faire cocher par plusieurs participants d’entreprises différentes ; comparer les scores. Les RSSI peuvent partager leurs modèles de charte.
 
@@ -11038,16 +10835,16 @@ TRANSITION — « Maintenant, l’atelier du module : l’analyse d’incidents.
 
 OBJECTIF — Lancer l’atelier d’analyse d’incidents (programme M5).
 
-DIRE — « Six incidents réels, de 2023 à 2026. Groupes de trois, un incident par groupe. Cinq questions : que s’est-il passé, la cause racine technique et organisationnelle, la catégorie OWASP, le contrôle qui l’aurait évité ou détecté, et la question la plus importante : le même scénario est-il possible chez nous ? Quinze minutes d’analyse, puis deux minutes de restitution par groupe. »
+DIRE — « Six incidents réels, de 2023 à 2026. Un incident chacun, en individuel. Cinq questions : que s’est-il passé, la cause racine technique et organisationnelle, la catégorie OWASP, le contrôle qui l’aurait évité ou détecté, et la question la plus importante : le même scénario est-il possible chez nous ? Quinze minutes d’analyse, puis deux minutes de restitution pour deux ou trois volontaires. »
 
-ANIMATION — Attribuer les incidents : Samsung, Replit, Amazon Q, Nx, CamoLeak, Clinejection. Lancer le minuteur. Les groupes consultent la page suivante (onglets), sans révéler l’analyse avant la restitution.
+ANIMATION — Attribuer un incident à chacun : Samsung, Replit, Amazon Q, Nx, CamoLeak, Clinejection. Lancer le minuteur. Chacun consulte la page suivante (onglets), sans révéler l’analyse avant la restitution.
 
 TRANSITION — « Voici les incidents. »`,
   `⏱ 15 min d’analyse + 12 min de restitution · ÉTUDE DE CAS (onglets)
 
 OBJECTIF — Analyser des incidents réels et en tirer des contrôles.
 
-DIRE — À chaque restitution, cliquer l’onglet du groupe, laisser présenter, puis « Révéler l’analyse » pour compléter.
+DIRE — À chaque restitution, cliquer l’onglet de l’incident, laisser le volontaire présenter, puis « Révéler l’analyse » pour compléter.
 
 POINTS CLÉS PAR INCIDENT — Samsung 2023 : pas d’outil validé, d’où la charte et l’offre entreprise. Replit 2025 : un gel exprimé seulement en consigne n’est pas un contrôle ; séparer dev et prod. Amazon Q 2025 : la chaîne d’approvisionnement de l’outil lui-même ; version signée mais compromise. Nx 2025 : première attaque qui détourne les agents CLI des développeurs ; jamais d’option de contournement des permissions. CamoLeak 2025 : Copilot Chat exfiltrait via le proxy d’images ; GitHub a désactivé le rendu d’images ; la sortie du modèle est un canal. Clinejection 2026 : un workflow IA qui lit du contenu externe ne doit avoir accès à aucun secret.
 
@@ -11067,9 +10864,9 @@ ANIMATION — Relier à la procédure d’incident de la charte.
 TRANSITION — « Bon appétit ! À 14 heures, module 6 : on construit une équipe d’agents et on fiabilise le code. »`,
   `⏱ 1 min · DIVISEUR M6 · 14:00
 
-OBJECTIF — Annoncer le module 6 du programme : méthodes d’évaluation (pair programming humain–IA, analyses statique et dynamique, tests multi-environnements), optimisation et maintenabilité, rétro-ingénierie des prompts, atelier en binômes.
+OBJECTIF — Annoncer le module 6 du programme : méthodes d’évaluation (pair programming humain–IA, analyses statique et dynamique, tests multi-environnements), optimisation et maintenabilité, rétro-ingénierie des prompts, atelier individuel.
 
-DIRE — « Module 6 : évaluer et fiabiliser le code. C’est le module le plus long et le plus dense. On commence par les méthodes d’évaluation. Puis on construit dans FrigoMalin une équipe d’agents qui se contrôlent mutuellement, avec des garde-fous déterministes : hooks et tests. On parlera optimisation, du code et de la facture, puis de rétro-ingénierie : transformer un mauvais résultat en meilleur prompt. Et on finira par l’atelier du programme en binômes : améliorer un code produit par IA. »
+DIRE — « Module 6 : évaluer et fiabiliser le code. C’est le module le plus long et le plus dense. On commence par les méthodes d’évaluation. Puis on construit dans FrigoMalin une équipe d’agents qui se contrôlent mutuellement, avec des garde-fous déterministes : hooks et tests. On parlera optimisation, du code et de la facture, puis de rétro-ingénierie : transformer un mauvais résultat en meilleur prompt. Et on finira par l’atelier individuel : améliorer un code produit par IA. »
 
 ANIMATION — Annoncer le rythme : pause vers 15:30.
 
@@ -11123,7 +10920,7 @@ TRANSITION — « Lab 6.1 : créer les spécialistes. »`,
 
 OBJECTIF — Concevoir puis créer 4 agents spécialisés aux droits limités.
 
-DIRE — « Conception d’abord : remplissez le tableau et le format du compte rendu, faites-les valider par votre binôme, puis écrivez les quatre fichiers. Testez chaque agent seul sur une petite tâche. »
+DIRE — « Conception d’abord : remplissez le tableau et le format du compte rendu, faites-les valider au point d’étape, puis écrivez les quatre fichiers. Testez chaque agent seul sur une petite tâche. »
 
 CORRIGÉ (formateur) — developer : réalise une tâche ; read, search, edit, execute ; modèle économique ; jamais changer le périmètre. tester : read, search, edit, execute ; jamais modifier hors *.test.*. refactorer : préalable npm test (KO → stop) ; jamais modifier un test ni le comportement. security-reviewer : read, search uniquement ; modèle de raisonnement ; checklist FrigoMalin (innerHTML sur données externes, import JSON validé, aucun secret, CSP intacte, dépendances auditées) ; tableau gravité/fichier/risque/correctif ; Statut BLOQUÉ dès un point bloquant ; jamais corriger lui-même. Compte rendu : Statut OK|KO|BLOQUÉ, Fichiers, Tests, Points ouverts, Recommandation.
 
@@ -11218,14 +11015,14 @@ DIRE — « Un résultat décevant n’est pas un échec, c’est un diagnostic.
 
 ANIMATION — Demander un exemple vécu dans les labs et le classer dans le tableau.
 
-TRANSITION — « Mettons tout ça en pratique : l’atelier en binômes. »`,
+TRANSITION — « Mettons tout ça en pratique : l’atelier individuel. »`,
   `⏱ 2 min · ATELIER BINÔMES · CONSIGNES (programme : améliorer un code produit par IA)
 
-OBJECTIF — Lancer l’atelier en binômes.
+OBJECTIF — Lancer l’atelier individuel.
 
-DIRE — « En binômes, un pilote et un navigateur, on échange à mi-parcours. Cinq étapes. Caractériser : des tests qui figent le comportement actuel, même les bugs, pour ne rien casser sans le savoir. Analyser : lint strict, types, SAST. Refactorer avec l’IA, à petits pas, tests au vert. Rétro-prompt : le prompt qui aurait produit la bonne version du premier coup. Capitaliser : une règle pour vos instructions, un skill ou votre checklist de revue. »
+DIRE — « Chacun sur son poste, avec un point d’étape à mi-parcours. Cinq étapes. Caractériser : des tests qui figent le comportement actuel, même les bugs, pour ne rien casser sans le savoir. Analyser : lint strict, types, SAST. Refactorer avec l’IA, à petits pas, tests au vert. Rétro-prompt : le prompt qui aurait produit la bonne version du premier coup. Capitaliser : une règle pour vos instructions, un skill ou votre checklist de revue. »
 
-ANIMATION — Former les binômes en mélangeant les niveaux (auto-positionnement d’hier). Lancer le minuteur de 30 minutes (à réduire à 20 si le planning a glissé).
+ANIMATION — Demander de couper le micro pendant l’atelier. Lancer le minuteur de 30 minutes (à réduire à 20 si le planning a glissé).
 
 TRANSITION — « Voici le code à améliorer. »`,
   `⏱ 25 min (atelier) + 5 min de restitution · ATELIER · CODE
@@ -11292,7 +11089,7 @@ OBJECTIF — Ancrer les messages durables, indépendants des outils.
 
 DIRE — « Les outils auront changé dans six mois. Ces dix points, non. Un : un LLM prédit une suite probable, il ne vérifie rien. Deux : pour choisir un outil, les données et le contrat d’abord. Trois : cinq ingrédients par prompt, dont le critère de fin. Quatre : le contexte se construit. Cinq : plan validé, petits lots, un commit par lot. » → clic. « Six : tout ce qu’un agent lit est une donnée, pas une consigne. Sept : moindre privilège pour les agents, aucun secret à portée. Huit : tests d’abord, hooks déterministes, revue humaine. Neuf : mesurez délai, défauts, crédits par feature. Dix : capitalisez, une correction répétée devient une règle. »
 
-ANIMATION — Demander à chaque participant lequel des dix il juge le plus important pour son équipe.
+ANIMATION — Demander à deux ou trois participants lequel des dix ils jugent le plus important pour leur équipe.
 
 TRANSITION — « Ces points se traduisent en réflexes, avant, pendant et après. »`,
   `⏱ 2 min · AIDE-MÉMOIRE
@@ -11301,23 +11098,23 @@ OBJECTIF — Donner un outil opérationnel à afficher.
 
 DIRE — « Avant : le bon niveau d’assistance, rien de sensible dans le contexte, un prompt complet, un plan validé. Pendant : petits lots et diffs relus, commandes validées et jamais d’option de contournement, une tâche par session, toute dépendance inconnue vérifiée. Après : tests, lint et SAST au vert, je peux expliquer chaque ligne, l’usage de l’IA est tracé dans la PR, et ce qui a raté devient une règle. »
 
-ANIMATION — Proposer de photographier la page ou de la partager dans l’espace du groupe.
+ANIMATION — Proposer de photographier la page, ou de la déposer dans le Chat.
 
 TRANSITION — « Maintenant, votre plan à vous. »`,
   `⏱ 6 min · EXERCICE · PLAN D’ACTION PERSONNEL (objectif final du programme)
 
 OBJECTIF — Chaque participant formalise un plan d’intégration de l’IA à trois horizons.
 
-DIRE — « Trois horizons : dès lundi, dans 30 jours, dans 90 jours. Choisissez au moins une action par horizon, six au maximum : un plan trop chargé ne se fait pas. Pensez à ce qui manquait dans votre charte au module 5, et aux limites de votre cas d’intersession. Puis rendez chaque action concrète : quoi, sur quel projet, comment je saurai que c’est fait. Recopiez-le sur votre fiche : le questionnaire à froid, dans 45 jours, vous demandera où vous en êtes. »
+DIRE — « Trois horizons : dès lundi, dans 30 jours, dans 90 jours. Choisissez au moins une action par horizon, six au maximum : un plan trop chargé ne se fait pas. Pensez à ce qui manquait dans votre charte au module 5, et aux limites vues hier. Puis rendez chaque action concrète : quoi, sur quel projet, comment je saurai que c’est fait. Recopiez-le sur votre fiche : le questionnaire à froid, dans 45 jours, vous demandera où vous en êtes. »
 
-ANIMATION — Faire construire le plan d’un volontaire à l’écran ; les autres sur leur fiche. Tour de table rapide : « votre action de lundi ». Les actions les plus citées : instructions du dépôt, scan de secrets, plan + lots.
+ANIMATION — Faire construire le plan d’un volontaire à l’écran ; les autres sur leur fiche. Appelez trois prénoms : « votre action de lundi ». Les actions les plus citées : instructions du dépôt, scan de secrets, plan + lots.
 
 TRANSITION — « Mesurons maintenant le chemin parcouru. »`,
   `⏱ 3 min · AUTO-POSITIONNEMENT FINAL (évaluation officielle « après »)
 
 OBJECTIF — Mesurer la progression sur les mêmes 8 compétences qu’au départ.
 
-DIRE — « Les huit mêmes affirmations qu’hier matin. Cochez honnêtement ce que vous savez faire maintenant. Puis réglez le curseur sur votre score d’hier. » Laisser cocher. « La différence, c’est ce que ces deux jours vous ont apporté. Si un point reste non coché, c’est votre premier lab bonus. »
+DIRE — « Les huit mêmes affirmations qu’hier matin. Notez-vous honnêtement sur ce que vous savez faire maintenant. Puis réglez le curseur sur votre score d’hier. » Laisser chacun se noter. « La différence, c’est ce que ces deux jours vous ont apporté. Si un point reste faible, c’est votre premier lab bonus. »
 
 ANIMATION — Faire annoncer quelques progressions à voix haute (sans pression). Noter, pour la validation des compétences, les points qui restent faibles dans le groupe.
 
@@ -11326,14 +11123,14 @@ TRANSITION — « Pour continuer à apprendre, quelques ressources fiables. »`,
 
 OBJECTIF — Orienter vers des sources fiables et à jour.
 
-DIRE — « Le cahier de TP reste en ligne, avec les labs bonus. La documentation officielle de Copilot et de VS Code, à consulter souvent : ça change tous les mois. Le Top 10 OWASP pour les LLM. Les recommandations de l’ANSSI et du BSI sur les assistants de programmation, publiées en 2024. Les fiches de la CNIL, et les textes officiels de l’AI Act et du Cyber Resilience Act. Et les standards ouverts : MCP, AGENTS.md, Agent Skills. »
+DIRE — « Le dépôt des labs reste sur GitHub : vous pouvez refaire chaque lab, et npm run verifier vous dit où vous en êtes. La documentation officielle de Copilot et de VS Code, à consulter souvent : ça change tous les mois. Le Top 10 OWASP pour les LLM. Les recommandations de l’ANSSI et du BSI sur les assistants de programmation, publiées en 2024. Les fiches de la CNIL, et les textes officiels de l’AI Act et du Cyber Resilience Act. Et les standards ouverts : MCP, AGENTS.md, Agent Skills. »
 
 TRANSITION — « Un dernier mot sur l’évaluation. »`,
   `⏱ 3 min · ÉVALUATION
 
 OBJECTIF — Présenter le dispositif d’évaluation officiel et recueillir un dernier retour.
 
-DIRE — « Trois temps. Ce soir, le questionnaire de satisfaction à chaud : cinq minutes, il améliore vraiment la prochaine session. La validation de vos compétences, sur la base des labs, QCM et ateliers. Et dans 45 jours, un questionnaire à froid : qu’avez-vous mis en œuvre de votre plan ? Dernier sondage, main levée : ce que vous retenez le plus. »
+DIRE — « Trois temps. Ce soir, le questionnaire de satisfaction à chaud : cinq minutes, il améliore vraiment la prochaine session. La validation de vos compétences, sur la base des labs, QCM et ateliers. Et dans 45 jours, un questionnaire à froid : qu’avez-vous mis en œuvre de votre plan ? Dernier sondage, à voix haute : ce que vous retenez le plus. »
 
 ANIMATION — Compter les votes du sondage. Si la formation est en Action collective OPCO Atlas, rappeler qu’un prestataire peut aussi recueillir une évaluation à chaud.
 
@@ -11350,31 +11147,30 @@ ANIMATION — Laisser la page affichée pendant le questionnaire à chaud.`,
 // @@TIMERS-BEGIN
 // Minuteurs de la deck — généré par scripts/timers-manifest.mjs (page = index 0-based).
 export const timers = [
-  { id: "o-setup", label: "Check technique", page: 11, minutes: 10 },
-  { id: "lab-1.1", label: "Lab 1.1", page: 28, minutes: 15 },
-  { id: "m1-compare", label: "Atelier comparatif", page: 29, minutes: 10 },
-  { id: "lab-1.2", label: "Lab 1.2", page: 30, minutes: 15 },
-  { id: "lab-2.1", label: "Lab 2.1", page: 45, minutes: 10 },
-  { id: "lab-2.2", label: "Lab 2.2", page: 46, minutes: 15 },
-  { id: "lab-2.3", label: "Lab 2.3", page: 47, minutes: 15 },
-  { id: "lab-3.1", label: "Lab 3.1", page: 49, minutes: 15 },
-  { id: "lab-3.3", label: "Lab 3.3", page: 50, minutes: 20 },
-  { id: "lab-3.4", label: "Lab 3.4", page: 51, minutes: 15 },
-  { id: "lab-3.2", label: "Lab 3.2", page: 61, minutes: 15 },
-  { id: "m3-audit", label: "Audit collaboratif", page: 63, minutes: 30 },
-  { id: "lab-4.1", label: "Lab 4.1", page: 69, minutes: 40 },
-  { id: "m4-talk", label: "Présentation + Q/R", page: 75, minutes: 8 },
-  { id: "lab-4.2", label: "Lab 4.2", page: 79, minutes: 15 },
-  { id: "lab-5.1", label: "Lab 5.1", page: 81, minutes: 25 },
-  { id: "lab-4.3", label: "Lab 4.3", page: 82, minutes: 15 },
-  { id: "lab-5.2", label: "Lab 5.2", page: 84, minutes: 15 },
-  { id: "m5-inc", label: "Analyse en groupe", page: 97, minutes: 15 },
-  { id: "lab-6.1", label: "Lab 6.1", page: 106, minutes: 20 },
-  { id: "lab-6.2", label: "Lab 6.2", page: 107, minutes: 15 },
-  { id: "lab-6.3", label: "Lab 6.3", page: 108, minutes: 20 },
-  { id: "lab-8.1", label: "Lab 8.1", page: 110, minutes: 10 },
-  { id: "lab-8.2", label: "Lab 8.2", page: 111, minutes: 15 },
-  { id: "m6-binome", label: "Atelier binômes", page: 116, minutes: 30 },
-  { id: "lab-9.1", label: "Lab 9.1", page: 121, minutes: 12 },
+  { id: "o-setup", label: "Check technique", page: 12, minutes: 10 },
+  { id: "lab-1.1", label: "Lab 1.1", page: 29, minutes: 15 },
+  { id: "m1-compare", label: "Atelier comparatif", page: 30, minutes: 10 },
+  { id: "lab-1.2", label: "Lab 1.2", page: 31, minutes: 15 },
+  { id: "lab-2.1", label: "Lab 2.1", page: 46, minutes: 10 },
+  { id: "lab-2.2", label: "Lab 2.2", page: 47, minutes: 15 },
+  { id: "lab-2.3", label: "Lab 2.3", page: 48, minutes: 15 },
+  { id: "lab-3.1", label: "Lab 3.1", page: 50, minutes: 15 },
+  { id: "lab-3.3", label: "Lab 3.3", page: 51, minutes: 20 },
+  { id: "lab-3.4", label: "Lab 3.4", page: 52, minutes: 15 },
+  { id: "lab-3.2", label: "Lab 3.2", page: 62, minutes: 15 },
+  { id: "m3-audit", label: "Audit individuel", page: 64, minutes: 30 },
+  { id: "lab-4.1", label: "Lab 4.1", page: 72, minutes: 40 },
+  { id: "lab-4.2", label: "Lab 4.2", page: 74, minutes: 15 },
+  { id: "lab-5.1", label: "Lab 5.1", page: 76, minutes: 25 },
+  { id: "lab-4.3", label: "Lab 4.3", page: 77, minutes: 15 },
+  { id: "lab-5.2", label: "Lab 5.2", page: 79, minutes: 15 },
+  { id: "m5-inc", label: "Analyse individuelle", page: 92, minutes: 15 },
+  { id: "lab-6.1", label: "Lab 6.1", page: 101, minutes: 20 },
+  { id: "lab-6.2", label: "Lab 6.2", page: 102, minutes: 15 },
+  { id: "lab-6.3", label: "Lab 6.3", page: 103, minutes: 20 },
+  { id: "lab-8.1", label: "Lab 8.1", page: 105, minutes: 10 },
+  { id: "lab-8.2", label: "Lab 8.2", page: 106, minutes: 15 },
+  { id: "m6-binome", label: "Atelier individuel", page: 111, minutes: 30 },
+  { id: "lab-9.1", label: "Lab 9.1", page: 116, minutes: 12 },
 ];
 // @@TIMERS-END

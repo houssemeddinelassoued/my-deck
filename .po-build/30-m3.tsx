@@ -392,7 +392,7 @@ const M3_MATRIX: [string, Tone][] = [
 const M3_Matrix: Page = () => (
   <Frame mod={3} kind="exercice" beats={1}>
     <Title>La matrice valeur × faisabilité</Title>
-    <Lede>Placez les sept idées IA du backlog. Le débat compte plus que la position exacte.</Lede>
+    <Lede>Dites-moi où va chaque étiquette. Le débat compte plus que la position exacte.</Lede>
     <M3Quad x={560} y={262} tone="violet" title="Paris stratégiques" sub="forte valeur · faisabilité faible" />
     <M3Quad x={1184} y={262} tone="green" title="Quick wins" sub="forte valeur · faisabilité forte" />
     <M3Quad x={560} y={600} tone="grey" title="Plus tard" sub="valeur faible · faisabilité faible" />
@@ -446,7 +446,7 @@ const M3_Score: Page = () => {
   return (
     <Frame mod={3} kind="atelier">
       <Title>Le scoring : rendre la priorisation explicite</Title>
-      <Lede>Cliquez une note pour la changer (1 → 5). Le classement se recalcule. Chaque note doit se justifier en une phrase.</Lede>
+      <Lede>Je change une note (1 → 5) et le classement se recalcule. Chaque note doit se justifier en une phrase.</Lede>
       <div className={A.in} style={{ position: 'absolute', left: 120, top: 258, width: 1680, background: C.card, borderRadius: 20, boxShadow: SHADOW, padding: '16px 24px', boxSizing: 'border-box' }}>
         <div style={{ display: 'grid', gridTemplateColumns: '480px repeat(5, 1fr) 260px 90px', alignItems: 'center', gap: 10, padding: '6px 0 12px', borderBottom: `2px solid ${C.rule}` }}>
           <Eyebrow c={C.muted} size={17}>
@@ -534,11 +534,11 @@ const M3_Atelier: Page = () => (
     kind="atelier"
     title="Le top 3 IA du backlog Spendo"
     defi="prioriser"
-    who="Groupes de 3"
+    who="Individuel"
     minutes={12}
     objective={
       <>
-        Prioriser les idées IA du backlog avec des critères explicites, et <strong>défendre votre top 3</strong> en une minute devant le groupe.
+        Repérer ce qui n’a pas besoin d’IA, puis prioriser les idées IA du backlog avec des critères explicites et <strong>défendre votre top 3</strong> en une phrase par idée.
       </>
     }
     where={
@@ -552,7 +552,7 @@ const M3_Atelier: Page = () => (
     }
     crit={
       <>
-        <CheckItem id="at1-1" size={21}>Chaque note se justifie en une phrase</CheckItem>
+        <CheckItem id="at1-1" size={21}>Chaque choix se justifie en une phrase</CheckItem>
         <CheckItem id="at1-2" size={21}>Les risques du module 2 sont pris en compte</CheckItem>
         <CheckItem id="at1-3" size={21}>Les idées sans IA sont identifiées</CheckItem>
       </>
@@ -560,16 +560,16 @@ const M3_Atelier: Page = () => (
   >
     <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
       <Bullet tone="blue" size={23}>
-        <strong>3 min ·</strong> placez les sept idées sur la matrice valeur × faisabilité
+        <strong>3 min ·</strong> parmi les dix items B1 à B10, repérez ceux qui n’ont pas besoin d’IA (anti-signaux)
       </Bullet>
       <Bullet tone="teal" size={23}>
-        <strong>5 min ·</strong> ajustez les notes du tableau de scoring, en désaccord assumé
+        <strong>4 min ·</strong> parmi les idées IA, choisissez votre top 3, un quick win et un pari, risques du module 2 compris
       </Bullet>
       <Bullet tone="green" size={23}>
-        <strong>4 min ·</strong> rédigez la phrase de défense de chacune de vos trois idées
+        <strong>5 min ·</strong> rédigez, dans un document perso, la phrase de défense de chacune de vos trois idées
       </Bullet>
     </div>
-    <TpBonus>ajoutez une idée IA de votre propre produit au tableau, et notez-la avec les mêmes critères.</TpBonus>
+    <TpBonus>ajoutez une idée IA de votre propre produit à votre liste, et notez-la avec les mêmes critères.</TpBonus>
   </LabPage>
 );
 
@@ -708,7 +708,7 @@ export const __notes = [
 
 OBJECTIF — Annoncer le module central de la matinée : passer d’une liste d’idées à un top 3 défendable.
 
-DIRE — « On sait ce qu’est l’IA, on sait ce qui peut mal tourner. Maintenant, la question qui fait votre métier : où l’utiliser, et dans quel ordre ? On va voir les signaux d’une bonne opportunité, chiffrer la valeur, évaluer la faisabilité, puis prioriser le backlog de Spendo en atelier. À 12:30, chaque groupe aura son top 3. »
+DIRE — « On sait ce qu’est l’IA, on sait ce qui peut mal tourner. Maintenant, la question qui fait votre métier : où l’utiliser, et dans quel ordre ? On va voir les signaux d’une bonne opportunité, chiffrer la valeur, évaluer la faisabilité, puis prioriser le backlog de Spendo en atelier. À 12:30, chacun aura son top 3. »
 
 TRANSITION — « D’abord : à quoi reconnaît-on une bonne idée IA ? »`,
   `⏱ 5 min · SIGNAUX ET ANTI-SIGNAUX
@@ -770,7 +770,7 @@ TRANSITION — « Vous avez tous les critères. Plaçons les idées sur une matr
 
 OBJECTIF — Visualiser le portefeuille d’idées et nommer quick wins et paris.
 
-CONSIGNE — « Sept idées IA. Dites-moi où je les place. » Glisser sous la dictée de la salle, laisser débattre.
+CONSIGNE — « Sept idées IA. Dites-moi où je les place. » Déplacer chaque étiquette sous la dictée des participants (voix haute, micro ouvert), laisser débattre.
 
 → beat 1 : la proposition du formateur s’affiche en pointillés. « B1 en quick win, très haut. B2 quick win aussi, valeur plus modeste. B4 à la frontière. B3, le pari stratégique : forte valeur, faisabilité faible aujourd’hui. B7 plus tard. B8 et B10 : petits plus, faciles mais peu utiles. »
 
@@ -790,13 +790,13 @@ INSIST — « Un score n’a de valeur que si chaque note se justifie en une phr
 TRANSITION — « À vous. »`,
   `⏱ 12 min · ATELIER 1 : PRIORISER LE BACKLOG (minuteur)
 
-OBJECTIF — Faire prioriser le backlog en groupe, avec des critères explicites.
+OBJECTIF — Faire repérer les idées sans IA, puis prioriser le backlog avec des critères explicites, chacun sur son poste.
 
-CONSIGNE — « Groupes de trois. Douze minutes. Trois minutes pour placer les idées sur la matrice, cinq pour ajuster les notes, quatre pour écrire une phrase de défense par idée de votre top 3. Livrables : le top 3, un quick win et un pari nommés, et les idées sans IA renvoyées au backlog classique. »
+CONSIGNE — « Atelier individuel, douze minutes, dans un document personnel. Trois minutes : parmi les dix items B1 à B10, repérez ceux qui n’ont pas besoin d’IA, avec les anti-signaux en tête. Quatre minutes : parmi les idées IA, choisissez votre top 3, un quick win et un pari, en tenant compte des risques du module 2. Cinq minutes : une phrase de défense par idée de votre top 3. » Coller la liste B1 à B10 dans le Chat. Les idées sans IA (B5, B6, B9) ne se notent pas : on les renvoie au backlog classique, pas de scoring.
 
-ANIMATION — Lancer le minuteur. Circuler. Relances utiles : « Pourquoi ce risque à 2 ? », « Qui a vérifié les droits sur les données ? », « Cette idée a-t-elle vraiment besoin d’IA ? ». Les groupes rapides : bonus, une idée de leur propre produit.
+ANIMATION — Lancer le minuteur. Point d’étape à mi-parcours : « Où en êtes-vous : étape 1, 2 ou 3 ? ». Quelqu’un est bloqué : partage d’écran de 2 minutes. Relances utiles : « Pourquoi ce risque à 2 ? », « Qui a vérifié les droits sur les données ? », « Cette idée a-t-elle vraiment besoin d’IA ? ». Pour les plus rapides : bonus, une idée de leur propre produit.
 
-MISE EN COMMUN — Une minute par groupe : le top 3 et une phrase de défense. Noter au tableau les divergences.
+MISE EN COMMUN — Demander deux ou trois volontaires, en partage d’écran, une minute chacun : le top 3 et une phrase de défense. Les autres peuvent déposer leur top 3 dans le Chat. Noter les divergences.
 
 TRANSITION — « Voici une proposition de priorisation, à comparer avec les vôtres. »`,
   `⏱ 4 min · RESTITUTION
@@ -811,14 +811,14 @@ DIRE — « Le top 3 : B1, valeur massive et technologie mature, avec une réser
 
 → beat 3 : plus tard. « B7, B8, B10 : utiles, mais pas maintenant. »
 
-DEBRIEF — Comparer avec les tops 3 des groupes : souligner les arguments les plus solides, notamment ceux qui ont intégré le risque.
+DEBRIEF — Comparer avec les tops 3 des participants : souligner les arguments les plus solides, notamment ceux qui ont intégré le risque.
 
 TRANSITION — « Deux QCM pour finir la matinée. »`,
   `⏱ 2 min · QCM 5
 
 OBJECTIF — Vérifier le réflexe « une règle suffit ».
 
-INTERACTION — Vote à main levée, puis clic.
+INTERACTION — Vote oral (lettre A à D), puis clic sur l’option majoritaire.
 
 → beat 1 : la bonne réponse s’affiche (C).
 → beat 2 : l’essentiel s’affiche.
@@ -830,7 +830,7 @@ TRANSITION — « Un cas plus politique, maintenant. »`,
 
 OBJECTIF — Vérifier la posture du PO face à la pression commerciale.
 
-INTERACTION — Vote à main levée, puis clic. Ce QCM suscite souvent un débat : le laisser vivre une minute.
+INTERACTION — Vote oral (lettre A à D), puis clic sur l’option majoritaire. Ce QCM suscite souvent un débat : le laisser vivre une minute.
 
 → beat 1 : la bonne réponse s’affiche (C).
 → beat 2 : l’essentiel s’affiche.

@@ -1,4 +1,4 @@
-// ─── Ouverture Jour 2 + Module 4 · Exploitation de l'intersession ──────────
+// ─── Ouverture Jour 2 + Module 4 · Skills et sprint FrigoMalin ─────────────
 
 const J2_Cover: Page = () => (
   <Frame mod={0} chrome={false}>
@@ -32,7 +32,7 @@ const J2_Cover: Page = () => (
         Hier, on a posé les fondations. Aujourd’hui, on développe, on sécurise, on fiabilise… et on publie FrigoMalin.
       </p>
       <div style={{ marginTop: 36, display: 'flex', flexDirection: 'column', gap: 16 }}>
-        <SecItem n={1}>M4 · Exploitation de l’intersession</SecItem>
+        <SecItem n={1}>M4 · Skills et sprint FrigoMalin</SecItem>
         <SecItem n={2}>M5 · Cybersécurité et IA</SecItem>
         <SecItem n={3}>M6 · Évaluer et fiabiliser le code</SecItem>
         <SecItem n={4}>M7 · Synthèse et plan d’action</SecItem>
@@ -47,7 +47,7 @@ J2_Cover.transition = BLOOM;
 const J2_Quiz: Page = () => (
   <Frame mod={4} kind="quiz" label="Réactivation · ce qu’il faut retenir d’hier">
     <Title>Quiz flash : cinq questions sur le jour 1</Title>
-    <Lede>Main levée, puis on clique. Objectif : 5 sur 5 du premier coup pour le groupe.</Lede>
+    <Lede>Vote à voix haute, puis on clique. Objectif : 5 sur 5 du premier coup pour le groupe.</Lede>
     <QuizSeries y={260}>
       <QuizQ q="Pourquoi un LLM peut-il proposer un paquet npm qui n’existe pas ?" explain="Il produit la suite la plus probable, sans vérifier qu’elle existe. D’où le slopsquatting.">
         <QOpt ok>Il génère la suite la plus probable, sans vérifier qu’elle existe</QOpt>
@@ -101,11 +101,11 @@ const J2Slot = ({ t, mod, tone, title, sub, labs, d }: { t: string; mod: string;
 const J2_Programme: Page = () => (
   <Frame mod={4} label="Programme du jour 2">
     <Title>Le programme du jour 2</Title>
-    <Lede>Un jour très pratique : 13 labs FrigoMalin, deux ateliers, et une mise en ligne à 17 h.</Lede>
+    <Lede>Un jour très pratique : 14 labs FrigoMalin, deux ateliers, et une mise en ligne à 17 h.</Lede>
     <div style={{ position: 'absolute', left: 120, top: 262, width: 1680, display: 'flex', flexDirection: 'column', gap: 18 }}>
-      <J2Slot t="9:15" mod="M4" tone="teal" title="Exploitation de l’intersession, puis sprint fil rouge" sub="Vos cas d’usage · skills · de l’issue au code · TDD · micro-tâches" labs="4.2 · 5.1 · 4.3 · 5.2 · 5.4" d={100} />
+      <J2Slot t="9:15" mod="M4" tone="teal" title="Maquettes, skills et sprint fil rouge" sub="Maquettes Stitch · skills · de l’issue au code · TDD · micro-tâches" labs="4.1 · 4.2 · 5.1 · 4.3 · 5.2 · 5.4" d={100} />
       <J2Slot t="11:15" mod="M5" tone="coral" title="Cybersécurité et IA" sub="Risques, secrets, données envoyées, journalisation, RGPD et AI Act · analyse d’incidents" labs="7.1 en démo" d={200} />
-      <J2Slot t="14:00" mod="M6" tone="green" title="Évaluer et fiabiliser le code" sub="Agents spécialisés et orchestration · hooks · tests · optimisation · atelier en binômes" labs="6.1 → 6.3 · 8.1 · 8.2 · 7.2 · 7.3" d={300} />
+      <J2Slot t="14:00" mod="M6" tone="green" title="Évaluer et fiabiliser le code" sub="Agents spécialisés et orchestration · hooks · tests · optimisation · atelier individuel" labs="6.1 → 6.3 · 8.1 · 8.2 · 7.2 · 7.3" d={300} />
       <J2Slot t="16:55" mod="M7" tone="navy" title="Synthèse et plan d’action" sub="CI/CD et publication sur GitHub Pages · votre feuille de route · évaluation" labs="9.1" d={400} />
     </div>
     <div className={A.fade} style={{ position: 'absolute', left: 120, top: 860, width: 1680, display: 'flex', alignItems: 'center', gap: 14, fontSize: 23, color: C.muted, ...dl(700) }}>
@@ -120,15 +120,16 @@ const M4_Divider: Page = () => (
     n={4}
     title={
       <>
-        Exploitation de
+        Skills et sprint
         <br />
-        l’intersession
+        FrigoMalin
       </>
     }
-    sub="Vos cas d’usage, analysés ensemble : bénéfices, limites, ajustements. Puis on accélère sur FrigoMalin."
+    sub="Des maquettes Stitch aux savoir-faire de l’agent, puis on accélère sur FrigoMalin : de l’issue au code, en TDD."
     dur="9:15 – 11:15 · sprint inclus"
     labs={
       <>
+        <Tag tone="green" size={19}>4.1</Tag>
         <Tag tone="green" size={19}>4.2</Tag>
         <Tag tone="green" size={19}>5.1</Tag>
         <Tag tone="green" size={19}>4.3</Tag>
@@ -138,116 +139,51 @@ const M4_Divider: Page = () => (
       </>
     }
   >
-    <SecItem n={1}>Présentation des cas d’usage</SecItem>
-    <SecItem n={2}>Analyse collective : bénéfices et limites</SecItem>
-    <SecItem n={3}>La matrice de bonnes pratiques du groupe</SecItem>
-    <SecItem n={4}>Sprint FrigoMalin : skills et features</SecItem>
+    <SecItem n={1}>Maquettes avec Google Stitch</SecItem>
+    <SecItem n={2}>Skills : écrire et tester un savoir-faire</SecItem>
+    <SecItem n={3}>De l’issue au code, en TDD</SecItem>
+    <SecItem n={4}>Micro-tâches : contrôle final du module</SecItem>
   </Section>
 );
 M4_Divider.transition = BLOOM;
 
-// ─── Tour de table : grille d'écoute ────────────────────────────────────────
-const M4_Format: Page = () => (
-  <Frame mod={4} kind="atelier">
-    <Title>Tour de table : 5 minutes de présentation, 3 de questions</Title>
-    <Lede>Pendant chaque présentation, le groupe compte ce qu’il entend : un clic par bénéfice ou limite cité.</Lede>
-    <Timer id="m4-talk" minutes={8} label="Présentation + Q/R" cls={A.in} style={{ position: 'absolute', left: 120, top: 262, width: 440 }} />
-    <div className={A.in} style={{ position: 'absolute', left: 120, top: 560, width: 440, background: C.card, borderRadius: 18, boxShadow: SHADOW, padding: '20px 24px', ...dl(150) }}>
-      <PanelTitle icon="note">Pour chaque cas</PanelTitle>
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 10, fontSize: 22, lineHeight: 1.4, color: C.soft }}>
-        <div>1 · Contexte, outil, prompts clés</div>
-        <div>2 · Résultat mesuré</div>
-        <div>3 · Limites et incidents</div>
-        <div>4 · Je garde / je change</div>
-      </div>
+// ─── Lab 4.1 · Google Stitch ────────────────────────────────────────────────
+const M4_Lab41: Page = () => (
+  <LabPage
+    mod={4}
+    n="4.1"
+    title="Google Stitch : maquettes web + mobile"
+    defi="construire"
+    who="Développeurs + PO"
+    where={
+      <>
+        <PathChip>design/stitch/mobile/</PathChip> <PathChip>design/stitch/web/</PathChip> · jetons dans <PathChip>src/ui/tokens.css</PathChip>
+      </>
+    }
+    objective="Générer les écrans clés en Mobile puis en Web avec Google Stitch, puis en tirer des jetons de design et un premier composant dans VS Code, sans copier-coller le HTML brut."
+    feats={
+      <>
+        <Tag tone="blue" size={18}>Google Stitch</Tag>
+        <Tag tone="blue" size={18}>Images dans le chat</Tag>
+        <Tag tone="blue" size={18}>Jetons de design</Tag>
+      </>
+    }
+    minutes={40}
+    crit={
+      <>
+        <CheckItem id="l41a" size={21}>4 écrans Mobile et Web dans design/stitch/</CheckItem>
+        <CheckItem id="l41b" size={21}>tokens.css existe, aucune couleur en dur</CheckItem>
+        <CheckItem id="l41c" size={21}>La carte produit respecte la maquette (AA)</CheckItem>
+      </>
+    }
+  >
+    <strong>(A) Dans Stitch</strong>, construisez votre prompt de design : l’application et son public · les 4 écrans (Inventaire, Ajout/scan, « Que cuisiner ? »,
+    Impact) · le style · les contraintes (AA, mobile 360 px, états vides et d’erreur) · Mobile d’abord, puis Web.
+    <div style={{ marginTop: 12 }}>
+      <strong>(B) Dans VS Code</strong> : exporter HTML + captures, prompt « jetons de design » (captures jointes au chat), puis prompt « composant ». Option :
+      serveur MCP de Stitch.
     </div>
-    <div className={A.in} style={{ position: 'absolute', left: 620, top: 262, width: 570, ...dl(200) }}>
-      <Eyebrow c={T.green.fg} style={{ marginBottom: 12 }}>
-        Bénéfices observés
-      </Eyebrow>
-      <Poll>
-        <PollRow id="m4-b1" label="Gain de temps réel" tone="green" icon="bolt" />
-        <PollRow id="m4-b2" label="Meilleure qualité / tests" tone="green" icon="checkCircle" />
-        <PollRow id="m4-b3" label="Solution non envisagée" tone="green" icon="bulb" />
-        <PollRow id="m4-b4" label="Montée en compétence" tone="green" icon="book" />
-      </Poll>
-    </div>
-    <div className={A.in} style={{ position: 'absolute', left: 1230, top: 262, width: 570, ...dl(300) }}>
-      <Eyebrow c={T.coral.fg} style={{ marginBottom: 12 }}>
-        Limites rencontrées
-      </Eyebrow>
-      <Poll>
-        <PollRow id="m4-l1" label="Contexte insuffisant" tone="coral" icon="eyeOff" />
-        <PollRow id="m4-l2" label="Hallucinations, erreurs" tone="coral" icon="bug" />
-        <PollRow id="m4-l3" label="Règles internes, confidentialité" tone="coral" icon="lock" />
-        <PollRow id="m4-l4" label="Coût, quotas, lenteur" tone="coral" icon="euro" />
-      </Poll>
-    </div>
-    <Hint cls={A.fade} style={{ position: 'absolute', left: 620, top: 680, width: 1180, ...dl(500) }}>
-      Les compteurs alimentent l’analyse collective : on part des limites les plus citées.
-    </Hint>
-  </Frame>
-);
-
-// ─── Matrice valeur × effort ────────────────────────────────────────────────
-const M4Quad = ({ x, y, title, sub, tone }: { x: number; y: number; title: string; sub: string; tone: Tone }) => (
-  <div style={{ position: 'absolute', left: x, top: y, width: 600, height: 300, boxSizing: 'border-box', borderRadius: 18, background: T[tone].bg, boxShadow: `inset 0 0 0 2px ${T[tone].bd}`, padding: '14px 20px' }}>
-    <div style={{ fontFamily: display, fontWeight: 800, fontSize: 24, color: T[tone].fg }}>{title}</div>
-    <div style={{ fontSize: 19, color: C.soft }}>{sub}</div>
-  </div>
-);
-
-const M4_Matrix: Page = () => (
-  <Frame mod={4} kind="exercice">
-    <Title>Analyse collective : valeur × effort</Title>
-    <Lede>Placez les cas présentés (et ceux-ci) dans la matrice. Glisser-déposer, double-clic pour remettre en place.</Lede>
-    <M4Quad x={560} y={262} title="Quick wins" sub="forte valeur, faible effort : à généraliser" tone="green" />
-    <M4Quad x={1180} y={262} title="Projets" sub="forte valeur, effort élevé : à cadrer" tone="blue" />
-    <M4Quad x={560} y={582} title="Bonus" sub="faible valeur, faible effort : à volonté" tone="grey" />
-    <M4Quad x={1180} y={582} title="À éviter" sub="faible valeur, effort élevé" tone="coral" />
-    <div style={{ position: 'absolute', left: 520, top: 262, width: 30, height: 620, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-      <span style={{ transform: 'rotate(-90deg)', whiteSpace: 'nowrap', fontSize: 19, fontWeight: 700, letterSpacing: '0.1em', color: C.muted }}>VALEUR ↑</span>
-    </div>
-    <div style={{ position: 'absolute', left: 560, top: 890, width: 1220, textAlign: 'center', fontSize: 19, fontWeight: 700, letterSpacing: '0.1em', color: C.muted }}>EFFORT →</div>
-    <Drag x={120} y={262} w={370} tone="violet" size={21}>Tests d’un module legacy</Drag>
-    <Drag x={120} y={330} w={370} tone="violet" size={21}>Documentation d’API</Drag>
-    <Drag x={120} y={398} w={370} tone="violet" size={21}>Refactorisation d’un monolithe</Drag>
-    <Drag x={120} y={466} w={370} tone="violet" size={21}>Script de migration</Drag>
-    <Drag x={120} y={534} w={370} tone="violet" size={21}>Analyse de logs anonymisés</Drag>
-    <Drag x={120} y={602} w={370} tone="violet" size={21}>Revue de PR assistée</Drag>
-    <Drag x={120} y={670} w={370} tone="violet" size={21}>Prototype d’écran</Drag>
-    <Drag x={120} y={738} w={370} tone="violet" size={21}>Agent qui merge seul en prod</Drag>
-    <Drag x={120} y={806} w={370} tone="violet" size={21}>Messages de commit</Drag>
-  </Frame>
-);
-
-// ─── Matrice de bonnes pratiques ────────────────────────────────────────────
-const M4Row = ({ sit, tool, tech, guard, beat }: { sit: string; tool: string; tech: string; guard: string; beat: number }) => (
-  <div className={beat ? b.on(beat) : A.in} style={{ display: 'grid', gridTemplateColumns: '330px 1fr 1fr 1fr', gap: 18, alignItems: 'stretch' }}>
-    <div style={{ background: G.navy, color: '#fff', borderRadius: 14, padding: '16px 20px', fontSize: 23, fontWeight: 700, display: 'flex', alignItems: 'center' }}>{sit}</div>
-    <div style={{ background: C.card, borderRadius: 14, boxShadow: SHADOW_SM, padding: '14px 18px', fontSize: 21, lineHeight: 1.38, color: C.ink }}>{tool}</div>
-    <div style={{ background: C.card, borderRadius: 14, boxShadow: SHADOW_SM, padding: '14px 18px', fontSize: 21, lineHeight: 1.38, color: C.ink }}>{tech}</div>
-    <div style={{ background: T.green.bg, borderRadius: 14, padding: '14px 18px', fontSize: 21, lineHeight: 1.38, color: C.ink }}>{guard}</div>
-  </div>
-);
-
-const M4_Practices: Page = () => (
-  <Frame mod={4} kind="synthese" beats={3}>
-    <Title>La matrice de bonnes pratiques du groupe</Title>
-    <Lede>Ce que l’on retient des retours : pour chaque situation, l’outil, la technique et le garde-fou. À compléter ensemble.</Lede>
-    <div style={{ position: 'absolute', left: 120, top: 262, width: 1680, display: 'flex', flexDirection: 'column', gap: 16 }}>
-      <div style={{ display: 'grid', gridTemplateColumns: '330px 1fr 1fr 1fr', gap: 18, fontSize: 18, fontWeight: 700, letterSpacing: '0.08em', color: C.muted }}>
-        <span>SITUATION</span>
-        <span>OUTIL / MODE</span>
-        <span>TECHNIQUE DE PROMPT</span>
-        <span>GARDE-FOU</span>
-      </div>
-      <M4Row sit="Tâche répétitive" tool="Complétion, chat inline ou skill dédié" tech="Exemples (few-shot), format imposé" guard="Lint + tests automatiques" beat={0} />
-      <M4Row sit="Code legacy" tool="Ask pour comprendre, Plan pour migrer" tech="Expliquer d’abord, migrer par lots" guard="Tests de caractérisation avant tout changement" beat={1} />
-      <M4Row sit="Besoin flou" tool="Ask (sparring partner)" tech="« Pose-moi tes questions d’abord »" guard="Validation par le PO, critères Gherkin" beat={2} />
-      <M4Row sit="Code ou données sensibles" tool="Offre entreprise ou modèle local" tech="Abstraire, anonymiser, données fictives" guard="Exclusions, revue, aucune donnée réelle" beat={3} />
-    </div>
-  </Frame>
+  </LabPage>
 );
 
 // ─── Skills ─────────────────────────────────────────────────────────────────
@@ -587,9 +523,7 @@ export const __pages = [
   J2_Quiz,
   J2_Programme,
   M4_Divider,
-  M4_Format,
-  M4_Matrix,
-  M4_Practices,
+  M4_Lab41,
   M4_Skills,
   M4_Lab42,
   M4_IssueToCode,
@@ -607,16 +541,16 @@ export const __notes = [
 
 OBJECTIF — Relancer la dynamique, annoncer la journée.
 
-DIRE — « Bonjour à toutes et à tous ! Hier, on a posé les fondations : comprendre les modèles, choisir les outils, construire le contexte, connaître les limites. Aujourd’hui, le programme s’intitule “sécurité, optimisation et mise en pratique”. On commence par vos retours d’intersession, puis on développe les vraies fonctionnalités de FrigoMalin. Ensuite, la cybersécurité, puis l’évaluation et la fiabilisation du code, avec une équipe d’agents spécialisés. Et à 17 heures, si tout va bien, FrigoMalin sera en ligne. »
+DIRE — « Bonjour à toutes et à tous ! Hier, on a posé les fondations : comprendre les modèles, choisir les outils, construire le contexte, connaître les limites. Aujourd’hui, le programme s’intitule “sécurité, optimisation et mise en pratique”. On commence par la mémoire d’hier, puis on développe les vraies fonctionnalités de FrigoMalin. Ensuite, la cybersécurité, puis l’évaluation et la fiabilisation du code, avec une équipe d’agents spécialisés. Et à 17 heures, si tout va bien, FrigoMalin sera en ligne. »
 
-ANIMATION — Demander en un mot comment s’est passée l’intersession (chat ou tour rapide).
+ANIMATION — Demander en un mot, à voix haute, à deux ou trois participants, comment s’est passée la veille.
 
 TRANSITION — « D’abord, réveillons la mémoire d’hier : cinq questions flash. »`,
   `⏱ 6 min · QUIZ DE RÉACTIVATION
 
 OBJECTIF — Réactiver les notions clés du jour 1 (évaluation formative).
 
-DIRE — « Cinq questions. Main levée d’abord, puis un volontaire clique. Objectif : cinq sur cinq du premier coup. »
+DIRE — « Cinq questions. Vote à voix haute d’abord, puis je clique. Objectif : cinq sur cinq du premier coup. »
 
 RÉPONSES — Q1 : suite la plus probable, sans vérification (slopsquatting). Q2 : copilot-instructions.md, toujours chargé. Q3 : le critère de fin vérifiable. Q4 : l’exclusion officielle n’est pas appliquée en mode Agent, d’où la défense en profondeur. Q5 : le contenu lu est une donnée, jamais une consigne.
 
@@ -627,52 +561,31 @@ TRANSITION — « Bonne mémoire ! Voici le programme de la journée. »`,
 
 OBJECTIF — Donner la carte de la journée, alignée sur le programme officiel.
 
-DIRE — « Module 4 : l’exploitation de l’intersession, vos cas d’usage. Puis un sprint FrigoMalin : skills, de l’issue au code, TDD, micro-tâches. Module 5, juste avant le déjeuner : la cybersécurité, avec l’analyse d’incidents réels. Module 6, tout l’après-midi : évaluer et fiabiliser le code. On y crée une équipe d’agents spécialisés pilotée par un lead, on pose des garde-fous déterministes, on écrit des tests et on optimise la consommation. Module 7 : la synthèse, avec la mise en ligne sur GitHub Pages et votre plan d’action. Treize labs aujourd’hui : on va garder un bon rythme. »
+DIRE — « Module 4 : les maquettes avec Google Stitch, puis un sprint FrigoMalin : skills, de l’issue au code, TDD, micro-tâches. Module 5, juste avant le déjeuner : la cybersécurité, avec l’analyse d’incidents réels. Module 6, tout l’après-midi : évaluer et fiabiliser le code. On y crée une équipe d’agents spécialisés pilotée par un lead, on pose des garde-fous déterministes, on écrit des tests et on optimise la consommation. Module 7 : la synthèse, avec la mise en ligne sur GitHub Pages et votre plan d’action. Quatorze labs aujourd’hui : on va garder un bon rythme. »
 
 ANIMATION — Pointer les labs de chaque bloc.
 
 TRANSITION — « Commençons par vous : module 4. »`,
   `⏱ 1 min · DIVISEUR M4 · 9:15
+OBJECTIF — Annoncer le module 4 : skills et sprint sur FrigoMalin.
 
-OBJECTIF — Annoncer le module 4 du programme : exploitation de l’intersession.
+DIRE — « Module 4. On applique tout de suite sur FrigoMalin. D’abord les maquettes avec Google Stitch : c’est le lab 4.1 de votre guide. Puis les skills : des savoir-faire réutilisables, que l’agent charge seul quand la tâche correspond. Ensuite le passage de l’issue au code, en TDD, avec des micro-tâches. C’est là que le projet prend sa forme finale. »
 
-DIRE — « Module 4. Le programme dit : présentation et analyse collective des cas réalisés. C’est le moment le plus riche de la formation, parce que vos cas sont réels. On va les écouter, compter ce qu’on entend, les placer dans une matrice valeur-effort, et en tirer une matrice de bonnes pratiques du groupe. Ensuite, on applique tout de suite sur FrigoMalin avec le sprint skills et features. »
+ANIMATION — Annoncer le déroulé du module sur le programme, lab par lab.
 
-ANIMATION — Annoncer l’ordre de passage (volontaires d’abord).
+TRANSITION — « Commençons par les maquettes. »`,
+  `⏱ 2 min de consignes + 40 min (minuteur) · LAB 4.1 · 9:17
 
-TRANSITION — « Les règles du tour de table. »`,
-  `⏱ 25 min (8 min par cas, 3 cas en plénière, le reste en sous-groupes) · ATELIER
+OBJECTIF — Produire les maquettes et en tirer des jetons de design, sans copier-coller de HTML brut.
 
-OBJECTIF — Faire présenter les cas d’usage et recueillir bénéfices et limites de façon structurée.
+DIRE — « Lab 4.1 de votre guide. Deux temps. Dans Google Stitch, construisez votre prompt de design : l’application et son public, les quatre écrans, le style, les contraintes d’accessibilité, en Mobile d’abord puis en Web, même charte. Dans VS Code : exportez le HTML et les captures dans design/stitch, puis joignez les captures au chat pour extraire des jetons de design dans tokens.css, et enfin un premier composant, la carte produit, qui utilise uniquement ces jetons. Ne copiez jamais le HTML brut de Stitch dans src : il est lourd et ignore vos conventions. Option avancée : le serveur MCP de Stitch. »
 
-DIRE — « Cinq minutes de présentation, trois minutes de questions : je lance le minuteur pour chacun. Suivez la fiche : contexte et outil, résultat mesuré, limites et incidents, ce que vous gardez. Pendant ce temps, le groupe écoute et compte : chaque fois qu’un bénéfice ou une limite est cité, un clic. »
+ANIMATION — Lancer le minuteur de 40 minutes. Point d’étape à voix haute toutes les 15 minutes : « Où en êtes-vous : maquettes, export, jetons, composant ? ». Quelqu’un est bloqué : partage d’écran de deux minutes.
 
-ANIMATION — Réinitialiser le minuteur entre deux présentations (bouton de remise à zéro). Si le groupe est grand : trois cas en plénière, les autres en sous-groupes de trois avec un rapporteur. Relever les incidents (hallucinations, blocages) : ce sont les meilleurs exemples pour la suite.
+CORRIGÉ (formateur) — Critères : 4 écrans × 2 formats ; tokens.css (couleurs, espacements, rayons, typographie) ; StockItemCard conforme, contraste AA, aucune couleur en dur. Exclure design/stitch/**/*.html du contexte (lab 3.2).
 
-RÉPONSES TYPES — Bénéfices : gain de temps sur tests et docs, découverte d’une API. Limites : contexte insuffisant, règles internes floues sur les outils autorisés, quotas.
-
-TRANSITION — « Plaçons ces cas dans une matrice. »`,
-  `⏱ 5 min · EXERCICE · MATRICE VALEUR × EFFORT
-
-OBJECTIF — Analyser collectivement les cas pour identifier les quick wins.
-
-DIRE — « Quatre zones. Quick wins : forte valeur, faible effort, à généraliser dans l’équipe. Projets : forte valeur, effort élevé, à cadrer. Bonus : faible valeur, faible effort. À éviter. Placez les cas présentés, et ceux de la liste. »
-
-RÉPONSES TYPES — Quick wins : tests d’un module legacy, documentation d’API, messages de commit, revue de PR assistée. Projets : refactorisation d’un monolithe, script de migration. Bonus : prototype d’écran. À éviter : un agent qui merge seul en production. Débat fréquent : l’analyse de logs (valeur forte, mais anonymisation coûteuse).
-
-ANIMATION — Faire glisser les pastilles par les participants dont c’était le cas. Double-clic pour remettre.
-
-TRANSITION — « On consolide tout ça en une matrice de bonnes pratiques. »`,
-  `⏱ 4 min · SYNTHÈSE · MATRICE DE BONNES PRATIQUES (3 temps)
-
-OBJECTIF — Produire une synthèse collective réutilisable (programme : synthèse collective des enseignements).
-
-DIRE — « Quatre situations typiques, trois colonnes : l’outil ou le mode, la technique de prompt, le garde-fou. Tâche répétitive : complétion, chat inline ou skill ; exemples et format imposé ; lint et tests. » → clic. « Code legacy : Ask pour comprendre, Plan pour migrer ; expliquer d’abord, migrer par lots ; et surtout des tests de caractérisation avant tout changement. » → clic. « Besoin flou : Ask en sparring partner ; “pose-moi tes questions d’abord” ; validation par le PO. » → clic. « Code ou données sensibles : offre entreprise ou modèle local ; abstraire et anonymiser ; exclusions et revue. »
-
-ANIMATION — Compléter à l’oral avec les apports du groupe ; proposer de recopier la matrice dans le wiki de l’équipe.
-
-TRANSITION — « Place à la pratique : sprint 4 de FrigoMalin, et d’abord les skills. »`,
-  `⏱ 3 min · SKILLS (2 temps) · 9:50
+TRANSITION — « Des maquettes au code : passons aux skills. »`,
+  `⏱ 3 min · SKILLS (2 temps) · 10:00
 
 OBJECTIF — Comprendre la structure et le chargement progressif des skills.
 
@@ -710,7 +623,7 @@ DIRE — « Pas d’amorce, des ingrédients : les critères de la feature, les 
 CORRIGÉ (formateur) — Plan (agent Plan) : « À partir de #docs/mvp.md (ligne Inventaire), #PRODUCT.md, #docs/adr/0001-stockage.md et #src/domain/types.ts, propose un plan en 3 à 5 lots de 1 à 3 fichiers, tests d’abord, sans écrire de code. » Lots typiques : 1) règles de dates dans src/domain (isExpired, daysLeft, DLC/DDM) + tests ; 2) dépôt Dexie dans src/data + tests avec fake-indexeddb ; 3) écran Inventory avec StockItemCard (skill create-component), tri par urgence ; 4) ajout/suppression. Après chaque lot : npm test, npm run lint, relecture, commit. Nouvelle session si le contexte dépasse.
 
 TRANSITION — « L’écran d’ajout existe : branchons le scan de code-barres. »`,
-  `⏱ 15 min (minuteur) · LAB 4.3 · 10:45
+  `⏱ 15 min (minuteur) · LAB 4.3 · 10:55
 
 OBJECTIF — Emballer une documentation externe dans un skill et implémenter le scan proprement.
 
@@ -739,7 +652,7 @@ CORRIGÉ (formateur) — suggestRecipes(stock, recipes, today) renvoie les recet
 ANIMATION — Bonus 5.3 pour les plus rapides : la liste de courses en autonomie, avec le cas « en stock mais expire avant les courses ».
 
 TRANSITION — « Dernier lab du sprint : un QCM éclair sur les micro-tâches. »`,
-  `⏱ 5 min · LAB 5.4 (QCM) · fin vers 11:15
+  `⏱ 5 min · LAB 5.4 (QCM) · fin vers 11:25
 
 OBJECTIF — Choisir le niveau d’assistance le moins coûteux qui fait le travail.
 

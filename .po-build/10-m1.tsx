@@ -219,7 +219,7 @@ const FAMILIES: { icon: IconName; tone: Tone; name: string; q: string; ex: strin
 const M1_Families: Page = () => (
   <Frame mod={1}>
     <Title>Huit familles de modèles, huit questions</Title>
-    <Lede>On ne choisit pas « une IA » : on choisit la question à laquelle on veut une réponse. Cliquez pour retourner.</Lede>
+    <Lede>On ne choisit pas « une IA » : on choisit la question à laquelle on veut une réponse. Dites-moi une carte, je la retourne.</Lede>
     <div style={{ position: 'absolute', left: 120, top: 262, width: 1680, display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 22 }}>
       {FAMILIES.map((f, i) => (
         <FlipCard
@@ -464,7 +464,7 @@ const M1_SORT: [string, Tone][] = [
 const M1_Sort: Page = () => (
   <Frame mod={1} kind="exercice" beats={1}>
     <Title>À vous : rangez le backlog de Spendo</Title>
-    <Lede>Glissez chaque idée dans la bonne famille. Double-clic pour renvoyer une étiquette à sa place.</Lede>
+    <Lede>Dites-moi où va chaque étiquette. Double-clic pour renvoyer une étiquette à sa place.</Lede>
     <M1Zone x={660} y={262} tone="violet" title="Voir et lire" answer="B1" />
     <M1Zone x={1050} y={262} tone="blue" title="Classer" answer="B2" />
     <M1Zone x={1440} y={262} tone="coral" title="Détecter l’anormal" answer="B3" />
@@ -627,7 +627,7 @@ OBJECTIF — Associer chaque famille de modèles à la question qu’elle résou
 
 DIRE — « On ne choisit pas “une IA” : on choisit la question. Huit familles, huit questions. Classer : dans quelle case ? Prévoir un nombre : combien, quand ? Détecter l’anormal : qu’est-ce qui sort de l’ordinaire ? Regrouper : qui se ressemble ? Recommander : quoi proposer à qui ? Voir et lire : que contient ce document ? Comprendre le texte : de quoi parle ce message ? Générer : écris, résume, réponds. »
 
-ANIMATION — Retourner les cartes une à une en demandant à la salle : « Un exemple dans votre quotidien ? » avant de cliquer. Le dos montre des exemples et le lien avec le backlog Spendo.
+ANIMATION — Retourner les cartes une à une en interrogeant les participants à voix haute : « Un exemple dans votre quotidien ? » avant de cliquer. Le dos montre des exemples et le lien avec le backlog Spendo.
 
 INSIST — « Retenez surtout la question. Quand un besoin arrive, reformulez-le en question : “dans quelle catégorie ?”, “est-ce anormal ?”. La famille en découle. »
 
@@ -675,7 +675,7 @@ TRANSITION — « À vous de jouer avec le backlog de Spendo. »`,
 
 OBJECTIF — Appliquer la notion de famille au backlog fil rouge, et repérer les idées sans IA.
 
-CONSIGNE — « Neuf idées du backlog, six zones. Dites-moi où je glisse chaque étiquette. » Faire glisser à l’écran sous la dictée de la salle ; laisser débattre quand il y a désaccord.
+CONSIGNE — « Neuf idées du backlog, six zones. Dites-moi où je glisse chaque étiquette. » Faire glisser à l’écran sous la dictée des participants ; laisser débattre quand il y a désaccord.
 
 → beat 1 : les réponses s’affichent dans les zones. B1 : voir et lire. B2 : classer. B3 : détecter l’anormal. B7 : prévoir. B4 et B8 : générer, avec des documents pour B4. B5, B6 et B9 : pas besoin d’IA.
 
@@ -688,7 +688,7 @@ TRANSITION — « Vérifions avec deux QCM. »`,
 
 OBJECTIF — Vérifier la compréhension de « machine learning ».
 
-INTERACTION — Lire la question, faire voter à main levée, puis cliquer la réponse majoritaire. Cliquer ensuite les autres options pour commenter les pièges.
+INTERACTION — Lire la question, faire voter à voix haute (A à D), puis cliquer la réponse majoritaire. Cliquer ensuite les autres options pour commenter les pièges.
 
 → beat 1 : la bonne réponse s’affiche (B).
 → beat 2 : l’essentiel s’affiche.
@@ -700,7 +700,7 @@ TRANSITION — « Deuxième QCM, sur le choix de la famille. »`,
 
 OBJECTIF — Vérifier le choix d’approche pour un assistant documentaire.
 
-INTERACTION — Vote à main levée, puis clic.
+INTERACTION — Vote oral (lettre A à D), puis clic.
 
 → beat 1 : la bonne réponse s’affiche (C).
 → beat 2 : l’essentiel s’affiche.

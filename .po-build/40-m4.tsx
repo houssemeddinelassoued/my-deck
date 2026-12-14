@@ -638,7 +638,7 @@ const M4_TONES: Tone[] = ['blue', 'violet', 'teal', 'green', 'yellow', 'pink', '
 const M4_Order: Page = () => (
   <Frame mod={4} kind="exercice" beats={1}>
     <Title>Exercice : remettez le workflow de B1 dans l’ordre</Title>
-    <Lede>Glissez chaque étiquette sur son numéro. Double-clic pour la renvoyer à gauche.</Lede>
+    <Lede>Dites-moi quelle étiquette va sur quel numéro. Double-clic pour la renvoyer à gauche.</Lede>
     {M4_STEPS.map((_, i) => (
       <div key={i} style={{ position: 'absolute', left: 980, top: 262 + i * 80, width: 820, height: 66, boxSizing: 'border-box', borderRadius: 14, border: `3px dashed ${C.rule}`, display: 'flex', alignItems: 'center', gap: 14, paddingLeft: 12 }}>
         <Num n={i + 1} tone="navy" size={40} />
@@ -824,7 +824,7 @@ TRANSITION — « Un QCM, et on passe à la rédaction. »`,
 
 OBJECTIF — Vérifier l’application de la règle de décision.
 
-INTERACTION — Vote à main levée, puis clic.
+INTERACTION — Vote oral (lettre A à D), puis clic.
 
 → beat 1 : la bonne réponse s’affiche (C).
 → beat 2 : l’essentiel s’affiche.

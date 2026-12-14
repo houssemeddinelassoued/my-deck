@@ -85,14 +85,25 @@ const readPart = (file) => {
   return { file: path.basename(file), code, pages, notes };
 };
 
+// Guide des Labs (bouton « Labs » de la barre d'outils) : câblé seulement si le PDF existe (node .dap-labs/guide.mjs).
+const LABS_NAME = 'guide-labs-boostez-ia.pdf';
+const labsOk = (d) => d.id === FULL.id && fs.existsSync(path.join(ROOT, 'slides', d.id, 'assets', LABS_NAME));
+
 const assemble = (day, parts, cfg) => {
   const d = cfg ?? DECKS[day];
+  const labs = labsOk(d);
   const pages = parts.flatMap((p) => p.pages);
   const notes = parts.flatMap((p) => p.notes);
+  let kitText = kitFor(cfg ? { ...cfg, day } : day)
+    .replaceAll('__DAY__', String(day))
+    .trimEnd();
+  if (labs) {
+    const anchor = "import formateur from '@assets/houssem-formateur.png';";
+    if (!kitText.includes(anchor)) throw new Error('kit: formateur import anchor missing');
+    kitText = kitText.replace(anchor, `${anchor}\nimport labsPack from './assets/${LABS_NAME}?url';`);
+  }
   const out = [
-    kitFor(cfg ? { ...cfg, day } : day)
-      .replaceAll('__DAY__', String(day))
-      .trimEnd(),
+    kitText,
     '',
     ...parts.map((p) => `// ═══ ${p.file.replace(/\.tsx$/, '')} ${'═'.repeat(Math.max(4, 70 - p.file.length))}\n\n${p.code}\n`),
     `// ─── Styles (collected above, injected once; updated in place on HMR) ───────
@@ -110,7 +121,7 @@ if (typeof document !== 'undefined') {
 
 export const meta: SlideMeta = {
   title: ${JSON.stringify(d.title)},
-  createdAt: '${d.createdAt}',
+  createdAt: '${d.createdAt}',${labs ? '\n  labs: labsPack,' : ''}
 };
 
 export default [

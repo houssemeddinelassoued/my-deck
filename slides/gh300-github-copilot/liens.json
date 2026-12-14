@@ -78,5 +78,10 @@
     "label": "Offres GitHub Copilot",
     "url": "https://docs.github.com/copilot/get-started/plans",
     "groupe": "Examen GH-300"
+  },
+  {
+    "label": "Correction Lab 1 - Getting Started with GitHub Copilot  #1",
+    "url": "https://github.com/houssemeddinelassoued/skills-getting-started-with-github-copilot-2613/issues/1",
+    "groupe": "Correction Labs"
   }
 ]

@@ -30,7 +30,9 @@ node guichet.mjs lancer        # terminal 2 : appli :3000
 | `api` | l’API réelle, avec **votre clé personnelle** `ANTHROPIC_API_KEY` (fichier `.env`) | facturé à l’usage, sur votre plafond |
 | `claude-cli` | le vrai modèle, par `claude -p` et votre abonnement Claude Code | inclus dans l’abonnement |
 
-La clé va **uniquement** dans `.env` (copie de `.env.exemple`) : exportée dans le terminal, Claude Code l’utiliserait à la place de votre abonnement. `node guichet.mjs poste` le vérifie, et `node guichet.mjs budget` affiche votre dépense estimée (fichier `couts-api.csv`). Pour économiser la clé : Haiku par défaut (`--modele haiku`), Sonnet pour le juge et la génération de code.
+La clé va **uniquement** dans `.env` (copie de `.env.exemple`) : exportée dans le terminal, Claude Code l’utiliserait à la place de votre abonnement. `node guichet.mjs poste` le vérifie, et `node guichet.mjs budget` affiche votre dépense estimée (fichier `couts-api.csv`). Pour économiser la clé : toutes les commandes utilisent Haiku par défaut (`GUICHET_MODELE` du `.env`) ; ajoutez `--modele sonnet` quand il faut plus de finesse (le juge de l’Atelier 2, une comparaison).
+
+Qui utilise quoi : Ateliers 1 et 2 → `MOTEUR=api` (sauf la boucle de l’étape A2.3, qui passe toujours par `claude -p`) ; Atelier 3 → `MOTEUR=simu` pour construire (A3.1 → A3.4), puis `MOTEUR=api` (A3.5) ; Ateliers 4 et 5 → Claude Code, avec votre abonnement.
 
 ## Les ateliers
 

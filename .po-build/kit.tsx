@@ -2154,13 +2154,13 @@ const Qcm = ({
               <Eyebrow c={C.violet}>À vous de jouer</Eyebrow>
               <div style={{ marginTop: 16, display: 'flex', flexDirection: 'column', gap: 14, fontSize: 25, lineHeight: 1.35, color: C.soft }}>
                 <div style={{ display: 'flex', gap: 14 }}>
-                  <Num n={1} tone="violet" size={36} /> Votez à main levée (ou dans le chat).
+                  <Num n={1} tone="violet" size={36} /> Votez à voix haute : A, B, C ou D.
                 </div>
                 <div style={{ display: 'flex', gap: 14 }}>
-                  <Num n={2} tone="violet" size={36} /> {multi ? 'Cochez vos réponses, puis validez.' : 'Cliquez sur une réponse.'}
+                  <Num n={2} tone="violet" size={36} /> {multi ? 'Dites-moi vos réponses, je coche puis je valide.' : 'Dites-moi votre réponse, je clique dessus.'}
                 </div>
                 <div style={{ display: 'flex', gap: 14 }}>
-                  <Num n={3} tone="violet" size={36} /> Cliquez les autres options pour découvrir les pièges.
+                  <Num n={3} tone="violet" size={36} /> Je clique les autres options pour découvrir les pièges.
                 </div>
               </div>
             </div>
@@ -2174,7 +2174,7 @@ const Qcm = ({
                 <div style={{ marginTop: 8, fontSize: 24, lineHeight: 1.4, color: C.ink }}>{opts[okIdx[0]].props.why}</div>
               ) : (
                 <div style={{ marginTop: 8, fontSize: 24, lineHeight: 1.4, color: C.ink }}>
-                  Cliquez chaque option pour voir pourquoi elle est juste… ou piégée.
+                  Je clique chaque option pour montrer pourquoi elle est juste… ou piégée.
                 </div>
               )}
             </div>
@@ -2186,7 +2186,7 @@ const Qcm = ({
               </Eyebrow>
               <div style={{ marginTop: 6, fontSize: 24, color: C.soft }}>
                 {goodSel} bonne{goodSel > 1 ? 's' : ''} case{goodSel > 1 ? 's' : ''} sur {okIdx.length}
-                {badSel ? ` · ${badSel} piège${badSel > 1 ? 's' : ''} coché${badSel > 1 ? 's' : ''}` : ''}. Cliquez une option pour l’explication.
+                {badSel ? ` · ${badSel} piège${badSel > 1 ? 's' : ''} coché${badSel > 1 ? 's' : ''}` : ''}. Je clique une option pour l’explication.
               </div>
             </div>
           ) : null}
@@ -3394,7 +3394,7 @@ const QuizQ = ({ q, explain, children, qi = 0, active = false }: { q: ReactNode;
               <strong style={{ color: T.coral.fg }}>✗ Pas tout à fait. </strong>Relisez la question : quel est le piège ? Réessayez.
             </>
           ) : (
-            <span style={{ color: C.muted }}>Votez à main levée, puis cliquez sur une réponse.</span>
+            <span style={{ color: C.muted }}>Votez à voix haute, je clique la réponse.</span>
           )}
         </div>
       </div>

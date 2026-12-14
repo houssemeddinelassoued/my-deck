@@ -1242,7 +1242,7 @@ const M1_Paradox: Page = () => (
     <Title>Le paradoxe de la productivité</Title>
     <Lede>Étude METR (2025) : 16 développeurs open source expérimentés, 246 tâches réelles, avec ou sans IA.</Lede>
     <div className={A.in} style={{ position: 'absolute', left: 120, top: 270, width: 1680, fontSize: 30, fontWeight: 600, color: C.ink }}>
-      À votre avis, avec l’IA, ont-ils été plus rapides ? Main levée : plus rapides · pareil · plus lents.
+      À votre avis, avec l’IA, ont-ils été plus rapides ? Votez à voix haute : plus rapides · pareil · plus lents.
     </div>
     <div style={{ position: 'absolute', left: 120, top: 370, display: 'flex', flexDirection: 'column', gap: 34 }}>
       <M1Bar label="Gain attendu (avant)" v={24} tone="blue" beat={1} d={0} />
@@ -1627,8 +1627,8 @@ const M1_Compare: Page = () => {
           <div style={{ display: 'flex', flexDirection: 'column', gap: 10, fontSize: 21, lineHeight: 1.4, color: C.soft }}>
             <div>1 · Même prompt, mot pour mot, dans les deux outils.</div>
             <div>2 · Outil B : ChatGPT, Claude, Gemini ou Le Chat.</div>
-            <div>3 · Notez sans vous concerter, puis comparez en binôme.</div>
-            <div>4 · Une phrase pour le groupe : « on garde A pour…, B pour… ».</div>
+            <div>3 · Notez chaque critère seul, puis comparez les deux réponses.</div>
+            <div>4 · Une phrase de conclusion : « je garde A pour…, B pour… ».</div>
           </div>
         </div>
       </div>
@@ -1643,7 +1643,7 @@ const M1_Lab12: Page = () => (
     n="1.2"
     title="Périmètre du MVP & critères de succès"
     defi="trous"
-    who="Product Owners · binômes"
+    who="Product Owners · individuel"
     label="Fil rouge · Sprint 1 — De l’idée au produit"
     where={
       <>
@@ -1802,7 +1802,7 @@ OBJECTIF — Montrer l’écart entre productivité ressentie et mesurée ; inst
 
 DIRE — « L’étude METR, 2025 : 16 développeurs open source expérimentés, sur leurs propres projets, 246 tâches réelles, tirées au sort avec ou sans IA. Votez : plus rapides, pareil, plus lents ? » Compter. → clic 1. « Avant, ils pensaient gagner 24 %. » → clic 2. « Après, ils estimaient avoir gagné 20 %. » → clic 3. « Mesuré : 19 % plus lents. Pourquoi ? Des experts sur un code qu’ils connaissent par cœur ; du temps passé à formuler, attendre, relire, corriger. Trois leçons : mesurez au lieu de ressentir ; le gain dépend fortement de la tâche et du contexte ; et c’est un résultat daté — METR le qualifie lui-même d’historique, les outils ont beaucoup progressé. Mais la leçon de méthode reste : on va définir des indicateurs au module 2. »
 
-ANIMATION — Laisser le groupe réagir après la révélation du −19 %.
+ANIMATION — Laisser réagir à voix haute après la révélation du −19 %.
 
 TRANSITION — « Si on veut mesurer et choisir, il faut des critères. »`,
   `⏱ 5 min · EXERCICE INTERACTIF
@@ -1860,16 +1860,16 @@ DIRE — « Tout commence par un problème, pas par du code. Le prompt de dépar
 
 CORRIGÉ (formateur) — Rôle (PO senior anti-gaspillage) ; contexte (PWA 100 % navigateur, GitHub Pages, pas de backend, pas de comptes) ; « pose-moi au maximum 5 questions » ; structure imposée : problème chiffré et sourcé ou « à vérifier », 3 personas (objectif, frustration, moment d’usage), proposition de valeur en 1 phrase et 3 parcours, hors périmètre, glossaire DLC/DDM ; 2 pages max, ton factuel.
 
-ANIMATION — Lancer le minuteur. Circuler : vérifier que les binômes laissent Copilot poser ses questions. Ce même prompt servira à l’atelier comparatif juste après : demander de le garder.
+ANIMATION — Lancer le minuteur. Point d’étape à voix haute à mi-parcours : vérifier que chacun laisse Copilot poser ses questions. Ce même prompt servira à l’atelier comparatif juste après : demander de le garder.
 
 TRANSITION — « Prompt prêt ? Lancez-le maintenant dans un second outil. »`,
   `⏱ 10 min (minuteur) · ATELIER COMPARATIF (programme : test comparatif de deux outils)
 
 OBJECTIF — Comparer deux outils sur une tâche réelle avec une grille commune ; recalibrer les critères de choix.
 
-DIRE — « L’atelier du programme : tester deux outils sur la même tâche. Vous prenez votre prompt amélioré, mot pour mot, et vous le lancez dans Copilot Chat et dans un second assistant : ChatGPT, Claude, Gemini ou Le Chat de Mistral. Notez chaque critère de 1 à 5 sans vous concerter, puis comparez en binôme. Attention au critère “factualité” : vérifiez que les chiffres cités existent. Et au critère “confidentialité” : quel compte utilisez-vous, avec quelles conditions ? »
+DIRE — « L’atelier du programme : tester deux outils sur la même tâche. Vous prenez votre prompt amélioré, mot pour mot, et vous le lancez dans Copilot Chat et dans un second assistant : ChatGPT, Claude, Gemini ou Le Chat de Mistral. Notez chaque critère de 1 à 5, seul, puis comparez les deux réponses. Attention au critère “factualité” : vérifiez que les chiffres cités existent. Et au critère “confidentialité” : quel compte utilisez-vous, avec quelles conditions ? »
 
-ANIMATION — Lancer le minuteur. La grille est cliquable : un clic sur une pastille note, un second clic annule. En restitution, chaque binôme donne sa phrase « on garde A pour…, B pour… ». Constat fréquent : l’assistant de l’IDE gagne sur l’intégration, le chat externe sur la rédaction, et beaucoup ont inventé un chiffre de gaspillage.
+ANIMATION — Lancer le minuteur. La grille est cliquable : un clic sur une pastille note, un second clic annule. En restitution, deux ou trois volontaires donnent leur phrase « je garde A pour…, B pour… ». Constat fréquent : l’assistant de l’IDE gagne sur l’intégration, le chat externe sur la rédaction, et beaucoup ont inventé un chiffre de gaspillage.
 
 TRANSITION — « Vous avez le pourquoi. Passons au périmètre : le MVP. »`,
   `⏱ 15 min (minuteur) · LAB 1.2

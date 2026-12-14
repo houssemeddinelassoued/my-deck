@@ -22,6 +22,7 @@ import {
   useState,
 } from 'react';
 import formateur from '@assets/houssem-formateur.png';
+import bonusGuide from './assets/Guide-complet-IA-pour-Product-Owner.pdf?url';
 import logoNationalQuantum from '@assets/national-quantum/logo-national-quantum.png';
 
 export const design: DesignSystem = {
@@ -2158,13 +2159,13 @@ const Qcm = ({
               <Eyebrow c={C.violet}>À vous de jouer</Eyebrow>
               <div style={{ marginTop: 16, display: 'flex', flexDirection: 'column', gap: 14, fontSize: 25, lineHeight: 1.35, color: C.soft }}>
                 <div style={{ display: 'flex', gap: 14 }}>
-                  <Num n={1} tone="violet" size={36} /> Votez à main levée (ou dans le chat).
+                  <Num n={1} tone="violet" size={36} /> Votez à voix haute : A, B, C ou D.
                 </div>
                 <div style={{ display: 'flex', gap: 14 }}>
-                  <Num n={2} tone="violet" size={36} /> {multi ? 'Cochez vos réponses, puis validez.' : 'Cliquez sur une réponse.'}
+                  <Num n={2} tone="violet" size={36} /> {multi ? 'Dites-moi vos réponses, je coche puis je valide.' : 'Dites-moi votre réponse, je clique dessus.'}
                 </div>
                 <div style={{ display: 'flex', gap: 14 }}>
-                  <Num n={3} tone="violet" size={36} /> Cliquez les autres options pour découvrir les pièges.
+                  <Num n={3} tone="violet" size={36} /> Je clique les autres options pour découvrir les pièges.
                 </div>
               </div>
             </div>
@@ -2178,7 +2179,7 @@ const Qcm = ({
                 <div style={{ marginTop: 8, fontSize: 24, lineHeight: 1.4, color: C.ink }}>{opts[okIdx[0]].props.why}</div>
               ) : (
                 <div style={{ marginTop: 8, fontSize: 24, lineHeight: 1.4, color: C.ink }}>
-                  Cliquez chaque option pour voir pourquoi elle est juste… ou piégée.
+                  Je clique chaque option pour montrer pourquoi elle est juste… ou piégée.
                 </div>
               )}
             </div>
@@ -2190,7 +2191,7 @@ const Qcm = ({
               </Eyebrow>
               <div style={{ marginTop: 6, fontSize: 24, color: C.soft }}>
                 {goodSel} bonne{goodSel > 1 ? 's' : ''} case{goodSel > 1 ? 's' : ''} sur {okIdx.length}
-                {badSel ? ` · ${badSel} piège${badSel > 1 ? 's' : ''} coché${badSel > 1 ? 's' : ''}` : ''}. Cliquez une option pour l’explication.
+                {badSel ? ` · ${badSel} piège${badSel > 1 ? 's' : ''} coché${badSel > 1 ? 's' : ''}` : ''}. Je clique une option pour l’explication.
               </div>
             </div>
           ) : null}
@@ -3398,7 +3399,7 @@ const QuizQ = ({ q, explain, children, qi = 0, active = false }: { q: ReactNode;
               <strong style={{ color: T.coral.fg }}>✗ Pas tout à fait. </strong>Relisez la question : quel est le piège ? Réessayez.
             </>
           ) : (
-            <span style={{ color: C.muted }}>Votez à main levée, puis cliquez sur une réponse.</span>
+            <span style={{ color: C.muted }}>Votez à voix haute, je clique la réponse.</span>
           )}
         </div>
       </div>
@@ -3617,17 +3618,17 @@ const O_Welcome: Page = () => (
 const O_Poll: Page = () => (
   <Frame mod={0} kind="exercice">
     <Title>Tour de table : qui êtes-vous, où en êtes-vous ?</Title>
-    <Lede>Main levée : cliquez une ligne par vote. Le « − » retire un vote.</Lede>
+    <Lede>Répondez à voix haute (un chiffre) : je clique une ligne par réponse. Le « − » retire un vote.</Lede>
     <div className={A.in} style={{ position: 'absolute', left: 120, top: 270, width: 760 }}>
       <Eyebrow c={C.navy} style={{ marginBottom: 14 }}>
         Mon rôle
       </Eyebrow>
       <Poll>
-        <PollRow id="o-r1" label="Product Owner" tone="blue" icon="target" />
-        <PollRow id="o-r2" label="Chef de projet / Product Manager" tone="teal" icon="route" />
-        <PollRow id="o-r3" label="Business analyst / fonctionnel" tone="violet" icon="doc" />
-        <PollRow id="o-r4" label="UX / design" tone="pink" icon="palette" />
-        <PollRow id="o-r5" label="Autre (dev, data, métier…)" tone="grey" icon="plus" />
+        <PollRow id="o-r1" label="1 · Product Owner" tone="blue" icon="target" />
+        <PollRow id="o-r2" label="2 · Chef de projet / Product Manager" tone="teal" icon="route" />
+        <PollRow id="o-r3" label="3 · Business analyst / fonctionnel" tone="violet" icon="doc" />
+        <PollRow id="o-r4" label="4 · UX / design" tone="pink" icon="palette" />
+        <PollRow id="o-r5" label="5 · Autre (dev, data, métier…)" tone="grey" icon="plus" />
       </Poll>
     </div>
     <div className={A.in} style={{ position: 'absolute', left: 940, top: 270, width: 860, ...dl(200) }}>
@@ -3635,11 +3636,11 @@ const O_Poll: Page = () => (
         Mon rapport à l’IA aujourd’hui
       </Eyebrow>
       <Poll>
-        <PollRow id="o-a1" label="J’utilise ChatGPT ou Copilot au quotidien" tone="blue" icon="chat" />
-        <PollRow id="o-a2" label="On me demande « de l’IA » dans le produit" tone="yellow" icon="alert" />
-        <PollRow id="o-a3" label="Une feature IA est déjà dans mon backlog" tone="green" icon="note" />
-        <PollRow id="o-a4" label="Une feature IA a déjà été livrée chez nous" tone="teal" icon="rocket" />
-        <PollRow id="o-a5" label="Je suis plutôt sceptique" tone="coral" icon="eyeOff" />
+        <PollRow id="o-a1" label="1 · J’utilise ChatGPT ou Copilot au quotidien" tone="blue" icon="chat" />
+        <PollRow id="o-a2" label="2 · On me demande « de l’IA » dans le produit" tone="yellow" icon="alert" />
+        <PollRow id="o-a3" label="3 · Une feature IA est déjà dans mon backlog" tone="green" icon="note" />
+        <PollRow id="o-a4" label="4 · Une feature IA a déjà été livrée chez nous" tone="teal" icon="rocket" />
+        <PollRow id="o-a5" label="5 · Je suis plutôt sceptique" tone="coral" icon="eyeOff" />
       </Poll>
     </div>
     <Hint cls={A.fade} style={{ position: 'absolute', left: 120, top: 905, ...dl(500) }}>
@@ -4088,7 +4089,7 @@ const FAMILIES: { icon: IconName; tone: Tone; name: string; q: string; ex: strin
 const M1_Families: Page = () => (
   <Frame mod={1}>
     <Title>Huit familles de modèles, huit questions</Title>
-    <Lede>On ne choisit pas « une IA » : on choisit la question à laquelle on veut une réponse. Cliquez pour retourner.</Lede>
+    <Lede>On ne choisit pas « une IA » : on choisit la question à laquelle on veut une réponse. Dites-moi une carte, je la retourne.</Lede>
     <div style={{ position: 'absolute', left: 120, top: 262, width: 1680, display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 22 }}>
       {FAMILIES.map((f, i) => (
         <FlipCard
@@ -4333,7 +4334,7 @@ const M1_SORT: [string, Tone][] = [
 const M1_Sort: Page = () => (
   <Frame mod={1} kind="exercice" beats={1}>
     <Title>À vous : rangez le backlog de Spendo</Title>
-    <Lede>Glissez chaque idée dans la bonne famille. Double-clic pour renvoyer une étiquette à sa place.</Lede>
+    <Lede>Dites-moi où va chaque étiquette. Double-clic pour renvoyer une étiquette à sa place.</Lede>
     <M1Zone x={660} y={262} tone="violet" title="Voir et lire" answer="B1" />
     <M1Zone x={1050} y={262} tone="blue" title="Classer" answer="B2" />
     <M1Zone x={1440} y={262} tone="coral" title="Détecter l’anormal" answer="B3" />
@@ -4532,7 +4533,7 @@ const M2_Data: Page = () => {
   const unset = st.filter((x) => x < 0).length;
   const verdict: { tone: Tone; t: string; s: string } =
     unset > 0
-      ? { tone: 'grey', t: `Encore ${unset} ligne${unset > 1 ? 's' : ''} à évaluer`, s: 'Cliquez Oui, En partie ou Non pour chaque question.' }
+      ? { tone: 'grey', t: `Encore ${unset} ligne${unset > 1 ? 's' : ''} à évaluer`, s: 'Dites Oui, En partie ou Non pour chaque question.' }
       : red > 0
         ? { tone: 'coral', t: 'Commencez par les données', s: 'Un « Non » est bloquant : c’est un chantier à mettre au backlog avant la feature.' }
         : orange >= 2
@@ -4853,7 +4854,7 @@ const M2Risk = ({ n, tone, icon, title, children }: { n: number; tone: Tone; ico
 const M2_Inject: Page = () => (
   <Frame mod={2} kind="exercice" beats={4}>
     <Title>Exercice : repérez les quatre risques de ce justificatif</Title>
-    <Lede>Il va être photographié, puis envoyé à un modèle externe pour lecture (B1). Une minute en binôme.</Lede>
+    <Lede>Il va être photographié, puis envoyé à un modèle externe pour lecture (B1). Une minute, chacun pour soi.</Lede>
     <div
       className={A.in}
       style={{
@@ -5005,7 +5006,7 @@ const M2Who = ({ icon, tone, role, children }: { icon: IconName; tone: Tone; rol
 const M2_GovCheck: Page = () => (
   <Frame mod={2} kind="exercice">
     <Title>Avant le sprint : la check-list gouvernance du PO</Title>
-    <Lede>Testons-la sur B3, les notes suspectes. Cochez ce qui est déjà acquis chez Spendo.</Lede>
+    <Lede>Testons-la sur B3, les notes suspectes. Dites-moi ce qui est déjà acquis chez Spendo.</Lede>
     <Checklist>
       <div className={A.in} style={{ position: 'absolute', left: 120, top: 262, width: 1080, display: 'flex', flexDirection: 'column', gap: 10 }}>
         <CheckItem id="g1" size={24}>Les données utilisées sont identifiées, et on a le droit de les utiliser</CheckItem>
@@ -5506,7 +5507,7 @@ const M3_MATRIX: [string, Tone][] = [
 const M3_Matrix: Page = () => (
   <Frame mod={3} kind="exercice" beats={1}>
     <Title>La matrice valeur × faisabilité</Title>
-    <Lede>Placez les sept idées IA du backlog. Le débat compte plus que la position exacte.</Lede>
+    <Lede>Dites-moi où va chaque étiquette. Le débat compte plus que la position exacte.</Lede>
     <M3Quad x={560} y={262} tone="violet" title="Paris stratégiques" sub="forte valeur · faisabilité faible" />
     <M3Quad x={1184} y={262} tone="green" title="Quick wins" sub="forte valeur · faisabilité forte" />
     <M3Quad x={560} y={600} tone="grey" title="Plus tard" sub="valeur faible · faisabilité faible" />
@@ -5560,7 +5561,7 @@ const M3_Score: Page = () => {
   return (
     <Frame mod={3} kind="atelier">
       <Title>Le scoring : rendre la priorisation explicite</Title>
-      <Lede>Cliquez une note pour la changer (1 → 5). Le classement se recalcule. Chaque note doit se justifier en une phrase.</Lede>
+      <Lede>Je change une note (1 → 5) et le classement se recalcule. Chaque note doit se justifier en une phrase.</Lede>
       <div className={A.in} style={{ position: 'absolute', left: 120, top: 258, width: 1680, background: C.card, borderRadius: 20, boxShadow: SHADOW, padding: '16px 24px', boxSizing: 'border-box' }}>
         <div style={{ display: 'grid', gridTemplateColumns: '480px repeat(5, 1fr) 260px 90px', alignItems: 'center', gap: 10, padding: '6px 0 12px', borderBottom: `2px solid ${C.rule}` }}>
           <Eyebrow c={C.muted} size={17}>
@@ -5648,11 +5649,11 @@ const M3_Atelier: Page = () => (
     kind="atelier"
     title="Le top 3 IA du backlog Spendo"
     defi="prioriser"
-    who="Groupes de 3"
+    who="Individuel"
     minutes={12}
     objective={
       <>
-        Prioriser les idées IA du backlog avec des critères explicites, et <strong>défendre votre top 3</strong> en une minute devant le groupe.
+        Repérer ce qui n’a pas besoin d’IA, puis prioriser les idées IA du backlog avec des critères explicites et <strong>défendre votre top 3</strong> en une phrase par idée.
       </>
     }
     where={
@@ -5666,7 +5667,7 @@ const M3_Atelier: Page = () => (
     }
     crit={
       <>
-        <CheckItem id="at1-1" size={21}>Chaque note se justifie en une phrase</CheckItem>
+        <CheckItem id="at1-1" size={21}>Chaque choix se justifie en une phrase</CheckItem>
         <CheckItem id="at1-2" size={21}>Les risques du module 2 sont pris en compte</CheckItem>
         <CheckItem id="at1-3" size={21}>Les idées sans IA sont identifiées</CheckItem>
       </>
@@ -5674,16 +5675,16 @@ const M3_Atelier: Page = () => (
   >
     <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
       <Bullet tone="blue" size={23}>
-        <strong>3 min ·</strong> placez les sept idées sur la matrice valeur × faisabilité
+        <strong>3 min ·</strong> parmi les dix items B1 à B10, repérez ceux qui n’ont pas besoin d’IA (anti-signaux)
       </Bullet>
       <Bullet tone="teal" size={23}>
-        <strong>5 min ·</strong> ajustez les notes du tableau de scoring, en désaccord assumé
+        <strong>4 min ·</strong> parmi les idées IA, choisissez votre top 3, un quick win et un pari, risques du module 2 compris
       </Bullet>
       <Bullet tone="green" size={23}>
-        <strong>4 min ·</strong> rédigez la phrase de défense de chacune de vos trois idées
+        <strong>5 min ·</strong> rédigez, dans un document perso, la phrase de défense de chacune de vos trois idées
       </Bullet>
     </div>
-    <TpBonus>ajoutez une idée IA de votre propre produit au tableau, et notez-la avec les mêmes critères.</TpBonus>
+    <TpBonus>ajoutez une idée IA de votre propre produit à votre liste, et notez-la avec les mêmes critères.</TpBonus>
   </LabPage>
 );
 
@@ -6496,7 +6497,7 @@ const M4_TONES: Tone[] = ['blue', 'violet', 'teal', 'green', 'yellow', 'pink', '
 const M4_Order: Page = () => (
   <Frame mod={4} kind="exercice" beats={1}>
     <Title>Exercice : remettez le workflow de B1 dans l’ordre</Title>
-    <Lede>Glissez chaque étiquette sur son numéro. Double-clic pour la renvoyer à gauche.</Lede>
+    <Lede>Dites-moi quelle étiquette va sur quel numéro. Double-clic pour la renvoyer à gauche.</Lede>
     {M4_STEPS.map((_, i) => (
       <div key={i} style={{ position: 'absolute', left: 980, top: 262 + i * 80, width: 820, height: 66, boxSizing: 'border-box', borderRadius: 14, border: `3px dashed ${C.rule}`, display: 'flex', alignItems: 'center', gap: 14, paddingLeft: 12 }}>
         <Num n={i + 1} tone="navy" size={40} />
@@ -6846,7 +6847,7 @@ const M5_BadGood: Page = () => (
 const M5_Dor: Page = () => (
   <Frame mod={5} kind="exercice">
     <Title>Definition of Ready, Definition of Done : version IA</Title>
-    <Lede>À ajouter à vos définitions d’équipe. Cochez ce que votre équipe pratique déjà.</Lede>
+    <Lede>À ajouter à vos définitions d’équipe. Repérez ce que votre équipe pratique déjà.</Lede>
     <Checklist>
       <div className={A.in} style={{ position: 'absolute', left: 120, top: 250, width: 820, display: 'flex', flexDirection: 'column', gap: 8 }}>
         <Eyebrow c={C.blue} size={20} style={{ marginBottom: 4 }}>
@@ -6951,7 +6952,7 @@ const M5Mark = ({ n, children }: { n: number; children: ReactNode }) => (
 const M5_Fix: Page = () => (
   <Frame mod={5} kind="exercice" beats={5}>
     <Title>Exercice : cette story passerait en sprint… et échouerait</Title>
-    <Lede>B4, rédigée à la va-vite. Trois minutes en binôme : trouvez au moins cinq problèmes.</Lede>
+    <Lede>B4, rédigée à la va-vite. Trois minutes, chacun pour soi : trouvez au moins cinq problèmes.</Lede>
     <div className={A.in} style={{ position: 'absolute', left: 120, top: 262, width: 780, boxSizing: 'border-box', background: '#FFFDF4', borderRadius: 8, boxShadow: '0 24px 44px -26px rgba(11,31,92,.55), 0 0 0 1px rgba(16,24,40,.08)', padding: '26px 30px', transform: 'rotate(-1deg)' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         <span style={{ fontFamily: mono, fontWeight: 700, fontSize: 20, color: C.muted }}>SPEN-412</span>
@@ -7064,7 +7065,7 @@ const M6_Section: Page = () => (
     <SecItem n={1}>La méthode en cinq étapes, et un exemple guidé</SecItem>
     <SecItem n={2}>Atelier : reformuler un besoin produit brut</SecItem>
     <SecItem n={3}>TP : rédiger la story complète avec le canevas</SecItem>
-    <SecItem n={4}>Relecture croisée avec la grille, puis corrigé</SecItem>
+    <SecItem n={4}>Relecture avec la grille, puis corrigé</SecItem>
   </Section>
 );
 M6_Section.transition = BLOOM;
@@ -7166,7 +7167,7 @@ const M6Need = ({ who, icon, tone, quote, hint, n, d }: { who: string; icon: Ico
 const M6_Needs: Page = () => (
   <Frame mod={6} kind="atelier" beats={3}>
     <Title>Trois besoins bruts remontés aux équipes de Spendo</Title>
-    <Lede>Un besoin par groupe. Ou, si vous préférez, un besoin réel de votre propre produit.</Lede>
+    <Lede>Choisissez un des trois besoins. Ou, si vous préférez, un besoin réel de votre propre produit.</Lede>
     <div style={{ position: 'absolute', left: 120, top: 262, width: 1680, height: 560, display: 'flex', gap: 24 }}>
       <M6Need
         n={1}
@@ -7211,7 +7212,7 @@ const M6_Atelier: Page = () => (
     kind="atelier"
     title="Reformuler un besoin en user story IA"
     defi="reformuler"
-    who="Groupes de 3"
+    who="Individuel"
     minutes={12}
     objective={
       <>
@@ -7258,7 +7259,7 @@ const M6_Tp: Page = () => (
     n="final"
     title="Rédiger une user story IA complète"
     defi="rediger"
-    who="Individuel, puis binôme"
+    who="Individuel"
     minutes={20}
     objective={
       <>
@@ -7288,7 +7289,7 @@ const M6_Tp: Page = () => (
         <strong>15 min ·</strong> rédaction individuelle, avec le canevas de la page suivante
       </Bullet>
       <Bullet tone="green" size={23}>
-        <strong>5 min ·</strong> échange avec votre binôme : lisez la story de l’autre à voix haute
+        <strong>5 min ·</strong> relecture de votre story avec la grille de la page « Relecture » : comptez vos points
       </Bullet>
       <Bullet tone="coral" size={23}>
         Coincé ? Reprenez les six familles de critères du module 5, une par une.
@@ -7356,8 +7357,8 @@ const M6_Template: Page = () => (
 // ─── Relecture par les pairs ────────────────────────────────────────────────
 const M6_Peer: Page = () => (
   <Frame mod={6} kind="exercice">
-    <Title>Relecture croisée : la grille sur 20 points</Title>
-    <Lede>Échangez vos stories avec un autre binôme. Cochez ce qui est présent et testable, pas ce qui est « à peu près là ».</Lede>
+    <Title>Relecture : la grille sur 20 points</Title>
+    <Lede>Relisez votre story avec cette grille. Comptez ce qui est présent et testable, pas ce qui est « à peu près là ».</Lede>
     <Checklist>
       <div className={A.in} style={{ position: 'absolute', left: 120, top: 262, width: 1000, display: 'flex', flexDirection: 'column', gap: 10 }}>
         <CheckItem id="pr1" w={3} size={23}>Problème et indicateur de succès mesurables · 3 pts</CheckItem>
@@ -7649,6 +7650,7 @@ export const meta: SlideMeta = {
   title: "IA pour Product Owner",
   createdAt: '2026-10-19T19:40:00.000Z',
   theme: 'docaposte-institute',
+  bonus: bonusGuide,
 };
 
 // Module → index of its opening page (written by scripts/deck-features.mjs).
@@ -7767,7 +7769,7 @@ OBJECTIF — Connaître les profils pour doser les exemples, et repérer les sce
 
 SONDAGE — « Premier vote : votre rôle. » Compter les mains, cliquer. « Deuxième vote : votre rapport à l’IA aujourd’hui. Plusieurs réponses possibles. »
 
-ANIMATION — Cliquer une ligne par main levée. Faire réagir une ou deux personnes : « Vous avez déjà une feature IA livrée ? Qu’est-ce qui a été le plus difficile ? » Noter les sceptiques : ce sont souvent les meilleurs alliés sur le module 2.
+ANIMATION — Cliquer une ligne par réponse donnée à voix haute. Faire réagir une ou deux personnes : « Vous avez déjà une feature IA livrée ? Qu’est-ce qui a été le plus difficile ? » Noter les sceptiques : ce sont souvent les meilleurs alliés sur le module 2.
 
 CONSIGNE — « Gardez en tête une idée IA de votre propre produit : on s’en servira dans l’atelier de l’après-midi. »
 
@@ -7866,7 +7868,7 @@ OBJECTIF — Associer chaque famille de modèles à la question qu’elle résou
 
 DIRE — « On ne choisit pas “une IA” : on choisit la question. Huit familles, huit questions. Classer : dans quelle case ? Prévoir un nombre : combien, quand ? Détecter l’anormal : qu’est-ce qui sort de l’ordinaire ? Regrouper : qui se ressemble ? Recommander : quoi proposer à qui ? Voir et lire : que contient ce document ? Comprendre le texte : de quoi parle ce message ? Générer : écris, résume, réponds. »
 
-ANIMATION — Retourner les cartes une à une en demandant à la salle : « Un exemple dans votre quotidien ? » avant de cliquer. Le dos montre des exemples et le lien avec le backlog Spendo.
+ANIMATION — Retourner les cartes une à une en interrogeant les participants à voix haute : « Un exemple dans votre quotidien ? » avant de cliquer. Le dos montre des exemples et le lien avec le backlog Spendo.
 
 INSIST — « Retenez surtout la question. Quand un besoin arrive, reformulez-le en question : “dans quelle catégorie ?”, “est-ce anormal ?”. La famille en découle. »
 
@@ -7914,7 +7916,7 @@ TRANSITION — « À vous de jouer avec le backlog de Spendo. »`,
 
 OBJECTIF — Appliquer la notion de famille au backlog fil rouge, et repérer les idées sans IA.
 
-CONSIGNE — « Neuf idées du backlog, six zones. Dites-moi où je glisse chaque étiquette. » Faire glisser à l’écran sous la dictée de la salle ; laisser débattre quand il y a désaccord.
+CONSIGNE — « Neuf idées du backlog, six zones. Dites-moi où je glisse chaque étiquette. » Faire glisser à l’écran sous la dictée des participants ; laisser débattre quand il y a désaccord.
 
 → beat 1 : les réponses s’affichent dans les zones. B1 : voir et lire. B2 : classer. B3 : détecter l’anormal. B7 : prévoir. B4 et B8 : générer, avec des documents pour B4. B5, B6 et B9 : pas besoin d’IA.
 
@@ -7927,7 +7929,7 @@ TRANSITION — « Vérifions avec deux QCM. »`,
 
 OBJECTIF — Vérifier la compréhension de « machine learning ».
 
-INTERACTION — Lire la question, faire voter à main levée, puis cliquer la réponse majoritaire. Cliquer ensuite les autres options pour commenter les pièges.
+INTERACTION — Lire la question, faire voter à voix haute (A à D), puis cliquer la réponse majoritaire. Cliquer ensuite les autres options pour commenter les pièges.
 
 → beat 1 : la bonne réponse s’affiche (B).
 → beat 2 : l’essentiel s’affiche.
@@ -7939,7 +7941,7 @@ TRANSITION — « Deuxième QCM, sur le choix de la famille. »`,
 
 OBJECTIF — Vérifier le choix d’approche pour un assistant documentaire.
 
-INTERACTION — Vote à main levée, puis clic.
+INTERACTION — Vote oral (lettre A à D), puis clic.
 
 → beat 1 : la bonne réponse s’affiche (C).
 → beat 2 : l’essentiel s’affiche.
@@ -8036,7 +8038,7 @@ TRANSITION — « Passons à la sécurité, sur un vrai justificatif. »`,
 
 OBJECTIF — Faire identifier les risques de sécurité et de données sur un cas concret.
 
-CONSIGNE — « Ce ticket va être photographié, puis envoyé à un modèle externe pour lecture. Il y a quatre risques. Une minute en binôme : trouvez-les. »
+CONSIGNE — « Ce ticket va être photographié, puis envoyé à un modèle externe pour lecture. Il y a quatre risques. Une minute, chacun de votre côté : trouvez-les, puis dites-les à voix haute. »
 
 ANIMATION — Laisser chercher une minute, recueillir les propositions, puis révéler un risque par clic.
 
@@ -8077,7 +8079,7 @@ TRANSITION — « Vérifions avec deux QCM. »`,
 
 OBJECTIF — Vérifier la compréhension de l’arbitrage précision / rappel.
 
-INTERACTION — Vote à main levée, puis clic.
+INTERACTION — Vote oral (lettre A à D), puis clic.
 
 → beat 1 : la bonne réponse s’affiche (B).
 → beat 2 : l’essentiel s’affiche.
@@ -8110,7 +8112,7 @@ TRANSITION — « Vous savez maintenant ce que l’IA sait faire et à quelles c
 
 OBJECTIF — Annoncer le module central de la matinée : passer d’une liste d’idées à un top 3 défendable.
 
-DIRE — « On sait ce qu’est l’IA, on sait ce qui peut mal tourner. Maintenant, la question qui fait votre métier : où l’utiliser, et dans quel ordre ? On va voir les signaux d’une bonne opportunité, chiffrer la valeur, évaluer la faisabilité, puis prioriser le backlog de Spendo en atelier. À 12:30, chaque groupe aura son top 3. »
+DIRE — « On sait ce qu’est l’IA, on sait ce qui peut mal tourner. Maintenant, la question qui fait votre métier : où l’utiliser, et dans quel ordre ? On va voir les signaux d’une bonne opportunité, chiffrer la valeur, évaluer la faisabilité, puis prioriser le backlog de Spendo en atelier. À 12:30, chacun aura son top 3. »
 
 TRANSITION — « D’abord : à quoi reconnaît-on une bonne idée IA ? »`,
   `⏱ 5 min · SIGNAUX ET ANTI-SIGNAUX
@@ -8172,7 +8174,7 @@ TRANSITION — « Vous avez tous les critères. Plaçons les idées sur une matr
 
 OBJECTIF — Visualiser le portefeuille d’idées et nommer quick wins et paris.
 
-CONSIGNE — « Sept idées IA. Dites-moi où je les place. » Glisser sous la dictée de la salle, laisser débattre.
+CONSIGNE — « Sept idées IA. Dites-moi où je les place. » Déplacer chaque étiquette sous la dictée des participants (voix haute, micro ouvert), laisser débattre.
 
 → beat 1 : la proposition du formateur s’affiche en pointillés. « B1 en quick win, très haut. B2 quick win aussi, valeur plus modeste. B4 à la frontière. B3, le pari stratégique : forte valeur, faisabilité faible aujourd’hui. B7 plus tard. B8 et B10 : petits plus, faciles mais peu utiles. »
 
@@ -8192,13 +8194,13 @@ INSIST — « Un score n’a de valeur que si chaque note se justifie en une phr
 TRANSITION — « À vous. »`,
   `⏱ 12 min · ATELIER 1 : PRIORISER LE BACKLOG (minuteur)
 
-OBJECTIF — Faire prioriser le backlog en groupe, avec des critères explicites.
+OBJECTIF — Faire repérer les idées sans IA, puis prioriser le backlog avec des critères explicites, chacun sur son poste.
 
-CONSIGNE — « Groupes de trois. Douze minutes. Trois minutes pour placer les idées sur la matrice, cinq pour ajuster les notes, quatre pour écrire une phrase de défense par idée de votre top 3. Livrables : le top 3, un quick win et un pari nommés, et les idées sans IA renvoyées au backlog classique. »
+CONSIGNE — « Atelier individuel, douze minutes, dans un document personnel. Trois minutes : parmi les dix items B1 à B10, repérez ceux qui n’ont pas besoin d’IA, avec les anti-signaux en tête. Quatre minutes : parmi les idées IA, choisissez votre top 3, un quick win et un pari, en tenant compte des risques du module 2. Cinq minutes : une phrase de défense par idée de votre top 3. » Coller la liste B1 à B10 dans le Chat. Les idées sans IA (B5, B6, B9) ne se notent pas : on les renvoie au backlog classique, pas de scoring.
 
-ANIMATION — Lancer le minuteur. Circuler. Relances utiles : « Pourquoi ce risque à 2 ? », « Qui a vérifié les droits sur les données ? », « Cette idée a-t-elle vraiment besoin d’IA ? ». Les groupes rapides : bonus, une idée de leur propre produit.
+ANIMATION — Lancer le minuteur. Point d’étape à mi-parcours : « Où en êtes-vous : étape 1, 2 ou 3 ? ». Quelqu’un est bloqué : partage d’écran de 2 minutes. Relances utiles : « Pourquoi ce risque à 2 ? », « Qui a vérifié les droits sur les données ? », « Cette idée a-t-elle vraiment besoin d’IA ? ». Pour les plus rapides : bonus, une idée de leur propre produit.
 
-MISE EN COMMUN — Une minute par groupe : le top 3 et une phrase de défense. Noter au tableau les divergences.
+MISE EN COMMUN — Demander deux ou trois volontaires, en partage d’écran, une minute chacun : le top 3 et une phrase de défense. Les autres peuvent déposer leur top 3 dans le Chat. Noter les divergences.
 
 TRANSITION — « Voici une proposition de priorisation, à comparer avec les vôtres. »`,
   `⏱ 4 min · RESTITUTION
@@ -8213,14 +8215,14 @@ DIRE — « Le top 3 : B1, valeur massive et technologie mature, avec une réser
 
 → beat 3 : plus tard. « B7, B8, B10 : utiles, mais pas maintenant. »
 
-DEBRIEF — Comparer avec les tops 3 des groupes : souligner les arguments les plus solides, notamment ceux qui ont intégré le risque.
+DEBRIEF — Comparer avec les tops 3 des participants : souligner les arguments les plus solides, notamment ceux qui ont intégré le risque.
 
 TRANSITION — « Deux QCM pour finir la matinée. »`,
   `⏱ 2 min · QCM 5
 
 OBJECTIF — Vérifier le réflexe « une règle suffit ».
 
-INTERACTION — Vote à main levée, puis clic.
+INTERACTION — Vote oral (lettre A à D), puis clic sur l’option majoritaire.
 
 → beat 1 : la bonne réponse s’affiche (C).
 → beat 2 : l’essentiel s’affiche.
@@ -8232,7 +8234,7 @@ TRANSITION — « Un cas plus politique, maintenant. »`,
 
 OBJECTIF — Vérifier la posture du PO face à la pression commerciale.
 
-INTERACTION — Vote à main levée, puis clic. Ce QCM suscite souvent un débat : le laisser vivre une minute.
+INTERACTION — Vote oral (lettre A à D), puis clic sur l’option majoritaire. Ce QCM suscite souvent un débat : le laisser vivre une minute.
 
 → beat 1 : la bonne réponse s’affiche (C).
 → beat 2 : l’essentiel s’affiche.
@@ -8255,7 +8257,7 @@ TRANSITION — « Cet après-midi, on prend B1 et on le fait passer du backlog �
 
 OBJECTIF — Réactiver les notions de la matinée après la pause déjeuner.
 
-DIRE — « Bon retour ! Avant d’attaquer l’après-midi, six questions pour réveiller la matinée. Votez à main levée, je clique la réponse majoritaire. Le score du premier coup s’affiche à droite. »
+DIRE — « Bon retour ! Avant d’attaquer l’après-midi, six questions pour réveiller la matinée. Votez à voix haute (A à D), je clique la réponse majoritaire. Le score du premier coup s’affiche à droite. »
 
 INTERACTION — Une question à la fois : lire, faire voter, cliquer. Si la majorité se trompe, ne pas donner la réponse : cliquer la mauvaise option, laisser le groupe se corriger, puis cliquer la bonne. Bouton « Suivante » pour avancer.
 
@@ -8391,7 +8393,7 @@ TRANSITION — « Un QCM, et on passe à la rédaction. »`,
 
 OBJECTIF — Vérifier l’application de la règle de décision.
 
-INTERACTION — Vote à main levée, puis clic.
+INTERACTION — Vote oral (lettre A à D), puis clic.
 
 → beat 1 : la bonne réponse s’affiche (C).
 → beat 2 : l’essentiel s’affiche.
@@ -8472,7 +8474,7 @@ TRANSITION — « Passons des métriques aux formulations. »`,
 
 OBJECTIF — Entraîner la reformulation de critères vagues.
 
-DIRE — « À gauche, des critères qu’on lit tous les jours. Avant chaque clic, demandez à la salle comment le rendre testable. »
+DIRE — « À gauche, des critères qu’on lit tous les jours. Avant chaque clic, demandez aux participants comment le rendre testable. »
 
 → beat 1 : « précis » devient « montant exact ≥ 95 % sur le jeu de test v1 ».
 → beat 2 : « rapide » devient « ≤ 5 s pour 95 % des tickets ».
@@ -8489,7 +8491,7 @@ OBJECTIF — Adapter les définitions d’équipe aux features IA.
 
 DIRE — « À gauche, ce qui doit être prêt avant le sprint : le problème et l’indicateur, les données et leur droit d’usage, le jeu de test figé, les seuils, la règle de doute, le comportement en panne. À droite, ce qui doit être vrai avant de dire “livré” : seuils atteints, scénarios au vert, UX en place, sous-groupes vérifiés, tableau de bord actif, fiche du modèle à jour. »
 
-CONSIGNE — « Cochez, pour votre équipe réelle, ce qui est déjà pratiqué. » Faire cocher un volontaire.
+CONSIGNE — « Repérez, pour votre équipe réelle, ce qui est déjà pratiqué. » Un volontaire le dit à voix haute ; cocher à l’écran pour illustrer.
 
 INSIST — « Le piège : une story “Done” sans tableau de bord. Personne ne saura quand elle cesse de marcher. »
 
@@ -8512,7 +8514,7 @@ TRANSITION — « Vous avez tous les outils. Mettons-les à l’épreuve sur une
 
 OBJECTIF — Faire diagnostiquer les défauts d’une story IA typique.
 
-CONSIGNE — « SPEN-412, l’assistant B4, rédigée à la va-vite. Elle a l’air prête. Trois minutes en binôme : trouvez au moins cinq problèmes. »
+CONSIGNE — « SPEN-412, l’assistant B4, rédigée à la va-vite. Elle a l’air prête. Trois minutes, chacun pour soi : trouvez au moins cinq problèmes. »
 
 ANIMATION — Laisser chercher trois minutes. Recueillir les propositions, puis révéler un défaut par clic.
 
@@ -8529,7 +8531,7 @@ TRANSITION — « Un dernier QCM avant la pause. »`,
 
 OBJECTIF — Vérifier la capacité à reconnaître un critère statistique bien formé.
 
-INTERACTION — Vote à main levée, puis clic.
+INTERACTION — Vote oral (lettre A à D), puis clic.
 
 → beat 1 : la bonne réponse s’affiche (C).
 → beat 2 : l’essentiel s’affiche.
@@ -8552,7 +8554,7 @@ TRANSITION — « Après la pause, c’est vous qui écrivez. »`,
 
 OBJECTIF — Annoncer la mise en pratique finale : reformuler, puis rédiger.
 
-DIRE — « Dernier module, et c’est vous qui travaillez. D’abord une méthode et un exemple, puis un atelier de reformulation en groupe, puis le TP : chacun rédige une user story IA complète, relue par un autre binôme avec une grille. C’est le livrable de la journée. »
+DIRE — « Dernier module, et c’est vous qui travaillez. D’abord une méthode et un exemple, puis un atelier de reformulation, puis le TP : chacun rédige une user story IA complète, qu’il relit avec une grille. Deux ou trois volontaires la font relire en direct. C’est le livrable de la journée. »
 
 TRANSITION — « La méthode, en cinq étapes. »`,
   `⏱ 4 min · LA MÉTHODE EN CINQ ÉTAPES
@@ -8587,33 +8589,33 @@ TRANSITION — « À vous. Trois besoins bruts. »`,
 
 OBJECTIF — Distribuer les sujets de l’atelier.
 
-CONSIGNE — « Un besoin par groupe : la comptable pour le groupe A, le DAF pour le B, le salarié à l’étranger pour le C. Ou un besoin réel de votre produit, sans aucune donnée réelle. »
+CONSIGNE — « Choisissez un besoin : la comptable (1), le DAF (2) ou le salarié à l’étranger (3). Ou un besoin réel de votre produit, sans aucune donnée réelle. »
 
 ANIMATION — Ne révéler les pistes qu’au moment de la mise en commun, une par clic.
 
-→ beat 1 : piste du groupe A. « Manquant, c’est une règle ; illisible, c’est un modèle. »
-→ beat 2 : piste du groupe B. « Peu d’utilisateurs : la valeur se joue sur la décision budgétaire. »
-→ beat 3 : piste du groupe C. « Les plafonds du pays : une règle. Les questions : l’assistant. La devise : pas d’IA du tout. »
+→ beat 1 : piste du besoin 1. « Manquant, c’est une règle ; illisible, c’est un modèle. »
+→ beat 2 : piste du besoin 2. « Peu d’utilisateurs : la valeur se joue sur la décision budgétaire. »
+→ beat 3 : piste du besoin 3. « Les plafonds du pays : une règle. Les questions : l’assistant. La devise : pas d’IA du tout. »
 
 TRANSITION — « Voici la consigne précise. »`,
   `⏱ 12 min · ATELIER 2 : REFORMULER (minuteur)
 
-OBJECTIF — Appliquer la méthode en groupe, jusqu’à une story en une phrase.
+OBJECTIF — Appliquer la méthode, chacun sur son poste, jusqu’à une story en une phrase.
 
-CONSIGNE — « Douze minutes, trois temps de quatre minutes. Le problème avec des hypothèses chiffrées ; l’hypothèse IA et le niveau d’automatisation ; la story et son indicateur. »
+CONSIGNE — « Atelier individuel, douze minutes, trois temps de quatre minutes. Le problème avec des hypothèses chiffrées ; l’hypothèse IA et le niveau d’automatisation ; la story et son indicateur. »
 
-ANIMATION — Lancer le minuteur. Passer dans les groupes. Relances : « Combien ça coûte aujourd’hui ? », « Une règle ne suffirait pas ? », « Qui décide à la fin ? ». Pour les groupes rapides : la phrase de défense du bonus.
+ANIMATION — Lancer le minuteur. Point d’étape à mi-parcours : « Où en êtes-vous : étape 1, 3 ou 5 ? ». Quelqu’un est bloqué : partage d’écran de 2 minutes. Relances : « Combien ça coûte aujourd’hui ? », « Une règle ne suffirait pas ? », « Qui décide à la fin ? ». Pour les plus rapides : la phrase de défense du bonus.
 
-MISE EN COMMUN — 3 minutes à la fin (sur le temps du TP si besoin) : chaque groupe lit sa story en une phrase. Révéler alors les pistes sur la page précédente.
+MISE EN COMMUN — 3 minutes à la fin (sur le temps du TP si besoin) : deux ou trois volontaires lisent leur story en une phrase, en partage d’écran. Révéler alors les pistes sur la page précédente.
 
 TRANSITION — « Vous avez la phrase. Maintenant, la story complète. »`,
   `⏱ 20 min · TP : RÉDIGER LA STORY COMPLÈTE (minuteur)
 
 OBJECTIF — Produire le livrable de la journée : une user story IA complète avec critères d’acceptation.
 
-CONSIGNE — « Quinze minutes de rédaction individuelle, à partir de la story de votre groupe, ou de B4 si vous préférez. Les huit blocs, au moins six critères dont deux statistiques, et au moins un scénario de doute ou de panne. Puis cinq minutes avec votre binôme : lisez la story de l’autre à voix haute. »
+CONSIGNE — « Quinze minutes de rédaction individuelle, à partir de la story de votre atelier, ou de B4 si vous préférez. Les huit blocs, au moins six critères dont deux statistiques, et au moins un scénario de doute ou de panne. Puis cinq minutes pour relire votre propre story avec la grille de la page suivante. »
 
-ANIMATION — Afficher la page suivante (le canevas) pendant la rédaction. Circuler. Erreurs fréquentes à corriger : critère sans jeu de test, « l’IA doit être précise », nom de modèle dans les critères, aucun repli décrit.
+ANIMATION — Afficher la page suivante (le canevas) pendant la rédaction. Point d’étape à mi-parcours : « Où en êtes-vous : bloc 1 à 8 ? ». Erreurs fréquentes à corriger : critère sans jeu de test, « l’IA doit être précise », nom de modèle dans les critères, aucun repli décrit.
 
 TRANSITION — « Le canevas, sous vos yeux pendant le TP. »`,
   `⏱ 1 min · LE CANEVAS (affiché pendant le TP)
@@ -8624,14 +8626,14 @@ DIRE — « Chaque zone violette est à compléter. Copiez ce canevas dans votre
 
 ANIMATION — Laisser cette page affichée pendant les 15 minutes de rédaction.
 
-TRANSITION — « Temps écoulé : passons à la relecture croisée. »`,
-  `⏱ 8 min · RELECTURE CROISÉE (grille sur 20)
+TRANSITION — « Temps écoulé : passons à la relecture avec la grille. »`,
+  `⏱ 8 min · RELECTURE (grille sur 20)
 
-OBJECTIF — Évaluer la story par les pairs, avec une grille explicite.
+OBJECTIF — Évaluer la story avec une grille explicite.
 
-CONSIGNE — « Échangez votre story avec un autre binôme. Cochez ce qui est présent ET testable. Les blocs qui pèsent 3 points : le problème, les critères statistiques, le doute, les garde-fous. »
+CONSIGNE — « Relisez votre story avec la grille. Comptez ce qui est présent ET testable. Les blocs qui pèsent 3 points : le problème, les critères statistiques, le doute, les garde-fous. »
 
-ANIMATION — Lancer le minuteur de 8 minutes. Puis demander deux volontaires pour lire leur story ; appliquer la grille à l’écran en cochant avec le groupe.
+ANIMATION — Lancer le minuteur de 8 minutes. Puis demander deux ou trois volontaires, en partage d’écran : appliquer la grille à leur story en cochant à l’écran au fil de la lecture.
 
 DEBRIEF — Valoriser les stories à 16 et plus : « prêtes pour un refinement ». Pour les autres, identifier le bloc manquant le plus fréquent.
 
@@ -8651,7 +8653,7 @@ TRANSITION — « Il est temps de conclure. »`,
 
 OBJECTIF — Vérifier les acquis de l’après-midi.
 
-DIRE — « Six questions sur l’après-midi. Même règle que ce midi : vote à main levée, je clique la réponse majoritaire. »
+DIRE — « Six questions sur l’après-midi. Même règle que ce midi : vote à voix haute (A à D), je clique la réponse majoritaire. »
 
 INTERACTION — Une question à la fois. Si la majorité se trompe, cliquer d’abord la mauvaise réponse et laisser le groupe se corriger. Noter le score du premier coup pour l’évaluation.
 

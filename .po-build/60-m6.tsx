@@ -24,7 +24,7 @@ const M6_Section: Page = () => (
     <SecItem n={1}>La méthode en cinq étapes, et un exemple guidé</SecItem>
     <SecItem n={2}>Atelier : reformuler un besoin produit brut</SecItem>
     <SecItem n={3}>TP : rédiger la story complète avec le canevas</SecItem>
-    <SecItem n={4}>Relecture croisée avec la grille, puis corrigé</SecItem>
+    <SecItem n={4}>Relecture avec la grille, puis corrigé</SecItem>
   </Section>
 );
 M6_Section.transition = BLOOM;
@@ -126,7 +126,7 @@ const M6Need = ({ who, icon, tone, quote, hint, n, d }: { who: string; icon: Ico
 const M6_Needs: Page = () => (
   <Frame mod={6} kind="atelier" beats={3}>
     <Title>Trois besoins bruts remontés aux équipes de Spendo</Title>
-    <Lede>Un besoin par groupe. Ou, si vous préférez, un besoin réel de votre propre produit.</Lede>
+    <Lede>Choisissez un des trois besoins. Ou, si vous préférez, un besoin réel de votre propre produit.</Lede>
     <div style={{ position: 'absolute', left: 120, top: 262, width: 1680, height: 560, display: 'flex', gap: 24 }}>
       <M6Need
         n={1}
@@ -171,7 +171,7 @@ const M6_Atelier: Page = () => (
     kind="atelier"
     title="Reformuler un besoin en user story IA"
     defi="reformuler"
-    who="Groupes de 3"
+    who="Individuel"
     minutes={12}
     objective={
       <>
@@ -218,7 +218,7 @@ const M6_Tp: Page = () => (
     n="final"
     title="Rédiger une user story IA complète"
     defi="rediger"
-    who="Individuel, puis binôme"
+    who="Individuel"
     minutes={20}
     objective={
       <>
@@ -248,7 +248,7 @@ const M6_Tp: Page = () => (
         <strong>15 min ·</strong> rédaction individuelle, avec le canevas de la page suivante
       </Bullet>
       <Bullet tone="green" size={23}>
-        <strong>5 min ·</strong> échange avec votre binôme : lisez la story de l’autre à voix haute
+        <strong>5 min ·</strong> relecture de votre story avec la grille de la page « Relecture » : comptez vos points
       </Bullet>
       <Bullet tone="coral" size={23}>
         Coincé ? Reprenez les six familles de critères du module 5, une par une.
@@ -316,8 +316,8 @@ const M6_Template: Page = () => (
 // ─── Relecture par les pairs ────────────────────────────────────────────────
 const M6_Peer: Page = () => (
   <Frame mod={6} kind="exercice">
-    <Title>Relecture croisée : la grille sur 20 points</Title>
-    <Lede>Échangez vos stories avec un autre binôme. Cochez ce qui est présent et testable, pas ce qui est « à peu près là ».</Lede>
+    <Title>Relecture : la grille sur 20 points</Title>
+    <Lede>Relisez votre story avec cette grille. Comptez ce qui est présent et testable, pas ce qui est « à peu près là ».</Lede>
     <Checklist>
       <div className={A.in} style={{ position: 'absolute', left: 120, top: 262, width: 1000, display: 'flex', flexDirection: 'column', gap: 10 }}>
         <CheckItem id="pr1" w={3} size={23}>Problème et indicateur de succès mesurables · 3 pts</CheckItem>
@@ -405,7 +405,7 @@ export const __notes = [
 
 OBJECTIF — Annoncer la mise en pratique finale : reformuler, puis rédiger.
 
-DIRE — « Dernier module, et c’est vous qui travaillez. D’abord une méthode et un exemple, puis un atelier de reformulation en groupe, puis le TP : chacun rédige une user story IA complète, relue par un autre binôme avec une grille. C’est le livrable de la journée. »
+DIRE — « Dernier module, et c’est vous qui travaillez. D’abord une méthode et un exemple, puis un atelier de reformulation, puis le TP : chacun rédige une user story IA complète, qu’il relit avec une grille. Deux ou trois volontaires la font relire en direct. C’est le livrable de la journée. »
 
 TRANSITION — « La méthode, en cinq étapes. »`,
   `⏱ 4 min · LA MÉTHODE EN CINQ ÉTAPES
@@ -440,33 +440,33 @@ TRANSITION — « À vous. Trois besoins bruts. »`,
 
 OBJECTIF — Distribuer les sujets de l’atelier.
 
-CONSIGNE — « Un besoin par groupe : la comptable pour le groupe A, le DAF pour le B, le salarié à l’étranger pour le C. Ou un besoin réel de votre produit, sans aucune donnée réelle. »
+CONSIGNE — « Choisissez un besoin : la comptable (1), le DAF (2) ou le salarié à l’étranger (3). Ou un besoin réel de votre produit, sans aucune donnée réelle. »
 
 ANIMATION — Ne révéler les pistes qu’au moment de la mise en commun, une par clic.
 
-→ beat 1 : piste du groupe A. « Manquant, c’est une règle ; illisible, c’est un modèle. »
-→ beat 2 : piste du groupe B. « Peu d’utilisateurs : la valeur se joue sur la décision budgétaire. »
-→ beat 3 : piste du groupe C. « Les plafonds du pays : une règle. Les questions : l’assistant. La devise : pas d’IA du tout. »
+→ beat 1 : piste du besoin 1. « Manquant, c’est une règle ; illisible, c’est un modèle. »
+→ beat 2 : piste du besoin 2. « Peu d’utilisateurs : la valeur se joue sur la décision budgétaire. »
+→ beat 3 : piste du besoin 3. « Les plafonds du pays : une règle. Les questions : l’assistant. La devise : pas d’IA du tout. »
 
 TRANSITION — « Voici la consigne précise. »`,
   `⏱ 12 min · ATELIER 2 : REFORMULER (minuteur)
 
-OBJECTIF — Appliquer la méthode en groupe, jusqu’à une story en une phrase.
+OBJECTIF — Appliquer la méthode, chacun sur son poste, jusqu’à une story en une phrase.
 
-CONSIGNE — « Douze minutes, trois temps de quatre minutes. Le problème avec des hypothèses chiffrées ; l’hypothèse IA et le niveau d’automatisation ; la story et son indicateur. »
+CONSIGNE — « Atelier individuel, douze minutes, trois temps de quatre minutes. Le problème avec des hypothèses chiffrées ; l’hypothèse IA et le niveau d’automatisation ; la story et son indicateur. »
 
-ANIMATION — Lancer le minuteur. Passer dans les groupes. Relances : « Combien ça coûte aujourd’hui ? », « Une règle ne suffirait pas ? », « Qui décide à la fin ? ». Pour les groupes rapides : la phrase de défense du bonus.
+ANIMATION — Lancer le minuteur. Point d’étape à mi-parcours : « Où en êtes-vous : étape 1, 3 ou 5 ? ». Quelqu’un est bloqué : partage d’écran de 2 minutes. Relances : « Combien ça coûte aujourd’hui ? », « Une règle ne suffirait pas ? », « Qui décide à la fin ? ». Pour les plus rapides : la phrase de défense du bonus.
 
-MISE EN COMMUN — 3 minutes à la fin (sur le temps du TP si besoin) : chaque groupe lit sa story en une phrase. Révéler alors les pistes sur la page précédente.
+MISE EN COMMUN — 3 minutes à la fin (sur le temps du TP si besoin) : deux ou trois volontaires lisent leur story en une phrase, en partage d’écran. Révéler alors les pistes sur la page précédente.
 
 TRANSITION — « Vous avez la phrase. Maintenant, la story complète. »`,
   `⏱ 20 min · TP : RÉDIGER LA STORY COMPLÈTE (minuteur)
 
 OBJECTIF — Produire le livrable de la journée : une user story IA complète avec critères d’acceptation.
 
-CONSIGNE — « Quinze minutes de rédaction individuelle, à partir de la story de votre groupe, ou de B4 si vous préférez. Les huit blocs, au moins six critères dont deux statistiques, et au moins un scénario de doute ou de panne. Puis cinq minutes avec votre binôme : lisez la story de l’autre à voix haute. »
+CONSIGNE — « Quinze minutes de rédaction individuelle, à partir de la story de votre atelier, ou de B4 si vous préférez. Les huit blocs, au moins six critères dont deux statistiques, et au moins un scénario de doute ou de panne. Puis cinq minutes pour relire votre propre story avec la grille de la page suivante. »
 
-ANIMATION — Afficher la page suivante (le canevas) pendant la rédaction. Circuler. Erreurs fréquentes à corriger : critère sans jeu de test, « l’IA doit être précise », nom de modèle dans les critères, aucun repli décrit.
+ANIMATION — Afficher la page suivante (le canevas) pendant la rédaction. Point d’étape à mi-parcours : « Où en êtes-vous : bloc 1 à 8 ? ». Erreurs fréquentes à corriger : critère sans jeu de test, « l’IA doit être précise », nom de modèle dans les critères, aucun repli décrit.
 
 TRANSITION — « Le canevas, sous vos yeux pendant le TP. »`,
   `⏱ 1 min · LE CANEVAS (affiché pendant le TP)
@@ -477,14 +477,14 @@ DIRE — « Chaque zone violette est à compléter. Copiez ce canevas dans votre
 
 ANIMATION — Laisser cette page affichée pendant les 15 minutes de rédaction.
 
-TRANSITION — « Temps écoulé : passons à la relecture croisée. »`,
-  `⏱ 8 min · RELECTURE CROISÉE (grille sur 20)
+TRANSITION — « Temps écoulé : passons à la relecture avec la grille. »`,
+  `⏱ 8 min · RELECTURE (grille sur 20)
 
-OBJECTIF — Évaluer la story par les pairs, avec une grille explicite.
+OBJECTIF — Évaluer la story avec une grille explicite.
 
-CONSIGNE — « Échangez votre story avec un autre binôme. Cochez ce qui est présent ET testable. Les blocs qui pèsent 3 points : le problème, les critères statistiques, le doute, les garde-fous. »
+CONSIGNE — « Relisez votre story avec la grille. Comptez ce qui est présent ET testable. Les blocs qui pèsent 3 points : le problème, les critères statistiques, le doute, les garde-fous. »
 
-ANIMATION — Lancer le minuteur de 8 minutes. Puis demander deux volontaires pour lire leur story ; appliquer la grille à l’écran en cochant avec le groupe.
+ANIMATION — Lancer le minuteur de 8 minutes. Puis demander deux ou trois volontaires, en partage d’écran : appliquer la grille à leur story en cochant à l’écran au fil de la lecture.
 
 DEBRIEF — Valoriser les stories à 16 et plus : « prêtes pour un refinement ». Pour les autres, identifier le bloc manquant le plus fréquent.
 

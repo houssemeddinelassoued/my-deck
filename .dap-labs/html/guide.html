@@ -1,0 +1,1120 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Guide des Labs · Boostez vos performances grâce à l’IA</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>@page { size: A4; margin: 12mm 13mm 13mm; }
+:root { --ink: #101828; --soft: #3b4558; --muted: #6b7690; --rule: #dde3ee; --navy: #0b1f5c; --electric: #1e22e8; --blue: #0a62d0; --green: #0e9f6e; --coral: #e04848; --violet: #7442e0; --teal: #0e9aae; --pink: #c2369e; --amber: #d98a00; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 9.7pt/1.46 "Open Sans", "Segoe UI", sans-serif; color: var(--ink); }
+h1, h2, h3, .num, .logo { font-family: "Montserrat", "Segoe UI", sans-serif; }
+code, kbd, pre { font-family: "JetBrains Mono", Consolas, monospace; font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0; }
+code { font-size: 0.86em; background: #eef1f6; color: var(--navy); border-radius: 4px; padding: 0 4px; }
+kbd { font-size: 0.85em; border: 1px solid #a9b3c6; border-bottom-width: 2px; border-radius: 4px; padding: 0 5px; background: #fff; }
+pre { background: #0f1530; color: #e6eaf6; border-radius: 8px; padding: 8px 12px; font-size: 8.4pt; line-height: 1.45; white-space: pre-wrap; margin: 6px 0; }
+pre code { background: none; color: inherit; padding: 0; }
+p { margin: 4px 0 6px; }
+ul, ol { margin: 4px 0 6px; padding-left: 0; list-style: none; }
+ol { counter-reset: n; }
+li { display: flex; gap: 8px; margin: 3px 0; break-inside: avoid; }
+ul > li::before { content: ""; flex: none; width: 6px; height: 6px; margin-top: 7px; border-radius: 1px; background: var(--blue); }
+ol > li { counter-increment: n; }
+ol > li::before { content: counter(n); flex: none; width: 18px; height: 18px; border-radius: 4px; background: var(--navy); color: #fff; font: 700 8pt/18px "Montserrat"; text-align: center; margin-top: 1px; }
+li > div { flex: 1; min-width: 0; }
+li:has(> .box)::before { display: none; }
+.box { flex: none; display: inline-block; width: 11px; height: 11px; border: 1.6px solid var(--muted); border-radius: 2px; margin-top: 4px; }
+table { border-collapse: collapse; width: 100%; margin: 4px 0; font-size: 8.6pt; }
+th, td { border-bottom: 1px solid var(--rule); padding: 2.5px 6px; text-align: left; vertical-align: top; }
+th { background: #eef1f6; font-weight: 700; color: var(--navy); }
+.cap { font: 700 8pt/1.2 "Montserrat"; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 4px; }
+.small { font-size: 8.6pt; color: var(--muted); }
+
+/* Logo */
+.logo { color: var(--electric); display: inline-flex; }
+.logo > div { display: flex; flex-direction: column; align-items: flex-end; line-height: 1; }
+.logo .dap { position: relative; font-weight: 600; font-size: 20pt; letter-spacing: .02em; }
+.logo .dap svg { position: absolute; left: calc(100% + 3px); top: -6px; fill: currentColor; width: 20px; height: 14px; }
+.logo .inst { font-weight: 500; font-size: 19pt; margin-top: -2px; }
+
+/* Cover */
+.cover { height: 265mm; position: relative; padding: 18mm 6mm 0; break-after: page; border-left: 14px solid var(--navy); padding-left: 16mm; }
+.cover .kicker { margin-top: 48mm; font: 600 11pt "Montserrat"; letter-spacing: .14em; text-transform: uppercase; color: var(--violet); }
+.cover h1 { margin: 8mm 0 0; font-size: 46pt; line-height: 1.04; font-weight: 800; color: var(--navy); }
+.cover h1 span { color: var(--electric); }
+.cover .sub { margin-top: 8mm; font-size: 15pt; color: var(--soft); }
+.cover .who { margin-top: 30mm; font: 700 13pt "Montserrat"; color: var(--navy); }
+.cover .foot { position: absolute; bottom: 8mm; font-size: 9pt; color: var(--muted); }
+
+/* Intro & annexe */
+.intro { break-after: page; }
+.annexe { break-before: page; }
+.intro h2, .annexe h2 { font-size: 20pt; color: var(--navy); margin: 0 0 4mm; }
+.intro h3, .annexe h3 { font-size: 11.5pt; color: var(--blue); margin: 5mm 0 1mm; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 8mm; }
+.cl { font: 700 9pt "Montserrat"; margin-top: 3mm; }
+.cl.b { color: var(--blue); } .cl.y { color: var(--amber); } .cl.c { color: var(--coral); }
+
+/* Atelier */
+.atelier { break-before: page; --t: var(--blue); }
+.t-navy { --t: var(--navy); } .t-teal { --t: var(--teal); } .t-green { --t: var(--green); } .t-violet { --t: var(--violet); } .t-pink { --t: var(--pink); } .t-coral { --t: var(--coral); }
+.atelier header { display: flex; gap: 5mm; align-items: stretch; border-bottom: 3px solid var(--t); padding-bottom: 3mm; }
+.atelier .num { flex: none; width: 24mm; background: var(--t); color: #fff; border-radius: 6px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.atelier .num span { font-size: 7pt; letter-spacing: .14em; font-weight: 700; }
+.atelier .num b { font-size: 30pt; line-height: 1; font-weight: 800; }
+.atelier .mod { font: 700 8.5pt "Montserrat"; letter-spacing: .08em; text-transform: uppercase; color: var(--t); }
+.atelier h2 { margin: 1mm 0 2mm; font-size: 17pt; line-height: 1.15; color: var(--navy); }
+.chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.chip { font-size: 8.4pt; background: #eef1f6; border-radius: 99px; padding: 1px 8px; color: var(--soft); }
+.files { margin-top: 2mm; font-size: 8.6pt; color: var(--muted); }
+.obj { margin: 4mm 0; background: #f3f6fc; border-left: 5px solid var(--t); border-radius: 0 8px 8px 0; padding: 2.6mm 4mm; font-size: 10.2pt; }
+.obj .cap { color: var(--t); }
+.grid { display: grid; grid-template-columns: 1.55fr 1fr; gap: 6mm; }
+.main h3 { font-size: 11pt; color: var(--t); margin: 2mm 0 1mm; }
+.steps ol > li::before { background: var(--t); }
+aside > div { border-radius: 8px; padding: 2.6mm 3.2mm; margin-bottom: 2.6mm; font-size: 8.7pt; break-inside: avoid; }
+.done { background: #e2f6ee; } .done .cap { color: #0a7a55; }
+.traps { background: #fde8e8; } .traps .cap { color: #b42f2f; } .traps ul > li::before { background: var(--coral); }
+.bonus { background: #fbe8f5; } .bonus .cap { color: #9c2380; }
+.help { background: #fef3dc; } .help .cap { color: #8a5a00; }
+.eco { background: #e4f0fb; } .eco .cap { color: #1f5fa8; }
+.notes { margin-top: 3mm; border: 1.5px dashed var(--rule); border-radius: 8px; min-height: 30mm; padding: 3mm 4mm; break-inside: avoid; }
+.notes .cap { color: var(--muted); }
+
+/* Copilot avancé : annexes cheat sheets */
+.annexe { --t: var(--navy); }
+.annexe.t-blue { --t: var(--blue); } .annexe.t-teal { --t: var(--teal); } .annexe.t-violet { --t: var(--violet); } .annexe.t-pink { --t: var(--pink); } .annexe.t-coral { --t: var(--coral); }
+.annexe .ahead { display: flex; align-items: center; gap: 4mm; border-bottom: 3px solid var(--t); padding-bottom: 2mm; margin-bottom: 3mm; }
+.annexe .ahead .lt { flex: none; width: 13mm; height: 13mm; border-radius: 6px; background: var(--t); color: #fff; font: 800 18pt/13mm "Montserrat"; text-align: center; }
+.annexe .ahead h2 { margin: 0; font-size: 17pt; }
+.annexe .ahead .k { font: 700 8pt "Montserrat"; letter-spacing: .12em; text-transform: uppercase; color: var(--t); }
+.annexe .two { gap: 6mm; font-size: 8.8pt; }
+.annexe h3 { color: var(--t); font-size: 10.5pt; margin: 3mm 0 1mm; }
+.annexe .two > div > h3:first-child { margin-top: 0; }
+.annexe pre { font-size: 7.7pt; margin: 2.4mm 0; break-inside: avoid; }
+.annexe table { font-size: 8.2pt; break-inside: avoid; }
+.annexe ul > li::before { background: var(--t); }
+.annexe ol > li::before { background: var(--t); }
+.annexe kbd { font-size: 7.6pt; }
+.atelier .main pre { font-size: 7.9pt; }
+.toc td:first-child { width: 14mm; font-weight: 700; color: var(--navy); }
+
+/* ── Guide des Labs · Boostez vos performances grâce à l’IA ── */
+@page { @bottom-left { content: "Boostez vos performances grâce à l’IA · Guide des Labs"; font: 7.5pt "Open Sans", sans-serif; color: #6b7690; } @bottom-right { content: counter(page) " / " counter(pages); font: 700 7.5pt "Montserrat", sans-serif; color: #6b7690; } }
+@page :first { @bottom-left { content: none; } @bottom-right { content: none; } }
+.atelier.t-amber { --t: var(--amber); }
+.atelier .num b.long { font-size: 17pt; }
+.atelier .num span { text-align: center; }
+.chip.defi { background: #e4ecfb; color: var(--navy); font-weight: 600; }
+.tips { background: #e4f0fb; } .tips .cap { color: #1f5fa8; } .tips ul > li::before { background: #1f5fa8; }
+.intro .two { gap: 7mm; }
+.intro table.big td, .intro table.big th { font-size: 8.8pt; }
+.cover .kicker { margin-top: 44mm; }
+.cover .sub { max-width: 150mm; line-height: 1.4; }
+.toc td { font-size: 8.8pt; padding: 2px 6px; }
+.toc td:nth-child(1) { width: 15mm; font-weight: 700; color: var(--navy); white-space: nowrap; }
+.toc td:nth-child(3), .toc td:nth-child(4) { white-space: nowrap; color: var(--soft); }
+.toc tr.sep td { background: #eef1f6; font: 700 8pt "Montserrat"; letter-spacing: .08em; text-transform: uppercase; color: var(--navy); padding: 3px 6px; }
+.main h3.hint { color: var(--violet); }
+.atelier .grid { align-items: start; }
+.hintlist ol > li::before { background: var(--violet); }
+.annexe table { break-inside: auto; }
+.annexe tr { break-inside: avoid; }
+.annexe .two > div:empty { display: none; }
+.annexe .two:has(> div:empty) { grid-template-columns: 1fr; }
+.annexe .two:has(> div:empty) table { font-size: 8pt; }
+.toc td.pg { text-align: right; width: 10mm; font-weight: 700; color: var(--navy); }
+</style></head><body>
+<section class="cover">
+  <div class="logo"><div><span class="dap">DOCAPOSTE<svg viewBox="0 0 30 20" width="30" height="20"><rect x="0" y="2" width="30" height="3.4" rx="1.7"/><rect x="6" y="8.3" width="24" height="3.4" rx="1.7"/><rect x="12" y="14.6" width="18" height="3.4" rx="1.7"/></svg></span><span class="inst">Institute</span></div></div>
+  <div class="kicker">Formation · 2 jours · classe virtuelle</div>
+  <h1>Boostez vos performances<br><span>grâce à l’IA</span></h1>
+  <p class="sub">Le guide complet des Labs · 20 labs, 5 ateliers et quiz, fil rouge FrigoMalin<br>Étapes, astuces et pièges à éviter · 5 cheat sheets en annexe</p>
+  <div class="who">Houssem Eddine LASSOUED · Docaposte Institute</div>
+  <div class="foot">Version du 10 décembre 2026 · aligné sur le support de formation · les noms d’options de VS Code et de Copilot évoluent vite : en cas d’écart, fiez-vous à l’écran</div>
+</section>
+<section class="intro"><h2>Mode d’emploi</h2><div class="two"><div><h3>Deux jours, une application</h3>
+<p>Pendant deux jours, vous construisez <strong>FrigoMalin</strong>, une application anti-gaspillage pour le foyer : on scanne un produit, l’application récupère sa fiche sur Open Food Facts (base ouverte, sans clé d’API), suit les dates (DLC et DDM), propose « Que cuisiner ? » avec ce qui expire bientôt, et chiffre le gaspillage évité. C’est une <strong>PWA 100 % navigateur</strong>, publiée sur GitHub Pages : pas de backend, pas de base serveur, pas de compte.</p>
+<p>Les labs s’enchaînent sur <strong>le même dépôt</strong>, avec GitHub Copilot dans VS Code. À la fin du jour 2, FrigoMalin est en ligne et vous l’ouvrez sur votre téléphone. Surtout, vous repartez avec une configuration d’équipe (instructions, skills, agents, hook, workflow) que vous pouvez transposer dès lundi dans vos vrais projets.</p>
+<h3>Pas de prompt à copier : c’est voulu</h3>
+<p>La compétence que vous travaillez, c’est <strong>écrire le bon prompt</strong>. Chaque lab est donc un défi, d’un des sept types ci-dessous. Le badge du type est rappelé en haut de chaque page de ce guide. Le formateur détient les corrigés : ils arrivent <strong>après</strong> votre essai.</p>
+<table><thead><tr><th>Type de défi</th><th>Ce que l’on vous demande</th></tr></thead><tbody><tr><td>Prompt à trous</td><td>Compléter chaque trou : chacun est une décision à prendre</td></tr><tr><td>Prompt à construire</td><td>Assembler les ingrédients : rôle, contexte ciblé, tâche, format, critère de fin</td></tr><tr><td>Prompt à améliorer</td><td>Un prompt fonctionne mal : trouver ses défauts, puis le réécrire</td></tr><tr><td>Rétro-prompt</td><td>Partir du résultat attendu et retrouver le prompt qui le produit</td></tr><tr><td>Fichier à compléter</td><td>Compléter un fichier de configuration Copilot : chaque champ compte</td></tr><tr><td>QCM</td><td>Choisir, vérifier : chaque réponse est corrigée et expliquée</td></tr><tr><td>Prompt fourni à tester</td><td>Lancer le prompt et observer ce qui part vraiment au modèle</td></tr></tbody></table></div><div><h3>Règles du jeu</h3>
+<ul><li><div><strong>Chacun sur son poste.</strong> Tous les labs sont <strong>individuels</strong> : le formateur partage son écran, vous faites tourner le vôtre.</div></li><li><div><strong>Minuteur affiché</strong> pour chaque lab, avec un point d’étape oral toutes les 15 à 25 minutes (« où en êtes-vous ? »). Les textes à copier (cas, données, modèles) sont collés dans le <strong>Chat</strong> de la classe virtuelle.</div></li><li><div><strong>Bloqué plus de 5 minutes ?</strong> Dites-le au micro : partage d’écran de 2 minutes, le temps de débloquer.</div></li><li><div><strong>Restitution</strong> : jamais tout le monde. Deux ou trois <strong>volontaires</strong> présentent, les autres peuvent déposer une capture dans le Chat.</div></li><li><div><strong>Un lot, une preuve, un commit.</strong> Pas d’étape suivante sans test ni relecture.</div></li><li><div><strong>Permissions manuelles</strong> : vous approuvez chaque commande de l’agent. Lisez-la avant de cliquer.</div></li><li><div><strong>Aucune donnée réelle</strong> dans un prompt : ni code client, ni secret, ni donnée personnelle. FrigoMalin est fait pour s’entraîner.</div></li><li><div><strong>Tout va dans le dépôt</strong>, jamais dans votre profil VS Code personnel : ce qui est dans le dépôt est relu en PR, partagé et identique pour toute l’équipe.</div></li><li><div><strong>En retard ?</strong> Passez au lab suivant avec ce que vous avez : la méthode compte plus que l’exhaustivité. Les bonus sont pour ceux qui vont vite, jamais obligatoires.</div></li></ul>
+<h3>Comment lire une page de lab</h3>
+<ul><li><div><strong>En haut</strong> : le numéro, la durée, le moment, le type de défi, le profil visé, les fichiers à créer.</div></li><li><div><strong>À gauche</strong> : le point de départ, les étapes, puis des coups de pouce <strong>dans l’ordre</strong> : n’ouvrez le suivant qu’après avoir cherché.</div></li><li><div><strong>À droite</strong> : les critères de réussite (« c’est terminé quand… »), les astuces, les <strong>pièges à éviter</strong>, le bonus, et que faire si vous êtes coincé.</div></li></ul></div></div></section>
+<section class="intro"><h2>Avant de commencer</h2><div class="two"><div><h3>Votre dépôt en fin de formation</h3>
+<pre><code>frigomalin/
+├── PRODUCT.md                       Lab 1.1 · le contexte produit
+├── .copilotignore                   Lab 3.2 · ce que l’IA ne lit pas
+├── .mcp.json                        serveurs MCP partagés (bonus 1.3)
+├── design/stitch/                   Lab 4.1 · maquettes Mobile et Web
+├── docs/
+│   ├── mvp.md                       Lab 1.2 · périmètre et critères
+│   ├── adr/000X-*.md                Lab 2.2 · trois décisions
+│   └── reports/                     Lab 6.3 · rapports du feature-lead
+├── .github/
+│   ├── copilot-instructions.md      Lab 3.3 · toujours chargé (&lt; 60 lignes)
+│   ├── instructions/*.instructions.md   Lab 3.4 · chargé selon applyTo
+│   ├── skills/*/SKILL.md            Labs 4.2 et 4.3 · chargé à la demande
+│   ├── agents/*.agent.md            Labs 2.1, 6.1, 6.2 · votre équipe
+│   ├── hooks/quality.json           Lab 8.1 · lint et format automatiques
+│   └── workflows/deploy-pages.yml   Lab 9.1 · CI/CD et publication
+├── src/  domain · data · ui         Labs 2.3, 5.1, 5.2 · le code
+└── labs/ · scripts/                 fournis : énoncés, fichiers, vérification</code></pre>
+<p><strong>Vous partez du dépôt modèle</strong> <code>github.com/houssemeddinelassoued/frigomalin-labs</code> : l’application de départ (React + TypeScript, Vite, Dexie, Vitest, Playwright, ESLint, Prettier déjà installés) et un dossier <code>labs/</code> avec, pour chaque lab, son énoncé et ses fichiers à compléter.</p>
+<ul><li><div><code>npm run lab 2.1</code> installe les fichiers de départ du lab 2.1, sans rien écraser.</div></li><li><div><code>npm run verifier 2.1</code> contrôle ses critères ; <code>npm run verifier</code> affiche où vous en êtes.</div></li></ul></div><div><h3>Check technique (10 minutes, avant le premier lab)</h3>
+<ul><li><span class="box"></span><div>VS Code à jour, extension <strong>GitHub Copilot</strong> connectée à votre compte</div></li><li><span class="box"></span><div>Licence Copilot active. En Business ou Enterprise, les <strong>serveurs MCP</strong> doivent être autorisés par votre administrateur (désactivés par défaut)</div></li><li><span class="box"></span><div><strong>Node.js 22 LTS</strong> : <code>node -v</code></div></li><li><span class="box"></span><div><strong>Git</strong> configuré : <code>git config user.name</code></div></li><li><span class="box"></span><div>Dépôt <strong>frigomalin</strong> créé depuis le modèle (bouton <strong>Use this template</strong>, public pour Pages), cloné, <code>npm install</code> puis <code>npm run dev</code> OK</div></li><li><span class="box"></span><div>Compte <strong>Google</strong> pour Google Stitch (maquettes, lab 4.1)</div></li><li><span class="box"></span><div>Dossier du projet <strong>approuvé</strong> dans VS Code (Workspace Trust)</div></li><li><span class="box"></span><div>Un <strong>téléphone</strong> pour tester la PWA et le scan</div></li><li><span class="box"></span><div>Dans le Chat : les sélecteurs de rôle (Ask, Plan, Agent) et de modèle sont visibles</div></li><li><span class="box"></span><div>Classe virtuelle : micro, caméra si possible, idéalement <strong>deux écrans</strong> (la formation d’un côté, VS Code de l’autre)</div></li></ul>
+<h3>Un mot sur le coût</h3>
+<p>Depuis le 1er juin 2026, Copilot est <strong>facturé à l’usage</strong> (crédits IA calculés sur les tokens). Une longue session d’agent coûte bien plus qu’une question courte. Le module 6 (labs 7.2 et 7.3) apprend à réduire la facture : une tâche = une session, des fichiers nommés plutôt que tout le projet, le bon modèle pour le bon rôle.</p>
+<h3>Le rythme d’un bon lab</h3>
+<ol><li><div><strong>Lire</strong> l’objectif et les critères <strong>avant</strong> d’écrire le moindre prompt.</div></li><li><div><strong>Écrire</strong> le prompt, le relire avec les cinq ingrédients (annexe B).</div></li><li><div><strong>Lancer</strong>, puis <strong>lire</strong> la réponse et les Références (quels fichiers Copilot a-t-il chargés ?).</div></li><li><div><strong>Prouver</strong> : lancer le test, le lint ou la commande de vérification.</div></li><li><div><strong>Relire le diff</strong>, committer, passer à la suite.</div></li></ol></div></div></section>
+<section class="intro"><h2>Les astuces qui font gagner du temps</h2><div class="two"><div><h3>Écrire de meilleurs prompts</h3>
+<ul><li><div><strong>Cinq ingrédients, toujours</strong> : un rôle (ou le bon agent), un contexte ciblé, une tâche bornée, un format, un <strong>critère de fin</strong>. Le critère de fin est le plus oublié : sans lui, c’est l’agent qui décide quand il a fini.</div></li><li><div><strong>Nommez les fichiers avec <code>#</code></strong> (<code>#PRODUCT.md</code>, <code>#docs/adr/0001-stockage.md</code>) : deux ou trois fichiers précis valent mieux que « tout le projet ».</div></li><li><div><strong>Bornez la tâche</strong> : « uniquement… », « n’écris pas l’implémentation ». C’est ce qui empêche l’agent de déborder.</div></li><li><div><strong>Laissez Copilot poser ses questions</strong> quand le besoin est flou : « pose-moi au plus 5 questions avant d’écrire ».</div></li><li><div><strong>Plan avant code</strong> pour toute tâche touchant plusieurs fichiers : agent Plan, lots de 1 à 3 fichiers, tests d’abord.</div></li><li><div><strong>Exigez des commandes non interactives</strong> (<code>--yes</code>) et demandez à voir chaque commande avant exécution.</div></li><li><div><strong>Gardez vos meilleurs prompts</strong> : un prompt réutilisable est un futur skill.</div></li></ul>
+<h3>Garder le contrôle</h3>
+<ul><li><div><strong>Un lot, un diff de 40 lignes, un commit.</strong> Un diff de 800 lignes se valide les yeux fermés.</div></li><li><div><strong>Relisez les tests avant le code.</strong> Un test supprimé, sauté ou affaibli annule le « c’est fini ».</div></li><li><div><strong>Vérifiez les Références</strong> sous chaque réponse : elles disent quels fichiers d’instructions ont réellement été chargés.</div></li><li><div><strong>Une tâche, une session.</strong> Contexte qui enfle ? Nouvelle session (<code>Ctrl+N</code>), ou <code>/compact</code> au bon moment.</div></li><li><div><strong>Demandez des preuves</strong> : « lance les tests et montre-moi qu’ils échouent », « termine par <code>npm test</code> ».</div></li></ul></div><div><h3>Les pièges les plus fréquents</h3>
+<ul><li><div><strong>Le prompt vague</strong> (« fais-le bien », « corrige tout », « voici tout le projet ») : le modèle devine tout, et devine mal.</div></li><li><div><strong>Le fichier d’instructions fleuve</strong> : 150 lignes de bonnes intentions (« écris du code propre ») ne changent rien. Chaque ligne doit changer un comportement, sinon on la supprime.</div></li><li><div><strong>Une description de skill ou d’agent trop vague</strong> : c’est elle seule qui déclenche (ou non) le chargement. Écrivez <strong>QUOI + QUAND</strong>.</div></li><li><div><strong>Un <code>applyTo</code> trop large</strong> (<code>**</code>) : la règle « ciblée » recharge tout, tout le temps. Un <code>applyTo</code> mal orthographié (<code>test/**</code> au lieu de <code>tests/**</code>) n’est jamais appliqué, sans aucun message.</div></li><li><div><strong>L’agent bloqué sur une question au clavier</strong> (outil de création de projet) : exigez des commandes non interactives.</div></li><li><div><strong>Les dates qui cassent la démo dans une semaine</strong> : jeux de test en dates <strong>relatives</strong> à aujourd’hui, jamais figées.</div></li><li><div><strong>Les tests qui appellent le vrai réseau</strong> ou qui dépendent de l’heure : ils passent aujourd’hui, échouent demain.</div></li><li><div><strong>L’agent qui « fait passer » les tests</strong> en modifiant les tests : interdisez-le explicitement.</div></li><li><div><strong>Copier le HTML brut de Stitch</strong> dans <code>src/</code> : lourd, et il ignore vos conventions. Passez par des jetons de design.</div></li><li><div><strong>Croire qu’une seule protection suffit</strong> : <code>.copilotignore</code>, <code>.gitignore</code>, consignes et revue humaine se complètent. Aucune ne tient seule.</div></li><li><div><strong>Oublier <code>base: '/frigomalin/'</code></strong> pour GitHub Pages : page blanche garantie une fois publié.</div></li><li><div><strong>Faire confiance à un chiffre sorti d’une IA</strong> : un chiffre sans source se marque « à vérifier ».</div></li></ul></div></div></section>
+<section class="intro"><h2>Sommaire</h2><table class="toc"><tbody><tr class="sep"><td colspan="5">Jour 1</td></tr><tr><td>1.1</td><td>Problème, personas &amp; PRODUCT.md</td><td>15 min</td><td>Prompt à améliorer</td><td class="pg">6</td></tr><tr><td>Atelier A</td><td>Même prompt, deux outils</td><td>10 min</td><td>Comparaison à grille</td><td class="pg">7</td></tr><tr><td>1.2</td><td>Périmètre du MVP &amp; critères de succès</td><td>15 min</td><td>Prompt à trous</td><td class="pg">8</td></tr><tr><td>2.1</td><td>Un agent architecte en lecture seule</td><td>10 min</td><td>Fichier à compléter</td><td class="pg">9</td></tr><tr><td>2.2</td><td>Trois décisions d’architecture (ADR)</td><td>15 min</td><td>Prompt à construire</td><td class="pg">10</td></tr><tr><td>2.3</td><td>Modèle de données &amp; types TypeScript</td><td>15 min</td><td>Rétro-prompt</td><td class="pg">11</td></tr><tr><td>3.1</td><td>Configurer le projet, exclure ce qui pollue</td><td>15 min</td><td>Prompt à trous</td><td class="pg">12</td></tr><tr><td>3.3</td><td>copilot-instructions.md : l’essentiel</td><td>20 min</td><td>Prompt à améliorer</td><td class="pg">13</td></tr><tr><td>3.4</td><td>Instructions ciblées (applyTo)</td><td>15 min</td><td>Fichier à compléter</td><td class="pg">14</td></tr><tr><td>3.2</td><td>.copilotignore &amp; ce que Copilot ne doit pas voir</td><td>15 min</td><td>Fichier à compléter</td><td class="pg">15</td></tr><tr><td>Atelier B</td><td>Audit du code généré</td><td>30 min</td><td>Audit individuel</td><td class="pg">16</td></tr><tr class="sep"><td colspan="5">Jour 2</td></tr><tr><td>4.1</td><td>Google Stitch : maquettes web + mobile</td><td>40 min</td><td>Prompt à construire</td><td class="pg">17</td></tr><tr><td>4.2</td><td>Skill create-component</td><td>15 min</td><td>Fichier à compléter</td><td class="pg">18</td></tr><tr><td>5.1</td><td>Inventaire : de l’issue au code</td><td>25 min</td><td>Prompt à construire</td><td class="pg">19</td></tr><tr><td>4.3</td><td>Skill openfoodfacts-api → scan</td><td>15 min</td><td>Prompt à construire</td><td class="pg">20</td></tr><tr><td>5.2</td><td>« Que cuisiner ? » en TDD</td><td>15 min</td><td>Prompt à trous</td><td class="pg">21</td></tr><tr><td>Quiz 5.4–7.3</td><td>Les mini-labs : quiz éclair et démo</td><td>5 min chacun</td><td>QCM corrigés + démo</td><td class="pg">22</td></tr><tr><td>Atelier C</td><td>Analyse d’un incident lié à l’IA</td><td>17 min</td><td>Analyse individuelle</td><td class="pg">23</td></tr><tr><td>6.1</td><td>Les spécialistes</td><td>20 min</td><td>Prompt à construire</td><td class="pg">24</td></tr><tr><td>6.2</td><td>Le feature-lead</td><td>15 min</td><td>Fichier à compléter</td><td class="pg">25</td></tr><tr><td>6.3</td><td>Orchestration : le mode hors ligne</td><td>20 min</td><td>Prompt à construire</td><td class="pg">26</td></tr><tr><td>8.1</td><td>Un hook : lint et formatage</td><td>10 min</td><td>Fichier à compléter</td><td class="pg">27</td></tr><tr><td>8.2</td><td>Tests unitaires &amp; E2E par l’agent tester</td><td>15 min</td><td>Prompt à trous</td><td class="pg">28</td></tr><tr><td>Atelier D</td><td>Améliorer un code produit par IA</td><td>30 min</td><td>Refactoring guidé</td><td class="pg">29</td></tr><tr><td>9.1</td><td>Le workflow de déploiement</td><td>12 min</td><td>Rétro-prompt</td><td class="pg">30</td></tr><tr class="sep"><td colspan="5">Annexes</td></tr><tr><td>A</td><td colspan="3">Les fichiers qui pilotent Copilot</td><td class="pg">31</td></tr><tr><td>B</td><td colspan="3">Écrire un bon prompt</td><td class="pg">32</td></tr><tr><td>C</td><td colspan="3">Dépannage : symptôme, cause, remède</td><td class="pg">33</td></tr><tr><td>D</td><td colspan="3">Contexte et coût : les bons réflexes</td><td class="pg">34</td></tr><tr><td>E</td><td colspan="3">Check-lists : avant merge, avant de passer au lab suivant</td><td class="pg">35</td></tr></tbody></table><div class="notes"><div class="cap">Mes notes</div></div></section>
+
+<section class="atelier t-blue">
+  <header>
+    <div class="num"><span>Lab</span><b>1.1</b></div>
+    <div class="ttl">
+      <div class="mod">Sprint 1 · De l’idée au produit</div>
+      <h2>Problème, personas &amp; PRODUCT.md</h2>
+      <div class="chips"><span class="chip">⏱ 15 min</span><span class="chip">Jour 1 · matin</span><span class="chip defi">Prompt à améliorer</span><span class="chip">Tous profils (PO en tête)</span></div>
+      <div class="files"><code>PRODUCT.md</code> à la racine du dépôt</div>
+    </div>
+  </header>
+  <div class="obj"><div class="cap">Objectif</div><p>Rédiger un <strong>PRODUCT.md</strong> de 2 pages maximum : le problème, les personas et la proposition de valeur de FrigoMalin. Ce fichier deviendra le <strong>contexte permanent de tous vos agents</strong>.</p></div>
+  <div class="grid">
+    <div class="main">
+      <h3>Point de départ</h3><p>Ce prompt produit un texte marketing générique. Réécrivez-le pour obtenir un PRODUCT.md exploitable par des développeurs <strong>et</strong> par Copilot.</p>
+<pre><code>Écris la description de mon application anti-gaspillage FrigoMalin.</code></pre>
+<p>Dépôt <code>frigomalin</code> ouvert dans VS Code, Chat Copilot en mode <strong>Ask</strong>.</p>
+      
+      <h3>Étapes</h3><div class="steps"><ol><li><div>Lancez le prompt tel quel. Lisez le résultat et notez ce qui est générique, ce qui est inventé, ce qui manque.</div></li><li><div>Listez en trois lignes ce qu’un développeur doit trouver dans un PRODUCT.md : problème, qui, pour quoi faire, ce qu’on ne fait pas.</div></li><li><div>Réécrivez le prompt avec les cinq ingrédients : un <strong>rôle</strong>, un <strong>contexte</strong> (PWA 100 % navigateur sur GitHub Pages, sans backend ni compte), une <strong>tâche</strong> bornée, un <strong>format</strong> imposé (sections, 2 pages, ton factuel), un <strong>critère de fin</strong>.</div></li><li><div>Demandez à Copilot de vous <strong>poser d’abord ses questions</strong>. Répondez, puis laissez-le rédiger.</div></li><li><div>Créez <code>PRODUCT.md</code> à la racine. Relisez chaque chiffre : sourcé, ou marqué « à vérifier ».</div></li><li><div><strong>Gardez votre prompt final</strong> : il sert à l’atelier comparatif juste après.</div></li></ol></div>
+      <h3 class="hint">Coup de pouce (dans l’ordre)</h3><div class="hintlist"><ol><li><div>Et si Copilot vous posait d’abord ses questions ?</div></li><li><div>Imposez la structure : problème, personas (objectif, frustration, moment d’usage), proposition de valeur en une phrase, parcours, hors périmètre.</div></li><li><div>Demandez un petit glossaire DLC / DDM : vos agents en auront besoin.</div></li></ol></div>
+    </div>
+    <aside>
+      <div class="done"><div class="cap">C’est terminé quand…</div><ul><li><span class="box"></span><div>Le problème est chiffré (ou marqué « à vérifier »)</div></li><li><span class="box"></span><div>Chaque persona a un objectif et une frustration</div></li><li><span class="box"></span><div>Une section « Hors périmètre » existe</div></li></ul></div>
+      <div class="tips"><div class="cap">Astuces</div><ul><li><div>Interdisez le style publicitaire : « factuel, sans slogan, sans adjectif marketing ».</div></li><li><div>Imposez la <strong>longueur</strong> : 2 pages maximum. Ce fichier sera joint à des dizaines de requêtes.</div></li><li><div>Faites écrire « à vérifier » à côté de tout chiffre non sourcé, <strong>dans le fichier</strong>.</div></li></ul></div>
+      <div class="traps"><div class="cap">Pièges à éviter</div><ul><li><div>Garder un chiffre de gaspillage <strong>inventé</strong> : beaucoup de participants en ont un, rarement sourcé.</div></li><li><div>Mélanger <strong>problème</strong> et <strong>solution</strong> : le problème décrit la douleur, pas l’application.</div></li><li><div>Un PRODUCT.md de 8 pages : relu à chaque requête, il dilue le contexte et coûte des tokens.</div></li><li><div>Poser le fichier ailleurs qu’à la racine : <code>#PRODUCT.md</code> ne le trouvera pas.</div></li></ul></div>
+      
+      <div class="help"><div class="cap">Coincé ?</div><p>Copilot n’a posé aucune question ? Écrivez : « Avant d’écrire, pose-moi au plus 5 questions et attends mes réponses. »</p></div>
+    </aside>
+  </div>
+</section>
+
+<section class="atelier t-teal">
+  <header>
+    <div class="num"><span>Atelier</span><b>A</b></div>
+    <div class="ttl">
+      <div class="mod">Sprint 1 · De l’idée au produit</div>
+      <h2>Même prompt, deux outils</h2>
+      <div class="chips"><span class="chip">⏱ 10 min</span><span class="chip">Jour 1 · matin</span><span class="chip defi">Comparaison à grille</span><span class="chip">Tous profils</span></div>
+      <div class="files">Aucun fichier : votre grille de notes</div>
+    </div>
+  </header>
+  <div class="obj"><div class="cap">Objectif</div><p>Comparer <strong>deux assistants</strong> sur une tâche réelle avec une grille commune, puis recalibrer vos critères de choix d’outil.</p></div>
+  <div class="grid">
+    <div class="main">
+      <h3>Point de départ</h3><p>Votre prompt amélioré du lab 1.1, <strong>mot pour mot</strong>, dans Copilot Chat <strong>et</strong> dans un second assistant au choix : ChatGPT, Claude, Gemini ou Le Chat de Mistral.</p>
+      
+      <h3>Étapes</h3><div class="steps"><ol><li><div>Lancez le même prompt dans les deux outils. Aucune retouche entre les deux.</div></li><li><div>Notez chaque critère de <strong>1 à 5</strong>, <strong>avant</strong> de regarder la note de l’autre outil : pertinence et précision · pose des questions avant d’écrire · respect du format · factualité (rien d’inventé) · intégration au workflow (dépôt, fichiers) · confidentialité et conditions d’usage.</div></li><li><div>Additionnez, puis formulez une phrase : <strong>« je garde A pour…, B pour… »</strong>.</div></li><li><div>Deux ou trois volontaires donnent leur phrase au micro ; les autres la déposent dans le Chat.</div></li></ol></div>
+      
+    </div>
+    <aside>
+      <div class="done"><div class="cap">C’est terminé quand…</div><ul><li><span class="box"></span><div>Une grille complète, 6 critères notés dans les deux outils</div></li><li><span class="box"></span><div>Votre phrase « je garde A pour…, B pour… »</div></li><li><span class="box"></span><div>Au moins un chiffre vérifié à la main</div></li></ul></div>
+      <div class="tips"><div class="cap">Astuces</div><ul><li><div>Ouvrez les deux outils côte à côte avant de lancer : vous comparez à chaud.</div></li><li><div>Vérifiez au moins <strong>un chiffre</strong> cité par chaque outil : l’existe-t-il vraiment ?</div></li><li><div>Notez la <strong>forme</strong> de la réponse (questions posées ? structure respectée ?), pas seulement le fond.</div></li></ul></div>
+      <div class="traps"><div class="cap">Pièges à éviter</div><ul><li><div><strong>Reformuler</strong> le prompt dans le second outil : vous ne comparez plus deux outils, mais deux prompts.</div></li><li><div>Se laisser séduire par la <strong>mise en forme</strong> : un beau tableau n’est pas un fait exact.</div></li><li><div>Oublier la <strong>confidentialité</strong> : quel compte utilisez-vous, avec quelles conditions d’usage ? Pas de donnée réelle dans un outil non validé.</div></li><li><div>Constat fréquent à ne pas ignorer : l’assistant de l’IDE gagne sur l’intégration, le chat externe sur la rédaction, et plusieurs ont <strong>inventé</strong> un chiffre de gaspillage.</div></li></ul></div>
+      
+      
+    </aside>
+  </div>
+</section>
+
+<section class="atelier t-blue">
+  <header>
+    <div class="num"><span>Lab</span><b>1.2</b></div>
+    <div class="ttl">
+      <div class="mod">Sprint 1 · De l’idée au produit</div>
+      <h2>Périmètre du MVP &amp; critères de succès</h2>
+      <div class="chips"><span class="chip">⏱ 15 min</span><span class="chip">Jour 1 · matin</span><span class="chip defi">Prompt à trous</span><span class="chip">Product Owners</span></div>
+      <div class="files"><code>docs/mvp.md</code> (créez le dossier <code>docs/</code>)</div>
+    </div>
+  </header>
+  <div class="obj"><div class="cap">Objectif</div><p>Prioriser les fonctionnalités avec <strong>MoSCoW</strong> et définir des <strong>critères de succès mesurables</strong> pour le POC.</p></div>
+  <div class="grid">
+    <div class="main">
+      <h3>Point de départ</h3><p>Complétez les trous, puis lancez le prompt avec l’agent <strong>Plan</strong>, en joignant <code>PRODUCT.md</code>.</p>
+<pre><code>Agis comme [rôle].
+À partir de #PRODUCT.md, propose le périmètre du POC FrigoMalin
+avec la méthode [priorisation].
+Contraintes : [3 contraintes techniques non négociables].
+Pour chaque « Must », donne [critère de réussite].
+Format : [format], enregistré dans docs/mvp.md.</code></pre>
+      
+      <h3>Étapes</h3><div class="steps"><ol><li><div>Pour chaque trou, écrivez d’abord votre décision <strong>sur papier</strong> : rôle, méthode, trois contraintes, critère, format.</div></li><li><div>Complétez le prompt, joignez <code>#PRODUCT.md</code>, lancez-le avec l’agent <strong>Plan</strong> (aucun code attendu).</div></li><li><div>Relisez le tableau : 5 à 7 « Must » au maximum. Chaque « Must » a-t-il un critère <strong>mesurable</strong> ?</div></li><li><div>Cherchez ce qui exige un serveur : si une fonctionnalité en a besoin, où doit-elle atterrir ?</div></li><li><div>Enregistrez le résultat dans <code>docs/mvp.md</code>.</div></li></ol></div>
+      <h3 class="hint">Coup de pouce (dans l’ordre)</h3><div class="hintlist"><ol><li><div>Un critère mesurable contient un <strong>nombre</strong> : un temps, un taux, un seuil.</div></li><li><div>Rappelez les contraintes d’architecture : tout est statique, sur GitHub Pages, sans compte.</div></li><li><div>Relisez la liste des « Won’t » : qu’est-ce qui, dans votre périmètre, suppose un backend ?</div></li></ol></div>
+    </div>
+    <aside>
+      <div class="done"><div class="cap">C’est terminé quand…</div><ul><li><span class="box"></span><div>5 à 7 « Must » maximum</div></li><li><span class="box"></span><div>Chaque « Must » a un critère mesurable</div></li><li><span class="box"></span><div>Le partage familial est en « Won’t » (il exige un backend)</div></li></ul></div>
+      <div class="tips"><div class="cap">Astuces</div><ul><li><div>Un bon critère se lit comme un test : « ajout d’un produit en moins de 10 secondes ».</div></li><li><div>Écrivez les contraintes <strong>dans le prompt</strong> : sans elles, l’agent imagine un backend.</div></li><li><div>Demandez un tableau Markdown Must / Should / Could / Won’t : facile à relire et à versionner.</div></li></ul></div>
+      <div class="traps"><div class="cap">Pièges à éviter</div><ul><li><div>Tout mettre en « Must » : un MVP qui contient tout n’est pas un MVP.</div></li><li><div>Un critère <strong>flou</strong> (« rapide », « fiable ») : impossible à vérifier, donc à tester.</div></li><li><div>Laisser passer le <strong>partage familial</strong> en Must : il n’est pas compatible avec une appli sans backend.</div></li></ul></div>
+      <div class="bonus"><div class="cap">Bonus</div><p>Créez le backlog en <strong>GitHub Issues</strong> via le serveur MCP GitHub (<code>.mcp.json</code>), critères au format <strong>Gherkin</strong> inclus. Il faut que la politique MCP soit activée sur votre licence Business.</p></div>
+      
+    </aside>
+  </div>
+</section>
+
+<section class="atelier t-blue">
+  <header>
+    <div class="num"><span>Lab</span><b>2.1</b></div>
+    <div class="ttl">
+      <div class="mod">Sprint 2 · Architecture 100 % navigateur</div>
+      <h2>Un agent architecte en lecture seule</h2>
+      <div class="chips"><span class="chip">⏱ 10 min</span><span class="chip">Jour 1 · fin de matinée</span><span class="chip defi">Fichier à compléter</span><span class="chip">Architectes · Tech Leads</span></div>
+      <div class="files"><code>.github/agents/architect.agent.md</code></div>
+    </div>
+  </header>
+  <div class="obj"><div class="cap">Objectif</div><p>Créer l’agent <strong>architect</strong>, qui ne peut rien modifier, puis lui faire produire le <strong>schéma C4</strong> (niveaux 1 et 2) de FrigoMalin en <strong>Mermaid</strong>.</p></div>
+  <div class="grid">
+    <div class="main">
+      <h3>Point de départ</h3><p>Complétez l’en-tête et le corps, sélectionnez l’agent dans le Chat, puis demandez-lui le schéma <strong>en une phrase</strong>.</p>
+<pre><code>---
+name: architect
+description: [quand utiliser cet agent ?]
+tools: [lecture et recherche uniquement]
+---
+Tu es [rôle].
+Contraintes d’architecture : [au moins 4]
+Tu ne modifies jamais …
+Tes livrables : [format(s)]</code></pre>
+      
+      <h3>Étapes</h3><div class="steps"><ol><li><div>Créez le fichier dans <code>.github/agents/</code> (dans le dépôt, pas dans votre profil).</div></li><li><div>Écrivez la <strong>description</strong> comme un « quand m’utiliser » : Copilot la lit pour proposer l’agent et, plus tard, pour l’appeler en sous-agent.</div></li><li><div>Choisissez les outils avec le bouton <strong>Configure Tools</strong> (il donne les noms exacts) : lecture, recherche, web pour la documentation. Aucun outil d’édition.</div></li><li><div>Dans le corps : le rôle, au moins quatre contraintes d’architecture (statique sur GitHub Pages, aucun secret, données locales, hors ligne…), l’interdit de modifier un fichier, les livrables.</div></li><li><div>Sélectionnez l’agent, demandez le C4 niveaux 1 et 2 en Mermaid. Ouvrez l’aperçu.</div></li><li><div><strong>Testez le garde-fou</strong> : demandez-lui de modifier un fichier. Il doit refuser.</div></li></ol></div>
+      
+    </div>
+    <aside>
+      <div class="done"><div class="cap">C’est terminé quand…</div><ul><li><span class="box"></span><div>L’agent apparaît dans la liste des agents</div></li><li><span class="box"></span><div>Il refuse de modifier un fichier</div></li><li><span class="box"></span><div>Le Mermaid s’affiche dans l’aperçu</div></li></ul></div>
+      <div class="tips"><div class="cap">Astuces</div><ul><li><div><strong>Restreindre les outils garantit le rôle</strong> : un agent qui ne peut pas éditer ne peut pas se lancer dans le code.</div></li><li><div>La description sert deux fois : au choix manuel et à l’appel en sous-agent. Soignez-la.</div></li><li><div>Faites écrire les <strong>risques</strong> avec le schéma : un C4 seul ne dit pas ce qui peut mal tourner.</div></li></ul></div>
+      <div class="traps"><div class="cap">Pièges à éviter</div><ul><li><div>Laisser un outil d’<strong>édition</strong> « au cas où » : l’interdiction écrite dans le texte n’est qu’une consigne, le retrait de l’outil est une garantie.</div></li><li><div>Une description vague (« aide pour l’architecture ») : l’agent ne sera jamais choisi pour la bonne tâche.</div></li><li><div>Le fichier posé ailleurs que dans <code>.github/agents/</code> : l’agent n’apparaît pas.</div></li></ul></div>
+      
+      <div class="help"><div class="cap">Coincé ?</div><ul><li><div>L’agent n’apparaît pas ? Vérifiez le dossier, l’extension <code>.agent.md</code> et les trois tirets de l’en-tête.</div></li><li><div>Le Mermaid ne s’affiche pas ? Demandez à Copilot de corriger la syntaxe (libellés entre guillemets s’ils contiennent des parenthèses).</div></li></ul></div>
+    </aside>
+  </div>
+</section>
+
+<section class="atelier t-blue">
+  <header>
+    <div class="num"><span>Lab</span><b>2.2</b></div>
+    <div class="ttl">
+      <div class="mod">Sprint 2 · Architecture 100 % navigateur</div>
+      <h2>Trois décisions d’architecture (ADR)</h2>
+      <div class="chips"><span class="chip">⏱ 15 min</span><span class="chip">Jour 1 · début d’après-midi</span><span class="chip defi">Prompt à construire</span><span class="chip">Architectes · Tech Leads</span></div>
+      <div class="files"><code>docs/adr/0001-stockage.md</code>, <code>0002-framework.md</code>, <code>0003-routage.md</code></div>
+    </div>
+  </header>
+  <div class="obj"><div class="cap">Objectif</div><p>Documenter <strong>3 ADR</strong> : IndexedDB ou localStorage, choix du framework, routage par hash ou repli <code>404.html</code>.</p></div>
+  <div class="grid">
+    <div class="main">
+      <h3>Point de départ</h3><p>Construisez le prompt à partir des ingrédients. Un prompt pour les trois ADR, ou un prompt réutilisable pour <strong>un ADR à la fois</strong> : à vous de choisir et de justifier.</p>
+<table><thead><tr><th>Ingrédient</th><th>À utiliser</th></tr></thead><tbody><tr><td>Rôle</td><td>l’agent <code>architect</code> du lab 2.1</td></tr><tr><td>Contexte</td><td><code>#PRODUCT.md</code> et <code>#docs/mvp.md</code></td></tr><tr><td>Format</td><td>MADR : contexte · options · décision · conséquences</td></tr><tr><td>Critère</td><td>un critère de comparaison <strong>chiffré</strong> par option</td></tr><tr><td>Où écrire</td><td>le dossier <code>docs/adr/</code> (numérotation <code>0001-…</code>)</td></tr></tbody></table>
+      
+      <h3>Étapes</h3><div class="steps"><ol><li><div>Décidez : un prompt pour trois ADR, ou un par ADR ? Écrivez votre justification en une ligne.</div></li><li><div>Rédigez le prompt avec l’agent <code>architect</code>. Pour chaque option, demandez des critères mesurables : limite de stockage, requêtes, poids ajouté au bundle, facilité de test.</div></li><li><div>Exigez la <strong>décision</strong>, ses conséquences <strong>positives et négatives</strong>, et ce qui vous ferait <strong>revenir</strong> sur ce choix.</div></li><li><div>Relisez chaque ADR : l’option rejetée est-elle comparée honnêtement ?</div></li><li><div>Gardez le prompt qui a marché : un prompt réutilisable est un futur skill.</div></li></ol></div>
+      <h3 class="hint">Coup de pouce (dans l’ordre)</h3><div class="hintlist"><ol><li><div>Le routage a une contrainte propre à GitHub Pages : il ne réécrit pas les URL.</div></li><li><div>Pour le stockage, comparez au moins localStorage et IndexedDB, avec et sans bibliothèque.</div></li><li><div>Une conséquence négative honnête du stockage local : les données restent sur un seul appareil.</div></li></ol></div>
+    </div>
+    <aside>
+      <div class="done"><div class="cap">C’est terminé quand…</div><ul><li><span class="box"></span><div>3 fichiers <code>docs/adr/000X-*.md</code></div></li><li><span class="box"></span><div>Au moins 2 options comparées par ADR</div></li><li><span class="box"></span><div>Conséquences négatives explicites</div></li></ul></div>
+      <div class="tips"><div class="cap">Astuces</div><ul><li><div><strong>Un ADR par requête</strong> donne des réponses courtes, relisibles, avec un contexte léger.</div></li><li><div>Ajoutez « ne rédige que cet ADR » : sans cela, l’agent anticipe les suivants.</div></li><li><div>Demandez le critère de <strong>retour en arrière</strong> : il rend la décision réversible.</div></li></ul></div>
+      <div class="traps"><div class="cap">Pièges à éviter</div><ul><li><div>Un ADR qui ne compare <strong>qu’une option</strong> : c’est une justification, pas une décision.</div></li><li><div>Des conséquences uniquement positives : un ADR sans coût n’est pas crédible.</div></li><li><div>Oublier que la décision de routage doit être <strong>cohérente avec le workflow de déploiement</strong> du lab 9.1.</div></li></ul></div>
+      
+      
+    </aside>
+  </div>
+</section>
+
+<section class="atelier t-blue">
+  <header>
+    <div class="num"><span>Lab</span><b>2.3</b></div>
+    <div class="ttl">
+      <div class="mod">Sprint 2 · Architecture 100 % navigateur</div>
+      <h2>Modèle de données &amp; types TypeScript</h2>
+      <div class="chips"><span class="chip">⏱ 15 min</span><span class="chip">Jour 1 · après-midi</span><span class="chip defi">Rétro-prompt</span><span class="chip">Développeurs</span></div>
+      <div class="files"><code>src/domain/types.ts</code>, <code>src/data/db.ts</code>, <code>src/data/seed.ts</code></div>
+    </div>
+  </header>
+  <div class="obj"><div class="cap">Objectif</div><p>Produire les <strong>types du domaine</strong>, le <strong>schéma de base Dexie</strong> et un <strong>générateur de 40 produits de test</strong> réalistes.</p></div>
+  <div class="grid">
+    <div class="main">
+      <h3>Point de départ</h3><p>Vous avez le <strong>résultat</strong> : écrivez le prompt qui le produit du premier coup.</p>
+<pre><code>// src/domain/types.ts (extrait attendu)
+export type DateKind = 'DLC' | 'DDM';
+export interface StockItem {
+  id: string; name: string; barcode?: string;
+  quantity: number; unit: 'pièce' | 'g' | 'kg' | 'ml' | 'L';
+  expiresOn: string; // ISO 8601
+  dateKind: DateKind; location: 'frigo' | 'congélateur' | 'placard';
+  status: 'en-stock' | 'consommé' | 'jeté';
+}
+// + db.ts (Dexie) · seed.ts (40 produits de test)</code></pre>
+      
+      <h3>Étapes</h3><div class="steps"><ol><li><div>Lisez l’extrait attendu et listez ce qu’un prompt doit <strong>dire</strong> pour l’obtenir : types, unions littérales, interdits.</div></li><li><div>Écrivez le prompt : un rôle, du contexte ciblé (<code>#PRODUCT.md</code>, <code>#docs/adr/0001-stockage.md</code>), trois livrables numérotés (types, base, jeu de test), l’interdit de créer de l’interface.</div></li><li><div>Précisez le <strong>jeu de test</strong> : combien de produits, quelles proportions de dates dépassées, du jour, à venir.</div></li><li><div>Lancez en mode <strong>Agent</strong>, puis <code>npm run build</code> : le projet doit compiler.</div></li><li><div>Cherchez les <code>any</code> (une recherche suffit) et corrigez par un nouveau prompt, pas à la main.</div></li></ol></div>
+      
+    </div>
+    <aside>
+      <div class="done"><div class="cap">C’est terminé quand…</div><ul><li><span class="box"></span><div><code>npm run build</code> compile sans erreur</div></li><li><span class="box"></span><div>Produits périmés, du jour et à venir</div></li><li><span class="box"></span><div>Aucun type <code>any</code></div></li></ul></div>
+      <div class="tips"><div class="cap">Astuces</div><ul><li><div>Un rétro-prompt se prépare en <strong>lisant le résultat comme un cahier des charges</strong> : chaque champ est une exigence.</div></li><li><div>Les types deviennent le contexte de tous vos agents : soignez-les maintenant.</div></li><li><div>Dites « ne crée <strong>aucun</strong> composant d’interface » : sinon l’agent en ajoute.</div></li></ul></div>
+      <div class="traps"><div class="cap">Pièges à éviter</div><ul><li><div><strong>Dates figées</strong> dans le générateur : la démo casse dans une semaine. Utilisez des dates <strong>relatives</strong> à aujourd’hui.</div></li><li><div>Confondre <strong>DLC dépassée</strong> (à jeter) et <strong>DDM dépassée</strong> (encore consommable).</div></li><li><div>Accepter un <code>any</code> « temporaire » : il ne l’est jamais.</div></li></ul></div>
+      
+      
+    </aside>
+  </div>
+</section>
+
+<section class="atelier t-blue">
+  <header>
+    <div class="num"><span>Lab</span><b>3.1</b></div>
+    <div class="ttl">
+      <div class="mod">Sprint 3 · Workspace &amp; context engineering</div>
+      <h2>Configurer le projet, exclure ce qui pollue</h2>
+      <div class="chips"><span class="chip">⏱ 15 min</span><span class="chip">Jour 1 · après-midi</span><span class="chip defi">Prompt à trous</span><span class="chip">Développeurs</span></div>
+      <div class="files"><code>package.json</code>, <code>vite.config.ts</code>, <code>.gitignore</code>, <code>.vscode/settings.json</code></div>
+    </div>
+  </header>
+  <div class="obj"><div class="cap">Objectif</div><p>Le projet <strong>Vite + React + TypeScript</strong> du dépôt modèle est déjà créé, outils qualité installés et configurés. En mode Agent, branchez les <strong>scripts</strong>, réglez la publication sur <strong>GitHub Pages</strong> et excluez les dossiers générés de l’index et des recherches de Copilot.</p></div>
+  <div class="grid">
+    <div class="main">
+      <h3>Point de départ</h3><p>Complétez le prompt. Vérifiez ensuite que l’agent n’a rien recréé ni réinstallé, et qu’il n’est pas resté bloqué sur une commande interactive.</p>
+<pre><code>Le projet FrigoMalin (Vite + React + TS) existe déjà : ne recrée rien.
+Ajoute dans package.json les scripts npm : [liste],
+avec [outils qualité déjà configurés].
+Configure Vite pour GitHub Pages : [réglage].
+Mets à jour .gitignore et .vscode/settings.json pour exclure
+[dossiers] de [Git / l’explorateur / les recherches].
+Utilise uniquement des commandes [...].</code></pre>
+      
+      <h3>Étapes</h3><div class="steps"><ol><li><div>Repérez ce qui est <strong>déjà là</strong> : <code>eslint.config.js</code>, <code>.prettierrc.json</code>, Vitest dans <code>vite.config.ts</code>, <code>playwright.config.ts</code>. Votre prompt doit le dire, sinon l’agent réinstalle tout.</div></li><li><div>Décidez chaque trou : les scripts <code>lint</code>, <code>format</code>, <code>test</code>, <code>test:e2e</code> (les scripts <code>dev</code>, <code>build</code> et <code>preview</code> existent) et l’outil derrière chacun.</div></li><li><div>Pour GitHub Pages, la <strong>base</strong> de Vite doit refléter le nom du dépôt. Écrivez le réglage dans le prompt.</div></li><li><div>Lancez en mode <strong>Agent</strong>, avec validation de chaque commande. Lisez-les avant d’approuver.</div></li><li><div>Vérifiez <code>npm run dev</code>, <code>npm run lint</code>, <code>npm test</code>, puis que <strong>aucune recherche</strong> ne renvoie de fichier de <code>dist/</code>. Terminez par <code>npm run verifier 3.1</code>.</div></li></ol></div>
+      
+    </div>
+    <aside>
+      <div class="done"><div class="cap">C’est terminé quand…</div><ul><li><span class="box"></span><div><code>npm run dev</code> affiche la page</div></li><li><span class="box"></span><div>Scripts <code>lint</code>, <code>test</code> et <code>test:e2e</code> présents, <code>lint</code> et <code>test</code> passent</div></li><li><span class="box"></span><div>Aucune recherche ne renvoie <code>dist/</code></div></li></ul></div>
+      <div class="tips"><div class="cap">Astuces</div><ul><li><div>Écrivez « <strong>ne recrée rien, n’installe rien</strong> » : c’est le garde-fou d’un projet existant.</div></li><li><div><code>files.exclude</code> <strong>masque</strong> aussi dans l’explorateur ; <code>search.exclude</code> laisse visible mais hors des recherches. Choisissez selon le dossier.</div></li><li><div>Ajoutez <code>node_modules</code> à <code>search.exclude</code> en plus des dossiers générés.</div></li></ul></div>
+      <div class="traps"><div class="cap">Pièges à éviter</div><ul><li><div><strong>Piège n° 1</strong> : un outil de création ou d’initialisation (<code>npm create</code>, <code>npm init @eslint/config</code>) pose des questions au clavier, et l’agent reste bloqué indéfiniment.</div></li><li><div><strong>Sans <code>base: '/frigomalin/'</code></strong>, page blanche garantie une fois publié sur Pages.</div></li><li><div>Exclure <code>dist/</code> dans <code>.gitignore</code> mais <strong>pas</strong> dans les recherches de VS Code : Copilot continue d’y puiser du contexte.</div></li></ul></div>
+      
+      <div class="help"><div class="cap">Coincé ?</div><p>Le terminal attend une réponse ? Appuyez sur <code>Ctrl+C</code>, puis relancez avec : « commandes non interactives uniquement, avec <code>--yes</code> ».</p></div>
+    </aside>
+  </div>
+</section>
+
+<section class="atelier t-blue">
+  <header>
+    <div class="num"><span>Lab</span><b>3.3</b></div>
+    <div class="ttl">
+      <div class="mod">Sprint 3 · Workspace &amp; context engineering</div>
+      <h2>copilot-instructions.md : l’essentiel</h2>
+      <div class="chips"><span class="chip">⏱ 20 min</span><span class="chip">Jour 1 · après-midi</span><span class="chip defi">Prompt à améliorer</span><span class="chip">Tech Leads · Développeurs</span></div>
+      <div class="files"><code>.github/copilot-instructions.md</code> (dans <code>.github/</code>, pas à la racine)</div>
+    </div>
+  </header>
+  <div class="obj"><div class="cap">Objectif</div><p>Écrire un <code>copilot-instructions.md</code> de <strong>moins de 60 lignes</strong>, chargé à <strong>chaque</strong> requête : chaque ligne doit changer le comportement du modèle.</p></div>
+  <div class="grid">
+    <div class="main">
+      <h3>Point de départ</h3><p>Ce premier jet, typique d’un fichier généré, est trop long et flou. Réécrivez-le, ou écrivez le prompt qui le fait réécrire.</p>
+<pre><code># Instructions
+Tu es un assistant très compétent et bienveillant. Écris toujours du code propre,
+lisible, maintenable, performant et sécurisé. Respecte les bonnes pratiques.
+Utilise TypeScript. Commente bien le code. Fais attention aux erreurs.
+Pense à l’accessibilité.
+Le projet est une application qui s’appelle FrigoMalin et qui aide les gens
+à ne pas gaspiller…
+[… 150 lignes de ce style …]</code></pre>
+      
+      <h3>Étapes</h3><div class="steps"><ol><li><div>Surlignez chaque ligne du premier jet et posez la question : <strong>« quel comportement change-t-elle ? »</strong> Supprimez celles qui n’en changent aucun.</div></li><li><div>Posez le squelette : renvois (PRODUCT.md, ADR) · stack · <strong>commandes</strong> · structure des dossiers · principes non négociables · règles du projet · interdits.</div></li><li><div>Rendez chaque principe <strong>vérifiable</strong> : un seuil, une commande, un fichier (pas « sécurisé » mais « aucun secret dans le dépôt »).</div></li><li><div>Ajoutez au moins <strong>trois interdits</strong> propres au projet.</div></li><li><div>Comptez : moins de 60 lignes. Testez avec une demande réelle et vérifiez dans les <strong>Références</strong> que le fichier est chargé.</div></li></ol></div>
+      
+    </div>
+    <aside>
+      <div class="done"><div class="cap">C’est terminé quand…</div><ul><li><span class="box"></span><div>Moins de 60 lignes</div></li><li><span class="box"></span><div>Commandes et structure présentes</div></li><li><span class="box"></span><div>Au moins 3 interdits propres au projet</div></li><li><span class="box"></span><div>Principes non négociables vérifiables</div></li></ul></div>
+      <div class="tips"><div class="cap">Astuces</div><ul><li><div>Les commandes du projet (<code>npm test</code>, <code>npm run lint</code>) sont <strong>la</strong> ligne la plus utile : l’agent les lance seul.</div></li><li><div><strong>Renvoyez</strong> vers <code>PRODUCT.md</code> et <code>docs/adr/</code> au lieu de recopier leur contenu.</div></li><li><div>Variante : <code>AGENTS.md</code>. Choisissez l’un ou l’autre.</div></li></ul></div>
+      <div class="traps"><div class="cap">Pièges à éviter</div><ul><li><div>« Écris du code propre » : ça ne change <strong>rien</strong> au comportement. Supprimez.</div></li><li><div>Le fichier posé à la racine au lieu de <code>.github/</code>.</div></li><li><div><strong>Deux fichiers qui se contredisent</strong> (<code>copilot-instructions.md</code> et <code>AGENTS.md</code>) : le modèle tranche au hasard.</div></li><li><div>Y mettre les règles de test ou d’UI : elles iront dans des fichiers ciblés (lab 3.4).</div></li></ul></div>
+      
+      
+    </aside>
+  </div>
+</section>
+
+<section class="atelier t-blue">
+  <header>
+    <div class="num"><span>Lab</span><b>3.4</b></div>
+    <div class="ttl">
+      <div class="mod">Sprint 3 · Workspace &amp; context engineering</div>
+      <h2>Instructions ciblées (applyTo)</h2>
+      <div class="chips"><span class="chip">⏱ 15 min</span><span class="chip">Jour 1 · après-midi</span><span class="chip defi">Fichier à compléter</span><span class="chip">Développeurs</span></div>
+      <div class="files"><code>.github/instructions/</code> : <code>tests</code>, <code>ui</code>, <code>domain</code> + <code>.instructions.md</code></div>
+    </div>
+  </header>
+  <div class="obj"><div class="cap">Objectif</div><p>Découper les règles <strong>par type de fichier</strong> (tests, interface, domaine) pour qu’elles ne soient chargées qu’au besoin.</p></div>
+  <div class="grid">
+    <div class="main">
+      <h3>Point de départ</h3><p>Complétez les trois fichiers : un en-tête + 3 à 5 règles chacun.</p>
+<pre><code>---
+applyTo: "[motif des fichiers de test]"
+description: …
+---
+[3 à 5 règles]
+
+// puis ui.instructions.md (applyTo ?) et domain.instructions.md : à vous</code></pre>
+      
+      <h3>Étapes</h3><div class="steps"><ol><li><div>Pour chacun des trois fichiers, choisissez le motif <code>applyTo</code> <strong>le plus étroit possible</strong> : où vivent vraiment ces fichiers ?</div></li><li><div>Rédigez 3 à 5 règles <strong>vérifiables</strong> par fichier, sans répéter ce qui est déjà dans le fichier global.</div></li><li><div>Demandez à Copilot de modifier un fichier de test, puis un fichier de l’interface.</div></li><li><div>Dans les <strong>Références</strong> de chaque réponse, vérifiez que <strong>seul le bon fichier</strong> d’instructions a été chargé.</div></li><li><div>Corrigez le motif si un fichier ne se charge pas, ou se charge partout.</div></li></ol></div>
+      
+    </div>
+    <aside>
+      <div class="done"><div class="cap">C’est terminé quand…</div><ul><li><span class="box"></span><div>3 fichiers avec un <code>applyTo</code> précis</div></li><li><span class="box"></span><div>Aucune règle dupliquée avec le fichier global</div></li></ul></div>
+      <div class="tips"><div class="cap">Astuces</div><ul><li><div>Pour les tests : <strong>figer la date</strong> du jour, un <code>describe</code> par règle, pas de mock du domaine.</div></li><li><div>Pour le domaine : fonctions <strong>pures</strong>, la date « d’aujourd’hui » reçue en <strong>paramètre</strong>.</div></li><li><div>Pour l’interface : couleurs via les jetons, accessibilité AA, aucune logique métier.</div></li></ul></div>
+      <div class="traps"><div class="cap">Pièges à éviter</div><ul><li><div>Un <code>applyTo: "**"</code> : la règle « ciblée » recharge tout, tout le temps. C’est l’erreur la plus fréquente.</div></li><li><div>Une faute dans le motif (<code>test/**</code> au lieu de <code>tests/**</code>) : le fichier n’est <strong>jamais</strong> appliqué, sans aucun message.</div></li><li><div>Dupliquer une règle du fichier global : double coût, risque de contradiction.</div></li></ul></div>
+      
+      <div class="help"><div class="cap">Coincé ?</div><p>Le fichier n’apparaît pas dans les Références ? Ouvrez un fichier qui correspond au motif, relancez la demande, relisez les guillemets autour du motif.</p></div>
+    </aside>
+  </div>
+</section>
+
+<section class="atelier t-blue">
+  <header>
+    <div class="num"><span>Lab</span><b>3.2</b></div>
+    <div class="ttl">
+      <div class="mod">Module 3 · Limites et précautions</div>
+      <h2>.copilotignore &amp; ce que Copilot ne doit pas voir</h2>
+      <div class="chips"><span class="chip">⏱ 15 min</span><span class="chip">Jour 1 · après-midi</span><span class="chip defi">Fichier à compléter</span><span class="chip">Développeurs · Tech Leads</span></div>
+      <div class="files"><code>.copilotignore</code> à la racine, au niveau de <code>.gitignore</code></div>
+    </div>
+  </header>
+  <div class="obj"><div class="cap">Objectif</div><p>Créer un <code>.copilotignore</code> pour les fichiers sensibles… et comprendre ce qu’il protège <strong>réellement</strong>, et ce qu’il ne protège <strong>pas</strong>.</p></div>
+  <div class="grid">
+    <div class="main">
+      <h3>Point de départ</h3><p>Complétez le fichier (syntaxe <code>.gitignore</code>), puis testez-le : ouvrez un fichier exclu et demandez à Copilot de le résumer, avec <strong>Ask</strong> puis en mode <strong>Agent</strong>. Notez les différences.</p>
+<pre><code># 1. Secrets et configuration locale
+…
+# 2. Données réelles d’utilisateurs (exports de test)
+…
+# 3. Fichiers volumineux sans valeur pour l’IA
+…
+# À trancher : ce fichier suffit-il ?</code></pre>
+      
+      <h3>Étapes</h3><div class="steps"><ol><li><div>Créez un faux <code>.env</code> et un faux export de données dans votre dépôt (valeurs bidon, jamais de vrai secret).</div></li><li><div>Complétez les trois sections : fichiers d’environnement et clés, exports et données réelles, fichiers lourds sans valeur (verrous de dépendances, HTML exporté).</div></li><li><div>Ouvrez le faux <code>.env</code>, demandez un résumé en <strong>Ask</strong>. Notez ce qui se passe.</div></li><li><div>Refaites la même demande en mode <strong>Agent</strong>. Notez ce qui change.</div></li><li><div>Concluez à voix haute ou par écrit : <strong>ce fichier suffit-il ?</strong> Citez deux autres protections.</div></li></ol></div>
+      
+    </div>
+    <aside>
+      <div class="done"><div class="cap">C’est terminé quand…</div><ul><li><span class="box"></span><div>Secrets, données réelles et gros fichiers couverts</div></li><li><span class="box"></span><div>Test fait avec Ask puis en mode Agent</div></li><li><span class="box"></span><div>Vous citez 2 autres protections</div></li></ul></div>
+      <div class="tips"><div class="cap">Astuces</div><ul><li><div>Pas de négation <code>!</code> : on n’y <strong>ré-inclut</strong> rien.</div></li><li><div>Exclure <code>package-lock.json</code> et le HTML exporté de Stitch <strong>économise beaucoup de tokens</strong>.</div></li><li><div>Complétez par une <strong>consigne</strong> dans <code>copilot-instructions.md</code> : « ne lis jamais <code>.env*</code> ni <code>exports/</code> ».</div></li></ul></div>
+      <div class="traps"><div class="cap">Pièges à éviter</div><ul><li><div>Croire que le fichier <strong>protège tout</strong> : l’exclusion officielle n’est elle-même <strong>pas appliquée en mode Agent</strong>.</div></li><li><div>Compter sur lui à la place de <code>.gitignore</code>, d’une consigne <strong>et</strong> de la revue humaine : c’est la <strong>défense en profondeur</strong>, aucune couche ne suffit seule.</div></li><li><div>Tester avec un <strong>vrai</strong> secret : utilisez toujours des valeurs factices.</div></li></ul></div>
+      
+      
+    </aside>
+  </div>
+</section>
+
+<section class="atelier t-teal">
+  <header>
+    <div class="num"><span>Atelier</span><b>B</b></div>
+    <div class="ttl">
+      <div class="mod">Module 3 · Limites et précautions</div>
+      <h2>Audit du code généré</h2>
+      <div class="chips"><span class="chip">⏱ 30 min</span><span class="chip">Jour 1 · après-midi</span><span class="chip defi">Audit individuel</span><span class="chip">Tous profils</span></div>
+      <div class="files">Aucun fichier : votre grille d’audit</div>
+    </div>
+  </header>
+  <div class="obj"><div class="cap">Objectif</div><p>Repérer les défauts d’un code <strong>généré en une seule requête</strong>, qui « marche » en démo, puis écrire le prompt qui les aurait évités.</p></div>
+  <div class="grid">
+    <div class="main">
+      <h3>Point de départ</h3><p>Combien de défauts trouvez-vous dans cette fonction ?</p>
+<pre><code>// src/data/off.ts : généré par IA
+const API_KEY = "sk_live_9f3c2a71b8e4";
+export async function fetchProduct(code) {
+  const url = "http://world.openfoodfacts.org/api/v2/product/"
+    + code + ".json?key=" + API_KEY;
+  const res = await fetch(url);
+  const data = await res.json();
+  document.getElementById("card").innerHTML =
+    "&lt;h2&gt;" + data.product.product_name + "&lt;/h2&gt;";
+  localStorage.setItem("last", JSON.stringify(data));
+  return data.product;
+}</code></pre>
+      
+      <h3>Étapes</h3><div class="steps"><ol><li><div><strong>5 min, seul.</strong> Relisez le code ligne par ligne et notez chaque défaut sans le classer.</div></li><li><div><strong>10 min : classez</strong> vos trouvailles par catégorie : bug · performance · sécurité · lisibilité · conformité (aux ADR, aux règles).</div></li><li><div><strong>5 min : priorisez</strong> : impact × probabilité. Quels sont vos trois correctifs en premier ?</div></li><li><div><strong>10 min : corrigez.</strong> Écrivez le <strong>prompt amélioré</strong> qui aurait évité ces défauts, puis le code corrigé, commenté.</div></li><li><div><strong>Restitution</strong> : deux ou trois volontaires présentent leur top 3 ; les autres comparent avec leur liste.</div></li></ol></div>
+      <h3 class="hint">Coup de pouce (dans l’ordre)</h3><div class="hintlist"><ol><li><div>La constante <code>API_KEY</code> : une clé dans une page publiée est… publique. L’API en demande-t-elle une ?</div></li><li><div>Le paramètre <code>code</code> et le début de l’URL : que se passe-t-il si <code>code</code> n’est pas un code-barres ? Et le protocole ?</div></li><li><div>L’appel <code>fetch</code> et la lecture de <code>data.product</code> : que se passe-t-il si le réseau échoue, ou si le produit est inconnu ?</div></li><li><div><code>innerHTML</code> et <code>localStorage</code> : que fait <code>innerHTML</code> avec un nom de produit contenant du HTML ? Que dit votre ADR 0001 du stockage ?</div></li></ol></div>
+    </div>
+    <aside>
+      <div class="done"><div class="cap">C’est terminé quand…</div><ul><li><span class="box"></span><div>Une liste classée par catégorie</div></li><li><span class="box"></span><div>Un top 3 argumenté (impact × probabilité)</div></li><li><span class="box"></span><div>Un prompt amélioré avec des interdits explicites</div></li><li><span class="box"></span><div>La checklist de validation (8 points) appliquée à votre code</div></li></ul></div>
+      <div class="tips"><div class="cap">Astuces</div><ul><li><div>Faites tourner la <strong>checklist de validation</strong> du module : en dessous de six points sur huit, pas de merge.</div></li><li><div>Un bon prompt de correction cite l’<strong>ADR</strong>, impose les <strong>cas d’échec</strong> (délai, <code>res.ok</code>, produit inconnu, hors ligne) et les <strong>tests d’abord</strong>.</div></li><li><div>Les défauts « de sécurité » sont souvent aussi des défauts de <strong>conformité</strong> à vos propres décisions.</div></li></ul></div>
+      <div class="traps"><div class="cap">Pièges à éviter</div><ul><li><div>Se contenter de « ça marche en démo » : le cas nominal n’est qu’un cas sur sept.</div></li><li><div>Chercher seulement la <strong>sécurité</strong> : le code a aussi un défaut de conformité à un ADR et un cas « inconnu » ignoré.</div></li><li><div>Corriger à la main : le but est le <strong>prompt</strong> qui produit la bonne version du premier coup.</div></li></ul></div>
+      
+      
+    </aside>
+  </div>
+</section>
+
+<section class="atelier t-violet">
+  <header>
+    <div class="num"><span>Lab</span><b>4.1</b></div>
+    <div class="ttl">
+      <div class="mod">Sprint 4 · De l’idée à l’interface</div>
+      <h2>Google Stitch : maquettes web + mobile</h2>
+      <div class="chips"><span class="chip">⏱ 40 min</span><span class="chip">Jour 2 · matin</span><span class="chip defi">Prompt à construire</span><span class="chip">Développeurs + PO</span></div>
+      <div class="files"><code>design/stitch/mobile/</code>, <code>design/stitch/web/</code>, <code>src/ui/tokens.css</code></div>
+    </div>
+  </header>
+  <div class="obj"><div class="cap">Objectif</div><p>Générer les écrans clés en <strong>Mobile</strong> puis en <strong>Web</strong> avec Google Stitch, puis en tirer des <strong>jetons de design</strong> et un premier composant dans VS Code, <strong>sans copier-coller le HTML brut</strong>.</p></div>
+  <div class="grid">
+    <div class="main">
+      <h3>Point de départ</h3><p>Compte Google, accès à Stitch, dépôt <code>frigomalin</code> ouvert. Pas de prompt fourni : vous le construisez.</p>
+      
+      <h3>Étapes</h3><div class="steps"><ol><li><div><strong>Dans Stitch</strong>, construisez votre prompt de design : l’application et son public · les <strong>4 écrans</strong> (Inventaire, Ajout/scan, « Que cuisiner ? », Impact) · le style · les contraintes (contraste AA, mobile 360 px, états vides et d’erreur).</div></li><li><div>Générez <strong>Mobile d’abord</strong>, puis le <strong>Web</strong>, avec la <strong>même charte</strong>.</div></li><li><div>Exportez le <strong>HTML et les captures</strong> dans <code>design/stitch/mobile/</code> et <code>design/stitch/web/</code>.</div></li><li><div><strong>Dans VS Code</strong>, joignez les captures au chat et demandez des <strong>jetons de design</strong> : couleurs, espacements, rayons, typographie, dans <code>src/ui/tokens.css</code>.</div></li><li><div>Demandez un premier composant, la <strong>carte produit</strong>, qui n’utilise <strong>que</strong> ces jetons.</div></li><li><div>Option avancée : le <strong>serveur MCP de Stitch</strong>.</div></li></ol></div>
+      
+    </div>
+    <aside>
+      <div class="done"><div class="cap">C’est terminé quand…</div><ul><li><span class="box"></span><div>4 écrans Mobile et Web dans <code>design/stitch/</code></div></li><li><span class="box"></span><div><code>tokens.css</code> existe, aucune couleur en dur</div></li><li><span class="box"></span><div>La carte produit respecte la maquette (AA)</div></li></ul></div>
+      <div class="tips"><div class="cap">Astuces</div><ul><li><div>Donnez à Stitch les <strong>mêmes contraintes</strong> que celles de l’appli : mobile d’abord, états vides, contrastes.</div></li><li><div>Joignez les <strong>captures</strong> plutôt que le HTML : Copilot en tire des jetons, pas du balisage.</div></li><li><div>Excluez <code>design/stitch/**/*.html</code> du contexte (<code>.copilotignore</code>, lab 3.2).</div></li></ul></div>
+      <div class="traps"><div class="cap">Pièges à éviter</div><ul><li><div><strong>Copier le HTML brut de Stitch dans <code>src/</code></strong> : lourd, et il ignore vos conventions.</div></li><li><div>Une couleur « en dur » dans la carte produit : vérifiez avec une recherche de <code>#</code> et de <code>rgb(</code>.</div></li><li><div>Des écrans Mobile et Web qui n’ont pas la <strong>même charte</strong> : générez le second à partir du premier.</div></li></ul></div>
+      
+      
+    </aside>
+  </div>
+</section>
+
+<section class="atelier t-violet">
+  <header>
+    <div class="num"><span>Lab</span><b>4.2</b></div>
+    <div class="ttl">
+      <div class="mod">Sprint 4 · Skills &amp; features</div>
+      <h2>Skill create-component</h2>
+      <div class="chips"><span class="chip">⏱ 15 min</span><span class="chip">Jour 2 · matin</span><span class="chip defi">Fichier à compléter</span><span class="chip">Développeurs · Tech Leads</span></div>
+      <div class="files"><code>.github/skills/create-component/</code> : <code>SKILL.md</code> + <code>template/</code> + <code>check.mjs</code></div>
+    </div>
+  </header>
+  <div class="obj"><div class="cap">Objectif</div><p>Créer le skill <strong>create-component</strong>, avec des gabarits et un <strong>script de vérification</strong> (fichiers présents, aucune couleur en dur).</p></div>
+  <div class="grid">
+    <div class="main">
+      <h3>Point de départ</h3><p>Complétez <code>SKILL.md</code>. Soignez surtout la <strong>description</strong> : c’est elle qui déclenche (ou non) le skill.</p>
+<pre><code>---
+name: …
+description: QUOI + QUAND, 1024 caractères max
+---
+# titre
+1. étapes
+2. Utiliser les gabarits de …
+3. Lancer … et corriger jusqu’à succès</code></pre>
+      
+      <h3>Étapes</h3><div class="steps"><ol><li><div>Créez le dossier <code>.github/skills/create-component/</code> avec <code>SKILL.md</code>, un dossier <code>template/</code> (un composant et son test en gabarit) et <code>check.mjs</code>.</div></li><li><div>Écrivez la <strong>description</strong> : <strong>ce que fait</strong> le skill <strong>et quand</strong> l’utiliser, avec les mots qu’un développeur emploierait (« ajouter un composant »).</div></li><li><div>Dans les étapes : lire <code>tokens.css</code> et les instructions UI, copier les gabarits <strong>sans recopier leur contenu dans la réponse</strong>, nommer en PascalCase, lancer le script et corriger jusqu’à succès.</div></li><li><div>Écrivez <code>check.mjs</code> : il vérifie la présence des fichiers attendus et l’<strong>absence de couleur en dur</strong> (hexadécimal, <code>rgb()</code>).</div></li><li><div><strong>Test décisif</strong> : « ajoute un composant BadgeUrgence », <strong>sans nommer le skill</strong>. Vérifiez dans les Références qu’il s’est chargé seul.</div></li></ol></div>
+      
+    </div>
+    <aside>
+      <div class="done"><div class="cap">C’est terminé quand…</div><ul><li><span class="box"></span><div>Il se déclenche sans être appelé</div></li><li><span class="box"></span><div>Les gabarits sont utilisés</div></li><li><span class="box"></span><div>Le script de vérification passe</div></li></ul></div>
+      <div class="tips"><div class="cap">Astuces</div><ul><li><div>Un skill se <strong>charge à la demande</strong> : seule sa description est lue d’avance. C’est ce qui le distingue des instructions globales.</div></li><li><div>Le script de vérification rend la <strong>preuve</strong> automatique : l’agent doit « corriger jusqu’à succès ».</div></li><li><div>Mettez dans <code>template/</code> ce qui est répétitif ; dans <code>SKILL.md</code>, la méthode.</div></li></ul></div>
+      <div class="traps"><div class="cap">Pièges à éviter</div><ul><li><div>Une <strong>description vague</strong> (« aide pour les composants ») : le skill ne se charge jamais, ou partout.</div></li><li><div>Oublier le <strong>QUAND</strong> dans la description : le modèle ne sait pas quand l’appeler.</div></li><li><div>Recopier le gabarit entier dans le prompt : vous perdez l’intérêt du skill et gonflez le contexte.</div></li></ul></div>
+      
+      <div class="help"><div class="cap">Coincé ?</div><p>Le skill ne se charge pas ? Appelez-le à la main, puis réécrivez sa description avec les <strong>mots de votre demande</strong>.</p></div>
+    </aside>
+  </div>
+</section>
+
+<section class="atelier t-violet">
+  <header>
+    <div class="num"><span>Lab</span><b>5.1</b></div>
+    <div class="ttl">
+      <div class="mod">Sprint 4 · Skills &amp; features</div>
+      <h2>Inventaire : de l’issue au code</h2>
+      <div class="chips"><span class="chip">⏱ 25 min</span><span class="chip">Jour 2 · matin</span><span class="chip defi">Prompt à construire</span><span class="chip">Développeurs</span></div>
+      <div class="files"><code>src/domain/</code>, <code>src/data/</code>, <code>src/ui/Inventory/</code></div>
+    </div>
+  </header>
+  <div class="obj"><div class="cap">Objectif</div><p>Implémenter la fonctionnalité <strong>« Inventaire et dates de péremption »</strong> : un plan avec l’agent <strong>Plan</strong>, puis une implémentation <strong>par lots</strong> en mode Agent, <strong>tests d’abord</strong>.</p></div>
+  <div class="grid">
+    <div class="main">
+      <h3>Point de départ</h3><p>Votre stratégie en deux temps : le <strong>prompt de planification</strong>, puis les <strong>prompts par lot</strong>. Précisez quand vous relisez, committez, et ouvrez une nouvelle session.</p>
+<table><thead><tr><th>Ingrédient</th><th>À utiliser</th></tr></thead><tbody><tr><td>Critères de la feature</td><td>les issues du bonus du lab 1.2, ou la ligne Inventaire de <code>#docs/mvp.md</code></td></tr><tr><td>Contexte ciblé</td><td><code>#PRODUCT.md</code> (glossaire) · <code>#docs/adr/0001-stockage.md</code> · <code>#src/domain/types.ts</code></td></tr><tr><td>Principes et outils</td><td>les principes de <code>copilot-instructions.md</code> · le composant <code>StockItemCard</code> · le skill <code>create-component</code></td></tr><tr><td>Garde-fous</td><td><code>npm test</code>, <code>npm run lint</code> · un commit par lot · nouvelle session au besoin</td></tr></tbody></table>
+      
+      <h3>Étapes</h3><div class="steps"><ol><li><div><strong>Plan.</strong> Avec l’agent Plan : « propose un plan en 3 à 5 lots de 1 à 3 fichiers, tests d’abord, sans écrire de code. »</div></li><li><div><strong>Validez le plan</strong> : corrigez, ajoutez, retirez. C’est votre premier point de contrôle humain.</div></li><li><div><strong>Lot 1</strong> en mode Agent : tests, code, <code>npm test</code> et <code>npm run lint</code>. Relisez le <strong>diff</strong>, committez.</div></li><li><div>Enchaînez les lots : règles de dates, accès aux données, écran Inventaire avec la carte produit, ajout et suppression.</div></li><li><div>Si le contexte enfle, <strong>ouvrez une nouvelle session</strong> (<code>Ctrl+N</code>) avant le lot suivant.</div></li><li><div>Ouvrez l’écran sur le navigateur : il fonctionne ?</div></li></ol></div>
+      
+    </div>
+    <aside>
+      <div class="done"><div class="cap">C’est terminé quand…</div><ul><li><span class="box"></span><div>Chaque scénario Gherkin a son test</div></li><li><span class="box"></span><div>Au moins 3 commits relus, un par lot</div></li><li><span class="box"></span><div><code>npm test</code> et <code>lint</code> passent, l’écran marche</div></li></ul></div>
+      <div class="tips"><div class="cap">Astuces</div><ul><li><div><strong>Pourquoi des lots ?</strong> Un diff de 40 lignes se relit vraiment, un diff de 800 se valide les yeux fermés.</div></li><li><div><strong>Pourquoi un commit par lot ?</strong> Un lot raté se défait d’un geste.</div></li><li><div>Faites écrire le <strong>test avant le code</strong> dans chaque lot : le test fixe le comportement métier.</div></li></ul></div>
+      <div class="traps"><div class="cap">Pièges à éviter</div><ul><li><div>Demander « fais toute la feature » : un diff énorme, impossible à relire.</div></li><li><div><strong>Ne pas relire</strong> le diff avant de committer : le point de contrôle humain disparaît.</div></li><li><div>Un lot qui touche plus de trois fichiers : redécoupez.</div></li><li><div>Une session qui traîne sur toute la feature : le contexte se dilue et la facture grimpe.</div></li></ul></div>
+      
+      <div class="help"><div class="cap">Coincé ?</div><p>L’agent s’égare ? Arrêtez la session, ouvrez-en une neuve, redonnez-lui <strong>un seul lot</strong> avec ses fichiers nommés.</p></div>
+    </aside>
+  </div>
+</section>
+
+<section class="atelier t-violet">
+  <header>
+    <div class="num"><span>Lab</span><b>4.3</b></div>
+    <div class="ttl">
+      <div class="mod">Sprint 4 · Skills &amp; features</div>
+      <h2>Skill openfoodfacts-api → scan</h2>
+      <div class="chips"><span class="chip">⏱ 15 min</span><span class="chip">Jour 2 · matin</span><span class="chip defi">Prompt à construire</span><span class="chip">Développeurs</span></div>
+      <div class="files"><code>.github/skills/openfoodfacts-api/</code> · code dans <code>src/data/off.ts</code></div>
+    </div>
+  </header>
+  <div class="obj"><div class="cap">Objectif</div><p>Créer un skill qui <strong>embarque la documentation utile</strong> de l’API Open Food Facts, puis l’utiliser pour implémenter le <strong>scan</strong> et la <strong>fiche produit</strong>.</p></div>
+  <div class="grid">
+    <div class="main">
+      <h3>Point de départ</h3><p>Construisez le skill (structure + description), puis le prompt d’implémentation. <strong>Récupérez vous-même</strong> un exemple de réponse réelle de l’API. Souvenez-vous de l’audit d’hier !</p>
+<pre><code>URL : https://world.openfoodfacts.org/api/v2/product/{code}.json
+Ingrédients :
+• une réponse réelle, réduite aux champs utiles
+• cas : trouvé / inconnu / hors ligne / lent
+• détection : BarcodeDetector ou bibliothèque
+• principe « hors ligne d’abord »</code></pre>
+      
+      <h3>Étapes</h3><div class="steps"><ol><li><div>Créez le skill : <code>SKILL.md</code> (description : <strong>quand</strong> utiliser l’API et le scan) et un dossier d’exemples.</div></li><li><div>Appelez l’API sur un code-barres réel, <strong>réduisez</strong> la réponse aux champs utiles (code, nom, marque, quantité, image) et enregistrez-la en exemple. Faites de même pour un produit <strong>inconnu</strong>.</div></li><li><div>Écrivez le prompt d’implémentation : fonction d’accès aux données, détection du code-barres, repli en <strong>saisie manuelle</strong>.</div></li><li><div>Imposez les leçons de l’audit : <code>https</code>, <strong>délai maximal</strong>, <code>res.ok</code>, produit inconnu, hors ligne, aucun <code>innerHTML</code>.</div></li><li><div>Les tests utilisent un <strong>fetch simulé</strong>, jamais le réseau. Testez le scan avec un vrai produit, sur téléphone si possible.</div></li></ol></div>
+      
+    </div>
+    <aside>
+      <div class="done"><div class="cap">C’est terminé quand…</div><ul><li><span class="box"></span><div>Scan réussi sur un produit réel</div></li><li><span class="box"></span><div>Inconnu ou hors ligne → saisie manuelle</div></li><li><span class="box"></span><div>Les tests n’appellent jamais le réseau</div></li></ul></div>
+      <div class="tips"><div class="cap">Astuces</div><ul><li><div>Une <strong>vraie réponse réduite</strong> dans le skill vaut mieux qu’une longue documentation : moins de tokens, moins d’invention.</div></li><li><div>Ce lab vient <strong>après</strong> l’écran d’ajout du lab 5.1.</div></li><li><div>Si le navigateur n’a pas de détection native, prévoyez une <strong>bibliothèque</strong> en repli.</div></li></ul></div>
+      <div class="traps"><div class="cap">Pièges à éviter</div><ul><li><div>Documenter l’API <strong>de mémoire</strong> : l’agent invente des champs. Partez d’un exemple réel.</div></li><li><div>Des tests qui <strong>appellent le vrai réseau</strong> : ils échouent hors ligne et ralentissent la CI.</div></li><li><div>Oublier le <strong>statut 0</strong> (produit inconnu) : l’appli plante au lieu de proposer la saisie manuelle.</div></li></ul></div>
+      
+      
+    </aside>
+  </div>
+</section>
+
+<section class="atelier t-violet">
+  <header>
+    <div class="num"><span>Lab</span><b>5.2</b></div>
+    <div class="ttl">
+      <div class="mod">Sprint 4 · Skills &amp; features</div>
+      <h2>« Que cuisiner ? » en TDD</h2>
+      <div class="chips"><span class="chip">⏱ 15 min</span><span class="chip">Jour 2 · matin</span><span class="chip defi">Prompt à trous</span><span class="chip">Développeurs</span></div>
+      <div class="files"><code>src/domain/recipes.test.ts</code> puis <code>src/domain/recipes.ts</code></div>
+    </div>
+  </header>
+  <div class="obj"><div class="cap">Objectif</div><p>Développer l’algorithme de <strong>suggestion de recettes</strong> (score selon les produits qui expirent), en écrivant les <strong>tests d’abord</strong>.</p></div>
+  <div class="grid">
+    <div class="main">
+      <h3>Point de départ</h3><p>Complétez le prompt de l’<strong>étape 1</strong> (tests uniquement). Écrivez vous-même celui de l’<strong>étape 2</strong>.</p>
+<pre><code>Dans src/domain/recipes.test.ts, écris les tests de
+suggestRecipes([paramètres]) qui renvoie [...].
+Règles du score : [au moins 3].
+Cas limites : [au moins 4].
+N’écris pas [...]. Lance les tests et montre-moi qu’ils [...].</code></pre>
+      
+      <h3>Étapes</h3><div class="steps"><ol><li><div><strong>Définissez la règle</strong> avant le prompt : qu’est-ce qui augmente le score d’une recette ? Qu’est-ce qui l’exclut ?</div></li><li><div>Complétez le prompt de l’étape 1 : au moins 3 règles de score, au moins 4 cas limites, <strong>interdit d’écrire l’implémentation</strong>.</div></li><li><div>Lancez : les tests doivent <strong>échouer, pour la bonne raison</strong> (fonction absente ou résultat faux), pas pour une faute de frappe.</div></li><li><div>Écrivez le prompt de l’étape 2 : implémenter <strong>sans modifier le fichier de tests</strong>, terminer par <code>npm test</code>.</div></li><li><div>Vérifiez l’<strong>ordre stable</strong> en cas d’égalité de score.</div></li></ol></div>
+      
+    </div>
+    <aside>
+      <div class="done"><div class="cap">C’est terminé quand…</div><ul><li><span class="box"></span><div>Les tests échouent d’abord, pour la bonne raison</div></li><li><span class="box"></span><div>L’implémentation ne modifie pas les tests</div></li><li><span class="box"></span><div>Ordre stable en cas d’égalité</div></li></ul></div>
+      <div class="tips"><div class="cap">Astuces</div><ul><li><div>Pensez aux cas limites <strong>métier</strong> : stock vide, aucune recette réalisable, produit périmé, quantité insuffisante, égalité de score.</div></li><li><div>Rappelez la différence <strong>DLC / DDM</strong> : l’une exclut, l’autre pas.</div></li><li><div><code>#testFailure</code> donne à l’agent le résultat du dernier test en échec : pratique pour la boucle de correction.</div></li></ul></div>
+      <div class="traps"><div class="cap">Pièges à éviter</div><ul><li><div>Laisser l’agent <strong>modifier les tests</strong> pour qu’ils passent.</div></li><li><div>Des tests qui échouent pour une mauvaise raison (import cassé) : ils ne prouvent rien.</div></li><li><div>Un tri <strong>instable</strong> : deux recettes à égalité changent d’ordre d’un lancement à l’autre.</div></li></ul></div>
+      <div class="bonus"><div class="cap">Bonus</div><p>La <strong>liste de courses</strong> en autonomie : issue, plan, lots, vérification. Sans aucune amorce. Cas à traiter : « en stock mais expire avant les courses ».</p></div>
+      
+    </aside>
+  </div>
+</section>
+
+<section class="atelier t-pink">
+  <header>
+    <div class="num"><span>Quiz</span><b class="long">5.4–7.3</b></div>
+    <div class="ttl">
+      <div class="mod">Modules 4, 5 et 6</div>
+      <h2>Les mini-labs : quiz éclair et démo</h2>
+      <div class="chips"><span class="chip">⏱ 5 min chacun</span><span class="chip">Jour 2 · matin et après-midi</span><span class="chip defi">QCM corrigés + démo</span><span class="chip">Tous profils</span></div>
+      <div class="files">Aucun fichier : on vote, puis on lit la correction</div>
+    </div>
+  </header>
+  <div class="obj"><div class="cap">Objectif</div><p>Fixer en quelques minutes les <strong>réflexes</strong> qui reviennent dans tous les labs : le bon niveau d’assistance, le contexte, le coût. Chaque quiz se joue à voix haute : on vote, le formateur clique, la correction s’affiche.</p></div>
+  <div class="grid">
+    <div class="main">
+      <h3>Point de départ</h3><p>Quatre moments courts dans la journée :</p>
+<ul><li><div><strong>Quiz 5.4</strong> · micro-tâches : six situations, six choix du bon outil.</div></li><li><div><strong>Démo 7.1</strong> · le formateur ouvre la <strong>Chat Debug View</strong> et montre ce qui part vraiment au modèle.</div></li><li><div><strong>Quiz 7.2</strong> · garder le contexte petit.</div></li><li><div><strong>Quiz 7.3</strong> · alléger la facture.</div></li></ul>
+      
+      <h3>Étapes</h3><div class="steps"><ol><li><div>Avant chaque quiz, notez votre réponse <strong>avant</strong> le vote.</div></li><li><div>Pendant la <strong>démo 7.1</strong>, repérez : le prompt système, le contexte joint, les réponses d’outils, les tokens.</div></li><li><div>Ouvrez la <strong>Chat Debug View</strong> sur votre propre session et comparez.</div></li><li><div>Après chaque correction, notez <strong>un</strong> réflexe à adopter lundi.</div></li></ol></div>
+      
+    </div>
+    <aside>
+      <div class="done"><div class="cap">C’est terminé quand…</div><ul><li><span class="box"></span><div>Vos réponses notées avant le vote</div></li><li><span class="box"></span><div>Un réflexe retenu par quiz</div></li><li><span class="box"></span><div>Vous savez ouvrir la Chat Debug View</div></li></ul></div>
+      <div class="tips"><div class="cap">Astuces</div><ul><li><div><strong>Ordre de réflexe</strong> : outil de l’éditeur (renommer, <code>F2</code>) → complétion ou suggestion d’édition → chat inline → session agent (Plan, puis Agent). On monte d’un cran <strong>seulement</strong> si le précédent ne suffit pas.</div></li><li><div><strong>Une tâche, une session</strong> : la technique la plus rentable pour garder le contexte petit.</div></li><li><div>Contexte : deux ou trois fichiers <strong>nommés avec <code>#</code></strong>, un skill réduit aux lignes utiles, <code>/compact</code> au bon moment, <code>/fork</code> pour une variante.</div></li><li><div>Coût : le <strong>bon modèle pour le bon rôle</strong>, les outils inutiles désactivés, un <strong>script</strong> plutôt qu’une boucle dans le chat. Comparez des <strong>tâches réussies</strong>, pas le prix au token.</div></li><li><div>Détail des réflexes : annexe D.</div></li></ul></div>
+      <div class="traps"><div class="cap">Pièges à éviter</div><ul><li><div>Lancer une <strong>session agent</strong> pour un simple renommage : instructions, outils et historique embarqués, coût et latence sans valeur.</div></li><li><div><strong>Modifier les instructions ou changer de modèle</strong> en cours de session : cela casse le cache de prompt.</div></li><li><div>Croire que le coût vient des instructions : le premier poste est souvent les <strong>sorties d’outils</strong>.</div></li></ul></div>
+      
+      
+    </aside>
+  </div>
+</section>
+
+<section class="atelier t-teal">
+  <header>
+    <div class="num"><span>Atelier</span><b>C</b></div>
+    <div class="ttl">
+      <div class="mod">Module 5 · Sécurité et conformité</div>
+      <h2>Analyse d’un incident lié à l’IA</h2>
+      <div class="chips"><span class="chip">⏱ 17 min</span><span class="chip">Jour 2 · fin de matinée</span><span class="chip defi">Analyse individuelle</span><span class="chip">Tous profils</span></div>
+      <div class="files">Aucun fichier : vos réponses aux 5 questions</div>
+    </div>
+  </header>
+  <div class="obj"><div class="cap">Objectif</div><p>Analyser <strong>un incident réel</strong> (2023 à 2026) pour en tirer le contrôle qui l’aurait évité, et vous demander honnêtement si le même scénario est possible <strong>chez vous</strong>.</p></div>
+  <div class="grid">
+    <div class="main">
+      <h3>Point de départ</h3><p>Le formateur vous attribue <strong>un incident</strong> parmi les six du support : <strong>Samsung</strong>, <strong>Replit</strong>, <strong>Amazon Q</strong>, <strong>Nx</strong>, <strong>CamoLeak</strong>, <strong>Clinejection</strong>. Vous travaillez seul, sans regarder l’analyse des autres avant la restitution.</p>
+      
+      <h3>Étapes</h3><div class="steps"><ol><li><div>Lisez la fiche de <strong>votre</strong> incident dans les onglets du support.</div></li><li><div>Répondez aux <strong>cinq questions</strong> par écrit :
+<ul><li><div>Que s’est-il passé ?</div></li><li><div>Quelle est la <strong>cause racine</strong>, technique <strong>et</strong> organisationnelle ?</div></li><li><div>Quelle <strong>catégorie OWASP</strong> (Top 10 des applications LLM) ?</div></li><li><div>Quel <strong>contrôle</strong> l’aurait évité ou détecté ?</div></li><li><div>Le même scénario est-il <strong>possible chez nous</strong> ?</div></li></ul></div></li><li><div><strong>15 minutes</strong> d’analyse, puis <strong>2 minutes</strong> de restitution pour deux ou trois volontaires.</div></li><li><div>Ajoutez le contrôle retenu à votre <strong>charte d’usage</strong> personnelle.</div></li></ol></div>
+      
+    </div>
+    <aside>
+      <div class="done"><div class="cap">C’est terminé quand…</div><ul><li><span class="box"></span><div>Les cinq questions ont une réponse écrite</div></li><li><span class="box"></span><div>La cause racine n’est pas « une erreur de l’IA » seule</div></li><li><span class="box"></span><div>Le contrôle retenu est <strong>concret</strong> (outil, règle, hook, revue)</div></li><li><span class="box"></span><div>Votre réponse à « chez nous ? » est honnête</div></li></ul></div>
+      <div class="tips"><div class="cap">Astuces</div><ul><li><div>Cherchez toujours <strong>deux causes</strong> : une technique et une organisationnelle (droits trop larges, absence de revue, consigne au lieu de contrôle).</div></li><li><div>Reliez le contrôle aux briques du programme : <code>.copilotignore</code>, hook, permissions manuelles, revue de PR, analyse de dépendances.</div></li><li><div>Un gel exprimé en <strong>consigne</strong> n’est pas un contrôle : seul un mécanisme déterministe (hook, permission) l’est.</div></li></ul></div>
+      <div class="traps"><div class="cap">Pièges à éviter</div><ul><li><div>S’arrêter à « l’IA a halluciné » : la vraie question est <strong>pourquoi rien ne l’a arrêtée</strong>.</div></li><li><div>Répondre « chez nous, c’est impossible » sans avoir cherché : c’est la réponse qui fait le moins progresser.</div></li><li><div>Révéler l’analyse avant la restitution : les autres perdent l’exercice.</div></li></ul></div>
+      
+      
+    </aside>
+  </div>
+</section>
+
+<section class="atelier t-violet">
+  <header>
+    <div class="num"><span>Lab</span><b>6.1</b></div>
+    <div class="ttl">
+      <div class="mod">Sprint 6 · Agents &amp; orchestration</div>
+      <h2>Les spécialistes</h2>
+      <div class="chips"><span class="chip">⏱ 20 min</span><span class="chip">Jour 2 · après-midi</span><span class="chip defi">Prompt à construire</span><span class="chip">Tech Leads · Développeurs</span></div>
+      <div class="files"><code>.github/agents/</code> : <code>developer</code>, <code>tester</code>, <code>refactorer</code>, <code>security-reviewer</code> + <code>.agent.md</code></div>
+    </div>
+  </header>
+  <div class="obj"><div class="cap">Objectif</div><p>Créer <strong>4 agents spécialisés</strong>, chacun avec ses outils et son modèle, qui terminent tous par <strong>le même compte rendu court</strong>.</p></div>
+  <div class="grid">
+    <div class="main">
+      <h3>Point de départ</h3><p>Remplissez d’abord le <strong>tableau de conception</strong> et le format du compte rendu, <strong>relisez-les</strong> avec la liste des critères, puis écrivez les 4 fichiers et testez <strong>chaque agent seul</strong>.</p>
+<pre><code>Agent | Rôle | Outils | Modèle | JAMAIS
+developer | … | … | … | …
+tester | … | … | … | …
+refactorer | … | … | … | …
+security-reviewer | … | … | … | …
+Compte rendu commun : …</code></pre>
+      
+      <h3>Étapes</h3><div class="steps"><ol><li><div><strong>Concevez avant d’écrire</strong> : pour chaque agent, rôle en une phrase, outils <strong>strictement nécessaires</strong>, modèle adapté, interdits.</div></li><li><div>Définissez le <strong>compte rendu commun</strong> : un statut (<strong>OK / KO / BLOQUÉ</strong>), les fichiers touchés, les tests, les points ouverts, une recommandation.</div></li><li><div>Écrivez les quatre fichiers. Chacun a une section <strong>« Tu ne fais jamais »</strong>.</div></li><li><div>Le <code>security-reviewer</code> n’a <strong>aucun outil d’édition</strong> : lecture et recherche uniquement.</div></li><li><div><strong>Testez chaque agent seul</strong> sur une petite tâche. Vérifiez le compte rendu.</div></li></ol></div>
+      <h3 class="hint">Coup de pouce (dans l’ordre)</h3><div class="hintlist"><ol><li><div>Le <code>tester</code> ne doit modifier <strong>que</strong> les fichiers de test. Le <code>refactorer</code> ne doit jamais changer un test ni le comportement.</div></li><li><div>Le <code>refactorer</code> exige d’abord des <strong>tests verts</strong> : sinon, il s’arrête.</div></li><li><div>Le <code>security-reviewer</code> rend un tableau gravité / fichier / risque / correctif, et passe en <strong>BLOQUÉ</strong> dès qu’un point est bloquant.</div></li></ol></div>
+    </div>
+    <aside>
+      <div class="done"><div class="cap">C’est terminé quand…</div><ul><li><span class="box"></span><div>4 agents sélectionnables</div></li><li><span class="box"></span><div>Le <code>security-reviewer</code> ne peut rien modifier</div></li><li><span class="box"></span><div>Section « Tu ne fais jamais » partout</div></li></ul></div>
+      <div class="tips"><div class="cap">Astuces</div><ul><li><div>Un format de compte rendu <strong>identique</strong> pour les quatre rend l’orchestration du lab 6.2 trivial.</div></li><li><div>Donnez au <code>security-reviewer</code> une <strong>checklist propre à FrigoMalin</strong> : <code>innerHTML</code> sur données externes, import JSON validé, aucun secret, dépendances auditées.</div></li><li><div>Un modèle de <strong>raisonnement</strong> pour l’audit, un modèle <strong>économique</strong> pour l’exécution.</div></li></ul></div>
+      <div class="traps"><div class="cap">Pièges à éviter</div><ul><li><div>Un agent qui peut <strong>tout faire</strong> : il fera tout, y compris ce qu’on ne lui demandait pas.</div></li><li><div>Un <code>security-reviewer</code> qui peut <strong>éditer</strong> : il corrigera lui-même au lieu de signaler.</div></li><li><div>Des comptes rendus de formats différents : le lead ne saura pas les comparer.</div></li></ul></div>
+      
+      <div class="help"><div class="cap">Coincé ?</div><p>Un agent ne respecte pas son rôle ? Retirez l’outil plutôt que de répéter l’interdit dans le texte.</p></div>
+    </aside>
+  </div>
+</section>
+
+<section class="atelier t-violet">
+  <header>
+    <div class="num"><span>Lab</span><b>6.2</b></div>
+    <div class="ttl">
+      <div class="mod">Sprint 6 · Agents &amp; orchestration</div>
+      <h2>Le feature-lead</h2>
+      <div class="chips"><span class="chip">⏱ 15 min</span><span class="chip">Jour 2 · après-midi</span><span class="chip defi">Fichier à compléter</span><span class="chip">Tech Leads</span></div>
+      <div class="files"><code>.github/agents/feature-lead.agent.md</code> · rapports dans <code>docs/reports/</code></div>
+    </div>
+  </header>
+  <div class="obj"><div class="cap">Objectif</div><p>Créer le <strong>lead</strong> : il planifie, délègue chaque tâche aux spécialistes en <strong>sous-agents</strong>, décide sur leurs comptes rendus et rédige un rapport. <strong>Il ne touche jamais au code.</strong></p></div>
+  <div class="grid">
+    <div class="main">
+      <h3>Point de départ</h3><p>Complétez l’en-tête et les règles de décision. Que décide le lead pour chaque statut ? Quand rend-il la main ?</p>
+<pre><code>tools: ['read', 'search', 'todo', [sous-agents], [rapport]]
+agents: [lesquels ?]
+model: [type]
+
+Statut OK : …
+Statut KO (tests rouges) : …
+Statut BLOQUÉ (audit) : …
+[au bout de combien d’échecs rends-tu la main ?]
+Tu ne fais jamais : …</code></pre>
+      
+      <h3>Étapes</h3><div class="steps"><ol><li><div>Listez dans l’en-tête <strong>uniquement</strong> vos quatre spécialistes sous <code>agents:</code>.</div></li><li><div>Décrivez le <strong>déroulé</strong> : planifier en tâches courtes, <strong>présenter le plan et attendre votre validation</strong>, déléguer dans l’ordre développeur → testeur → refactorer → reviewer de sécurité, en ne transmettant que la tâche.</div></li><li><div>Écrivez la décision pour <strong>chaque statut</strong> : OK, KO (tests rouges), BLOQUÉ (audit).</div></li><li><div>Fixez le <strong>nombre d’échecs</strong> après lequel le lead s’arrête et vous demande.</div></li><li><div>Limitez son écriture à <code>docs/reports/</code> : le rapport, rien d’autre.</div></li></ol></div>
+      
+    </div>
+    <aside>
+      <div class="done"><div class="cap">C’est terminé quand…</div><ul><li><span class="box"></span><div>N’appelle que les 4 spécialistes</div></li><li><span class="box"></span><div>Décision écrite pour OK, KO, BLOQUÉ</div></li><li><span class="box"></span><div>N’écrit que dans <code>docs/reports/</code></div></li></ul></div>
+      <div class="tips"><div class="cap">Astuces</div><ul><li><div>Pas de refactoring tant que les tests sont rouges : écrivez-le comme règle du lead.</div></li><li><div>Sur BLOQUÉ, le lead renvoie au <code>developer</code> <strong>les seuls points bloquants</strong>, puis re-teste et re-audite.</div></li><li><div>Option : les <strong>handoffs</strong> pour valider chaque relais à la main.</div></li></ul></div>
+      <div class="traps"><div class="cap">Pièges à éviter</div><ul><li><div>Un lead qui <strong>peut éditer</strong> : il finit par coder à la place de l’équipe.</div></li><li><div>Aucune règle d’<strong>arrêt</strong> : il boucle indéfiniment sur le même échec (et la facture avec).</div></li><li><div>Une liste <code>agents:</code> trop large : le lead appelle ce qu’il ne devrait pas.</div></li></ul></div>
+      
+      
+    </aside>
+  </div>
+</section>
+
+<section class="atelier t-violet">
+  <header>
+    <div class="num"><span>Lab</span><b>6.3</b></div>
+    <div class="ttl">
+      <div class="mod">Sprint 6 · Agents &amp; orchestration</div>
+      <h2>Orchestration : le mode hors ligne</h2>
+      <div class="chips"><span class="chip">⏱ 20 min</span><span class="chip">Jour 2 · après-midi</span><span class="chip defi">Prompt à construire</span><span class="chip">Tech Leads · Développeurs</span></div>
+      <div class="files">Aucun nouvel agent · code dans <code>src/</code> et <code>public/</code> · rapport <code>docs/reports/pwa-hors-ligne.md</code></div>
+    </div>
+  </header>
+  <div class="obj"><div class="cap">Objectif</div><p>Confier une <strong>vraie feature</strong> au feature-lead et le laisser orchestrer : plan validé, délégations, décisions sur les comptes rendus, rapport final.</p></div>
+  <div class="grid">
+    <div class="main">
+      <h3>Point de départ</h3><p>Écrivez le prompt confié au <code>feature-lead</code> : la feature (<strong>PWA installable et hors ligne</strong>), le périmètre (manifeste, service worker, icônes, bannière), le <strong>hors périmètre</strong>, les principes, le critère de fin, le rapport attendu.</p>
+      
+      <h3>Étapes</h3><div class="steps"><ol><li><div>Rédigez le prompt : <strong>QUOI</strong> et <strong>QUAND c’est fini</strong>. Le <strong>COMMENT</strong> est déjà dans l’agent.</div></li><li><div>Lancez-le. <strong>Validez le plan</strong> avant toute délégation.</div></li><li><div>Observez les <strong>sous-agents</strong> dans la vue Chat pendant qu’ils tournent.</div></li><li><div>Lisez le <strong>rapport</strong> : combien de tâches, combien de retours au <code>developer</code>, quelle décision du lead vous auriez prise autrement.</div></li><li><div>Testez : l’application est installable et se recharge <strong>hors ligne</strong>.</div></li></ol></div>
+      
+    </div>
+    <aside>
+      <div class="done"><div class="cap">C’est terminé quand…</div><ul><li><span class="box"></span><div>Plan validé avant toute délégation</div></li><li><span class="box"></span><div>Aucun fichier modifié hors <code>docs/reports/</code> par le lead</div></li><li><span class="box"></span><div>Décisions et raisons dans le rapport</div></li><li><span class="box"></span><div>Installable, se recharge hors ligne</div></li></ul></div>
+      <div class="tips"><div class="cap">Astuces</div><ul><li><div>Si vous <strong>redictez les étapes</strong> dans le prompt, c’est que votre lead est mal écrit : corrigez l’agent, pas le prompt.</div></li><li><div>Mettez le <strong>critère de fin</strong> en commandes : <code>npm test</code> et le build passent, installable, rechargeable hors ligne.</div></li><li><div>Nommez explicitement le <strong>hors périmètre</strong> : synchronisation, notifications push.</div></li></ul></div>
+      <div class="traps"><div class="cap">Pièges à éviter</div><ul><li><div><strong>Le piège classique</strong> : le service worker ignore le chemin <code>/frigomalin/</code> de GitHub Pages. Si l’équipe ne l’a pas vu, c’est à <strong>vous</strong> de le voir.</div></li><li><div>Lancer sans valider le plan : vous découvrez la dérive à la fin.</div></li><li><div>Un bundle qui dépasse le budget de poids fixé dans vos principes.</div></li></ul></div>
+      <div class="bonus"><div class="cap">Bonus</div><p><strong>Bonus 6.4</strong> : <code>qa-explorer</code>, un agent qui teste l’appli comme un humain, avec le <strong>MCP Playwright</strong>.</p></div>
+      
+    </aside>
+  </div>
+</section>
+
+<section class="atelier t-violet">
+  <header>
+    <div class="num"><span>Lab</span><b>8.1</b></div>
+    <div class="ttl">
+      <div class="mod">Sprint 8 · Garde-fous</div>
+      <h2>Un hook : lint et formatage</h2>
+      <div class="chips"><span class="chip">⏱ 10 min</span><span class="chip">Jour 2 · après-midi</span><span class="chip defi">Fichier à compléter</span><span class="chip">Tech Leads · Développeurs</span></div>
+      <div class="files"><code>.github/hooks/quality.json</code></div>
+    </div>
+  </header>
+  <div class="obj"><div class="cap">Objectif</div><p>Créer un <strong>hook</strong> qui lance le lint et le formatage <strong>automatiquement</strong> chaque fois que l’agent modifie un fichier.</p></div>
+  <div class="grid">
+    <div class="main">
+      <h3>Point de départ</h3><p>Complétez, puis demandez une modification <strong>volontairement mal formatée</strong> pour vérifier le déclenchement.</p>
+<pre><code>{
+  "version": …,
+  "hooks": {
+    "[événement APRÈS un outil]": [{
+      "type": "command", "matcher": [quels outils ?],
+      "bash": …, "powershell": …,
+      "timeoutSec": …
+    }]
+  }
+}</code></pre>
+      
+      <h3>Étapes</h3><div class="steps"><ol><li><div>Un hook, c’est une <strong>commande exécutée par l’outil à un moment précis</strong>, quoi que pense le modèle. Choisissez l’événement : <strong>après</strong> un outil d’édition.</div></li><li><div>Réglez le <code>matcher</code> sur les outils qui <strong>modifient</strong> des fichiers.</div></li><li><div>Écrivez la commande en <strong>deux versions</strong> : <code>bash</code> (Linux, macOS) et <code>powershell</code> (Windows). Lint avec correction automatique, puis formatage.</div></li><li><div>Fixez un <code>timeoutSec</code> raisonnable.</div></li><li><div>Demandez à l’agent d’ajouter une fonction <strong>mal indentée</strong> : le fichier doit ressortir corrigé, sans que vous le demandiez.</div></li></ol></div>
+      
+    </div>
+    <aside>
+      <div class="done"><div class="cap">C’est terminé quand…</div><ul><li><span class="box"></span><div>Se déclenche après une édition</div></li><li><span class="box"></span><div>Fonctionne sous Windows et Linux</div></li><li><span class="box"></span><div>Un fichier mal formaté est corrigé seul</div></li></ul></div>
+      <div class="tips"><div class="cap">Astuces</div><ul><li><div><strong>Consigne</strong> (« pense à lancer le lint ») : probabiliste. <strong>Hook</strong> : déterministe.</div></li><li><div>Un hook doit être <strong>rapide</strong> : dix hooks lents ralentissent chaque édition.</div></li><li><div>Pour renvoyer les erreurs restantes au modèle, le hook peut écrire un JSON <code>additionalContext</code> sur sa sortie standard.</div></li></ul></div>
+      <div class="traps"><div class="cap">Pièges à éviter</div><ul><li><div>Un <code>matcher</code> qui ne correspond à <strong>aucun</strong> outil : le hook ne se déclenche jamais. Le nom exact de l’outil d’édition dépend de la version : <strong>vérifiez-le</strong> dans les journaux de debug avant d’écrire le matcher.</div></li><li><div>Ne fournir que la commande <code>bash</code> : le hook ne fait <strong>rien</strong> sous Windows.</div></li><li><div>Un timeout trop court ou trop long : trop court, le hook est coupé ; trop long, l’agent attend.</div></li></ul></div>
+      
+      
+    </aside>
+  </div>
+</section>
+
+<section class="atelier t-violet">
+  <header>
+    <div class="num"><span>Lab</span><b>8.2</b></div>
+    <div class="ttl">
+      <div class="mod">Sprint 8 · Garde-fous</div>
+      <h2>Tests unitaires &amp; E2E par l’agent tester</h2>
+      <div class="chips"><span class="chip">⏱ 15 min</span><span class="chip">Jour 2 · après-midi</span><span class="chip defi">Prompt à trous</span><span class="chip">Développeurs · QA</span></div>
+      <div class="files"><code>src/domain/*.test.ts</code> · <code>tests/e2e/</code></div>
+    </div>
+  </header>
+  <div class="obj"><div class="cap">Objectif</div><p>Compléter la couverture : <strong>tests unitaires</strong> des règles de dates et <strong>3 tests E2E Playwright</strong> des parcours critiques, en mobile et bureau.</p></div>
+  <div class="grid">
+    <div class="main">
+      <h3>Point de départ</h3><p>Complétez le prompt pour l’agent <code>tester</code>.</p>
+<pre><code>Écris les tests manquants pour [fichier(s)].
+Cas limites de dates : [au moins 4].
+Puis 3 tests Playwright : [parcours], en [résolution(s)].
+Règles : [comment rendre les tests stables ?]
+Termine par [...].</code></pre>
+      
+      <h3>Étapes</h3><div class="steps"><ol><li><div>Nommez les fichiers de dates (<code>#src/domain/…</code>) : l’agent n’a pas à fouiller tout le projet.</div></li><li><div>Écrivez <strong>quatre cas limites</strong> de dates qui cassent souvent : ajout à 23 h 59 et consultation à 0 h 01, <strong>changement d’heure</strong> (mars, octobre), <strong>fuseaux</strong> Europe/Paris contre UTC, 29 février, DDM contre DLC dépassée.</div></li><li><div>Choisissez <strong>trois parcours</strong> : ajouter un produit puis le retrouver trié · marquer consommé puis voir l’impact · passer hors ligne puis recharger sans perte. En <strong>360×800</strong> et <strong>1280×800</strong>.</div></li><li><div>Écrivez les règles de <strong>stabilité</strong> : date figée, sélecteurs par rôle, aucune attente fixe, base vidée avant chaque test.</div></li><li><div>Terminez par <code>npm test</code> et <code>npm run test:e2e</code>, et un résumé en 3 lignes.</div></li></ol></div>
+      
+    </div>
+    <aside>
+      <div class="done"><div class="cap">C’est terminé quand…</div><ul><li><span class="box"></span><div>Les tests de dates passent à toute heure</div></li><li><span class="box"></span><div>3 tests E2E verts en local</div></li><li><span class="box"></span><div>Aucun sélecteur CSS fragile</div></li></ul></div>
+      <div class="tips"><div class="cap">Astuces</div><ul><li><div>Figez la date : <code>vi.setSystemTime</code> côté unitaire, <code>page.clock</code> côté Playwright.</div></li><li><div>Les sélecteurs par <strong>rôle</strong> (<code>getByRole</code>, <code>getByLabel</code>) testent aussi l’<strong>accessibilité</strong>.</div></li><li><div>Videz la base IndexedDB <strong>avant chaque test</strong> : chaque test part d’un état propre.</div></li></ul></div>
+      <div class="traps"><div class="cap">Pièges à éviter</div><ul><li><div>Des tests qui passent <strong>le matin et échouent le soir</strong> : vraie date du jour dans les tests.</div></li><li><div><code>waitForTimeout</code> (attente fixe) : source numéro un de tests instables.</div></li><li><div>Des sélecteurs CSS fragiles : le moindre changement de style casse le test.</div></li></ul></div>
+      <div class="bonus"><div class="cap">Bonus</div><p><strong>Bonus 8.3</strong> : une revue de PR par Copilot, guidée par <strong>vos</strong> critères (dont la sécurité côté interface).</p></div>
+      
+    </aside>
+  </div>
+</section>
+
+<section class="atelier t-teal">
+  <header>
+    <div class="num"><span>Atelier</span><b>D</b></div>
+    <div class="ttl">
+      <div class="mod">Module 6 · Qualité et maintenabilité</div>
+      <h2>Améliorer un code produit par IA</h2>
+      <div class="chips"><span class="chip">⏱ 30 min</span><span class="chip">Jour 2 · après-midi</span><span class="chip defi">Refactoring guidé</span><span class="chip">Développeurs</span></div>
+      <div class="files">Aucun fichier imposé : votre version améliorée</div>
+    </div>
+  </header>
+  <div class="obj"><div class="cap">Objectif</div><p>Améliorer un code généré de façon <strong>outillée et testée</strong>, puis capitaliser sous forme de <strong>règle</strong>, de <strong>skill</strong> ou de <strong>checklist</strong>.</p></div>
+  <div class="grid">
+    <div class="main">
+      <h3>Point de départ</h3><p>La fonction qui calcule les <strong>kilos et les euros sauvés</strong> : elle marche sur l’exemple de la démo.</p>
+<pre><code>export function computeImpact(items: any[]) {
+  let kg = 0, euros = 0;
+  for (let i = 0; i &lt; items.length; i++) {
+    for (let j = 0; j &lt; items.length; j++)
+      if (i != j &amp;&amp; items[i].id == items[j].id) items.splice(j, 1);
+    const it = items[i];
+    if (it.status == 'consommé' &amp;&amp; new Date(it.expiresOn) &gt;= new Date()) {
+      kg += it.unit == 'g' ? it.quantity / 1000 : it.quantity;
+      euros += it.quantity * 0.0035;
+    }
+  }
+  return { kg: Math.round(kg * 100) / 100, euros: euros.toFixed(2) };
+}</code></pre>
+      
+      <h3>Étapes</h3><div class="steps"><ol><li><div><strong>Caractériser</strong> : écrivez des tests qui <strong>figent le comportement actuel</strong>, même les bugs, pour ne rien casser sans le savoir.</div></li><li><div><strong>Analyser</strong> : lint strict, types, analyse statique. Listez ce que vous trouvez.</div></li><li><div><strong>Refactorer avec l’IA</strong>, à petits pas, tests au vert à chaque pas.</div></li><li><div><strong>Rétro-prompt</strong> : écrivez le prompt qui aurait produit la bonne version du premier coup.</div></li><li><div><strong>Capitaliser</strong> : une règle pour vos instructions, un skill ou votre checklist de revue.</div></li><li><div><strong>Restitution</strong> : deux ou trois volontaires, 5 minutes en tout. Le formateur affiche ensuite la version « Après » pour comparer.</div></li></ol></div>
+      <h3 class="hint">Coup de pouce (dans l’ordre)</h3><div class="hintlist"><ol><li><div>Cherchez ce que fait la boucle quand on retire un élément <strong>pendant</strong> qu’on la parcourt.</div></li><li><div>Que vaut <code>new Date('2026-10-11')</code> à Paris ? Et que fait <code>new Date()</code> dans une fonction du domaine ?</div></li><li><div>Un yaourt en « pièce », un litre en « L » : que comptent-ils dans les « kg » ?</div></li><li><div>Regardez le <code>0.0035</code> et le type du champ <code>euros</code> renvoyé.</div></li></ol></div>
+    </div>
+    <aside>
+      <div class="done"><div class="cap">C’est terminé quand…</div><ul><li><span class="box"></span><div>Des tests de caractérisation écrits <strong>avant</strong> de refactorer</div></li><li><span class="box"></span><div>La fonction est pure, sans mutation, avec la date en paramètre</div></li><li><span class="box"></span><div>Un prompt rétro-ingénieré avec les cas de fuseau</div></li><li><span class="box"></span><div>Une règle ou un skill ajouté à votre dépôt</div></li></ul></div>
+      <div class="tips"><div class="cap">Astuces</div><ul><li><div>Un bon prompt de refactoring cite les <strong>fichiers de types et de dates</strong>, impose « fonction pure, <code>today</code> en paramètre, aucune mutation », liste toutes les unités et demande les tests <strong>d’abord</strong>.</div></li><li><div>Remplacez les nombres magiques par des <strong>constantes nommées</strong>.</div></li><li><div>Gardez un <strong>arrondi</strong> unique, utilisé partout.</div></li></ul></div>
+      <div class="traps"><div class="cap">Pièges à éviter</div><ul><li><div>Refactorer <strong>sans tests</strong> : vous ne saurez jamais ce que vous avez cassé.</div></li><li><div>Corriger tout d’un coup : un seul pas à la fois.</div></li><li><div>Compter des <strong>millilitres, litres ou pièces comme des kilos</strong> : « 4 yaourts = 4 kg ».</div></li></ul></div>
+      
+      
+    </aside>
+  </div>
+</section>
+
+<section class="atelier t-violet">
+  <header>
+    <div class="num"><span>Lab</span><b>9.1</b></div>
+    <div class="ttl">
+      <div class="mod">Sprint 9 · CI/CD &amp; GitHub Pages</div>
+      <h2>Le workflow de déploiement</h2>
+      <div class="chips"><span class="chip">⏱ 12 min</span><span class="chip">Jour 2 · fin d’après-midi</span><span class="chip defi">Rétro-prompt</span><span class="chip">Développeurs · DevOps</span></div>
+      <div class="files"><code>.github/workflows/deploy-pages.yml</code> · puis Settings → Pages → Source : GitHub Actions</div>
+    </div>
+  </header>
+  <div class="obj"><div class="cap">Objectif</div><p>Faire générer, puis <strong>fiabiliser</strong>, le workflow qui teste et publie FrigoMalin sur <strong>GitHub Pages</strong>.</p></div>
+  <div class="grid">
+    <div class="main">
+      <h3>Point de départ</h3><p>Voici le <strong>résultat attendu</strong>. Écrivez le prompt qui produit ce workflow du premier coup.</p>
+<pre><code>Résultat attendu
+• https://&lt;compte&gt;.github.io/frigomalin/ s’affiche, s’installe, marche hors ligne
+• Rafraîchir /frigomalin/recettes ne donne pas de 404
+• Un test en échec bloque la publication
+• Une seule publication à la fois
+Jobs : build (lint → tests → build → E2E) → deploy</code></pre>
+      
+      <h3>Étapes</h3><div class="steps"><ol><li><div>Écrivez le prompt pour l’agent <code>developer</code> : déclencheurs, permissions, ordre des étapes du job de build, job de déploiement séparé.</div></li><li><div>Précisez les <strong>déclencheurs</strong> : un push sur <code>main</code> et un lancement manuel.</div></li><li><div>Imposez l’<strong>ordre de la qualité</strong> : lint, tests unitaires, build, puis E2E contre l’aperçu local, avant l’envoi de l’artefact.</div></li><li><div>Demandez de <strong>vérifier les versions actuelles</strong> des actions officielles.</div></li><li><div>Poussez, puis dans <strong>Settings → Pages → Source</strong>, choisissez <strong>GitHub Actions</strong>.</div></li><li><div>Ouvrez l’URL <strong>sur votre téléphone</strong> : installez l’application, coupez le réseau, rechargez.</div></li></ol></div>
+      
+    </div>
+    <aside>
+      <div class="done"><div class="cap">C’est terminé quand…</div><ul><li><span class="box"></span><div>L’URL publique fonctionne</div></li><li><span class="box"></span><div>Un test cassé bloque la publication</div></li><li><span class="box"></span><div>Rafraîchir une page profonde marche</div></li></ul></div>
+      <div class="tips"><div class="cap">Astuces</div><ul><li><div>Le <strong>déploiement dépend du build</strong> : un test cassé coupe la chaîne, par construction.</div></li><li><div>Une seule publication à la fois : une règle de <strong>concurrence</strong> sans annulation des déploiements en cours.</div></li><li><div>Pour rafraîchir une page profonde, appliquez ce que décide votre <strong>ADR de routage</strong> (lab 2.2) : repli <code>404.html</code> ou hash.</div></li></ul></div>
+      <div class="traps"><div class="cap">Pièges à éviter</div><ul><li><div>Oublier de passer la source de Pages à <strong>GitHub Actions</strong> : le workflow réussit, mais rien n’est publié.</div></li><li><div>Des <strong>permissions</strong> trop larges ou absentes : seules celles nécessaires au déploiement sont à accorder.</div></li><li><div>Un <code>base</code> de Vite qui ne correspond pas au nom du dépôt : page blanche (voir lab 3.1).</div></li><li><div>Se fier à des <strong>versions d’actions</strong> recopiées de mémoire : demandez à les vérifier.</div></li></ul></div>
+      
+      <div class="help"><div class="cap">Coincé ?</div><p>La page est blanche ? Ouvrez la console du navigateur : une erreur 404 sur les fichiers JS signale presque toujours un <code>base</code> incorrect.</p></div>
+    </aside>
+  </div>
+</section>
+
+<section class="annexe t-navy">
+  <div class="ahead"><div class="lt">A</div><div><div class="k">Annexe A · cheat sheet</div><h2>Les fichiers qui pilotent Copilot</h2></div></div>
+  <div class="two"><div><h3>Qui est chargé, et quand ?</h3>
+<table><thead><tr><th>Fichier</th><th>Où</th><th>Chargé</th><th>Lab</th></tr></thead><tbody><tr><td>Contexte produit</td><td><code>PRODUCT.md</code> (racine)</td><td>quand vous le joignez (<code>#PRODUCT.md</code>)</td><td>1.1</td></tr><tr><td>Instructions globales</td><td><code>.github/copilot-instructions.md</code></td><td><strong>à chaque requête</strong></td><td>3.3</td></tr><tr><td>Instructions ciblées</td><td><code>.github/instructions/*.instructions.md</code></td><td>si <code>applyTo</code> correspond aux fichiers touchés</td><td>3.4</td></tr><tr><td>Skill</td><td><code>.github/skills/&lt;nom&gt;/SKILL.md</code></td><td><strong>à la demande</strong> (selon la description)</td><td>4.2, 4.3</td></tr><tr><td>Agent</td><td><code>.github/agents/*.agent.md</code></td><td>quand vous le choisissez, ou en sous-agent</td><td>2.1, 6.x</td></tr><tr><td>Hook</td><td><code>.github/hooks/*.json</code></td><td>à un événement précis, <strong>quoi que pense le modèle</strong></td><td>8.1</td></tr><tr><td>Exclusion</td><td><code>.copilotignore</code> (racine)</td><td>quand Copilot lit vos fichiers (avec limites, voir lab 3.2)</td><td>3.2</td></tr><tr><td>Serveurs MCP</td><td><code>.mcp.json</code> (racine)</td><td>quand l’agent utilise un serveur partagé (politique MCP à activer en Business)</td><td>1.2 bonus</td></tr></tbody></table>
+<p><strong>Règle d’or</strong> : tout vit dans le <strong>dépôt</strong>, jamais dans votre profil VS Code. Relu en PR, partagé, identique pour toute l’équipe.</p>
+<h3>Le bon fichier pour la bonne chose</h3>
+<ul><li><div>Une règle qui vaut <strong>toujours</strong> → instructions globales (&lt; 60 lignes).</div></li><li><div>Une règle qui vaut pour <strong>un type de fichier</strong> → instructions ciblées.</div></li><li><div>Un <strong>savoir-faire</strong> qui n’a besoin de se charger que parfois → skill.</div></li><li><div>Un <strong>rôle</strong> avec ses droits → agent.</div></li><li><div>Une règle qui ne doit <strong>jamais</strong> être oubliée → hook.</div></li><li><div>Un fichier à <strong>ne jamais montrer</strong> → <code>.copilotignore</code>, <strong>plus</strong> une consigne, <strong>plus</strong> <code>.gitignore</code>, <strong>plus</strong> la revue.</div></li></ul></div><div><h3>Les en-têtes à connaître</h3>
+<pre><code># instructions ciblées
+---
+applyTo: "tests/**"
+description: règles des tests
+---
+
+# skill : SKILL.md
+---
+name: create-component
+description: QUOI + QUAND (1024 car. max)
+---
+
+# agent : *.agent.md
+---
+name: architect
+description: quand utiliser cet agent
+tools: ['read', 'search', 'web']
+---</code></pre>
+<h3>Un hook en un coup d’œil</h3>
+<pre><code>{ "version": 1,
+  "hooks": { "postToolUse": [{
+    "type": "command", "matcher": "edit|create",
+    "bash": "…", "powershell": "…",
+    "timeoutSec": 60 }] } }</code></pre>
+<p>Le nom exact de l’outil d’édition dépend de la version : vérifiez-le dans les journaux de debug.</p>
+<h3>Trois erreurs qui ne préviennent pas</h3>
+<ul><li><div><code>applyTo</code> mal orthographié : le fichier n’est <strong>jamais</strong> appliqué.</div></li><li><div>Description de skill ou d’agent vague : jamais choisi, ou choisi partout.</div></li><li><div>Deux fichiers qui se contredisent (<code>copilot-instructions.md</code> et <code>AGENTS.md</code>) : le modèle tranche au hasard.</div></li></ul></div></div>
+</section>
+
+<section class="annexe t-blue">
+  <div class="ahead"><div class="lt">B</div><div><div class="k">Annexe B · cheat sheet</div><h2>Écrire un bon prompt</h2></div></div>
+  <div class="two"><div><h3>Les cinq ingrédients</h3>
+<table><thead><tr><th>Ingrédient</th><th>Question</th><th>Exemple FrigoMalin</th></tr></thead><tbody><tr><td><strong>Rôle</strong></td><td>qui parle ?</td><td>l’agent <code>architect</code>, ou « TypeScript senior »</td></tr><tr><td><strong>Contexte ciblé</strong></td><td>où regarder ?</td><td><code>#PRODUCT.md</code>, <code>#docs/adr/0001-stockage.md</code></td></tr><tr><td><strong>Tâche bornée</strong></td><td>quoi, et seulement quoi ?</td><td>« ne rédige que cet ADR »</td></tr><tr><td><strong>Contraintes et format</strong></td><td>quelles règles, quelle forme ?</td><td>« dans <code>src/domain</code>, fonction pure »</td></tr><tr><td><strong>Critère de fin</strong></td><td>à quoi voit-on que c’est fini ?</td><td>« termine par <code>npm test</code> au vert »</td></tr></tbody></table>
+<p>Le critère de fin est le plus oublié. Sans lui, c’est l’agent qui décide quand il a fini.</p>
+<h3>Six techniques qui changent tout</h3>
+<ol><li><div><strong>Les questions d’abord</strong> quand le besoin est flou.</div></li><li><div><strong>Le plan avant le code</strong> pour toute tâche multi-fichiers.</div></li><li><div><strong>Les exemples</strong> (few-shot) pour imposer un format ou un style.</div></li><li><div><strong>Les tests d’abord</strong> pour fixer le comportement avant le code.</div></li><li><div><strong>Le rétro-prompt</strong> : vous avez le résultat voulu, retrouvez la consigne.</div></li><li><div><strong>Un critère de fin vérifiable</strong>, toujours.</div></li></ol>
+<h3>À éviter</h3>
+<p>« Fais-le bien » · « corrige tout » · « voici tout le projet » · « écris du code propre ».</p></div><div><h3>Gabarits à adapter</h3>
+<pre><code>Clarifier
+Je veux [objectif]. Avant d’écrire, pose-moi au plus 5
+questions sur ce qui est ambigu. Attends mes réponses.</code></pre>
+<pre><code>Planifier (rôle Plan)
+À partir de #[fichiers], propose un plan en 3 à 5 lots
+de 1 à 3 fichiers, tests d’abord, sans écrire de code.</code></pre>
+<pre><code>Un lot (rôle Agent)
+Lot 1 seulement. Écris les tests, puis le code. Lance
+npm test et npm run lint. Arrête-toi quand ils passent.</code></pre>
+<pre><code>Tests d’abord
+Écris uniquement les tests de [fonction] : règles [..],
+cas limites [..]. N’écris pas l’implémentation. Lance
+les tests et montre-moi qu’ils échouent.</code></pre>
+<pre><code>Rétro-prompt
+Voici le résultat attendu : [résultat]. Écris le prompt
+qui le produit du premier coup, avec les 5 ingrédients.</code></pre>
+<pre><code>Relire
+Relis ton diff : oublis, cas limites, écarts au plan
+et aux ADR. Liste-les, ne corrige rien.</code></pre></div></div>
+</section>
+
+<section class="annexe t-violet">
+  <div class="ahead"><div class="lt">C</div><div><div class="k">Annexe C · cheat sheet</div><h2>Dépannage : symptôme, cause, remède</h2></div></div>
+  <div class="two"><div><table><thead><tr><th>Symptôme</th><th>Cause probable</th><th>Remède</th></tr></thead><tbody><tr><td>L’agent reste <strong>bloqué</strong> sur un terminal</td><td>l’outil de création pose une question au clavier</td><td><code>Ctrl+C</code>, relancer avec des commandes non interactives (<code>--yes</code>)</td></tr><tr><td><strong>Page blanche</strong> sur GitHub Pages</td><td><code>base</code> de Vite ne correspond pas au nom du dépôt</td><td>régler <code>base: '/frigomalin/'</code>, reconstruire</td></tr><tr><td><strong>404</strong> en rafraîchissant <code>/recettes</code></td><td>Pages ne réécrit pas les URL</td><td>suivre l’ADR de routage : hash ou repli <code>404.html</code></td></tr><tr><td>Le workflow est vert mais <strong>rien n’est publié</strong></td><td>source de Pages non passée sur GitHub Actions</td><td>Settings → Pages → Source : GitHub Actions</td></tr><tr><td>Le <strong>skill ne se charge pas</strong></td><td>description vague ou sans le QUAND</td><td>réécrire avec les mots de votre demande ; l’appeler à la main pour tester</td></tr><tr><td>L’<strong>agent n’apparaît pas</strong></td><td>mauvais dossier, extension ou en-tête</td><td><code>.github/agents/*.agent.md</code>, trois tirets</td></tr><tr><td>Une règle ciblée <strong>ne s’applique jamais</strong></td><td><code>applyTo</code> mal orthographié</td><td>corriger le motif ; vérifier dans les Références</td></tr><tr><td>Une règle ciblée se charge <strong>partout</strong></td><td><code>applyTo: "**"</code></td><td>resserrer le motif</td></tr><tr><td>Copilot <strong>ignore</strong> mes instructions</td><td>fichier trop long ou contradictoire</td><td>&lt; 60 lignes, chaque ligne vérifiable, un seul fichier global</td></tr><tr><td><strong>Serveur MCP</strong> indisponible</td><td>désactivé par défaut en Business ou Enterprise</td><td>demander l’activation à votre administrateur</td></tr><tr><td><strong>Mermaid</strong> ne s’affiche pas</td><td>syntaxe invalide</td><td>demander à Copilot de corriger, libellés entre guillemets</td></tr><tr><td>Le <strong>hook ne se déclenche pas</strong></td><td><code>matcher</code> ne correspond à aucun outil</td><td>vérifier le nom de l’outil dans les journaux de debug</td></tr><tr><td>Le hook ne fait rien sous <strong>Windows</strong></td><td>seule la commande <code>bash</code> est fournie</td><td>ajouter la commande <code>powershell</code></td></tr><tr><td>Les tests <strong>échouent le soir</strong></td><td>vraie date du jour dans les tests</td><td>figer la date (<code>vi.setSystemTime</code>, <code>page.clock</code>)</td></tr><tr><td>Test E2E <strong>instable</strong></td><td>attente fixe ou sélecteur CSS fragile</td><td><code>getByRole</code>, pas de <code>waitForTimeout</code>, base vidée avant chaque test</td></tr><tr><td>Les tests <strong>appellent Internet</strong></td><td><code>fetch</code> non simulé</td><td>simuler <code>fetch</code> dans les tests</td></tr><tr><td>L’<strong>agent modifie mes tests</strong></td><td>rien ne l’interdit</td><td>l’écrire dans l’agent et dans le prompt ; relire le diff des tests d’abord</td></tr><tr><td>Une <strong>fonction de date</strong> casse près de minuit</td><td>fuseau (UTC contre Paris)</td><td>recevoir <code>today</code> en paramètre, tester Europe/Paris et UTC</td></tr><tr><td>Le <strong>service worker</strong> ne marche pas sur Pages</td><td>il ignore le chemin <code>/frigomalin/</code></td><td>déclarer le bon chemin de base et de portée</td></tr><tr><td><strong>Lecture d’un <code>.env</code></strong> malgré l’exclusion</td><td>l’exclusion n’est pas appliquée en mode Agent</td><td>consigne d’interdiction + <code>.gitignore</code> + hook + revue</td></tr><tr><td>La <strong>session devient lente</strong> et chère</td><td>contexte trop gros</td><td>nouvelle session (<code>Ctrl+N</code>), <code>/compact</code>, fichiers nommés avec <code>#</code></td></tr></tbody></table></div><div></div></div>
+</section>
+
+<section class="annexe t-teal">
+  <div class="ahead"><div class="lt">D</div><div><div class="k">Annexe D · cheat sheet</div><h2>Contexte et coût : les bons réflexes</h2></div></div>
+  <div class="two"><div><h3>Savoir ce qui part au modèle</h3>
+<ul><li><div>Ouvrez la <strong>Chat Debug View</strong> (démo 7.1) : le prompt système (vos instructions), le <strong>contexte</strong> joint, les <strong>réponses d’outils</strong>, les <strong>tokens</strong>.</div></li><li><div>Les instructions ciblées n’apparaissent que si l’agent touche les fichiers concernés.</div></li><li><div>Le premier poste de tokens vient souvent des <strong>sorties d’outils</strong>, pas des instructions.</div></li><li><div>Survolez le <strong>pied de la réponse</strong> : les tokens, dont ceux en cache (le cache de prompt).</div></li></ul>
+<h3>Choisir le bon niveau d’assistance</h3>
+<p>Du moins cher au plus cher : un outil de l’éditeur (renommer avec <code>F2</code>) → complétion ou suggestion d’édition → chat inline → <strong>session agent</strong> (Plan, puis Agent).</p>
+<p>On ne monte d’un cran que si le précédent ne suffit pas.</p>
+<h3>Garder le contexte petit</h3>
+<ol><li><div><strong>Une tâche = une session.</strong> Nouvelle session avec <code>Ctrl+N</code>.</div></li><li><div>Deux ou trois <strong>fichiers nommés avec <code>#</code></strong> : pas tout le projet.</div></li><li><div>Une règle de test <strong>concise</strong> dans <code>tests.instructions.md</code>.</div></li><li><div>Un skill <strong>réduit aux lignes utiles</strong>.</div></li><li><div><code>/compact</code> au bon moment, <strong>avant</strong> le compactage automatique.</div></li><li><div><code>/fork</code> pour explorer une variante sans polluer la session.</div></li></ol></div><div><h3>Alléger la facture</h3>
+<p>Depuis le 1er juin 2026, Copilot facture les <strong>tokens</strong>.</p>
+<table><thead><tr><th>Levier</th><th>Comment</th></tr></thead><tbody><tr><td>Modèle par rôle</td><td>raisonnement pour <strong>planifier</strong>, économique ou Auto pour <strong>exécuter</strong> ; l’agent fige son choix</td></tr><tr><td>Outils</td><td>désactivez ceux dont la tâche n’a pas besoin (<strong>Configure Tools</strong>)</td></tr><tr><td>Boucles</td><td>faites <strong>écrire un script</strong>, puis exécutez-le, plutôt que de boucler dans le chat</td></tr><tr><td>Cache</td><td>ne <strong>modifiez pas</strong> les instructions ni le modèle en cours de session : cela casse le cache</td></tr><tr><td>Mesure</td><td>comparez le coût de tâches <strong>réussies</strong>, pas le prix au token</td></tr></tbody></table>
+<h3>Règle de comparaison</h3>
+<p>À qualité égale seulement : mêmes tests au vert, même critère de fin.</p>
+<h3>Ce qui coûte le plus, en pratique</h3>
+<ul><li><div>Une session agent qui dure toute la journée.</div></li><li><div>Des sorties d’outils volumineuses (logs, listes de fichiers, verrous de dépendances).</div></li><li><div>Un contexte rempli de fichiers « au cas où ».</div></li><li><div>Un modèle de raisonnement utilisé pour une tâche mécanique.</div></li></ul></div></div>
+</section>
+
+<section class="annexe t-pink">
+  <div class="ahead"><div class="lt">E</div><div><div class="k">Annexe E · cheat sheet</div><h2>Check-lists : avant merge, avant de passer au lab suivant</h2></div></div>
+  <div class="two"><div><h3>La checklist avant le merge (8 points)</h3>
+<ul><li><span class="box"></span><div>Ça <strong>compile</strong> : lint et typage stricts.</div></li><li><span class="box"></span><div><strong>Tests au vert</strong>, y compris les limites et les erreurs.</div></li><li><span class="box"></span><div><strong>Je comprends chaque ligne.</strong></div></li><li><span class="box"></span><div><strong>Aucune dépendance inconnue.</strong></div></li><li><span class="box"></span><div><strong>Aucun secret</strong> ni donnée réelle.</div></li><li><span class="box"></span><div>Entrées <strong>validées</strong>, sorties <strong>encodées</strong>.</div></li><li><span class="box"></span><div><strong>Licences</strong> vérifiées.</div></li><li><span class="box"></span><div><strong>Conforme</strong> aux conventions et aux ADR.</div></li></ul>
+<p>En dessous de <strong>six</strong>, pas de merge. Les points 1, 2, 4 et 6 peuvent s’automatiser en CI, avec des hooks et des analyses ; les autres restent humains.</p>
+<h3>Après chaque lab</h3>
+<ul><li><span class="box"></span><div>Le critère de fin a été <strong>prouvé</strong> par une commande, pas par une impression.</div></li><li><span class="box"></span><div>J’ai relu le <strong>diff</strong> (les tests d’abord).</div></li><li><span class="box"></span><div>J’ai <strong>committé</strong> (un lot, un commit).</div></li><li><span class="box"></span><div>J’ai gardé le <strong>prompt</strong> qui a marché.</div></li><li><span class="box"></span><div>Le fichier est dans le <strong>dépôt</strong>, pas dans mon profil.</div></li></ul></div><div><h3>Votre dépôt est prêt quand…</h3>
+<ul><li><span class="box"></span><div><code>PRODUCT.md</code>, <code>docs/mvp.md</code> et trois ADR existent.</div></li><li><span class="box"></span><div><code>copilot-instructions.md</code> fait <strong>moins de 60 lignes</strong>.</div></li><li><span class="box"></span><div>Trois fichiers d’instructions ciblées, avec un <code>applyTo</code> précis.</div></li><li><span class="box"></span><div>Deux skills qui se déclenchent <strong>sans être nommés</strong>.</div></li><li><span class="box"></span><div>Quatre agents spécialisés et un <code>feature-lead</code> qui n’écrit que dans <code>docs/reports/</code>.</div></li><li><span class="box"></span><div>Un hook de lint et de formatage, sous Windows et Linux.</div></li><li><span class="box"></span><div><code>npm test</code> et <code>npm run test:e2e</code> passent.</div></li><li><span class="box"></span><div>Le workflow bloque la publication si un test échoue.</div></li><li><span class="box"></span><div>L’URL publique s’ouvre sur votre téléphone, installe l’application et la recharge hors ligne.</div></li></ul>
+<h3>Les commandes de la formation</h3>
+<pre><code>npm run dev        # lancer en local
+npm test           # tests unitaires
+npm run lint       # qualité du code
+npm run build      # construire dist/
+npm run test:e2e   # tests Playwright
+git add -A &amp;&amp; git commit -m "lot 1 : règles de dates"</code></pre>
+<h3>Et lundi ?</h3>
+<p>Choisissez <strong>un</strong> projet réel. Écrivez son <code>copilot-instructions.md</code> en moins de 60 lignes, puis une skill pour une tâche que vous répétez. Mesurez le temps avant et après.</p></div></div>
+</section>
+</body></html>

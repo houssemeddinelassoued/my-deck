@@ -71,8 +71,19 @@ const pages = parts.flatMap((p) => p.pages);
 const notes = parts.flatMap((p) => p.notes);
 for (const p of parts) console.log(`  ${p.file}: ${p.pages.length} pages`);
 
+// Bonus guide (« Bonus » toolbar button, for AFTER the training — not a lab): wired once
+// the PDF exists (node .po-labs/guide.mjs copies it into the deck's assets).
+const BONUS_PDF = 'Guide-complet-IA-pour-Product-Owner.pdf';
+const hasBonus = fs.existsSync(path.join(ROOT, 'slides', DECK.id, 'assets', BONUS_PDF));
+let kit = fs.readFileSync(path.join(BUILD, 'kit.tsx'), 'utf8').replace(/\r\n/g, '\n').trimEnd();
+if (hasBonus) {
+  const anchor = "import formateur from '@assets/houssem-formateur.png';";
+  if (!kit.includes(anchor)) throw new Error('kit: formateur import anchor missing');
+  kit = kit.replace(anchor, `${anchor}\nimport bonusGuide from './assets/${BONUS_PDF}?url';`);
+}
+
 const text = [
-  fs.readFileSync(path.join(BUILD, 'kit.tsx'), 'utf8').replace(/\r\n/g, '\n').trimEnd(),
+  kit,
   '',
   ...parts.map((p) => `// ═══ ${p.file.replace(/\.tsx$/, '')} ${'═'.repeat(Math.max(4, 70 - p.file.length))}\n\n${p.code}\n`),
   `// ─── Styles (collected above, injected once; updated in place on HMR) ───────
@@ -91,7 +102,7 @@ if (typeof document !== 'undefined') {
 export const meta: SlideMeta = {
   title: ${JSON.stringify(DECK.title)},
   createdAt: '${DECK.createdAt}',
-  theme: 'docaposte-institute',
+  theme: 'docaposte-institute',${hasBonus ? '\n  bonus: bonusGuide,' : ''}
 };
 
 export default [

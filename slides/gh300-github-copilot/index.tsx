@@ -4092,7 +4092,7 @@ const OP_Cover: Page = () => {
         <div className={A.in} style={{ marginTop: 18, fontFamily: display, fontSize: 46, lineHeight: 1.15, ...dl(440) }}>
           Utiliser l’IA pour le codage
           <br />
-          et la programmation
+          et la programmation<br />{''}<br /><span style={{ fontSize: '41px' }}>Animée par Houssem Eddine LASSOUED</span>
         </div>
       </div>
       <div className={A.fade} style={{ position: 'absolute', left: 82, bottom: 70, display: 'flex', gap: 40, fontFamily: body, fontWeight: 700, fontSize: 24, color: '#fff', ...dl(700) }}>

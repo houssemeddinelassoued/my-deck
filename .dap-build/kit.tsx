@@ -142,18 +142,17 @@ const useDay = (): number => {
 };
 const COURSE = "Développeurs · Boostez vos performances grâce à l'IA";
 const AUTHOR = 'Houssem Eddine LASSOUED';
-const LABS_URL = 'houssemeddinelassoued.github.io/ai-labs/frigomalin.html';
+const LABS_URL = 'github.com/houssemeddinelassoued/frigomalin-labs';
 
-// Module numbers: 0 = ouverture / clôture, 1–3 = Jour 1, 8 = intersession, 4–7 = Jour 2.
+// Module numbers: 0 = ouverture / clôture, 1–3 = Jour 1, 4–7 = Jour 2.
 const MOD_TITLES: Record<number, string> = {
   1: 'Panorama des outils IA',
   2: 'Intégrer l’IA dans le workflow',
   3: 'Limites & précautions',
-  4: 'Exploitation de l’intersession',
+  4: 'Skills & sprint FrigoMalin',
   5: 'Cybersécurité & IA',
   6: 'Évaluer & fiabiliser le code',
   7: 'Synthèse & plan d’action',
-  8: 'Intersession',
 };
 
 // ─── Palette (Docaposte: navy + electric blue, violet accent, light ground) ─
@@ -1032,7 +1031,7 @@ const KindBadge = ({ kind }: { kind: Kind }) => {
 };
 
 const ProgSq = ({ n, mod, text }: { n: number; mod: number; text?: string }) => {
-  const order = [0, 1, 2, 3, 8, 4, 5, 6, 7];
+  const order = [0, 1, 2, 3, 4, 5, 6, 7];
   const now = n === mod;
   const past = mod !== 0 && order.indexOf(mod) > order.indexOf(n);
   // Click = jump to the module's opening page (MOD_START, appended by the build);
@@ -1115,7 +1114,6 @@ const Progress = ({ mod }: { mod: number }) => {
           <ProgSq n={1} mod={mod} />
           <ProgSq n={2} mod={mod} />
           <ProgSq n={3} mod={mod} />
-          <ProgSq n={8} mod={mod} text="IS" />
         </>
       ) : (
         <>
@@ -1155,13 +1153,11 @@ const Header = ({ mod, label, kind }: { mod: number; label?: string; kind?: Kind
         }}
       >
         {label ??
-          (mod === 8
-            ? 'Intersession'
-            : mod >= 1 && mod <= 7
-              ? `Module ${mod} · ${MOD_TITLES[mod]}`
-              : mod === 0
-                ? 'Ouverture'
-                : 'Clôture')}
+          (mod >= 1 && mod <= 7
+            ? `Module ${mod} · ${MOD_TITLES[mod]}`
+            : mod === 0
+              ? 'Ouverture'
+              : 'Clôture')}
       </span>
       {kind ? <KindBadge kind={kind} /> : null}
     </div>
@@ -2180,10 +2176,10 @@ const Qcm = ({
               <Eyebrow c={C.violet}>À vous de jouer</Eyebrow>
               <div style={{ marginTop: 16, display: 'flex', flexDirection: 'column', gap: 14, fontSize: 25, lineHeight: 1.35, color: C.soft }}>
                 <div style={{ display: 'flex', gap: 14 }}>
-                  <Num n={1} tone="violet" size={36} /> Votez à main levée (ou dans le chat).
+                  <Num n={1} tone="violet" size={36} /> Votez à voix haute ; le formateur clique la réponse.
                 </div>
                 <div style={{ display: 'flex', gap: 14 }}>
-                  <Num n={2} tone="violet" size={36} /> {multi ? 'Cochez vos réponses, puis validez.' : 'Cliquez sur une réponse.'}
+                  <Num n={2} tone="violet" size={36} /> {multi ? 'Le formateur coche vos réponses, puis valide.' : 'Le formateur clique la réponse donnée.'}
                 </div>
                 <div style={{ display: 'flex', gap: 14 }}>
                   <Num n={3} tone="violet" size={36} /> Cliquez les autres options pour découvrir les pièges.
@@ -3023,7 +3019,7 @@ const Section = ({
     <Slab x={-60} y={-60} w={700} h={1200} r={56} cls={A.left}>
       <div style={{ position: 'absolute', left: 150, top: 240 }}>
         <div className={A.in} style={{ fontFamily: display, fontWeight: 700, fontSize: 26, letterSpacing: '0.24em', color: '#AEB9E6', ...dl(300) }}>
-          {n === 8 ? 'ENTRE J1 ET J2' : `MODULE · JOUR ${n <= 3 ? 1 : 2}`}
+          {`MODULE · JOUR ${n <= 3 ? 1 : 2}`}
         </div>
         <div
           className={A.pop}
@@ -3031,14 +3027,14 @@ const Section = ({
             marginTop: 6,
             fontFamily: display,
             fontWeight: 800,
-            fontSize: n === 8 ? 200 : 300,
+            fontSize: 300,
             lineHeight: 1,
             letterSpacing: '-0.04em',
             color: '#fff',
             ...dl(450),
           }}
         >
-          {n === 8 ? 'IS' : pad(n)}
+          {pad(n)}
         </div>
         <div className={A.grow} style={{ marginTop: 26, width: 150, height: 8, borderRadius: 4, background: G.violet, ...dl(650) }} />
       </div>
@@ -3294,7 +3290,8 @@ const LabPage = ({
       ) : null}
     </div>
     <div style={{ position: 'absolute', left: 120, bottom: 84, display: 'flex', alignItems: 'center', gap: 10, fontSize: 19, color: C.muted }}>
-      <Icon name="link" size={20} color={C.electric} /> Énoncé et indices : <span style={{ fontFamily: mono, color: C.electric }}>{LABS_URL}</span>
+      <Icon name="link" size={20} color={C.electric} /> Énoncé et fichiers : <span style={{ fontFamily: mono, color: C.electric }}>{LABS_URL}</span> ·{' '}
+      <span style={{ fontFamily: mono, color: C.ink }}>npm run lab {n}</span> · <span style={{ fontFamily: mono, color: C.ink }}>npm run verifier {n}</span>
     </div>
   </Frame>
 );
@@ -3402,7 +3399,7 @@ const QuizQ = ({ q, explain, children, qi = 0, active = false }: { q: ReactNode;
               <strong style={{ color: T.coral.fg }}>✗ Pas tout à fait. </strong>Relisez la situation : quel choix coûte le moins pour le même résultat ? Réessayez.
             </>
           ) : (
-            <span style={{ color: C.muted }}>Votez à main levée, puis cliquez sur une réponse.</span>
+            <span style={{ color: C.muted }}>Votez à voix haute ; le formateur clique la réponse.</span>
           )}
         </div>
       </div>

@@ -203,7 +203,7 @@ export const __notes = [
 
 OBJECTIF — Vérifier les acquis de l’après-midi.
 
-DIRE — « Six questions sur l’après-midi. Même règle que ce midi : vote à main levée, je clique la réponse majoritaire. »
+DIRE — « Six questions sur l’après-midi. Même règle que ce midi : vote à voix haute (A à D), je clique la réponse majoritaire. »
 
 INTERACTION — Une question à la fois. Si la majorité se trompe, cliquer d’abord la mauvaise réponse et laisser le groupe se corriger. Noter le score du premier coup pour l’évaluation.
 

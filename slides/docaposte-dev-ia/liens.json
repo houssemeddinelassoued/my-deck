@@ -1,0 +1,6 @@
+[
+  { "label": "Dépôt des labs FrigoMalin (modèle : « Use this template »)", "url": "https://github.com/houssemeddinelassoued/frigomalin-labs", "groupe": "Labs" },
+  { "label": "Créer mon dépôt depuis le modèle", "url": "https://github.com/new?template_name=frigomalin-labs&template_owner=houssemeddinelassoued", "groupe": "Labs" },
+  { "label": "Open Food Facts (API, sans clé)", "url": "https://world.openfoodfacts.org", "groupe": "Labs" },
+  { "label": "Google Stitch (maquettes, lab 4.1)", "url": "https://stitch.withgoogle.com", "groupe": "Labs" }
+]

@@ -295,7 +295,7 @@ const M5_BadGood: Page = () => (
 const M5_Dor: Page = () => (
   <Frame mod={5} kind="exercice">
     <Title>Definition of Ready, Definition of Done : version IA</Title>
-    <Lede>À ajouter à vos définitions d’équipe. Cochez ce que votre équipe pratique déjà.</Lede>
+    <Lede>À ajouter à vos définitions d’équipe. Repérez ce que votre équipe pratique déjà.</Lede>
     <Checklist>
       <div className={A.in} style={{ position: 'absolute', left: 120, top: 250, width: 820, display: 'flex', flexDirection: 'column', gap: 8 }}>
         <Eyebrow c={C.blue} size={20} style={{ marginBottom: 4 }}>
@@ -400,7 +400,7 @@ const M5Mark = ({ n, children }: { n: number; children: ReactNode }) => (
 const M5_Fix: Page = () => (
   <Frame mod={5} kind="exercice" beats={5}>
     <Title>Exercice : cette story passerait en sprint… et échouerait</Title>
-    <Lede>B4, rédigée à la va-vite. Trois minutes en binôme : trouvez au moins cinq problèmes.</Lede>
+    <Lede>B4, rédigée à la va-vite. Trois minutes, chacun pour soi : trouvez au moins cinq problèmes.</Lede>
     <div className={A.in} style={{ position: 'absolute', left: 120, top: 262, width: 780, boxSizing: 'border-box', background: '#FFFDF4', borderRadius: 8, boxShadow: '0 24px 44px -26px rgba(11,31,92,.55), 0 0 0 1px rgba(16,24,40,.08)', padding: '26px 30px', transform: 'rotate(-1deg)' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         <span style={{ fontFamily: mono, fontWeight: 700, fontSize: 20, color: C.muted }}>SPEN-412</span>
@@ -555,7 +555,7 @@ TRANSITION — « Passons des métriques aux formulations. »`,
 
 OBJECTIF — Entraîner la reformulation de critères vagues.
 
-DIRE — « À gauche, des critères qu’on lit tous les jours. Avant chaque clic, demandez à la salle comment le rendre testable. »
+DIRE — « À gauche, des critères qu’on lit tous les jours. Avant chaque clic, demandez aux participants comment le rendre testable. »
 
 → beat 1 : « précis » devient « montant exact ≥ 95 % sur le jeu de test v1 ».
 → beat 2 : « rapide » devient « ≤ 5 s pour 95 % des tickets ».
@@ -572,7 +572,7 @@ OBJECTIF — Adapter les définitions d’équipe aux features IA.
 
 DIRE — « À gauche, ce qui doit être prêt avant le sprint : le problème et l’indicateur, les données et leur droit d’usage, le jeu de test figé, les seuils, la règle de doute, le comportement en panne. À droite, ce qui doit être vrai avant de dire “livré” : seuils atteints, scénarios au vert, UX en place, sous-groupes vérifiés, tableau de bord actif, fiche du modèle à jour. »
 
-CONSIGNE — « Cochez, pour votre équipe réelle, ce qui est déjà pratiqué. » Faire cocher un volontaire.
+CONSIGNE — « Repérez, pour votre équipe réelle, ce qui est déjà pratiqué. » Un volontaire le dit à voix haute ; cocher à l’écran pour illustrer.
 
 INSIST — « Le piège : une story “Done” sans tableau de bord. Personne ne saura quand elle cesse de marcher. »
 
@@ -595,7 +595,7 @@ TRANSITION — « Vous avez tous les outils. Mettons-les à l’épreuve sur une
 
 OBJECTIF — Faire diagnostiquer les défauts d’une story IA typique.
 
-CONSIGNE — « SPEN-412, l’assistant B4, rédigée à la va-vite. Elle a l’air prête. Trois minutes en binôme : trouvez au moins cinq problèmes. »
+CONSIGNE — « SPEN-412, l’assistant B4, rédigée à la va-vite. Elle a l’air prête. Trois minutes, chacun pour soi : trouvez au moins cinq problèmes. »
 
 ANIMATION — Laisser chercher trois minutes. Recueillir les propositions, puis révéler un défaut par clic.
 
@@ -612,7 +612,7 @@ TRANSITION — « Un dernier QCM avant la pause. »`,
 
 OBJECTIF — Vérifier la capacité à reconnaître un critère statistique bien formé.
 
-INTERACTION — Vote à main levée, puis clic.
+INTERACTION — Vote oral (lettre A à D), puis clic.
 
 → beat 1 : la bonne réponse s’affiche (C).
 → beat 2 : l’essentiel s’affiche.

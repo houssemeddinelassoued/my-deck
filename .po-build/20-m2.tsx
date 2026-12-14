@@ -94,7 +94,7 @@ const M2_Data: Page = () => {
   const unset = st.filter((x) => x < 0).length;
   const verdict: { tone: Tone; t: string; s: string } =
     unset > 0
-      ? { tone: 'grey', t: `Encore ${unset} ligne${unset > 1 ? 's' : ''} à évaluer`, s: 'Cliquez Oui, En partie ou Non pour chaque question.' }
+      ? { tone: 'grey', t: `Encore ${unset} ligne${unset > 1 ? 's' : ''} à évaluer`, s: 'Dites Oui, En partie ou Non pour chaque question.' }
       : red > 0
         ? { tone: 'coral', t: 'Commencez par les données', s: 'Un « Non » est bloquant : c’est un chantier à mettre au backlog avant la feature.' }
         : orange >= 2
@@ -415,7 +415,7 @@ const M2Risk = ({ n, tone, icon, title, children }: { n: number; tone: Tone; ico
 const M2_Inject: Page = () => (
   <Frame mod={2} kind="exercice" beats={4}>
     <Title>Exercice : repérez les quatre risques de ce justificatif</Title>
-    <Lede>Il va être photographié, puis envoyé à un modèle externe pour lecture (B1). Une minute en binôme.</Lede>
+    <Lede>Il va être photographié, puis envoyé à un modèle externe pour lecture (B1). Une minute, chacun pour soi.</Lede>
     <div
       className={A.in}
       style={{
@@ -567,7 +567,7 @@ const M2Who = ({ icon, tone, role, children }: { icon: IconName; tone: Tone; rol
 const M2_GovCheck: Page = () => (
   <Frame mod={2} kind="exercice">
     <Title>Avant le sprint : la check-list gouvernance du PO</Title>
-    <Lede>Testons-la sur B3, les notes suspectes. Cochez ce qui est déjà acquis chez Spendo.</Lede>
+    <Lede>Testons-la sur B3, les notes suspectes. Dites-moi ce qui est déjà acquis chez Spendo.</Lede>
     <Checklist>
       <div className={A.in} style={{ position: 'absolute', left: 120, top: 262, width: 1080, display: 'flex', flexDirection: 'column', gap: 10 }}>
         <CheckItem id="g1" size={24}>Les données utilisées sont identifiées, et on a le droit de les utiliser</CheckItem>
@@ -756,7 +756,7 @@ TRANSITION — « Passons à la sécurité, sur un vrai justificatif. »`,
 
 OBJECTIF — Faire identifier les risques de sécurité et de données sur un cas concret.
 
-CONSIGNE — « Ce ticket va être photographié, puis envoyé à un modèle externe pour lecture. Il y a quatre risques. Une minute en binôme : trouvez-les. »
+CONSIGNE — « Ce ticket va être photographié, puis envoyé à un modèle externe pour lecture. Il y a quatre risques. Une minute, chacun de votre côté : trouvez-les, puis dites-les à voix haute. »
 
 ANIMATION — Laisser chercher une minute, recueillir les propositions, puis révéler un risque par clic.
 
@@ -797,7 +797,7 @@ TRANSITION — « Vérifions avec deux QCM. »`,
 
 OBJECTIF — Vérifier la compréhension de l’arbitrage précision / rappel.
 
-INTERACTION — Vote à main levée, puis clic.
+INTERACTION — Vote oral (lettre A à D), puis clic.
 
 → beat 1 : la bonne réponse s’affiche (B).
 → beat 2 : l’essentiel s’affiche.

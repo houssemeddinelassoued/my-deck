@@ -727,16 +727,16 @@ const M2_Lab31: Page = () => (
   <LabPage
     mod={2}
     n="3.1"
-    title="Créer le projet, exclure ce qui pollue"
+    title="Configurer le projet, exclure ce qui pollue"
     defi="trous"
     who="Développeurs"
     label="Fil rouge · Sprint 3 — Workspace & context engineering"
     where={
       <>
-        <PathChip>.gitignore</PathChip> <PathChip>vite.config.ts</PathChip> <PathChip>.vscode/settings.json</PathChip>
+        <PathChip>package.json</PathChip> <PathChip>vite.config.ts</PathChip> <PathChip>.gitignore</PathChip> <PathChip>.vscode/settings.json</PathChip> : déjà là, à compléter.
       </>
     }
-    objective="Créer le projet Vite + TypeScript en mode Agent, puis exclure les dossiers générés de l’index et des recherches de Copilot."
+    objective="Le projet Vite + React + TS est fourni : en mode Agent, branchez les scripts qualité, réglez la base GitHub Pages et excluez les dossiers générés des recherches de Copilot."
     feats={
       <>
         <Tag tone="blue" size={18}>Mode Agent</Tag>
@@ -747,15 +747,15 @@ const M2_Lab31: Page = () => (
     crit={
       <>
         <CheckItem id="l31a" size={22}>npm run dev affiche la page</CheckItem>
-        <CheckItem id="l31b" size={22}>Scripts lint, test et build présents</CheckItem>
+        <CheckItem id="l31b" size={22}>Scripts lint, test et test:e2e présents, lint et test passent</CheckItem>
         <CheckItem id="l31c" size={22}>Aucune recherche ne renvoie dist/</CheckItem>
       </>
     }
   >
-    Complétez le prompt. Vérifiez ensuite que l’agent n’est pas resté bloqué sur une commande interactive.
+    Complétez le prompt. Vérifiez ensuite que l’agent n’a rien recréé ni réinstallé, et qu’il n’est pas resté bloqué sur une commande interactive.
     <CodeDark size={21} wrap style={{ marginTop: 12 }}>
-      Crée le projet FrigoMalin dans le dossier courant avec <Hole>outil</Hole> et le modèle <Hole>framework + TS</Hole>.{'\n'}Ajoute <Hole>outils qualité</Hole> et les
-      scripts npm : <Hole>liste</Hole>.{'\n'}Configure Vite pour GitHub Pages : <Hole>réglage</Hole>.{'\n'}Mets à jour .gitignore et .vscode/settings.json pour exclure{' '}
+      Le projet FrigoMalin (Vite + React + TS) existe déjà : ne recrée rien.{'\n'}Ajoute dans package.json les scripts npm : <Hole>liste</Hole>,{'\n'}avec{' '}
+      <Hole>outils qualité déjà configurés</Hole>.{'\n'}Configure Vite pour GitHub Pages : <Hole>réglage</Hole>.{'\n'}Mets à jour .gitignore et .vscode/settings.json pour exclure{' '}
       <Hole>dossiers</Hole> de <Hole>…</Hole>.{'\n'}Utilise uniquement des commandes <Hole>…</Hole>.
     </CodeDark>
   </LabPage>
@@ -1061,14 +1061,14 @@ DIRE — « Avant d’écrire du code métier, on prépare le contexte. Trois qu
 
 ANIMATION — Relier les trois cartes aux couches de contexte vues tout à l’heure.
 
-TRANSITION — « Lab 3.1 : créer le projet proprement. »`,
+TRANSITION — « Lab 3.1 : configurer le projet proprement. »`,
   `⏱ 15 min (minuteur) · LAB 3.1
 
-OBJECTIF — Créer le projet en mode Agent sans blocage, configurer Vite pour Pages, exclure ce qui pollue.
+OBJECTIF — Compléter la configuration du projet fourni en mode Agent, sans rien recréer : scripts, base Vite pour Pages, exclusions.
 
-DIRE — « Prompt à trous. Attention au piège numéro un : l’outil de création pose des questions au clavier, et l’agent reste bloqué. Exigez des commandes non interactives et demandez à voir chaque commande avant exécution. »
+DIRE — « Le projet est déjà dans votre dépôt modèle, les outils sont installés et configurés : ESLint, Prettier, Vitest, Playwright. Il vous reste trois choses : les scripts npm, la base de Vite pour GitHub Pages, et les exclusions. Prompt à trous. Premier garde-fou d’un projet existant : écrivez “ne recrée rien, n’installe rien”, sinon l’agent repart d’un npm create. Et le piège numéro un reste valable : un outil d’initialisation pose des questions au clavier, et l’agent reste bloqué. Exigez des commandes non interactives et demandez à voir chaque commande avant exécution. Terminez par npm run verifier 3.1. »
 
-CORRIGÉ (formateur) — « Crée le projet avec Vite et le modèle react-ts. Ajoute ESLint, Prettier, Vitest et Testing Library, scripts dev, build, preview, lint, lint:fix, test, test:e2e. Configure Vite pour GitHub Pages : base: '/frigomalin/'. Mets à jour .gitignore (dist, coverage, playwright-report, test-results) et .vscode/settings.json (files.exclude et search.exclude, + node_modules). Commandes non interactives (--yes), montre chaque commande avant de l’exécuter. » Sans base, page blanche garantie sur Pages. files.exclude masque aussi dans l’explorateur ; search.exclude laisse visible mais hors recherche.
+CORRIGÉ (formateur) — « Le projet FrigoMalin (Vite + React + TS) existe déjà : ne recrée rien, n’installe rien. Ajoute dans package.json les scripts lint (eslint .), format (prettier --write .), test (vitest run), test:e2e (playwright test), avec ESLint, Prettier, Vitest et Playwright déjà configurés. Configure Vite pour GitHub Pages : base: '/frigomalin/'. Mets à jour .gitignore (dist, coverage, playwright-report, test-results) et .vscode/settings.json (files.exclude et search.exclude, + node_modules). Commandes non interactives (--yes), montre chaque commande avant de l’exécuter. » Sans base, page blanche garantie sur Pages. files.exclude masque aussi dans l’explorateur ; search.exclude laisse visible mais hors recherche.
 
 TRANSITION — « Le projet tourne. Écrivons ce que Copilot lira à chaque requête. »`,
   `⏱ 20 min (minuteur) · LAB 3.3

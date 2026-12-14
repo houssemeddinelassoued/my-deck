@@ -422,18 +422,18 @@ const M2_Boucle: Page = () => (
     <Lede>Vous n’allez pas « sentir » qu’un prompt est meilleur : vous allez le mesurer, sur les mêmes tests, à chaque version.</Lede>
     <div style={{ position: 'absolute', left: 120, top: 290, width: 1680, display: 'grid', gridTemplateColumns: 'repeat(4, 300px)', justifyContent: 'space-between' }}>
       <M2Loop n={1} icon="note" tone="blue" title="Écrire" sub={<>une version de prompt dans <Ic>prompts/</Ic></>} d={100} />
-      <M2Loop n={2} icon="terminal" tone="navy" title="Générer" sub={<>Claude (via <Ic>claude -p</Ic>) écrit le fichier de code</>} d={250} />
+      <M2Loop n={2} icon="terminal" tone="navy" title="Générer" sub={<>Claude, avec votre clé API, écrit le fichier de code</>} d={250} />
       <M2Loop n={3} icon="flask" tone="green" title="Tester" sub="les mêmes 24 tests à chaque fois" d={400} />
       <M2Loop n={4} icon="chart" tone="violet" title="Comparer" sub={<>le score s’ajoute à <Ic>resultats.csv</Ic></>} d={550} />
     </div>
     <div style={{ position: 'absolute', left: 120, top: 580, width: 1680, display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) 760px', gap: 30 }}>
       <CodeDark file={`Terminal · ${REPO}`} size={21} cls={A.in} style={dl(700)}>
-        <Sh c="# claude -p, puis tests">node guichet.mjs generer normaliser v2</Sh>
+        <Sh c="# API (votre clé), puis tests">node guichet.mjs generer normaliser v2</Sh>
         <span style={{ color: '#9BE29B' }}>✓ 19 / 24 tests</span>
-        <span style={{ color: '#8A8A98' }}> · 41 s · ajouté à resultats.csv</span>
+        <span style={{ color: '#8A8A98' }}> · ajouté à resultats.csv · coût de l’appel affiché</span>
       </CodeDark>
       <Callout tone="blue" icon="terminal" title="Et l’application Claude ?" size={22} cls={A.in} style={dl(850)}>
-        Vous y écrivez et relisez vos prompts, vous y discutez des échecs. La génération mesurée, elle, passe par <Ic>claude -p</Ic> : même modèle, même compte.
+        Vous y écrivez et relisez vos prompts, vous y discutez des échecs. La génération mesurée, elle, passe par la commande : même tâche, mêmes tests, coût affiché. Sans clé : <Ic>--moteur claude-cli</Ic> (votre abonnement, plus lent).
       </Callout>
     </div>
   </Frame>
@@ -628,11 +628,11 @@ ANIMATION — Laisser chercher 30 secondes avant chaque clic ; valider les propo
 TRANSITION — « Voici comment vous allez travailler pendant l’atelier. »`,
   `⏱ 2 min · LA BOUCLE DE L’ATELIER
 
-OBJECTIF — Expliquer la mécanique écrire → générer → tester → comparer, et le rôle de claude -p.
+OBJECTIF — Expliquer la mécanique écrire → générer → tester → comparer, et le rôle de la commande generer.
 
-DIRE — « Vous écrivez une version de prompt dans le dossier prompts. La commande generer l’envoie à Claude par claude -p, avec votre compte, et Claude écrit le fichier de code. Les mêmes vingt-quatre tests tournent, et le score s’ajoute à resultats.csv. Vous ne touchez jamais au code à la main : seul le prompt change. »
+DIRE — « Vous écrivez une version de prompt dans le dossier prompts. La commande generer l’envoie à Claude avec votre clé API, et Claude écrit le fichier de code ; elle affiche aussi le coût de l’appel. Les mêmes vingt-quatre tests tournent, et le score s’ajoute à resultats.csv. Vous ne touchez jamais au code à la main : seul le prompt change. »
 
-DIRE — « L’application Claude reste votre atelier d’écriture : vous y relisez vos prompts, vous discutez des échecs. La mesure, elle, passe par claude -p. »
+DIRE — « L’application Claude reste votre atelier d’écriture : vous y relisez vos prompts, vous discutez des échecs. La mesure, elle, passe par la commande. Si votre clé est refusée ou le plafond atteint : --moteur claude-cli, le même modèle par votre abonnement, une à deux minutes par génération. »
 
 TRANSITION — « Je vous montre une fois, en direct. »`,
   `⏱ 3 min · DÉMO V1 → V2 (en direct)
@@ -641,14 +641,14 @@ OBJECTIF — Montrer la mesure en vrai avant l’atelier : même tâche, deux pr
 
 DIRE — « Je lance la v1 : zéro sur vingt-quatre. Le code n’expose même pas la fonction attendue : il a inventé son propre nom. Je lance la v2 avec Haiku : vingt-trois. Avec Sonnet : vingt-quatre. Le prompt a pesé bien plus que le modèle ; le dernier cas de Haiku, ce sera votre v3. »
 
-ANIMATION — Lancer réellement les deux commandes sur le poste formateur (dépôt à l’état A1.1). Si le réseau est lent, montrer la page telle quelle : les scores affichés sont des exemples.
+ANIMATION — Le formateur n’a pas de clé API : lancer les commandes avec --moteur claude-cli (abonnement Claude Code, dépôt à l’état A1.1), de préférence AVANT la séance ou pendant la page précédente, car chaque génération prend 1 à 2 minutes ; puis montrer resultats.csv. Sinon, présenter la page telle quelle : ses scores sont des mesures réelles. Les scores obtenus avec une clé viendront des participants pendant l’atelier.
 
 TRANSITION — « Dix minutes de pause, puis c’est à vous. »`,
   `⏱ 10 min · PAUSE · J1 10:15
 
 OBJECTIF — Vraie pause, loin de l’écran.
 
-ANIMATION — Lancer le minuteur. Pendant la pause, vérifier sur 2 ou 3 postes que claude -p répond (Atelier 0).
+ANIMATION — Lancer le minuteur. Pendant la pause, vérifier sur 2 ou 3 postes que poste affiche « Clé API acceptée » (Atelier 0).
 
 TRANSITION — « On reprend : Atelier 1. »`,
   `⏱ 3 min · BRIEF ATELIER 1 (minuteur 95 min)
@@ -657,7 +657,7 @@ OBJECTIF — Lancer l’atelier : objectif, livrables, critères, points d’ét
 
 DIRE — « Objectif : faire passer la normalisation à vingt-quatre sur vingt-quatre en ne modifiant que le prompt. Puis vous coderez la sélection des exemples, et vous documenterez une décision de conception. Quatre étapes, chacune avec son point de reprise. »
 
-ANIMATION — Lancer le minuteur de 95 minutes. Points d’étape à voix haute à 10 h 45, 11 h 10 et 11 h 35. Passer dans les rangs : les blocages fréquents sont claude -p non connecté (relancer claude puis /login) et un prompt qui demande « le code et une explication » (le format de sortie doit exiger le fichier seul).
+ANIMATION — Lancer le minuteur de 95 minutes. Points d’étape à voix haute à 10 h 45, 11 h 10 et 11 h 35. Passer dans les rangs : les blocages fréquents sont une clé mal collée dans .env (relancer node guichet.mjs poste ; en attendant, --moteur claude-cli) et un prompt qui demande « le code et une explication » (le format de sortie doit exiger le fichier seul).
 
 TRANSITION — « Le détail des étapes. »`,
   `⏱ 1 min · ÉTAPES DE L’ATELIER 1

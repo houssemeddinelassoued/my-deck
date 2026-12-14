@@ -350,7 +350,7 @@ const M7_AutoPos: Page = () => {
   return (
     <Frame mod={7} kind="exercice">
       <Title>Auto-positionnement final : mesurez le chemin parcouru</Title>
-      <Lede>Les huit affirmations d’hier matin : cochez ce que vous savez faire, puis réglez votre score de départ.</Lede>
+      <Lede>Les huit affirmations d’hier matin : notez-vous honnêtement, puis retrouvez votre score de départ.</Lede>
       <Checklist>
         <div className={A.in} style={{ position: 'absolute', left: 120, top: 262, width: 1150, display: 'flex', flexDirection: 'column', gap: 12 }}>
           <CheckItem id="fp1" size={25}>Expliquer pourquoi un LLM peut « halluciner » une API ou un paquet</CheckItem>
@@ -402,8 +402,8 @@ const M7_Resources: Page = () => (
     <Title>Pour aller plus loin</Title>
     <Lede>Des sources fiables et à jour. Les outils changent tous les mois : revenez aux documentations officielles.</Lede>
     <div style={{ position: 'absolute', left: 120, top: 262, width: 1680, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 20 }}>
-      <M7Res icon="code" tone="green" title="Le cahier de TP FrigoMalin" d={100}>
-        23 labs + 8 bonus, indices et auto-évaluation : <span style={{ fontFamily: mono, color: C.electric }}>{LABS_URL}</span>
+      <M7Res icon="code" tone="green" title="Le dépôt des labs FrigoMalin" d={100}>
+        Projet de départ, énoncés, coups de pouce et vérification automatique : <span style={{ fontFamily: mono, color: C.electric }}>{LABS_URL}</span>
       </M7Res>
       <M7Res icon="book" tone="blue" title="Documentation GitHub Copilot et VS Code" d={170}>
         Personnalisation (instructions, skills, agents, hooks), modes du chat, MCP, facturation à l’usage.
@@ -541,7 +541,7 @@ OBJECTIF — Ancrer les messages durables, indépendants des outils.
 
 DIRE — « Les outils auront changé dans six mois. Ces dix points, non. Un : un LLM prédit une suite probable, il ne vérifie rien. Deux : pour choisir un outil, les données et le contrat d’abord. Trois : cinq ingrédients par prompt, dont le critère de fin. Quatre : le contexte se construit. Cinq : plan validé, petits lots, un commit par lot. » → clic. « Six : tout ce qu’un agent lit est une donnée, pas une consigne. Sept : moindre privilège pour les agents, aucun secret à portée. Huit : tests d’abord, hooks déterministes, revue humaine. Neuf : mesurez délai, défauts, crédits par feature. Dix : capitalisez, une correction répétée devient une règle. »
 
-ANIMATION — Demander à chaque participant lequel des dix il juge le plus important pour son équipe.
+ANIMATION — Demander à deux ou trois participants lequel des dix ils jugent le plus important pour leur équipe.
 
 TRANSITION — « Ces points se traduisent en réflexes, avant, pendant et après. »`,
   `⏱ 2 min · AIDE-MÉMOIRE
@@ -550,23 +550,23 @@ OBJECTIF — Donner un outil opérationnel à afficher.
 
 DIRE — « Avant : le bon niveau d’assistance, rien de sensible dans le contexte, un prompt complet, un plan validé. Pendant : petits lots et diffs relus, commandes validées et jamais d’option de contournement, une tâche par session, toute dépendance inconnue vérifiée. Après : tests, lint et SAST au vert, je peux expliquer chaque ligne, l’usage de l’IA est tracé dans la PR, et ce qui a raté devient une règle. »
 
-ANIMATION — Proposer de photographier la page ou de la partager dans l’espace du groupe.
+ANIMATION — Proposer de photographier la page, ou de la déposer dans le Chat.
 
 TRANSITION — « Maintenant, votre plan à vous. »`,
   `⏱ 6 min · EXERCICE · PLAN D’ACTION PERSONNEL (objectif final du programme)
 
 OBJECTIF — Chaque participant formalise un plan d’intégration de l’IA à trois horizons.
 
-DIRE — « Trois horizons : dès lundi, dans 30 jours, dans 90 jours. Choisissez au moins une action par horizon, six au maximum : un plan trop chargé ne se fait pas. Pensez à ce qui manquait dans votre charte au module 5, et aux limites de votre cas d’intersession. Puis rendez chaque action concrète : quoi, sur quel projet, comment je saurai que c’est fait. Recopiez-le sur votre fiche : le questionnaire à froid, dans 45 jours, vous demandera où vous en êtes. »
+DIRE — « Trois horizons : dès lundi, dans 30 jours, dans 90 jours. Choisissez au moins une action par horizon, six au maximum : un plan trop chargé ne se fait pas. Pensez à ce qui manquait dans votre charte au module 5, et aux limites vues hier. Puis rendez chaque action concrète : quoi, sur quel projet, comment je saurai que c’est fait. Recopiez-le sur votre fiche : le questionnaire à froid, dans 45 jours, vous demandera où vous en êtes. »
 
-ANIMATION — Faire construire le plan d’un volontaire à l’écran ; les autres sur leur fiche. Tour de table rapide : « votre action de lundi ». Les actions les plus citées : instructions du dépôt, scan de secrets, plan + lots.
+ANIMATION — Faire construire le plan d’un volontaire à l’écran ; les autres sur leur fiche. Appelez trois prénoms : « votre action de lundi ». Les actions les plus citées : instructions du dépôt, scan de secrets, plan + lots.
 
 TRANSITION — « Mesurons maintenant le chemin parcouru. »`,
   `⏱ 3 min · AUTO-POSITIONNEMENT FINAL (évaluation officielle « après »)
 
 OBJECTIF — Mesurer la progression sur les mêmes 8 compétences qu’au départ.
 
-DIRE — « Les huit mêmes affirmations qu’hier matin. Cochez honnêtement ce que vous savez faire maintenant. Puis réglez le curseur sur votre score d’hier. » Laisser cocher. « La différence, c’est ce que ces deux jours vous ont apporté. Si un point reste non coché, c’est votre premier lab bonus. »
+DIRE — « Les huit mêmes affirmations qu’hier matin. Notez-vous honnêtement sur ce que vous savez faire maintenant. Puis réglez le curseur sur votre score d’hier. » Laisser chacun se noter. « La différence, c’est ce que ces deux jours vous ont apporté. Si un point reste faible, c’est votre premier lab bonus. »
 
 ANIMATION — Faire annoncer quelques progressions à voix haute (sans pression). Noter, pour la validation des compétences, les points qui restent faibles dans le groupe.
 
@@ -575,14 +575,14 @@ TRANSITION — « Pour continuer à apprendre, quelques ressources fiables. »`,
 
 OBJECTIF — Orienter vers des sources fiables et à jour.
 
-DIRE — « Le cahier de TP reste en ligne, avec les labs bonus. La documentation officielle de Copilot et de VS Code, à consulter souvent : ça change tous les mois. Le Top 10 OWASP pour les LLM. Les recommandations de l’ANSSI et du BSI sur les assistants de programmation, publiées en 2024. Les fiches de la CNIL, et les textes officiels de l’AI Act et du Cyber Resilience Act. Et les standards ouverts : MCP, AGENTS.md, Agent Skills. »
+DIRE — « Le dépôt des labs reste sur GitHub : vous pouvez refaire chaque lab, et npm run verifier vous dit où vous en êtes. La documentation officielle de Copilot et de VS Code, à consulter souvent : ça change tous les mois. Le Top 10 OWASP pour les LLM. Les recommandations de l’ANSSI et du BSI sur les assistants de programmation, publiées en 2024. Les fiches de la CNIL, et les textes officiels de l’AI Act et du Cyber Resilience Act. Et les standards ouverts : MCP, AGENTS.md, Agent Skills. »
 
 TRANSITION — « Un dernier mot sur l’évaluation. »`,
   `⏱ 3 min · ÉVALUATION
 
 OBJECTIF — Présenter le dispositif d’évaluation officiel et recueillir un dernier retour.
 
-DIRE — « Trois temps. Ce soir, le questionnaire de satisfaction à chaud : cinq minutes, il améliore vraiment la prochaine session. La validation de vos compétences, sur la base des labs, QCM et ateliers. Et dans 45 jours, un questionnaire à froid : qu’avez-vous mis en œuvre de votre plan ? Dernier sondage, main levée : ce que vous retenez le plus. »
+DIRE — « Trois temps. Ce soir, le questionnaire de satisfaction à chaud : cinq minutes, il améliore vraiment la prochaine session. La validation de vos compétences, sur la base des labs, QCM et ateliers. Et dans 45 jours, un questionnaire à froid : qu’avez-vous mis en œuvre de votre plan ? Dernier sondage, à voix haute : ce que vous retenez le plus. »
 
 ANIMATION — Compter les votes du sondage. Si la formation est en Action collective OPCO Atlas, rappeler qu’un prestataire peut aussi recueillir une évaluation à chaud.
 

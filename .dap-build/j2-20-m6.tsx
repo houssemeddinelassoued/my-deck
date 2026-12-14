@@ -11,7 +11,7 @@ const M6_Divider: Page = () => (
       </>
     }
     sub="Méthodes d’évaluation, équipe d’agents, garde-fous, optimisation, maintenabilité et rétro-ingénierie des prompts."
-    dur="14:00 – 16:55 · atelier en binômes"
+    dur="14:00 – 16:55 · atelier individuel"
     kind="atelier"
     labs={
       <>
@@ -698,7 +698,7 @@ const M6_Retro: Page = () => (
   </Frame>
 );
 
-// ─── Atelier en binômes ─────────────────────────────────────────────────────
+// ─── Atelier individuel ─────────────────────────────────────────────────────
 const M6Step = ({ n, title, t, children, d }: { n: number; title: string; t: string; children: ReactNode; d: number }) => (
   <div className={A.left} style={{ display: 'flex', gap: 18, alignItems: 'flex-start', ...dl(d) }}>
     <Num n={n} tone="yellow" size={50} />
@@ -716,8 +716,8 @@ const M6Step = ({ n, title, t, children, d }: { n: number; title: string; t: str
 
 const M6_AtelierBrief: Page = () => (
   <Frame mod={6} kind="atelier">
-    <Title>Atelier en binômes : améliorer un code produit par IA</Title>
-    <Lede>Un pilote, un navigateur, on échange à mi-parcours. Un code plus sûr, lisible, testé… et son prompt.</Lede>
+    <Title>Atelier individuel : améliorer un code produit par IA</Title>
+    <Lede>Chacun sur son poste, avec un point d’étape à mi-parcours. Un code plus sûr, lisible, testé… et son prompt.</Lede>
     <div style={{ position: 'absolute', left: 120, top: 262, width: 1080, display: 'flex', flexDirection: 'column', gap: 24 }}>
       <M6Step n={1} title="Caractériser" t="5 min" d={100}>
         Écrire des tests qui figent le comportement actuel, y compris les bugs repérés.
@@ -736,7 +736,7 @@ const M6_AtelierBrief: Page = () => (
       </M6Step>
     </div>
     <div style={{ position: 'absolute', left: 1260, top: 262, width: 540, display: 'flex', flexDirection: 'column', gap: 20 }}>
-      <Timer id="m6-binome" minutes={30} label="Atelier binômes" cls={A.right} style={{ width: 540 }} />
+      <Timer id="m6-binome" minutes={30} label="Atelier individuel" cls={A.right} style={{ width: 540 }} />
       <Card tone="green" icon="checkCircle" title="Livrables" cls={A.right} style={dl(200)} size={22}>
         Code amélioré et testé · liste priorisée · prompt amélioré · une règle capitalisée.
       </Card>
@@ -869,9 +869,9 @@ export const __pages = [
 export const __notes = [
   `⏱ 1 min · DIVISEUR M6 · 14:00
 
-OBJECTIF — Annoncer le module 6 du programme : méthodes d’évaluation (pair programming humain–IA, analyses statique et dynamique, tests multi-environnements), optimisation et maintenabilité, rétro-ingénierie des prompts, atelier en binômes.
+OBJECTIF — Annoncer le module 6 du programme : méthodes d’évaluation (pair programming humain–IA, analyses statique et dynamique, tests multi-environnements), optimisation et maintenabilité, rétro-ingénierie des prompts, atelier individuel.
 
-DIRE — « Module 6 : évaluer et fiabiliser le code. C’est le module le plus long et le plus dense. On commence par les méthodes d’évaluation. Puis on construit dans FrigoMalin une équipe d’agents qui se contrôlent mutuellement, avec des garde-fous déterministes : hooks et tests. On parlera optimisation, du code et de la facture, puis de rétro-ingénierie : transformer un mauvais résultat en meilleur prompt. Et on finira par l’atelier du programme en binômes : améliorer un code produit par IA. »
+DIRE — « Module 6 : évaluer et fiabiliser le code. C’est le module le plus long et le plus dense. On commence par les méthodes d’évaluation. Puis on construit dans FrigoMalin une équipe d’agents qui se contrôlent mutuellement, avec des garde-fous déterministes : hooks et tests. On parlera optimisation, du code et de la facture, puis de rétro-ingénierie : transformer un mauvais résultat en meilleur prompt. Et on finira par l’atelier individuel : améliorer un code produit par IA. »
 
 ANIMATION — Annoncer le rythme : pause vers 15:30.
 
@@ -925,7 +925,7 @@ TRANSITION — « Lab 6.1 : créer les spécialistes. »`,
 
 OBJECTIF — Concevoir puis créer 4 agents spécialisés aux droits limités.
 
-DIRE — « Conception d’abord : remplissez le tableau et le format du compte rendu, faites-les valider par votre binôme, puis écrivez les quatre fichiers. Testez chaque agent seul sur une petite tâche. »
+DIRE — « Conception d’abord : remplissez le tableau et le format du compte rendu, faites-les valider au point d’étape, puis écrivez les quatre fichiers. Testez chaque agent seul sur une petite tâche. »
 
 CORRIGÉ (formateur) — developer : réalise une tâche ; read, search, edit, execute ; modèle économique ; jamais changer le périmètre. tester : read, search, edit, execute ; jamais modifier hors *.test.*. refactorer : préalable npm test (KO → stop) ; jamais modifier un test ni le comportement. security-reviewer : read, search uniquement ; modèle de raisonnement ; checklist FrigoMalin (innerHTML sur données externes, import JSON validé, aucun secret, CSP intacte, dépendances auditées) ; tableau gravité/fichier/risque/correctif ; Statut BLOQUÉ dès un point bloquant ; jamais corriger lui-même. Compte rendu : Statut OK|KO|BLOQUÉ, Fichiers, Tests, Points ouverts, Recommandation.
 
@@ -1020,14 +1020,14 @@ DIRE — « Un résultat décevant n’est pas un échec, c’est un diagnostic.
 
 ANIMATION — Demander un exemple vécu dans les labs et le classer dans le tableau.
 
-TRANSITION — « Mettons tout ça en pratique : l’atelier en binômes. »`,
+TRANSITION — « Mettons tout ça en pratique : l’atelier individuel. »`,
   `⏱ 2 min · ATELIER BINÔMES · CONSIGNES (programme : améliorer un code produit par IA)
 
-OBJECTIF — Lancer l’atelier en binômes.
+OBJECTIF — Lancer l’atelier individuel.
 
-DIRE — « En binômes, un pilote et un navigateur, on échange à mi-parcours. Cinq étapes. Caractériser : des tests qui figent le comportement actuel, même les bugs, pour ne rien casser sans le savoir. Analyser : lint strict, types, SAST. Refactorer avec l’IA, à petits pas, tests au vert. Rétro-prompt : le prompt qui aurait produit la bonne version du premier coup. Capitaliser : une règle pour vos instructions, un skill ou votre checklist de revue. »
+DIRE — « Chacun sur son poste, avec un point d’étape à mi-parcours. Cinq étapes. Caractériser : des tests qui figent le comportement actuel, même les bugs, pour ne rien casser sans le savoir. Analyser : lint strict, types, SAST. Refactorer avec l’IA, à petits pas, tests au vert. Rétro-prompt : le prompt qui aurait produit la bonne version du premier coup. Capitaliser : une règle pour vos instructions, un skill ou votre checklist de revue. »
 
-ANIMATION — Former les binômes en mélangeant les niveaux (auto-positionnement d’hier). Lancer le minuteur de 30 minutes (à réduire à 20 si le planning a glissé).
+ANIMATION — Demander de couper le micro pendant l’atelier. Lancer le minuteur de 30 minutes (à réduire à 20 si le planning a glissé).
 
 TRANSITION — « Voici le code à améliorer. »`,
   `⏱ 25 min (atelier) + 5 min de restitution · ATELIER · CODE

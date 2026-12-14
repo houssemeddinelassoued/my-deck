@@ -440,7 +440,7 @@ const M3_A2Etapes: Page = () => (
     <Lede>Énoncé complet dans <Ic>ateliers/A2.md</Ic>. Une étape réussie : <Ic>node guichet.mjs verifier A2.x</Ic>.</Lede>
     <div style={{ position: 'absolute', left: 120, top: 250, width: 1680, display: 'flex', flexDirection: 'column', gap: 14 }}>
       <LabStep id="A2.1" title="Le contrat" min={20} d={100}>
-        Complétez les énumérations et les champs requis ; <Ic>extraire --cas 3 --moteur claude-cli</Ic> ; la validation rejette le cas n° 12 (incomplet) avec un message lisible.
+        Complétez les énumérations et les champs requis ; <Ic>extraire --cas 3</Ic> (votre clé, <Ic>MOTEUR=api</Ic>) ; la validation rejette le cas n° 12 (incomplet) avec un message lisible.
       </LabStep>
       <LabStep id="A2.2" title="La garde" min={25} d={200}>
         Deux règles à écrire dans <Ic>garde/regles.json</Ic> ; chaque règle a un nom, un motif, un message et la correction attendue ; <Ic>garde --cas</Ic> doit tout attraper.

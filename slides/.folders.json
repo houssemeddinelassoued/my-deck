@@ -5,7 +5,7 @@
       "name": "FORMATIONS IA",
       "icon": {
         "type": "color",
-        "value": "#60646c"
+        "value": "#6e56cf"
       }
     },
     {
@@ -53,7 +53,7 @@
       "name": "Autres",
       "icon": {
         "type": "color",
-        "value": "#6e56cf"
+        "value": "#60646c"
       }
     }
   ],
@@ -94,6 +94,8 @@
     "copilot-debutant-v2": "f-3b8bd4bc",
     "getting-started": "f-c23c1389",
     "introduction-ia-ethique": "f-f60ec6cd",
-    "claude-ia-avancee-developpeurs": "f-cda573a4"
+    "claude-ia-avancee-developpeurs": "f-cda573a4",
+    "vibe-coding-avance": "f-3b8bd4bc",
+    "automatisation-taches-ia": "f-f60ec6cd"
   }
 }

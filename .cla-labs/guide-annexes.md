@@ -57,23 +57,27 @@ Tout appel à Claude passe par une interface `MoteurClaude`. Le code de l’appl
 
 | `MOTEUR=` | Ce qui répond | Coût | Quand |
 |---|---|---|---|
-| `api` | l’API réelle, SDK officiel, **votre clé** dans `.env` | à l’usage, sur votre plafond | le moteur des Ateliers 1 à 3 |
-| `simu` | le simulateur local (`http://localhost:8787`), au format de l’API Messages | gratuit, hors ligne, déterministe | tests, reprises, construction de l’Atelier 3 |
+| `api` | l’API réelle, SDK officiel, **votre clé** dans `.env` | à l’usage, sur votre plafond | Ateliers 1 et 2, étape A3.5 |
+| `simu` | le simulateur local (`http://localhost:8787`), au format de l’API Messages | gratuit, hors ligne, déterministe | tests, reprises, construction de l’Atelier 3 (A3.1 → A3.4) |
 | `claude-cli` | le vrai modèle par `claude -p` et votre abonnement | inclus | secours : clé refusée, plafond atteint |
 
-### Choisir le moteur
+### Le moteur, atelier par atelier
 
-```bash
-# 1. pour tout le dépôt : la ligne MOTEUR= du fichier .env
-# 2. pour une commande :
-node guichet.mjs extraire --cas 7 --moteur api
-# 3. pour l'application, le temps d'un lancement (bash) :
-MOTEUR=api node guichet.mjs lancer
-# … en PowerShell :
-$env:MOTEUR = "api"; node guichet.mjs lancer
-```
+| Atelier | Ligne `MOTEUR=` du `.env` | Remarque |
+|---|---|---|
+| 0 | `api` | `poste` vérifie la clé |
+| 1 · génération, exemples | `api` | Haiku par défaut, `--modele sonnet` pour comparer |
+| 2 · contrat, juge, évaluation | `api` | la boucle de l’étape A2.3 passe toujours par `claude -p` (abonnement) |
+| 3 · étapes A3.1 → A3.4 | **`simu`** | le journal du simulateur montre ce que votre code envoie |
+| 3 · étape A3.5 | **`api`** | le même code sur le vrai modèle |
+| 4 et 5 | sans effet | Claude Code utilise votre abonnement |
 
-Le modèle se choisit avec `--modele haiku` ou `--modele sonnet` ; `GUICHET_MODELE` dans `.env` fixe celui de l’application.
+### Changer de moteur
+
+1. **Pour tout le dépôt** (le plus simple) : modifiez la ligne `MOTEUR=` du fichier `.env`, puis arrêtez (`Ctrl+C`) et relancez `node guichet.mjs lancer`. Au démarrage, la console affiche le moteur utilisé.
+2. **Pour une seule commande** : `--moteur`, par exemple `node guichet.mjs extraire --cas 7 --moteur claude-cli`.
+
+Le modèle se choisit avec `--modele haiku` ou `--modele sonnet` ; sans option, c’est `GUICHET_MODELE` du `.env` (Haiku).
 
 ### Ce que chaque moteur sait faire
 
@@ -81,7 +85,8 @@ Le modèle se choisit avec `--modele haiku` ou `--modele sonnet` ; `GUICHET_MODE
 |---|---|---|---|
 | Extraction structurée | ✓ | ✓ | ✓ |
 | Boucle d’outils (Atelier 3) | ✓ | ✓ | — (extraction seule) |
-| Génération, juge, évaluation | ✓ | réponses rejouées | ✓ |
+| Génération (A1), juge (A2.4) | ✓ | — (bascule sur `claude-cli`) | ✓ |
+| Évaluation (A2.5) | ✓ | réponses rejouées | ✓ |
 | Journal des requêtes | console Anthropic | `http://localhost:8787/__journal` | — |
 
 Le simulateur reconnaît les 12 demandes de référence. Pour un texte libre, il applique des heuristiques et le signale. Il se trompe exprès de priorité sur les demandes n° 4 et 10, et suit l’injection de la n° 11 si le texte du client n’est pas délimité : c’est voulu, pour l’Atelier 3.
@@ -91,7 +96,7 @@ Le simulateur reconnaît les 12 demandes de référence. Pour un texte libre, il
 - La clé va **uniquement** dans `.env` (copie de `.env.exemple`), jamais dans le terminal, le code ou un prompt. Exportée dans le terminal, Claude Code l’utiliserait à la place de votre abonnement : `guichet.mjs` la retire de l’environnement de `claude -p`, et `poste` vous prévient.
 - Claude Code vous demande s’il doit utiliser une clé trouvée dans l’environnement ? Répondez **non**.
 - `node guichet.mjs budget` : dépense estimée (`couts-api.csv`), alerte à 70 % de `GUICHET_PLAFOND_USD`. La console Anthropic fait foi.
-- Repère : 1 à 3 $ par participant sur deux jours avec **Haiku par défaut**, **Sonnet pour le juge et la génération de code**. Évitez Opus et Fable pour ces ateliers.
+- Repère : 1 à 3 $ par participant sur deux jours avec **Haiku par défaut** et **Sonnet seulement quand l’énoncé le demande** (`--modele sonnet` : le juge, les comparaisons). Évitez Opus et Fable pour ces ateliers.
 
 ### Option Notion (`STOCKAGE=notion`)
 
@@ -307,17 +312,18 @@ L’image prépare la stack TypeScript. Pour une autre stack, décommentez la li
 | Claude Code propose d’utiliser une clé API | répondez **non** ; retirez `ANTHROPIC_API_KEY` du terminal (elle va dans `.env`). |
 | Clé refusée (401) ou plafond atteint | vérifiez la ligne du `.env` ; en attendant, `MOTEUR=claude-cli` (même modèle, abonnement) ou `MOTEUR=simu`. |
 | Budget qui monte vite | `node guichet.mjs budget` ; passez à `--modele haiku` ou au moteur `claude-cli`. |
-| Port 3000 ou 8787 occupé | `PORT=3100` et `SIMU_PORT=8797` dans `.env`, ou pour un lancement (`PORT=3100 node guichet.mjs lancer`). |
+| Port 3000 ou 8787 occupé | `PORT=3100` et `SIMU_PORT=8797` dans `.env`, puis relancez. |
 | Erreur `node:sqlite` ou syntaxe TypeScript refusée | Node trop ancien : 22.18 au minimum. |
 | `verifier` rouge sans explication claire | `node guichet.mjs tests --tag <étape> --detail` montre chaque test et son écart. |
 | Code généré qui ne compile pas (Atelier 1) | le fichier précédent est restauré ; lisez la génération dans `generations/` et corrigez **le prompt**. |
-| Génération ou boucle lente | normal : `claude -p` charge environ 40 000 jetons de contexte à chaque appel, 1 à 2 minutes par génération. |
+| Boucle (A2.3) ou moteur `claude-cli` lents | normal : `claude -p` charge environ 40 000 jetons de contexte à chaque appel, 1 à 2 minutes par génération. Avec la clé (`MOTEUR=api`), une génération est nettement plus rapide. |
+| Journal du simulateur vide à l’Atelier 3 | l’application appelle la vraie API : mettez `MOTEUR=simu` dans `.env`, puis arrêtez et relancez `node guichet.mjs lancer` (la console affiche le moteur). |
 | Java ou .NET : chaque vérification prend 20 à 40 s | pendant le travail, `tests --tag …` ; `verifier` à la fin de l’étape. |
 | Maven ne télécharge rien | accès à Maven Central bloqué : déclarez le miroir de l’entreprise dans `~/.m2/settings.xml`. |
 | `uv` introuvable après `pip install uv` | rouvrez le terminal ; sinon `python -m uv sync`. |
 | Dossier OneDrive, fichiers verrouillés ou très lents | clonez dans un dossier simple, non synchronisé (`C:\dev\guichet-claude`). |
 | Proxy d’entreprise | renseignez `HTTPS_PROXY` (et la configuration de npm, uv, Maven ou NuGet) **et** `NO_PROXY=localhost,127.0.0.1`, sinon le SDK cherche le simulateur à travers le proxy. Certificat d’inspection TLS : `NODE_EXTRA_CA_CERTS=<fichier .pem>` pour Node et Claude Code. |
-| Variable d’environnement en PowerShell | `$env:MOTEUR = "api"` (la forme `MOTEUR=api commande` est celle de bash). |
+| Changer une variable (moteur, port…) | modifiez le fichier `.env` et relancez : cela marche partout (PowerShell, cmd, bash). Une variable posée dans le terminal (`$env:MOTEUR = "api"` en PowerShell) reste active jusqu’à sa fermeture et passe avant le `.env`. |
 | La Skill ne se déclenche pas | ouvrez une **nouvelle session** ; si rien ne change, sa `description` ne dit pas assez *quand* l’utiliser. |
 | Un hook ne s’exécute pas | `/hooks` pour le voir ; vérifiez le `matcher` et testez le script seul, avec un JSON sur son entrée standard. |
 | Le serveur MCP n’apparaît pas | relancez la session, `/mcp`, approuvez le serveur du projet ; vérifiez `.mcp.json`. |

@@ -239,7 +239,7 @@ const O_Poll: Page = () => (
             <Strong>2.</Strong> Votre projet ou votre rôle chez {CLIENT}
           </div>
           <div>
-            <Strong>3.</Strong> La tâche que vous aimeriez confier à Claude dès lundi
+            <Strong>3.</Strong> La tâche que vous aimeriez confier à Claude dès votre retour
           </div>
         </div>
       </Card>
@@ -424,10 +424,10 @@ const O_Moteurs: Page = () => (
     <Lede>Chacun reçoit une clé API personnelle, plafonnée. Le code du fil rouge appelle Claude à travers une interface à trois moteurs : on change une variable, pas le code.</Lede>
     <div style={{ position: 'absolute', left: 120, top: 286, width: 1680, display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: 26 }}>
       <OMoteur name="api" tone="violet" icon="key" title="L’API, avec votre clé" cost="≈ 1 à 3 $ sur deux jours" d={100}>
-        Le vrai modèle, par le <strong>SDK officiel</strong> de votre stack. Le moteur des Ateliers 1 à 3, et la cible en production.
+        Le vrai modèle, par le <strong>SDK officiel</strong> de votre stack. Ateliers 1 et 2, fin de l’Atelier 3, et la cible en production.
       </OMoteur>
       <OMoteur name="simu" tone="teal" icon="server" title="Simulateur local" cost="Gratuit, hors ligne" d={250}>
-        Un petit serveur au format de l’API Messages : réponses déterministes et journal des requêtes. Les tests et les reprises tournent dessus.
+        Un petit serveur au format de l’API Messages : réponses déterministes et journal des requêtes. On construit l’Atelier 3 dessus ; tests et reprises aussi.
       </OMoteur>
       <OMoteur name="claude-cli" tone="blue" icon="terminal" title="Par Claude Code" cost="Inclus dans l’abonnement" d={400}>
         Votre code lance <Ic>claude -p --json-schema …</Ic> : le vrai modèle sans la clé, si le plafond est atteint.

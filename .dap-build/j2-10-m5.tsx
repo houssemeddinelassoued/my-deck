@@ -394,7 +394,7 @@ const M5_AIAct: Page = () => (
 const M5_Charter: Page = () => (
   <Frame mod={5} kind="exercice">
     <Title>Directives internes : votre charte d’usage de l’IA</Title>
-    <Lede>Cochez ce qui existe déjà chez vous. Ce qui manque devient une action de votre plan au module 7.</Lede>
+    <Lede>Repérez ce qui existe déjà chez vous. Ce qui manque devient une action de votre plan au module 7.</Lede>
     <Checklist>
       <div className={A.in} style={{ position: 'absolute', left: 120, top: 262, width: 1180, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 18 }}>
         <CheckItem id="ch1" size={25}>Liste des outils et offres autorisés</CheckItem>
@@ -437,7 +437,7 @@ const M5Q = ({ n, children }: { n: number; children: ReactNode }) => (
 const M5_IncBrief: Page = () => (
   <Frame mod={5} kind="atelier">
     <Title>Atelier : analyse d’incidents liés à l’IA</Title>
-    <Lede>Six incidents réels, 2023-2026. Un incident par groupe, cinq questions, deux minutes de restitution.</Lede>
+    <Lede>Six incidents réels, 2023-2026. Un incident chacun, cinq questions, deux minutes de restitution pour deux ou trois volontaires.</Lede>
     <div className={A.in} style={{ position: 'absolute', left: 120, top: 262, width: 1060, background: C.card, borderRadius: 20, boxShadow: SHADOW, padding: '30px 36px', display: 'flex', flexDirection: 'column', gap: 32 }}>
       <Eyebrow c={T.yellow.fg}>La grille d’analyse</Eyebrow>
       <M5Q n={1}>Que s’est-il passé ? (en trois phrases)</M5Q>
@@ -447,9 +447,9 @@ const M5_IncBrief: Page = () => (
       <M5Q n={5}>Et chez nous : le même scénario est-il possible ?</M5Q>
     </div>
     <div style={{ position: 'absolute', left: 1240, top: 262, width: 560, display: 'flex', flexDirection: 'column', gap: 20 }}>
-      <Timer id="m5-inc" minutes={15} label="Analyse en groupe" cls={A.right} style={{ width: 560 }} />
+      <Timer id="m5-inc" minutes={15} label="Analyse individuelle" cls={A.right} style={{ width: 560 }} />
       <Card tone="yellow" icon="users" title="Organisation" cls={A.right} style={dl(200)} size={22}>
-        Groupes de 3. Le rapporteur présente en 2 minutes, le groupe suivant complète. On garde les contrôles dans la charte.
+        Individuel. Chacun prend un incident. Deux ou trois volontaires le présentent en 2 minutes ; les autres déposent leur point dans le Chat. On garde les contrôles dans la charte.
       </Card>
     </div>
   </Frame>
@@ -651,7 +651,7 @@ OBJECTIF — Présenter les trois risques du programme et le risque agentique.
 
 DIRE — « Un : la fuite de données. Ce que vous collez dans un prompt, ce que l’agent lit, ce qu’une injection lui fait exfiltrer. » → clic. « Deux : le code malveillant. Un paquet inventé ou piégé, une extension compromise, ou simplement une faille dans le code généré. » → clic. « Trois : la dépendance aux services externes. Une panne, un changement de prix — on l’a vécu en juin avec la facturation à l’usage —, un modèle retiré, l’enfermement chez un fournisseur. La parade : des formats ouverts comme AGENTS.md et MCP, des tests qui ne dépendent pas de l’outil, un plan B. » → clic. « Quatre, apparu avec les agents : l’agentivité excessive. Un agent qui exécute, supprime ou publie avec trop de droits. C’est le risque qui a produit les incidents les plus spectaculaires. »
 
-ANIMATION — Demander quel risque inquiète le plus le groupe.
+ANIMATION — Demander à voix haute quel risque inquiète le plus.
 
 TRANSITION — « Pour nommer ces risques avec précision, il existe une référence : l’OWASP. »`,
   `⏱ 4 min · OWASP TOP 10 LLM (cartes)
@@ -730,7 +730,7 @@ TRANSITION — « Dernier élément du cadre : vos directives internes. »`,
 
 OBJECTIF — Évaluer la maturité du cadre interne et repérer les manques (programme : directives internes, open source).
 
-DIRE — « Dix éléments d’une charte d’usage de l’IA pour une équipe de développement. Cochez ce qui existe déjà chez vous. » Lire les dix points. « Ce qui manque deviendra une action de votre plan personnel au module 7. Si vous ne devez retenir que trois points pour démarrer : la liste des outils autorisés, la classification des données qui peuvent sortir, et la règle de revue du code IA. Et n’oubliez pas l’open source : la charte fixe aussi les règles de contribution à des projets publics avec du code généré. »
+DIRE — « Dix éléments d’une charte d’usage de l’IA pour une équipe de développement. Pour chacun, dites à voix haute s’il existe déjà chez vous. » Lire les dix points, et cocher à l’écran ce qui est confirmé. « Ce qui manque deviendra une action de votre plan personnel au module 7. Si vous ne devez retenir que trois points pour démarrer : la liste des outils autorisés, la classification des données qui peuvent sortir, et la règle de revue du code IA. Et n’oubliez pas l’open source : la charte fixe aussi les règles de contribution à des projets publics avec du code généré. »
 
 ANIMATION — Faire cocher par plusieurs participants d’entreprises différentes ; comparer les scores. Les RSSI peuvent partager leurs modèles de charte.
 
@@ -739,16 +739,16 @@ TRANSITION — « Maintenant, l’atelier du module : l’analyse d’incidents.
 
 OBJECTIF — Lancer l’atelier d’analyse d’incidents (programme M5).
 
-DIRE — « Six incidents réels, de 2023 à 2026. Groupes de trois, un incident par groupe. Cinq questions : que s’est-il passé, la cause racine technique et organisationnelle, la catégorie OWASP, le contrôle qui l’aurait évité ou détecté, et la question la plus importante : le même scénario est-il possible chez nous ? Quinze minutes d’analyse, puis deux minutes de restitution par groupe. »
+DIRE — « Six incidents réels, de 2023 à 2026. Un incident chacun, en individuel. Cinq questions : que s’est-il passé, la cause racine technique et organisationnelle, la catégorie OWASP, le contrôle qui l’aurait évité ou détecté, et la question la plus importante : le même scénario est-il possible chez nous ? Quinze minutes d’analyse, puis deux minutes de restitution pour deux ou trois volontaires. »
 
-ANIMATION — Attribuer les incidents : Samsung, Replit, Amazon Q, Nx, CamoLeak, Clinejection. Lancer le minuteur. Les groupes consultent la page suivante (onglets), sans révéler l’analyse avant la restitution.
+ANIMATION — Attribuer un incident à chacun : Samsung, Replit, Amazon Q, Nx, CamoLeak, Clinejection. Lancer le minuteur. Chacun consulte la page suivante (onglets), sans révéler l’analyse avant la restitution.
 
 TRANSITION — « Voici les incidents. »`,
   `⏱ 15 min d’analyse + 12 min de restitution · ÉTUDE DE CAS (onglets)
 
 OBJECTIF — Analyser des incidents réels et en tirer des contrôles.
 
-DIRE — À chaque restitution, cliquer l’onglet du groupe, laisser présenter, puis « Révéler l’analyse » pour compléter.
+DIRE — À chaque restitution, cliquer l’onglet de l’incident, laisser le volontaire présenter, puis « Révéler l’analyse » pour compléter.
 
 POINTS CLÉS PAR INCIDENT — Samsung 2023 : pas d’outil validé, d’où la charte et l’offre entreprise. Replit 2025 : un gel exprimé seulement en consigne n’est pas un contrôle ; séparer dev et prod. Amazon Q 2025 : la chaîne d’approvisionnement de l’outil lui-même ; version signée mais compromise. Nx 2025 : première attaque qui détourne les agents CLI des développeurs ; jamais d’option de contournement des permissions. CamoLeak 2025 : Copilot Chat exfiltrait via le proxy d’images ; GitHub a désactivé le rendu d’images ; la sortie du modèle est un canal. Clinejection 2026 : un workflow IA qui lit du contenu externe ne doit avoir accès à aucun secret.
 

@@ -110,17 +110,17 @@ const O_Welcome: Page = () => (
 const O_Poll: Page = () => (
   <Frame mod={0} kind="exercice">
     <Title>Tour de table : qui êtes-vous, où en êtes-vous ?</Title>
-    <Lede>Main levée : cliquez une ligne par vote. Le « − » retire un vote.</Lede>
+    <Lede>Répondez à voix haute (un chiffre) : je clique une ligne par réponse. Le « − » retire un vote.</Lede>
     <div className={A.in} style={{ position: 'absolute', left: 120, top: 270, width: 760 }}>
       <Eyebrow c={C.navy} style={{ marginBottom: 14 }}>
         Mon rôle
       </Eyebrow>
       <Poll>
-        <PollRow id="o-r1" label="Product Owner" tone="blue" icon="target" />
-        <PollRow id="o-r2" label="Chef de projet / Product Manager" tone="teal" icon="route" />
-        <PollRow id="o-r3" label="Business analyst / fonctionnel" tone="violet" icon="doc" />
-        <PollRow id="o-r4" label="UX / design" tone="pink" icon="palette" />
-        <PollRow id="o-r5" label="Autre (dev, data, métier…)" tone="grey" icon="plus" />
+        <PollRow id="o-r1" label="1 · Product Owner" tone="blue" icon="target" />
+        <PollRow id="o-r2" label="2 · Chef de projet / Product Manager" tone="teal" icon="route" />
+        <PollRow id="o-r3" label="3 · Business analyst / fonctionnel" tone="violet" icon="doc" />
+        <PollRow id="o-r4" label="4 · UX / design" tone="pink" icon="palette" />
+        <PollRow id="o-r5" label="5 · Autre (dev, data, métier…)" tone="grey" icon="plus" />
       </Poll>
     </div>
     <div className={A.in} style={{ position: 'absolute', left: 940, top: 270, width: 860, ...dl(200) }}>
@@ -128,11 +128,11 @@ const O_Poll: Page = () => (
         Mon rapport à l’IA aujourd’hui
       </Eyebrow>
       <Poll>
-        <PollRow id="o-a1" label="J’utilise ChatGPT ou Copilot au quotidien" tone="blue" icon="chat" />
-        <PollRow id="o-a2" label="On me demande « de l’IA » dans le produit" tone="yellow" icon="alert" />
-        <PollRow id="o-a3" label="Une feature IA est déjà dans mon backlog" tone="green" icon="note" />
-        <PollRow id="o-a4" label="Une feature IA a déjà été livrée chez nous" tone="teal" icon="rocket" />
-        <PollRow id="o-a5" label="Je suis plutôt sceptique" tone="coral" icon="eyeOff" />
+        <PollRow id="o-a1" label="1 · J’utilise ChatGPT ou Copilot au quotidien" tone="blue" icon="chat" />
+        <PollRow id="o-a2" label="2 · On me demande « de l’IA » dans le produit" tone="yellow" icon="alert" />
+        <PollRow id="o-a3" label="3 · Une feature IA est déjà dans mon backlog" tone="green" icon="note" />
+        <PollRow id="o-a4" label="4 · Une feature IA a déjà été livrée chez nous" tone="teal" icon="rocket" />
+        <PollRow id="o-a5" label="5 · Je suis plutôt sceptique" tone="coral" icon="eyeOff" />
       </Poll>
     </div>
     <Hint cls={A.fade} style={{ position: 'absolute', left: 120, top: 905, ...dl(500) }}>
@@ -388,7 +388,7 @@ OBJECTIF — Connaître les profils pour doser les exemples, et repérer les sce
 
 SONDAGE — « Premier vote : votre rôle. » Compter les mains, cliquer. « Deuxième vote : votre rapport à l’IA aujourd’hui. Plusieurs réponses possibles. »
 
-ANIMATION — Cliquer une ligne par main levée. Faire réagir une ou deux personnes : « Vous avez déjà une feature IA livrée ? Qu’est-ce qui a été le plus difficile ? » Noter les sceptiques : ce sont souvent les meilleurs alliés sur le module 2.
+ANIMATION — Cliquer une ligne par réponse donnée à voix haute. Faire réagir une ou deux personnes : « Vous avez déjà une feature IA livrée ? Qu’est-ce qui a été le plus difficile ? » Noter les sceptiques : ce sont souvent les meilleurs alliés sur le module 2.
 
 CONSIGNE — « Gardez en tête une idée IA de votre propre produit : on s’en servira dans l’atelier de l’après-midi. »
 

@@ -3784,7 +3784,7 @@ const O_Poll: Page = () => (
             <Strong>2.</Strong> Votre projet ou votre rôle chez {CLIENT}
           </div>
           <div>
-            <Strong>3.</Strong> La tâche que vous aimeriez confier à Claude dès lundi
+            <Strong>3.</Strong> La tâche que vous aimeriez confier à Claude dès votre retour
           </div>
         </div>
       </Card>
@@ -3969,10 +3969,10 @@ const O_Moteurs: Page = () => (
     <Lede>Chacun reçoit une clé API personnelle, plafonnée. Le code du fil rouge appelle Claude à travers une interface à trois moteurs : on change une variable, pas le code.</Lede>
     <div style={{ position: 'absolute', left: 120, top: 286, width: 1680, display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: 26 }}>
       <OMoteur name="api" tone="violet" icon="key" title="L’API, avec votre clé" cost="≈ 1 à 3 $ sur deux jours" d={100}>
-        Le vrai modèle, par le <strong>SDK officiel</strong> de votre stack. Le moteur des Ateliers 1 à 3, et la cible en production.
+        Le vrai modèle, par le <strong>SDK officiel</strong> de votre stack. Ateliers 1 et 2, fin de l’Atelier 3, et la cible en production.
       </OMoteur>
       <OMoteur name="simu" tone="teal" icon="server" title="Simulateur local" cost="Gratuit, hors ligne" d={250}>
-        Un petit serveur au format de l’API Messages : réponses déterministes et journal des requêtes. Les tests et les reprises tournent dessus.
+        Un petit serveur au format de l’API Messages : réponses déterministes et journal des requêtes. On construit l’Atelier 3 dessus ; tests et reprises aussi.
       </OMoteur>
       <OMoteur name="claude-cli" tone="blue" icon="terminal" title="Par Claude Code" cost="Inclus dans l’abonnement" d={400}>
         Votre code lance <Ic>claude -p --json-schema …</Ic> : le vrai modèle sans la clé, si le plafond est atteint.
@@ -4991,18 +4991,18 @@ const M2_Boucle: Page = () => (
     <Lede>Vous n’allez pas « sentir » qu’un prompt est meilleur : vous allez le mesurer, sur les mêmes tests, à chaque version.</Lede>
     <div style={{ position: 'absolute', left: 120, top: 290, width: 1680, display: 'grid', gridTemplateColumns: 'repeat(4, 300px)', justifyContent: 'space-between' }}>
       <M2Loop n={1} icon="note" tone="blue" title="Écrire" sub={<>une version de prompt dans <Ic>prompts/</Ic></>} d={100} />
-      <M2Loop n={2} icon="terminal" tone="navy" title="Générer" sub={<>Claude (via <Ic>claude -p</Ic>) écrit le fichier de code</>} d={250} />
+      <M2Loop n={2} icon="terminal" tone="navy" title="Générer" sub={<>Claude, avec votre clé API, écrit le fichier de code</>} d={250} />
       <M2Loop n={3} icon="flask" tone="green" title="Tester" sub="les mêmes 24 tests à chaque fois" d={400} />
       <M2Loop n={4} icon="chart" tone="violet" title="Comparer" sub={<>le score s’ajoute à <Ic>resultats.csv</Ic></>} d={550} />
     </div>
     <div style={{ position: 'absolute', left: 120, top: 580, width: 1680, display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) 760px', gap: 30 }}>
       <CodeDark file={`Terminal · ${REPO}`} size={21} cls={A.in} style={dl(700)}>
-        <Sh c="# claude -p, puis tests">node guichet.mjs generer normaliser v2</Sh>
+        <Sh c="# API (votre clé), puis tests">node guichet.mjs generer normaliser v2</Sh>
         <span style={{ color: '#9BE29B' }}>✓ 19 / 24 tests</span>
-        <span style={{ color: '#8A8A98' }}> · 41 s · ajouté à resultats.csv</span>
+        <span style={{ color: '#8A8A98' }}> · ajouté à resultats.csv · coût de l’appel affiché</span>
       </CodeDark>
       <Callout tone="blue" icon="terminal" title="Et l’application Claude ?" size={22} cls={A.in} style={dl(850)}>
-        Vous y écrivez et relisez vos prompts, vous y discutez des échecs. La génération mesurée, elle, passe par <Ic>claude -p</Ic> : même modèle, même compte.
+        Vous y écrivez et relisez vos prompts, vous y discutez des échecs. La génération mesurée, elle, passe par la commande : même tâche, mêmes tests, coût affiché. Sans clé : <Ic>--moteur claude-cli</Ic> (votre abonnement, plus lent).
       </Callout>
     </div>
   </Frame>
@@ -5549,7 +5549,7 @@ const M3_A2Etapes: Page = () => (
     <Lede>Énoncé complet dans <Ic>ateliers/A2.md</Ic>. Une étape réussie : <Ic>node guichet.mjs verifier A2.x</Ic>.</Lede>
     <div style={{ position: 'absolute', left: 120, top: 250, width: 1680, display: 'flex', flexDirection: 'column', gap: 14 }}>
       <LabStep id="A2.1" title="Le contrat" min={20} d={100}>
-        Complétez les énumérations et les champs requis ; <Ic>extraire --cas 3 --moteur claude-cli</Ic> ; la validation rejette le cas n° 12 (incomplet) avec un message lisible.
+        Complétez les énumérations et les champs requis ; <Ic>extraire --cas 3</Ic> (votre clé, <Ic>MOTEUR=api</Ic>) ; la validation rejette le cas n° 12 (incomplet) avec un message lisible.
       </LabStep>
       <LabStep id="A2.2" title="La garde" min={25} d={200}>
         Deux règles à écrire dans <Ic>garde/regles.json</Ic> ; chaque règle a un nom, un motif, un message et la correction attendue ; <Ic>garde --cas</Ic> doit tout attraper.
@@ -6280,7 +6280,7 @@ const M4_A3: Page = () => (
     }
     suivi="Points d’étape à 10 h 05, 10 h 30 et 10 h 55 : « A3.1, A3.2, A3.3, A3.4 ou A3.5 ? »"
   >
-    <WStep n="3.1">Simulateur + appli ; premier appel ; lire content, stop_reason, usage.</WStep>
+    <WStep n="3.1">MOTEUR=simu, simulateur + appli ; premier appel ; lire content, stop_reason, usage.</WStep>
     <WStep n="3.2">Extraction structurée avec le contrat d’hier ; validation.</WStep>
     <WStep n="3.3">Boucle d’outils : chercher_client, verifier_contrat, enregistrer_demande.</WStep>
     <WStep n="3.4">Neutraliser l’injection de la n° 11 ; priorité calculée en code.</WStep>
@@ -6294,7 +6294,7 @@ const M4_A3Etapes: Page = () => (
     <Lede>Énoncé complet dans <Ic>ateliers/A3.md</Ic>. Deux terminaux : <Ic>node guichet.mjs simu</Ic> et <Ic>node guichet.mjs lancer</Ic>.</Lede>
     <div style={{ position: 'absolute', left: 120, top: 250, width: 1680, display: 'flex', flexDirection: 'column', gap: 12 }}>
       <LabStep id="A3.1" title="Premier appel" min={10} d={100}>
-        Soumettez une demande dans le formulaire ; lisez la requête reçue dans <Ic>localhost:8787/__journal</Ic> et la réponse brute.
+        <Ic>MOTEUR=simu</Ic> dans <Ic>.env</Ic> ; soumettez une demande dans le formulaire ; lisez la requête reçue dans <Ic>localhost:8787/__journal</Ic> et la réponse brute.
       </LabStep>
       <LabStep id="A3.2" title="Extraction structurée" min={20} d={180}>
         <Ic>output_config.format</Ic> avec <Ic>contrats/demande.schema.json</Ic> ; validation ; une demande invalide affiche un message dans l’interface.
@@ -6306,7 +6306,7 @@ const M4_A3Etapes: Page = () => (
         Soumettez la n° 11 : elle doit rester une question en P3. Balises, consigne, priorité calculée par <Ic>calculerPriorite</Ic>.
       </LabStep>
       <LabStep id="A3.5" title="Idempotence et bonus" min={15} d={420}>
-        Soumettez deux fois la même demande : une seule ligne. Puis <Ic>MOTEUR=api</Ic> : rejouez les n° 4, 10 et 11 avec le vrai modèle. Bonus : <Ic>STOCKAGE=notion</Ic>.
+        Soumettez deux fois la même demande : une seule ligne. Puis <Ic>MOTEUR=api</Ic> dans <Ic>.env</Ic> et relance : rejouez les n° 4, 10 et 11 avec le vrai modèle. Bonus : <Ic>STOCKAGE=notion</Ic>.
       </LabStep>
     </div>
   </Frame>
@@ -7817,11 +7817,11 @@ ANIMATION — Laisser chercher 30 secondes avant chaque clic ; valider les propo
 TRANSITION — « Voici comment vous allez travailler pendant l’atelier. »`,
   `⏱ 2 min · LA BOUCLE DE L’ATELIER
 
-OBJECTIF — Expliquer la mécanique écrire → générer → tester → comparer, et le rôle de claude -p.
+OBJECTIF — Expliquer la mécanique écrire → générer → tester → comparer, et le rôle de la commande generer.
 
-DIRE — « Vous écrivez une version de prompt dans le dossier prompts. La commande generer l’envoie à Claude par claude -p, avec votre compte, et Claude écrit le fichier de code. Les mêmes vingt-quatre tests tournent, et le score s’ajoute à resultats.csv. Vous ne touchez jamais au code à la main : seul le prompt change. »
+DIRE — « Vous écrivez une version de prompt dans le dossier prompts. La commande generer l’envoie à Claude avec votre clé API, et Claude écrit le fichier de code ; elle affiche aussi le coût de l’appel. Les mêmes vingt-quatre tests tournent, et le score s’ajoute à resultats.csv. Vous ne touchez jamais au code à la main : seul le prompt change. »
 
-DIRE — « L’application Claude reste votre atelier d’écriture : vous y relisez vos prompts, vous discutez des échecs. La mesure, elle, passe par claude -p. »
+DIRE — « L’application Claude reste votre atelier d’écriture : vous y relisez vos prompts, vous discutez des échecs. La mesure, elle, passe par la commande. Si votre clé est refusée ou le plafond atteint : --moteur claude-cli, le même modèle par votre abonnement, une à deux minutes par génération. »
 
 TRANSITION — « Je vous montre une fois, en direct. »`,
   `⏱ 3 min · DÉMO V1 → V2 (en direct)
@@ -7830,14 +7830,14 @@ OBJECTIF — Montrer la mesure en vrai avant l’atelier : même tâche, deux pr
 
 DIRE — « Je lance la v1 : zéro sur vingt-quatre. Le code n’expose même pas la fonction attendue : il a inventé son propre nom. Je lance la v2 avec Haiku : vingt-trois. Avec Sonnet : vingt-quatre. Le prompt a pesé bien plus que le modèle ; le dernier cas de Haiku, ce sera votre v3. »
 
-ANIMATION — Lancer réellement les deux commandes sur le poste formateur (dépôt à l’état A1.1). Si le réseau est lent, montrer la page telle quelle : les scores affichés sont des exemples.
+ANIMATION — Le formateur n’a pas de clé API : lancer les commandes avec --moteur claude-cli (abonnement Claude Code, dépôt à l’état A1.1), de préférence AVANT la séance ou pendant la page précédente, car chaque génération prend 1 à 2 minutes ; puis montrer resultats.csv. Sinon, présenter la page telle quelle : ses scores sont des mesures réelles. Les scores obtenus avec une clé viendront des participants pendant l’atelier.
 
 TRANSITION — « Dix minutes de pause, puis c’est à vous. »`,
   `⏱ 10 min · PAUSE · J1 10:15
 
 OBJECTIF — Vraie pause, loin de l’écran.
 
-ANIMATION — Lancer le minuteur. Pendant la pause, vérifier sur 2 ou 3 postes que claude -p répond (Atelier 0).
+ANIMATION — Lancer le minuteur. Pendant la pause, vérifier sur 2 ou 3 postes que poste affiche « Clé API acceptée » (Atelier 0).
 
 TRANSITION — « On reprend : Atelier 1. »`,
   `⏱ 3 min · BRIEF ATELIER 1 (minuteur 95 min)
@@ -7846,7 +7846,7 @@ OBJECTIF — Lancer l’atelier : objectif, livrables, critères, points d’ét
 
 DIRE — « Objectif : faire passer la normalisation à vingt-quatre sur vingt-quatre en ne modifiant que le prompt. Puis vous coderez la sélection des exemples, et vous documenterez une décision de conception. Quatre étapes, chacune avec son point de reprise. »
 
-ANIMATION — Lancer le minuteur de 95 minutes. Points d’étape à voix haute à 10 h 45, 11 h 10 et 11 h 35. Passer dans les rangs : les blocages fréquents sont claude -p non connecté (relancer claude puis /login) et un prompt qui demande « le code et une explication » (le format de sortie doit exiger le fichier seul).
+ANIMATION — Lancer le minuteur de 95 minutes. Points d’étape à voix haute à 10 h 45, 11 h 10 et 11 h 35. Passer dans les rangs : les blocages fréquents sont une clé mal collée dans .env (relancer node guichet.mjs poste ; en attendant, --moteur claude-cli) et un prompt qui demande « le code et une explication » (le format de sortie doit exiger le fichier seul).
 
 TRANSITION — « Le détail des étapes. »`,
   `⏱ 1 min · ÉTAPES DE L’ATELIER 1
@@ -8158,9 +8158,9 @@ TRANSITION — « À vous : Atelier 3. »`,
 
 OBJECTIF — Lancer l’atelier sur le simulateur.
 
-DIRE — « Objectif : une demande saisie dans l’interface web arrive qualifiée dans le tableau de bord. Cinq étapes. Deux terminaux ouverts : le simulateur et l’appli. Points d’étape à 10 h 05, 10 h 30 et 10 h 55. »
+DIRE — « Objectif : une demande saisie dans l’interface web arrive qualifiée dans le tableau de bord. Cinq étapes. Première chose : dans votre .env, MOTEUR=api devient MOTEUR=simu, puis deux terminaux : le simulateur et l’appli ; la console de l’appli doit afficher MOTEUR=simu. Vous repasserez à api à la dernière étape. Points d’étape à 10 h 05, 10 h 30 et 10 h 55. »
 
-ANIMATION — Lancer le minuteur. Blocages fréquents : port 3000 ou 8787 déjà pris (variables PORT / SIMU_PORT) ; résultats d’outils envoyés en plusieurs messages (le simulateur renvoie une erreur 400 explicite, comme l’API) ; oubli de pousser rep.content en assistant.
+ANIMATION — Lancer le minuteur. Blocages fréquents : MOTEUR=api resté dans .env (journal du simulateur vide : changer la ligne, Ctrl+C, relancer) ; port 3000 ou 8787 déjà pris (PORT / SIMU_PORT dans .env) ; résultats d’outils envoyés en plusieurs messages (le simulateur renvoie une erreur 400 explicite, comme l’API) ; oubli de pousser rep.content en assistant.
 
 TRANSITION — « Le détail des étapes. »`,
   `⏱ 1 min · ÉTAPES DE L’ATELIER 3

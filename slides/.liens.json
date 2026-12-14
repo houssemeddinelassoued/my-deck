@@ -48,5 +48,14 @@
     "label": "Lancer des Modèles LLM Model Localement",
     "url": "https://llmrun.dev/",
     "groupe": "Veille et ressources"
+  },
+  {
+    "label": "Spec-Kit",
+    "url": "https://github.com/github/spec-kit",
+    "groupe": "Outils IA"
+  },
+  {
+    "label": "Agent Arena Leaderboard",
+    "url": "https://arena.ai/leaderboard/agent"
   }
 ]
