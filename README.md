@@ -349,6 +349,6 @@ Une fois la présentation poussée sur `main`, elle est en ligne à l'adresse `h
 <div align="center">
 
 Créé par **Houssem Eddine Lassoued** · [LinkedIn](https://www.linkedin.com/in/houssemeddinelassoued)<br>
-Propulsé par [open-slide](https://www.npmjs.com/package/@open-slide/core)
+Pour toute collaboration envoyez un message à mon email houssemeddine.lassoued@gmail.com
 
 </div>
