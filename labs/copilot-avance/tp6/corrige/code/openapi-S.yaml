@@ -1,0 +1,13 @@
+  /bookings/mine.ics:
+    get:
+      tags: [Réservations]
+      summary: Mes réservations à venir au format iCalendar
+      description: Un VEVENT par réservation à venir (RFC 5545), textes échappés, lignes pliées à 75 octets.
+      responses:
+        '200':
+          description: Calendrier iCalendar
+          content:
+            text/calendar:
+              schema: { type: string }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+

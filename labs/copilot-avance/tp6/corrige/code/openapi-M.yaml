@@ -1,0 +1,29 @@
+  /rooms/{id}/occupancy:
+    get:
+      tags: [Salles]
+      summary: Taux d'occupation d'une salle (admin)
+      description: Heures ouvrées du lundi au vendredi, 8h–19h UTC, jours from et to inclus, 31 jours au plus.
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+        - { name: from, in: query, required: true, schema: { type: string, format: date }, example: '2026-12-07' }
+        - { name: to, in: query, required: true, schema: { type: string, format: date }, example: '2026-12-11' }
+      responses:
+        '200':
+          description: Occupation, sans propriétaire ni objet des réservations
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [roomId, from, to, openMinutes, bookedMinutes, rate]
+                properties:
+                  roomId: { type: string }
+                  from: { type: string, format: date }
+                  to: { type: string, format: date }
+                  openMinutes: { type: integer, example: 3300 }
+                  bookedMinutes: { type: integer, example: 120 }
+                  rate: { type: number, minimum: 0, maximum: 1, example: 0.0364 }
+        '400': { $ref: '#/components/responses/ValidationError' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+

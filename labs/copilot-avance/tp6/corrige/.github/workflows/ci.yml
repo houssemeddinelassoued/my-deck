@@ -1,0 +1,44 @@
+name: ci
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read                   # trou 1
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  verifier:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run typecheck
+      - run: >-
+          npx vitest run --coverage
+          --coverage.include=src --coverage.exclude=src/tests
+          --coverage.thresholds.lines=90
+          --coverage.thresholds.branches=90
+      - run: npm audit --audit-level=high --omit=dev
+  livrer:
+    needs: verifier
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'                       # trou 2 : push sur main
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: recette              # trou 3
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/upload-artifact@v7
+        with:
+          name: sallelibre-${{ github.sha }}
+          path: |
+            src
+            !src/tests
+            openapi.yaml
+            package.json
+            package-lock.json
+          retention-days: 7

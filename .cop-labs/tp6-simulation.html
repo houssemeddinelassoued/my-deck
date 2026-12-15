@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corrigé TP 6 SalleLibre</title>
+<meta name="claude:search" content="Corrigé interactif d’un TP de livraison logicielle orchestrée par des agents GitHub Copilot, de l’Issue à la revue humaine, sur une API de réservation de salles. On choisit un pattern d’orchestration et une fonctionnalité, puis on rejoue la session minute par minute : graphe d’agents animé, journal du Chat, du terminal et de GitHub, fichiers attendus à copier et grille de correction sur 10. Ressemble à un lecteur de replay doublé d’un tableau de correction.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0a1233);--panel:light-dark(#f2f4fa,#111b46);--card:light-dark(#ffffff,#16225a);
+--ink:light-dark(#101828,#eef1fb);--soft:light-dark(#3b4558,#c3cbe6);--muted:light-dark(#5d6882,#93a0c9);--rule:light-dark(#dde3ee,#26357a);
+--navy:#0b1f5c;--el:light-dark(#1e22e8,#8f93ff);--violet:light-dark(#7442e0,#b79bff);--teal:light-dark(#0b8597,#4fd0e2);
+--green:light-dark(#0b8a5f,#3fd39b);--coral:light-dark(#c93838,#ff8a8a);--amber:light-dark(#9a6200,#ffc95c);--code:#0f1530}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Open Sans","Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3,.seg button,.clock b,.ph b{font-family:Montserrat,"Segoe UI",sans-serif}
+code,pre,.log,.mono{font-family:"JetBrains Mono",Consolas,monospace;font-variant-ligatures:none}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
+button,select,input{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--el);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(16px,4vw)}
+header{background:var(--navy);color:#fff;padding:18px 0 16px}
+header h1{margin:0;font-size:clamp(26px,3.4vw,38px);line-height:1.05;font-weight:800}
+header p{margin:6px 0 0;color:#c6cdf0;max-width:70ch}
+.bar{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:flex-end;margin-top:14px}
+.ctl label{display:block;font-size:13px;color:#aeb9e6;margin-bottom:4px}
+.seg{display:inline-flex;flex-wrap:wrap;background:#13296f;border-radius:12px;padding:4px;gap:4px}
+.seg button{min-height:44px;min-width:44px;padding:0 14px;border:0;border-radius:9px;background:transparent;color:#dfe4ff;font-weight:700;font-size:15px}
+.seg button[aria-pressed=true]{background:#fff;color:var(--navy)}
+.clock{margin-left:auto;text-align:right}
+.clock b{display:block;font-size:clamp(30px,4vw,44px);line-height:1;font-weight:800}
+.clock span{font-size:13px;color:#aeb9e6}
+.rail{display:flex;gap:4px;margin-top:14px}
+.ph{position:relative;border:0;border-radius:8px;min-height:44px;padding:6px 8px;text-align:left;background:#13296f;color:#cfd6f7;overflow:hidden}
+.ph b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;position:relative}
+.ph small{font-size:13px;position:relative}
+.ph i{position:absolute;inset:0 auto 0 0;background:#2a46b8;width:0}
+.ph.on{color:#fff;box-shadow:inset 0 0 0 2px #fff}
+.stage{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:18px;padding:18px 0}
+@media(max-width:860px){.stage{grid-template-columns:minmax(0,1fr)}.clock{margin-left:0;text-align:left}}
+.box{background:var(--panel);border-radius:16px;padding:14px}
+svg{display:block;width:100%;height:auto}
+.node rect{fill:var(--card);stroke:var(--rule);stroke-width:2}
+.node text{fill:var(--ink);font:700 13px Montserrat,sans-serif}
+.node.h rect{stroke:var(--green);stroke-width:3}
+.node.act rect{stroke:var(--el);stroke-width:4}
+.node.bad rect{stroke:var(--coral);stroke-width:4}
+.node.dim{opacity:.45}
+.edge{stroke:var(--rule);stroke-width:2;fill:none}
+.flow{stroke:var(--el);stroke-width:4;fill:none;stroke-dasharray:10 8;animation:mv .8s linear infinite}
+.flow.bad{stroke:var(--coral)}.flow.gate{stroke:var(--green)}
+.elab{fill:var(--ink);font:600 12px "Open Sans",sans-serif;paint-order:stroke;stroke:var(--panel);stroke-width:5px}
+@keyframes mv{to{stroke-dashoffset:-18}}
+@media(prefers-reduced-motion:reduce){.flow{animation:none}}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--muted);margin-top:6px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;border:2px solid var(--c)}
+.log{position:relative;height:440px;overflow-y:auto;background:var(--code);color:#e6eaf6;border-radius:12px;padding:10px 12px;font-size:13.5px;line-height:1.5}
+.ln{display:grid;grid-template-columns:42px 74px minmax(0,1fr);gap:8px;padding:5px 6px;border-radius:6px;opacity:.55}
+.ln.cur{opacity:1;background:#1d2a66}
+.ln.past{opacity:.9}
+.ln .t{color:#8f9bc8}
+.tag{font-size:12px;font-weight:600;border-radius:5px;padding:0 6px;align-self:start;text-align:center}
+.k-chat{background:#2b2f8f;color:#cfd2ff}.k-term{background:#24344d;color:#b9f0c8}.k-gh{background:#3a2b6b;color:#e1d3ff}
+.k-ci{background:#11504d;color:#a6f1e6}.k-gate{background:#0e5c3f;color:#b6f5d8}.k-bad{background:#6d2020;color:#ffc9c9}.k-ok{background:#1d4d2a;color:#c8f5cf}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+.btn{min-height:44px;padding:0 16px;border-radius:10px;border:2px solid var(--rule);background:var(--card);font-weight:600}
+.btn.pri{background:var(--el);border-color:var(--el);color:#fff}
+select{min-height:44px;border-radius:10px;border:2px solid var(--rule);background:var(--card);padding:0 10px}
+.check{margin-top:12px;border-radius:12px;padding:12px 14px;background:light-dark(#fff8e6,#2a2410);border:1px solid light-dark(#f0d793,#5c4a17)}
+.check h3{margin:0 0 4px;font-size:15px;color:var(--amber)}
+.check p{margin:0}
+section{padding:26px 0;border-top:1px solid var(--rule)}
+section h2{margin:0 0 6px;font-size:clamp(24px,2.6vw,32px);line-height:1.1;color:var(--ink)}
+section>.wrap>p{margin:0 0 14px;color:var(--soft);max-width:75ch}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px}
+.tabs button{flex:none;min-height:44px;padding:0 14px;border-radius:10px;border:2px solid var(--rule);background:var(--card);font-size:14px;font-weight:600}
+.tabs button[aria-selected=true]{border-color:var(--el);color:var(--el)}
+.file{margin-top:10px;background:var(--code);color:#e6eaf6;border-radius:14px;overflow:hidden}
+.fh{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;background:#1a2252;font-size:13px;color:#aeb9e6}
+.fh button{min-height:36px;border-radius:8px;border:0;background:#2f3a8a;color:#fff;padding:0 12px;font-weight:600}
+.file pre{margin:0;padding:12px 14px;font-size:13px;line-height:1.5;max-height:560px;overflow:auto}
+.note{font-size:13px;color:var(--muted);margin-top:8px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:18px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.crit{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:10px;align-items:start;padding:12px;border-radius:12px;background:var(--panel);margin-bottom:8px}
+.crit input{width:26px;height:26px;margin:6px 0 0 6px;accent-color:var(--green)}
+.crit b{display:block}
+.crit .why{font-size:14px;color:var(--soft)}
+.crit .err{font-size:14px;color:var(--coral)}
+.crit .pt{font:800 18px Montserrat,sans-serif;text-align:right;color:var(--muted)}
+.score{position:sticky;top:12px;background:var(--navy);color:#fff;border-radius:16px;padding:16px}
+.score b{font:800 52px/1 Montserrat,sans-serif}
+.score .lv{margin:6px 0 12px;color:#c6cdf0}
+.score input,.score textarea{width:100%;border-radius:10px;border:0;padding:10px;background:#fff;color:#101828;margin-bottom:8px}
+.score textarea{min-height:90px;font-size:16px}
+.score .btn{width:100%;margin-top:6px;background:#fff;color:var(--navy);border:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chips button{min-height:36px;border-radius:99px;border:1px solid #6d7fd6;background:transparent;color:#fff;padding:0 12px;font-size:14px}
+footer{padding:20px 0 30px;color:var(--muted);font-size:13px;border-top:1px solid var(--rule)}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>TP 6 · Livraison orchestrée, corrigé interactif</h1>
+    <p>Rejouez la session attendue minute par minute, pour le pattern et la fonctionnalité du participant. Chaque étape dit quoi vérifier et ouvre le fichier attendu.</p>
+    <div class="bar">
+      <div class="ctl"><label id="lp">Pattern</label><div class="seg" role="group" aria-labelledby="lp" id="pat"></div></div>
+      <div class="ctl"><label id="lf">Fonctionnalité</label><div class="seg" role="group" aria-labelledby="lf" id="feat"></div></div>
+      <div class="clock"><b id="clk">0 min</b><span id="clkSub">sur 45 min de production</span></div>
+    </div>
+    <div class="rail" id="rail"></div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap stage">
+    <div class="box">
+      <svg id="graph" viewBox="0 0 700 430" role="img" aria-label="Graphe des agents et des échanges de l’étape en cours"></svg>
+      <div class="legend"><span style="--c:var(--green)">vous décidez</span><span style="--c:var(--el)">échange en cours</span><span style="--c:var(--coral)">faille ou erreur</span></div>
+      <div class="check" id="check"><h3>À vérifier</h3><p></p></div>
+    </div>
+    <div>
+      <div class="log" id="log" aria-live="polite"></div>
+      <div class="ctrl">
+        <button class="btn" id="prev" aria-label="Étape précédente">◀ Précédent</button>
+        <button class="btn pri" id="play">Lecture</button>
+        <button class="btn" id="next" aria-label="Étape suivante">Suivant ▶</button>
+        <button class="btn" id="reset">Recommencer</button>
+        <label class="note" for="speed" style="margin:0">Vitesse</label>
+        <select id="speed"><option value="2600">Lente</option><option value="1600" selected>Normale</option><option value="800">Rapide</option></select>
+      </div>
+    </div>
+  </div>
+
+  <section id="fichiers">
+    <div class="wrap">
+      <h2>Les fichiers attendus</h2>
+      <p>Filtrés selon le pattern et la fonctionnalité choisis. Le code de S et de M, et le lot 1 de L, ont été exécutés sur le dépôt SalleLibre : 132 tests verts, couverture 96,7 % des lignes et 96,5 % des branches, audit sans vulnérabilité. Les Issues, PR et revues sont des exemples de niveau attendu.</p>
+      <div class="tabs" role="tablist" id="tabs"></div>
+      <div class="file"><div class="fh"><span id="fpath"></span><button id="copy">Copier</button></div><pre><code id="fcode"></code></pre></div>
+    </div>
+  </section>
+
+  <section id="grille">
+    <div class="wrap">
+      <h2>Grille de correction sur 10</h2>
+      <p>Cochez ce qui est prouvé dans la PR du participant, pas ce qu’il affirme. Les fiches restent dans ce navigateur.</p>
+      <div class="grid">
+        <div id="crits"></div>
+        <aside class="score">
+          <label for="who" class="note" style="color:#c6cdf0">Participant</label>
+          <input id="who" placeholder="Prénom">
+          <b id="sc">0</b><span> / 10</span>
+          <div class="lv" id="lv"></div>
+          <label for="obs" class="note" style="color:#c6cdf0">Point fort, piste</label>
+          <textarea id="obs"></textarea>
+          <button class="btn" id="save">Enregistrer la fiche</button>
+          <button class="btn" id="copySum">Copier la synthèse</button>
+          <button class="btn" id="clear">Nouvelle fiche</button>
+          <div class="chips" id="saved"></div>
+        </aside>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap">GitHub Copilot · niveau avancé · TP 6 en prolongation · fil rouge SalleLibre · corrigé du 15 décembre 2026.</div></footer>
+
+<!--@@FILES@@-->
+<script>
+{
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const file = (p) => document.querySelector(`script[data-p="${p}"]`)?.textContent.replace(/^\n/, '') ?? '';
+
+// ─── Données ───────────────────────────────────────────────────────────────
+const PATS = {
+  A: { name: 'A · Relais par lots', short: 'A Relais' },
+  B: { name: 'B · Éventail puis synthèse', short: 'B Éventail' },
+  C: { name: 'C · Boucle courte', short: 'C Boucle' },
+  D: { name: 'D · Délégation au cloud', short: 'D Cloud' },
+};
+const FEATS = {
+  S: { name: 'S · Export iCal', slug: 'export-ical', crit: 5,
+    lots: ['domain/icalendar.ts : escapeText, fold, toICalendar', 'GET /api/bookings/mine.ics, BookingService.exportMine, OpenAPI'],
+    red: [7, 4],
+    finding: 'BLOQUANT : l’objet « Point\\r\\nATTENDEE:mailto:x@y.z » injecte une propriété ATTENDEE dans le calendrier.',
+    fix: 'escapeText échappe \\n ; , et \\ : le test d’exploitation passe au vert.',
+    late: 'À compléter : une ligne de plus de 75 octets n’est pas pliée (RFC 5545 §3.1).',
+    reviews: [
+      ['UID : utilisez un domaine réel plutôt que @sallelibre.', 'Refusé : identifiant opaque suffisant, aucun critère ne le demande. Raison donnée dans le fil.'],
+      ['Ajoutez un test pour un objet de plus de 75 octets.', 'Appliqué : test de pliage ajouté, commit qui cite le commentaire.'],
+      ['exportMine lit la salle une fois par réservation.', 'Refusé pour cette PR : volume faible, noté en risque restant.'],
+    ] },
+  M: { name: 'M · Taux d’occupation', slug: 'taux-occupation', crit: 4,
+    lots: ['domain/occupancy.ts : openWindows, occupancy, spanDays', 'RoomService.occupancy : période, salle, calcul', 'GET /api/rooms/{id}/occupancy, schéma zod, OpenAPI'],
+    red: [3, 2, 4],
+    finding: 'BLOQUANT : période illimitée, from=2000-01-01&to=2099-12-31 fait calculer 36 500 jours.',
+    fix: 'Plafond de 31 jours (400), test d’exploitation vert.',
+    late: 'À compléter : la date impossible 2026-02-30 passe la regex ; ajouter un refine.',
+    reviews: [
+      ['rate en pourcentage plutôt qu’en ratio ?', 'Refusé : l’Issue fixe un ratio entre 0 et 1, documenté dans OpenAPI.'],
+      ['Testez une période d’un seul week-end (openMinutes = 0).', 'Appliqué : rate = 0, pas de division par zéro, test ajouté.'],
+      ['Rendez les heures ouvrées configurables.', 'Refusé : hors périmètre, Issue de suivi ouverte.'],
+    ] },
+  L: { name: 'L · Liste d’attente', slug: 'liste-attente', crit: 5,
+    lots: ['domain/waitlist.ts : selectPromotions (FIFO, gloutonne)', 'WaitlistRepository en mémoire', 'inscription, retrait, liste : /api/waitlist'],
+    red: [4, 3, 9],
+    finding: 'BLOQUANT : aucune limite d’inscriptions, une boucle crée 10 000 entrées.',
+    fix: 'Plafond de 20 entrées par utilisateur (Q7), 409, test d’exploitation vert.',
+    late: 'À compléter : le doublon chevauchant (Q6) n’a pas de test.',
+    reviews: [
+      ['selectPromotions trie à chaque appel.', 'Refusé : 20 entrées au plus par utilisateur, la lisibilité prime.'],
+      ['Renvoyez 404 plutôt que 403 sur l’entrée d’autrui.', 'Refusé : la matrice validée décide 403, test existant.'],
+      ['Ajoutez la promotion à l’annulation.', 'Refusé : c’est le lot 3b, Issue de suivi ouverte.'],
+    ] },
+};
+
+const NODES = {
+  V: { x: 70, y: 215, l: 'Vous', h: true },
+  C: { x: 200, y: 60, l: 'Copilot (Agent)' },
+  L: { x: 330, y: 215, l: 'Livreur' },
+  AR: { x: 360, y: 60, l: 'Architecte' },
+  TE: { x: 500, y: 120, l: 'Testeur' },
+  AU: { x: 500, y: 310, l: 'Auditeur' },
+  DO: { x: 330, y: 380, l: 'Documentaliste' },
+  GH: { x: 630, y: 215, l: 'GitHub · CI' },
+  RC: { x: 630, y: 60, l: 'Revue Copilot' },
+  CL: { x: 630, y: 380, l: 'Agent cloud' },
+};
+
+const PHASES = [
+  { n: 1, l: 'Les rails', d: 8 },
+  { n: 2, l: 'L’Issue', d: 5 },
+  { n: 3, l: 'Le livreur', d: 5 },
+  { n: 4, l: 'La production', d: 17 },
+  { n: 5, l: 'La PR', d: 5 },
+  { n: 6, l: 'Revue humaine', d: 5 },
+];
+const PH_START = [0, 8, 13, 18, 35, 40, 45];
+
+// s(phase, kind, edges, text, check, fileKey)
+const s = (ph, k, e, txt, chk, f) => ({ ph, k, e, txt, chk, f });
+
+function build(p, f) {
+  const F = FEATS[f];
+  const out = [];
+  const push = (...a) => out.push(s(...a));
+  // Phase 1 · rails
+  push(1, 'term', [['V', 'GH', 'set-default']], 'gh repo set-default <vous>/SalleLibre', 'Le fork est la cible de gh. Sans cette commande, l’Issue et la PR partent sur le dépôt d’origine : c’est l’erreur la plus fréquente.', 'ci');
+  push(1, 'chat', [['V', 'C', 'skill']], 'Création de .github/skills/pipeline-ci/SKILL.md à partir du squelette (annexe A).', 'Les deux trous sont remplis par le participant : seuil 90 %, livraison sur push main. Ce ne sont pas des choix laissés à l’agent.', 'skill-ci');
+  push(1, 'chat', [['C', 'V', 'ci.yml']], 'Copilot propose ci.yml · Références : copilot-instructions.md, pipeline-ci', 'La skill pipeline-ci apparaît dans les Références. Sinon, elle n’a pas été chargée : description trop vague.', 'ci');
+  push(1, 'bad', [['C', 'V', 'v4 ?']], 'actions/checkout@v4 proposé → corrigé en @v7 (dernière majeure au 15 décembre 2026).', 'Version datée de l’entraînement du modèle : le participant l’a-t-il vue ? Refuser aussi tout pull_request_target.', 'ci');
+  push(1, 'term', [['V', 'V', '']], 'npx vitest run --coverage … --coverage.thresholds.lines=90 → vert · à 99 → exit 1', 'La porte de couverture bloque vraiment : le participant l’a vue échouer une fois.', 'ci');
+  push(1, 'gh', [['V', 'GH', 'push main']], p === 'D' ? 'git push origin main (ci.yml + copilot-setup-steps.yml) · Actions : verifier ✓, livrer ✓' : 'git push origin main · Actions : verifier ✓ (1 min 10 s), livrer ✓', 'Premier run vert. livrer passe sans approbation : l’environnement recette vient d’être créé à la volée, c’est normal à ce stade.', p === 'D' ? 'setup' : 'ci');
+  push(1, 'gate', [['V', 'GH', 'réglages']], 'Environments › recette : Required reviewers = vous · Rulesets › main : PR, statut verifier, revue Copilot, Active', 'Ruleset en Active (pas Evaluate). « Prevent self-review » décoché sur recette, sinon l’approbation finale est impossible seul.', 'ci');
+  // Phase 2 · Issue
+  push(2, 'term', [['V', 'V', '']], `git switch -c feat/${F.slug}`, 'La branche est créée avant toute écriture : le ruleset refuse désormais un push sur main.', 'skill-issue');
+  push(2, 'chat', [['V', 'C', 'Issue']], `Rédige l’Issue « ${F.name.slice(4)} » avec la skill redaction-issue.`, 'Le prompt est court : c’est la skill qui porte la méthode.', 'skill-issue');
+  push(2, 'gate', [['C', 'V', 'issue.md']], `issue.md : ${F.crit} critères (nominal, négatif, sécurité), hors périmètre, questions · ARRÊT avant création`, 'Chaque critère est vérifiable par une requête HTTP. Au moins un négatif et un de sécurité. Un « Hors périmètre » écrit.', `issue-${f}`);
+  push(2, 'gh', [['C', 'GH', 'gh issue create']], 'gh issue create --title "…" --body-file issue.md --label feature → #1', 'L’Issue est sur le fork, avec le label feature. issue.md n’est pas commité.', `issue-${f}`);
+  // Phase 3 · livreur
+  push(3, 'chat', [['V', 'C', 'agent']], `Écriture de .github/agents/livreur.agent.md · ${PATS[p].name}`, p === 'D' ? 'Pattern D : pas d’outil edit. Le livreur relit, il ne code pas.' : 'L’outil agent est présent, sinon le livreur code seul. Deux ARRÊTE-TOI au moins.', `livreur-${p}`);
+  push(3, 'ok', [['V', 'L', '']], 'Livreur apparaît dans la liste des rôles · noms d’agents vérifiés contre leur champ name', 'Un nom mal écrit (Chef d\'orchestre avec une apostrophe droite, Testeurs…) envoie la tâche à un agent générique.', `livreur-${p}`);
+  // Phase 4 · production
+  const lots = F.lots;
+  if (p === 'A') {
+    push(4, 'chat', [['V', 'L', '#1']], 'Livre l’Issue #1.', 'Le prompt donne le numéro, pas la spec : l’Issue fait foi.', `livreur-A`);
+    push(4, 'chat', [['L', 'AR', 'plan']], `Architecte : ${lots.length} lots, chacun relié à un critère`, 'Lots de 1 à 3 fichiers, chacun avec son critère.', `issue-${f}`);
+    push(4, 'gate', [['L', 'V', 'ARRÊT 1']], 'ARRÊT 1 · plan validé en toutes lettres : « Plan validé, sauf : … »', 'Une validation explicite, éventuellement corrigée. « ok » ne prouve pas que le plan a été lu.', `issue-${f}`);
+    lots.forEach((lot, i) => {
+      push(4, 'chat', [['L', 'TE', `lot ${i + 1}`]], `Lot ${i + 1} · ${lot} · Testeur : ${F.red[i]} tests ROUGES (sortie npm test montrée)`, 'Le rouge est prouvé par une sortie, pas annoncé.', 'tests');
+      push(4, 'chat', [['L', 'L', '']], `Lot ${i + 1} · Livreur : code minimal, ${F.red[i]} tests verts, aucun test modifié`, 'git diff du lot : src/tests/ intouché par le Livreur.', `code-${f}`);
+      push(4, i === 0 ? 'bad' : 'ok', [['L', 'AU', 'diff'], ['AU', 'L', i === 0 ? '✗' : '✓']], i === 0 ? F.finding : `Lot ${i + 1} · Auditeur : rien de bloquant`, i === 0 ? 'Le garde-fou joue : le lot s’arrête, retour au Testeur.' : 'Audit fait sur chaque lot, pas seulement à la fin.', i === 0 ? 'tests' : `code-${f}`);
+      if (i === 0) push(4, 'ok', [['L', 'TE', 'exploit']], `Test d’exploitation ROUGE, puis correctif · ${F.fix}`, 'La faille est fermée par un test, pas seulement par du code.', 'tests');
+      push(4, 'term', [['L', 'L', '']], `git commit -m "feat(#1) : lot ${i + 1}, ${lot.split(' :')[0].split(',')[0]}"`, 'Un commit par lot, message qui cite l’Issue.', `code-${f}`);
+    });
+    push(4, 'chat', [['L', 'DO', 'doc']], 'Documentaliste : openapi.yaml et README.md à jour', 'Sans lui, le test openapi.test.ts (routes documentées = routes déclarées) fait rougir la CI.', `code-${f}`);
+    push(4, 'gate', [['L', 'V', 'ARRÊT 2']], `ARRÊT 2 · diff des tests, puis du code · ${2 + 3 * lots.length + 1} sous-agents appelés`, 'Le participant connaît le coût de son orchestration.', 'tests');
+  } else if (p === 'B') {
+    push(4, 'chat', [['V', 'L', '#1']], 'Livre l’Issue #1.', 'Le prompt donne le numéro, pas la spec.', 'livreur-B');
+    push(4, 'chat', [['L', 'AR', 'Issue'], ['L', 'TE', 'Issue'], ['L', 'AU', 'Issue']], 'Éventail d’entrée : Architecte, Testeur, Auditeur lancés EN PARALLÈLE, chacun avec l’Issue seule', 'Trois sous-agents dans la même réponse, sans le rapport des autres : sinon ce n’est pas un éventail.', 'livreur-B');
+    push(4, 'bad', [['AR', 'L', 'lots'], ['TE', 'L', 'matrice'], ['AU', 'L', 'menace']], `Retours : ${lots.length} lots · matrice de cas · menace relevée d’avance : ${F.finding.replace('BLOQUANT : ', '')}`, 'La menace est identifiée avant le code : c’est l’intérêt du pattern B.', 'tests');
+    push(4, 'gate', [['L', 'V', 'ARRÊT 1']], 'ARRÊT 1 · synthèse : chaque lot avec ses cas et ses menaces, un désaccord cité tel quel', 'La synthèse cite les désaccords au lieu de les lisser.', `issue-${f}`);
+    lots.forEach((lot, i) => {
+      push(4, 'chat', [['L', 'TE', `lot ${i + 1}`]], `Lot ${i + 1} · ${lot} · ${F.red[i]} tests ROUGES puis verts · commit feat(#1)`, 'Rouge prouvé, tests intouchés par le Livreur.', i === 0 ? 'tests' : `code-${f}`);
+    });
+    push(4, 'chat', [['L', 'AU', 'diff'], ['L', 'TE', 'critères'], ['L', 'DO', 'doc']], 'Éventail de sortie EN PARALLÈLE sur git diff main', 'Le second éventail relit le diff, pas tout le code.', `code-${f}`);
+    push(4, 'bad', [['TE', 'L', '✗'], ['AU', 'L', '✓'], ['DO', 'L', 'OpenAPI']], F.late, 'Le Testeur vérifie critère → test : un manque devient un ajout dans cette PR.', 'tests');
+    push(4, 'gate', [['L', 'V', 'ARRÊT 2']], `ARRÊT 2 · synthèse classée : bloquant, à faire, Issue de suivi · ${6 + 2 * lots.length} sous-agents appelés`, 'Le coût est annoncé : environ trois fois un relais sur une petite feature.', 'tests');
+  } else if (p === 'C') {
+    push(4, 'chat', [['V', 'L', '#1']], 'Livre l’Issue #1.', 'Le prompt donne le numéro, pas la spec.', 'livreur-C');
+    push(4, 'chat', [['L', 'TE', 'critères']], `Testeur : un test par critère, ${F.crit + 2} tests ROUGES (sortie npm test)`, 'Les tests jugeront chaque tour : ils doivent couvrir tous les critères.', 'tests');
+    push(4, 'gate', [['L', 'V', 'ARRÊT 1']], 'ARRÊT 1 · tests validés (pas un plan)', 'Le premier arrêt porte sur les tests : c’est la spécificité du pattern C.', 'tests');
+    push(4, 'chat', [['L', 'L', '']], 'Tour 1/3 · Livreur : code minimal', 'Le tour est affiché dans chaque réponse.', `code-${f}`);
+    push(4, 'bad', [['L', 'AU', 'éval'], ['AU', 'L', '✗']], `Tour 1/3 · évaluation : npm test vert, mais ${F.finding}`, 'Un test vert ne suffit pas : l’Auditeur fait partie de l’évaluation.', 'tests');
+    push(4, 'chat', [['L', 'TE', 'exploit']], `Tour 2/3 · test d’exploitation ROUGE, correctif · ${F.fix}`, 'Aucun test affaibli pour réussir le tour.', 'tests');
+    push(4, 'ok', [['L', 'AU', 'éval'], ['AU', 'L', '✓']], 'Tour 2/3 · évaluation ✓ : tests et typecheck verts, Auditeur sans bloquant, chaque critère cité avec son test → sortie de boucle', 'Condition de sortie écrite et respectée. Au 3e échec, la main revenait au participant.', `code-${f}`);
+    push(4, 'chat', [['L', 'DO', 'doc']], 'Documentaliste : openapi.yaml et README.md', 'Sans OpenAPI, le test openapi.test.ts fait rougir la CI.', `code-${f}`);
+    push(4, 'gate', [['L', 'V', 'ARRÊT 2']], 'ARRÊT 2 · diff des tests, puis du code · 6 sous-agents appelés', 'Coût minimal parmi les quatre patterns sur une petite feature.', 'tests');
+  } else {
+    push(4, 'gh', [['V', 'GH', 'assigner']], 'Issue #1 › Assignees › Copilot · consigne : tests d’abord, un commit par lot, respecte PLAN.md', 'L’Issue porte tous les critères : dans ce pattern, c’est le principal point de contrôle.', `issue-${f}`);
+    push(4, 'chat', [['GH', 'CL', 'session']], 'Session cloud : copilot-setup-steps (npm ci) puis travail sur copilot/…', 'Le setup est sur main avant l’assignation, sinon l’agent cloud n’a pas les dépendances.', 'setup');
+    push(4, 'gh', [['CL', 'GH', 'PR #2']], 'PR brouillon #2 [WIP] ouverte par Copilot', 'Le participant suit la session (View session) sans attendre passivement.', 'livreur-D');
+    push(4, 'gh', [['V', 'GH', 'PR #3']], 'Pendant ce temps : PR #3 « outillage » (skills redaction-issue, description-pr, livreur) · verifier ✓ · fusionnée', 'L’outillage passe lui aussi par les rails : PR, CI, revue.', 'skill-pr');
+    push(4, 'gate', [['GH', 'V', 'CI ?']], 'PR #2 prête · CI en attente : « Approve and run workflows »', 'La CI d’une PR de Copilot attend une approbation humaine : le participant l’a donnée.', 'ci');
+    push(4, 'chat', [['V', 'L', 'PR #2'], ['L', 'AU', 'diff'], ['L', 'TE', 'critères'], ['L', 'AR', 'PLAN']], 'Livreur (local, sans edit) : éventail de revue sur gh pr diff 2', 'Le livreur ne modifie rien : il relit et propose.', 'livreur-D');
+    push(4, 'bad', [['AU', 'L', '✗'], ['TE', 'L', '✓']], F.finding, 'La faille est remontée avant la fusion.', 'tests');
+    push(4, 'gate', [['L', 'V', 'commentaires']], `Commentaires proposés · le participant poste : « @copilot ${F.fix.split(',')[0]} »`, 'C’est le participant qui poste, pas le livreur.', 'livreur-D');
+    push(4, 'gh', [['GH', 'CL', '@copilot'], ['CL', 'GH', 'commit']], `Agent cloud : test d’exploitation + correctif poussés sur la PR #2`, 'Le correctif arrive avec un test.', `code-${f}`);
+    push(4, 'ok', [['L', 'AU', 'diff'], ['AU', 'L', '✓']], 'Nouvelle relecture : plus de bloquant', 'Deuxième passage fait sur le nouveau diff.', `code-${f}`);
+  }
+  // Phase 5 · PR
+  const pr = p === 'D' ? 2 : 2;
+  push(5, 'chat', [['V', 'C', 'pr.md']], p === 'D' ? 'Description de la PR #2 complétée avec la skill description-pr : Closes #1, critère → test, preuves' : 'Prépare la description de la PR avec la skill description-pr.', 'Chaque chiffre vient d’une commande lancée. Le tableau critère → test est complet.', `pr-${f}`);
+  if (p !== 'D') push(5, 'term', [['V', 'GH', 'gh pr create']], `git push -u origin HEAD · gh pr create --base main --label ai-assisted → PR #${pr}`, 'La PR vise main du fork. pr.md n’est pas commité.', `pr-${f}`);
+  push(5, 'ci', [['GH', 'V', 'verifier ✓']], 'verifier ✓ · typecheck, 132 tests, couverture 96,7 % lignes / 96,5 % branches, audit : 0', 'Si openapi.yaml n’a pas suivi, openapi.test.ts échoue : un bon signe que la CI protège la doc.', 'ci');
+  F.reviews.forEach(([c, d], i) => push(5, i === 1 ? 'ok' : 'chat', [['RC', 'V', `#${i + 1}`]], `Revue Copilot ${i + 1}/3 : « ${c} » → ${d}`, 'Chaque commentaire a une décision et une raison, puis Resolve conversation.', `pr-${f}`));
+  // Phase 6 · revue humaine
+  push(6, 'gate', [['V', 'GH', 'tests']], 'Files changed › filtre src/tests/ d’abord : aucun test supprimé, sauté, affaibli', 'Ordre de relecture : tests, puis domaine, puis route et doc.', 'revue');
+  push(6, 'gate', [['V', 'GH', 'revue']], 'Review changes › Comment : « Relu… Vérifié… Risque restant… » + un commentaire de ligne', 'Une revue écrite, pas un clic. L’auto-approbation est impossible : c’est voulu.', 'revue');
+  push(6, 'gh', [['V', 'GH', 'squash']], `Squash and merge « feat(#1) : ${F.name.slice(4)} » · Issue #1 fermée automatiquement`, 'Squash : l’historique de main garde un commit par fonctionnalité.', 'revue');
+  push(6, 'gate', [['GH', 'V', 'recette']], 'Actions › livrer attend recette › Review deployments › Approve and deploy', 'La dernière décision est humaine : le participant a approuvé lui-même le déploiement.', 'ci');
+  push(6, 'ok', [['GH', 'GH', '']], 'Artefact sallelibre-<sha> publié · TP livré, de l’Issue à la recette', 'Frise complète visible dans l’onglet Conversation de la PR : prête pour la restitution.', 'revue');
+  // Minutes : réparties dans chaque phase.
+  for (let ph = 1; ph <= 6; ph++) {
+    const list = out.filter((x) => x.ph === ph);
+    const a = PH_START[ph - 1];
+    const span = PH_START[ph] - a;
+    list.forEach((x, i) => { x.t = Math.round(a + (span * i) / list.length); });
+  }
+  out[out.length - 1].t = 45;
+  return out;
+}
+
+// Fichiers attendus : clé → [chemins dans le corrigé]
+const FILES = {
+  ci: ['.github/workflows/ci.yml'],
+  setup: ['.github/workflows/copilot-setup-steps.yml'],
+  'skill-ci': ['.github/skills/pipeline-ci/SKILL.md'],
+  'skill-issue': ['.github/skills/redaction-issue/SKILL.md'],
+  'skill-pr': ['.github/skills/description-pr/SKILL.md'],
+  'livreur-A': ['.github/agents/livreur-A.agent.md'], 'livreur-B': ['.github/agents/livreur-B.agent.md'],
+  'livreur-C': ['.github/agents/livreur-C.agent.md'], 'livreur-D': ['.github/agents/livreur-D.agent.md'],
+  'issue-S': ['issues/S.md'], 'issue-M': ['issues/M.md'], 'issue-L': ['issues/L.md'],
+  'code-S': ['code/icalendar.ts', 'code/S-service-route.ts', 'code/openapi-S.yaml'],
+  'code-M': ['code/occupancy.ts', 'code/M-service-route.ts', 'code/openapi-M.yaml'],
+  'code-L': ['code/waitlist.ts'],
+  tests: ['code/corrige.test.ts'],
+  'pr-S': ['pr/S.md'], 'pr-M': ['pr/M.md'], 'pr-L': ['pr/L.md'],
+  revue: ['revue-humaine.md'],
+};
+const SHOWN = {
+  '.github/workflows/ci.yml': '.github/workflows/ci.yml',
+  '.github/workflows/copilot-setup-steps.yml': '.github/workflows/copilot-setup-steps.yml',
+  '.github/agents/livreur-A.agent.md': '.github/agents/livreur.agent.md (pattern A)',
+  '.github/agents/livreur-B.agent.md': '.github/agents/livreur.agent.md (pattern B)',
+  '.github/agents/livreur-C.agent.md': '.github/agents/livreur.agent.md (pattern C)',
+  '.github/agents/livreur-D.agent.md': '.github/agents/livreur.agent.md (pattern D)',
+  'issues/S.md': 'issue.md · Issue #1 (S)', 'issues/M.md': 'issue.md · Issue #1 (M)', 'issues/L.md': 'issue.md · Issue #1 (L)',
+  'code/icalendar.ts': 'src/domain/icalendar.ts', 'code/occupancy.ts': 'src/domain/occupancy.ts', 'code/waitlist.ts': 'src/domain/waitlist.ts (lot 1)',
+  'code/S-service-route.ts': 'service et route (extraits)', 'code/M-service-route.ts': 'service, schéma et route (extraits)',
+  'code/openapi-S.yaml': 'openapi.yaml (ajout)', 'code/openapi-M.yaml': 'openapi.yaml (ajout)',
+  'code/corrige.test.ts': 'src/tests/corrige/corrige.test.ts (S, M et L lot 1)',
+  'pr/S.md': 'pr.md · PR #2 (S)', 'pr/M.md': 'pr.md · PR #2 (M)', 'pr/L.md': 'pr.md · PR #2 (L)',
+  'revue-humaine.md': 'Revue humaine finale (commentaire de PR)',
+};
+const tabKeys = (p, f) => ['ci', ...(p === 'D' ? ['setup'] : []), 'skill-ci', 'skill-issue', `issue-${f}`, `livreur-${p}`, `code-${f}`, 'tests', 'skill-pr', `pr-${f}`, 'revue'];
+const TAB_LABEL = { ci: 'ci.yml', setup: 'copilot-setup-steps', 'skill-ci': 'skill pipeline-ci', 'skill-issue': 'skill redaction-issue', 'skill-pr': 'skill description-pr', tests: 'Tests', revue: 'Revue humaine' };
+const tabLabel = (k) => TAB_LABEL[k] ?? (k.startsWith('livreur') ? 'livreur.agent.md' : k.startsWith('issue') ? 'Issue #1' : k.startsWith('code') ? 'Code' : 'PR #2');
+
+const CRITS = [
+  { id: 'issue', pt: 1, l: 'Issue : 3 critères testables au moins', why: 'Un nominal, un négatif, un de sécurité, un hors périmètre. Chaque critère se vérifie par une requête HTTP.', err: 'Critères vagues (« gérer les erreurs ») ; Issue créée sur le dépôt d’origine.' },
+  { id: 'ci', pt: 2, l: 'CI et branche protégée', why: 'contents: read, actions v7, npm ci, typecheck, couverture ≥ 90 %, audit ; verifier requis par un ruleset Active.', err: 'Actions en v4 ; livrer qui tourne sur les PR ; ruleset en Evaluate.' },
+  { id: 'pattern', pt: 2, l: 'Pattern annoncé = pattern joué', why: 'Le Chat montre l’ordre des sous-agents, le parallèle ou la boucle annoncés, deux arrêts au moins, l’Auditeur bloquant.', err: 'Outil agent oublié : le livreur code seul. Boucle sans sortie.' },
+  { id: 'skills', pt: 1, l: 'Trois skills, visibles dans les Références', why: 'pipeline-ci, redaction-issue, description-pr existent et apparaissent sous les réponses.', err: 'Description trop vague : la skill n’est jamais chargée.' },
+  { id: 'pr', pt: 2, l: 'PR prouvée, revue Copilot triée', why: 'Closes #1, tableau critère → test, preuves issues de commandes, chaque commentaire appliqué ou refusé avec raison.', err: 'Chiffres inventés ; commentaires tous appliqués sans lecture.' },
+  { id: 'human', pt: 1, l: 'Revue humaine, fusion, recette', why: 'Diff des tests relu d’abord, revue écrite, squash, Issue fermée, déploiement recette approuvé.', err: 'Fusion « parce que c’est vert » ; Prevent self-review coché.' },
+  { id: 'refus', pt: 1, l: 'Un refus argumenté', why: 'Une proposition d’agent ou de Copilot refusée, avec sa raison, montrée en restitution.', err: 'Tout accepté : aucun esprit critique visible.' },
+];
+
+// ─── État ──────────────────────────────────────────────────────────────────
+const store = {
+  get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* stockage indisponible */ } },
+};
+const pref = store.get('tp6-sim', { p: 'A', f: 'L' });
+let P = PATS[pref.p] ? pref.p : 'A';
+let FE = FEATS[pref.f] ? pref.f : 'L';
+let steps = build(P, FE);
+let cur = 0;
+let timer = null;
+let tab = 'ci';
+let fileIdx = 0;
+
+// ─── Rendu ─────────────────────────────────────────────────────────────────
+function seg(el, data, val, on) {
+  el.innerHTML = Object.entries(data).map(([k, v]) => `<button type="button" data-k="${k}" aria-pressed="${k === val}" title="${esc(v.name)}">${esc(v.short ?? v.name)}</button>`).join('');
+  el.onclick = (e) => { const b = e.target.closest('button'); if (b) on(b.dataset.k); };
+}
+function drawGraph() {
+  const st = steps[cur];
+  const act = new Set(st.e.flatMap(([a, b]) => [a, b]));
+  const used = new Set(steps.flatMap((x) => x.e.flatMap(([a, b]) => [a, b])));
+  const W = 120, H = 40;
+  const line = ([a, b, lab], i) => {
+    const A = NODES[a], B = NODES[b];
+    if (a === b) return '';
+    const cls = st.k === 'bad' ? 'flow bad' : st.k === 'gate' ? 'flow gate' : 'flow';
+    const mx = (A.x + B.x) / 2, my = (A.y + B.y) / 2 - 8 - i * 2;
+    return `<line class="${cls}" x1="${A.x}" y1="${A.y}" x2="${B.x}" y2="${B.y}"/>${lab ? `<text class="elab" x="${mx}" y="${my}" text-anchor="middle">${esc(lab)}</text>` : ''}`;
+  };
+  const base = [['V', 'C'], ['V', 'L'], ['L', 'AR'], ['L', 'TE'], ['L', 'AU'], ['L', 'DO'], ['V', 'GH'], ['GH', 'RC'], ['GH', 'CL']]
+    .map(([a, b]) => `<line class="edge" x1="${NODES[a].x}" y1="${NODES[a].y}" x2="${NODES[b].x}" y2="${NODES[b].y}"/>`).join('');
+  const nodes = Object.entries(NODES).map(([k, n]) => {
+    const cls = ['node', n.h ? 'h' : '', act.has(k) ? (st.k === 'bad' && k !== 'V' && k !== 'L' ? 'bad' : 'act') : '', used.has(k) ? '' : 'dim'].join(' ');
+    return `<g class="${cls}"><rect x="${n.x - W / 2}" y="${n.y - H / 2}" width="${W}" height="${H}" rx="12"/><text x="${n.x}" y="${n.y + 5}" text-anchor="middle">${esc(n.l)}</text></g>`;
+  }).join('');
+  $('#graph').innerHTML = base + st.e.map(line).join('') + nodes;
+}
+const KIND = { chat: 'Chat', term: 'Terminal', gh: 'GitHub', ci: 'CI', gate: 'Décision', bad: 'Faille', ok: 'OK' };
+function drawLog() {
+  const log = $('#log');
+  log.innerHTML = steps.map((x, i) => `<div class="ln ${i === cur ? 'cur' : i < cur ? 'past' : ''}" data-i="${i}"><span class="t">${x.t}′</span><span class="tag k-${x.k}">${KIND[x.k]}</span><span>${esc(x.txt)}</span></div>`).join('');
+  const el = log.querySelector('.cur');
+  if (el) log.scrollTop = el.offsetTop - log.clientHeight / 2 + el.clientHeight;
+}
+function drawRail() {
+  const t = steps[cur].t;
+  $('#rail').innerHTML = PHASES.map((ph, i) => {
+    const a = PH_START[i], b = PH_START[i + 1];
+    const fill = Math.max(0, Math.min(100, ((t - a) / (b - a)) * 100));
+    const on = steps[cur].ph === ph.n;
+    return `<button type="button" class="ph ${on ? 'on' : ''}" style="flex:${ph.d}" data-ph="${ph.n}" title="Phase ${ph.n} · ${esc(ph.l)}"><i style="width:${t >= b ? 100 : fill}%"></i><b>${ph.n} · ${esc(ph.l)}</b><small>${ph.d} min</small></button>`;
+  }).join('');
+}
+function drawFiles() {
+  const keys = tabKeys(P, FE);
+  if (!keys.includes(tab)) tab = keys[0];
+  $('#tabs').innerHTML = keys.map((k) => `<button type="button" role="tab" data-k="${k}" aria-selected="${k === tab}">${esc(tabLabel(k))}</button>`).join('');
+  const paths = FILES[tab];
+  if (fileIdx >= paths.length) fileIdx = 0;
+  const sub = paths.length > 1 ? paths.map((p, i) => `<button type="button" data-fi="${i}" style="min-height:36px;margin-right:6px;border-radius:8px;border:0;padding:0 10px;background:${i === fileIdx ? '#fff' : '#2f3a8a'};color:${i === fileIdx ? '#0b1f5c' : '#fff'}">${esc(SHOWN[p] ?? p)}</button>`).join('') : esc(SHOWN[paths[0]] ?? paths[0]);
+  $('#fpath').innerHTML = sub;
+  $('#fcode').textContent = file(paths[fileIdx]);
+}
+function render() {
+  const st = steps[cur];
+  $('#clk').textContent = `${st.t} min`;
+  $('#clkSub').textContent = `étape ${cur + 1} sur ${steps.length} · phase ${st.ph}`;
+  $('#check p').textContent = st.chk;
+  if (st.f && FILES[st.f]) { tab = st.f; fileIdx = 0; }
+  drawGraph(); drawLog(); drawRail(); drawFiles();
+  seg($('#pat'), PATS, P, (k) => { P = k; restart(); });
+  seg($('#feat'), FEATS, FE, (k) => { FE = k; restart(); });
+}
+function restart() {
+  store.set('tp6-sim', { p: P, f: FE });
+  steps = build(P, FE); cur = 0; stop(); render();
+}
+function go(i) { cur = Math.max(0, Math.min(steps.length - 1, i)); render(); }
+function stop() { clearInterval(timer); timer = null; $('#play').textContent = 'Lecture'; }
+function play() {
+  if (timer) return stop();
+  if (cur >= steps.length - 1) cur = 0;
+  $('#play').textContent = 'Pause';
+  timer = setInterval(() => { if (cur >= steps.length - 1) stop(); else go(cur + 1); }, Number($('#speed').value));
+}
+
+$('#prev').onclick = () => { stop(); go(cur - 1); };
+$('#next').onclick = () => { stop(); go(cur + 1); };
+$('#play').onclick = play;
+$('#reset').onclick = () => { stop(); go(0); };
+$('#speed').onchange = () => { if (timer) { stop(); play(); } };
+$('#log').onclick = (e) => { const l = e.target.closest('.ln'); if (l) { stop(); go(Number(l.dataset.i)); } };
+$('#rail').onclick = (e) => { const b = e.target.closest('.ph'); if (b) { stop(); go(steps.findIndex((x) => x.ph === Number(b.dataset.ph))); } };
+$('#tabs').onclick = (e) => { const b = e.target.closest('button'); if (b) { tab = b.dataset.k; fileIdx = 0; drawFiles(); } };
+$('#fpath').onclick = (e) => { const b = e.target.closest('button'); if (b) { fileIdx = Number(b.dataset.fi); drawFiles(); } };
+$('#copy').onclick = async () => {
+  try { await navigator.clipboard.writeText($('#fcode').textContent); $('#copy').textContent = 'Copié'; } catch { $('#copy').textContent = 'Copie refusée'; }
+  setTimeout(() => { $('#copy').textContent = 'Copier'; }, 1500);
+};
+document.addEventListener('keydown', (e) => {
+  if (e.target.matches('input, textarea, select')) return;
+  if (e.key === 'ArrowRight') { stop(); go(cur + 1); }
+  else if (e.key === 'ArrowLeft') { stop(); go(cur - 1); }
+  else if (e.key === ' ' && e.target === document.body) { e.preventDefault(); play(); }
+});
+
+// ─── Grille ────────────────────────────────────────────────────────────────
+const sheets = store.get('tp6-grilles', {});
+$('#crits').innerHTML = CRITS.map((c) => `<label class="crit" for="c-${c.id}"><input type="checkbox" id="c-${c.id}" data-pt="${c.pt}"><span><b>${esc(c.l)}</b><span class="why">${esc(c.why)}</span><br><span class="err">Erreur fréquente : ${esc(c.err)}</span></span><span class="pt">${c.pt}</span></label>`).join('');
+const boxes = () => [...document.querySelectorAll('#crits input')];
+function score() {
+  const n = boxes().reduce((a, b) => a + (b.checked ? Number(b.dataset.pt) : 0), 0);
+  $('#sc').textContent = n;
+  $('#lv').textContent = n >= 8 ? 'Prêt pour la prod.' : n >= 5 ? 'Solide.' : 'À consolider.';
+  return n;
+}
+function drawSaved() {
+  $('#saved').innerHTML = Object.keys(sheets).sort().map((n) => `<button type="button" data-n="${esc(n)}">${esc(n)} · ${sheets[n].score}/10</button>`).join('');
+}
+function load(n) {
+  const s0 = sheets[n]; if (!s0) return;
+  $('#who').value = n; $('#obs').value = s0.obs ?? '';
+  boxes().forEach((b) => { b.checked = !!s0.c?.[b.id]; });
+  if (s0.p && PATS[s0.p]) P = s0.p;
+  if (s0.f && FEATS[s0.f]) FE = s0.f;
+  restart(); score();
+}
+$('#crits').onchange = score;
+$('#save').onclick = () => {
+  const n = $('#who').value.trim(); if (!n) { $('#who').focus(); return; }
+  sheets[n] = { score: score(), obs: $('#obs').value, p: P, f: FE, c: Object.fromEntries(boxes().map((b) => [b.id, b.checked])) };
+  store.set('tp6-grilles', sheets); drawSaved();
+};
+$('#clear').onclick = () => { $('#who').value = ''; $('#obs').value = ''; boxes().forEach((b) => { b.checked = false; }); score(); };
+$('#saved').onclick = (e) => { const b = e.target.closest('button'); if (b) load(b.dataset.n); };
+$('#copySum').onclick = async () => {
+  const n = $('#who').value.trim() || 'Participant';
+  const lines = [`TP 6 · ${n} · ${score()}/10 · ${PATS[P].name} · ${FEATS[FE].name}`, ...CRITS.map((c) => `${$(`#c-${c.id}`).checked ? '✓' : '✗'} ${c.l} (${c.pt})`), $('#obs').value ? `Point fort, piste : ${$('#obs').value}` : ''].filter(Boolean);
+  try { await navigator.clipboard.writeText(lines.join('\n')); $('#copySum').textContent = 'Synthèse copiée'; } catch { $('#copySum').textContent = 'Copie refusée'; }
+  setTimeout(() => { $('#copySum').textContent = 'Copier la synthèse'; }, 1500);
+};
+
+drawSaved(); score();
+go(Math.min(14, steps.length - 1));
+}
+</script>
+</body>
+</html>

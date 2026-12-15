@@ -137,7 +137,7 @@ const COURSE = 'GitHub Copilot · Niveau avancé';
 const AUTHOR = 'Houssem Eddine LASSOUED';
 const PROJECT = 'SalleLibre';
 
-// Module numbers: 0 = ouverture, 1–3 = matinée, 8 = reprise, 4–6 = après-midi, 7 = clôture.
+// Module numbers: 0 = ouverture, 1–3 = matinée, 8 = reprise, 4–6 = après-midi, 7 = clôture, 9 = prolongation (TP 6).
 const MOD_TITLES: Record<number, string> = {
   1: 'Prompt engineering avancé',
   2: 'Modules & architectures',
@@ -147,6 +147,7 @@ const MOD_TITLES: Record<number, string> = {
   6: 'Copilot en équipe',
   7: 'Synthèse & clôture',
   8: 'Reprise',
+  9: 'Prolongation · livraison orchestrée',
 };
 
 // ─── Palette (Docaposte: navy + electric blue, violet accent, light ground) ─
@@ -1025,7 +1026,7 @@ const KindBadge = ({ kind }: { kind: Kind }) => {
 };
 
 const ProgSq = ({ n, mod, text }: { n: number; mod: number; text?: string }) => {
-  const order = [0, 1, 2, 3, 8, 4, 5, 6, 7];
+  const order = [0, 1, 2, 3, 8, 4, 5, 6, 7, 9];
   const now = n === mod;
   const past = mod !== 0 && order.indexOf(mod) > order.indexOf(n);
   // Click = jump to the module's opening page (MOD_START, appended by the build);
@@ -1102,6 +1103,12 @@ const Progress = ({ mod }: { mod: number }) => (
     <ProgSq n={4} mod={mod} />
     <ProgSq n={5} mod={mod} />
     <ProgSq n={6} mod={mod} />
+    {mod === 9 ? (
+      <>
+        <ProgLabel>PROLONGATION</ProgLabel>
+        <ProgSq n={9} mod={mod} text="TP 6" />
+      </>
+    ) : null}
   </div>
 );
 
@@ -2983,6 +2990,8 @@ const Section = ({
   dur,
   kind,
   labs,
+  eyebrow,
+  big,
   children,
 }: {
   n: number;
@@ -2991,13 +3000,15 @@ const Section = ({
   dur: string;
   kind?: Kind;
   labs?: ReactNode;
+  eyebrow?: string;
+  big?: string;
   children: ReactNode;
 }) => (
   <Frame mod={n} chrome={false}>
     <Slab x={-60} y={-60} w={700} h={1200} r={56} cls={A.left}>
       <div style={{ position: 'absolute', left: 150, top: 240 }}>
         <div className={A.in} style={{ fontFamily: display, fontWeight: 700, fontSize: 26, letterSpacing: '0.24em', color: '#AEB9E6', ...dl(300) }}>
-          {n <= 3 ? 'MODULE · MATINÉE' : 'MODULE · APRÈS-MIDI'}
+          {eyebrow ?? (n <= 3 ? 'MODULE · MATINÉE' : 'MODULE · APRÈS-MIDI')}
         </div>
         <div
           className={A.pop}
@@ -3012,7 +3023,7 @@ const Section = ({
             ...dl(450),
           }}
         >
-          {pad(n)}
+          {big ?? pad(n)}
         </div>
         <div className={A.grow} style={{ marginTop: 26, width: 150, height: 8, borderRadius: 4, background: G.violet, ...dl(650) }} />
       </div>
@@ -3220,6 +3231,7 @@ const DEFIS = {
   refacto: { label: 'Refactoring', icon: 'wand' as IconName, tone: 'violet' as Tone, aide: 'Tests au vert avant et après chaque étape : le comportement ne bouge pas.' },
   audit: { label: 'Audit de sécurité', icon: 'shield' as IconName, tone: 'coral' as Tone, aide: 'Trouvez, prouvez, corrigez : chaque faille reçoit un test qui l’empêche de revenir.' },
   soutenance: { label: 'Projet de clôture', icon: 'flag' as IconName, tone: 'navy' as Tone, aide: 'Livrez avec vos agents, gardez les deux validations, prouvez. Deux ou trois volontaires présentent.' },
+  livraison: { label: 'Livraison orchestrée', icon: 'rocket' as IconName, tone: 'navy' as Tone, aide: 'De l’Issue à la recette : les agents produisent, la CI prouve, Copilot relit en premier, vous décidez en dernier.' },
 };
 type Defi = keyof typeof DEFIS;
 
@@ -3268,6 +3280,7 @@ const LabPage = ({
   bonus,
   label,
   whereTitle = 'Livrables',
+  stack = 'TypeScript · Python · Java · C#',
   children,
 }: {
   mod: number;
@@ -3283,6 +3296,7 @@ const LabPage = ({
   bonus?: ReactNode;
   label?: string;
   whereTitle?: string;
+  stack?: string;
   children: ReactNode;
 }) => (
   <Frame mod={mod} kind="lab" label={label}>
@@ -3330,8 +3344,8 @@ const LabPage = ({
       ) : null}
     </div>
     <div style={{ position: 'absolute', left: 120, bottom: 84, display: 'flex', alignItems: 'center', gap: 10, fontSize: 19, color: C.muted }}>
-      <Icon name="code" size={20} color={C.electric} /> Fil rouge <strong style={{ color: C.navy }}>{PROJECT}</strong> · stack au choix :{' '}
-      <span style={{ fontFamily: mono, color: C.electric }}>TypeScript · Python · Java · C#</span>
+      <Icon name="code" size={20} color={C.electric} /> Fil rouge <strong style={{ color: C.navy }}>{PROJECT}</strong> · {stack.includes('·') ? 'stack au choix :' : 'stack :'}{' '}
+      <span style={{ fontFamily: mono, color: C.electric }}>{stack}</span>
     </div>
   </Frame>
 );

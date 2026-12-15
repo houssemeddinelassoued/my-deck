@@ -74,12 +74,25 @@ for (const p of parts) console.log(`  ${p.file}: ${p.pages.length} pages`);
 // Guide des TP (« Labs » toolbar button) — only wired once the PDF exists (node .cop-labs/guide.mjs).
 const LABS_PDF = path.join(ROOT, 'slides', DECK.id, 'assets', 'guide-copilot-avance.pdf');
 const hasLabs = fs.existsSync(LABS_PDF);
+// TP 6 (prolongation) : énoncé + guide, générés par node .cop-labs/tp6.mjs.
+const TP6 = ['tp6-enonce', 'tp6-guide'].map((n) => path.join(ROOT, 'slides', DECK.id, 'assets', `${n}.pdf`));
+const hasTp6 = hasLabs && TP6.every((f) => fs.existsSync(f));
 let kit = fs.readFileSync(path.join(BUILD, 'kit.tsx'), 'utf8').replace(/\r\n/g, '\n').trimEnd();
 if (hasLabs) {
   const anchor = "import formateur from '@assets/houssem-formateur.png';";
   if (!kit.includes(anchor)) throw new Error('kit: formateur import anchor missing');
-  kit = kit.replace(anchor, `${anchor}\nimport labsPack from './assets/guide-copilot-avance.pdf?url';`);
+  kit = kit.replace(
+    anchor,
+    `${anchor}\nimport labsPack from './assets/guide-copilot-avance.pdf?url';${
+      hasTp6 ? "\nimport tp6Enonce from './assets/tp6-enonce.pdf?url';\nimport tp6Guide from './assets/tp6-guide.pdf?url';" : ''
+    }`,
+  );
 }
+const labsMeta = hasTp6
+  ? `\n  labs: [\n    { label: 'Guide des TP 1 à 5', url: labsPack },\n    { label: 'TP 6 · Énoncé', url: tp6Enonce },\n    { label: 'TP 6 · Guide', url: tp6Guide },\n  ],`
+  : hasLabs
+    ? '\n  labs: labsPack,'
+    : '';
 
 const text = [
   kit,
@@ -100,7 +113,7 @@ if (typeof document !== 'undefined') {
 
 export const meta: SlideMeta = {
   title: ${JSON.stringify(DECK.title)},
-  createdAt: '${DECK.createdAt}',${hasLabs ? '\n  labs: labsPack,' : ''}
+  createdAt: '${DECK.createdAt}',${labsMeta}
 };
 
 export default [
