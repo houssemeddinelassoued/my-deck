@@ -137,7 +137,7 @@ const COURSE = 'GitHub Copilot · Niveau avancé';
 const AUTHOR = 'Houssem Eddine LASSOUED';
 const PROJECT = 'SalleLibre';
 
-// Module numbers: 0 = ouverture, 1–3 = matinée, 8 = reprise, 4–6 = après-midi, 7 = clôture, 9 = prolongation (TP 6).
+// Module numbers: 0 = ouverture, 1–3 = matinée, 8 = reprise, 4–6 = après-midi, 7 = clôture, 9 = prolongation (TP 6), 10 = bonus (TP 7 · MCP).
 const MOD_TITLES: Record<number, string> = {
   1: 'Prompt engineering avancé',
   2: 'Modules & architectures',
@@ -148,6 +148,7 @@ const MOD_TITLES: Record<number, string> = {
   7: 'Synthèse & clôture',
   8: 'Reprise',
   9: 'Prolongation · livraison orchestrée',
+  10: 'Bonus · intégrations MCP',
 };
 
 // ─── Palette (Docaposte: navy + electric blue, violet accent, light ground) ─
@@ -1026,7 +1027,7 @@ const KindBadge = ({ kind }: { kind: Kind }) => {
 };
 
 const ProgSq = ({ n, mod, text }: { n: number; mod: number; text?: string }) => {
-  const order = [0, 1, 2, 3, 8, 4, 5, 6, 7, 9];
+  const order = [0, 1, 2, 3, 8, 4, 5, 6, 7, 9, 10];
   const now = n === mod;
   const past = mod !== 0 && order.indexOf(mod) > order.indexOf(n);
   // Click = jump to the module's opening page (MOD_START, appended by the build);
@@ -1103,10 +1104,16 @@ const Progress = ({ mod }: { mod: number }) => (
     <ProgSq n={4} mod={mod} />
     <ProgSq n={5} mod={mod} />
     <ProgSq n={6} mod={mod} />
-    {mod === 9 ? (
+    {mod === 9 || mod === 10 ? (
       <>
         <ProgLabel>PROLONGATION</ProgLabel>
         <ProgSq n={9} mod={mod} text="TP 6" />
+      </>
+    ) : null}
+    {mod === 10 ? (
+      <>
+        <ProgLabel>BONUS</ProgLabel>
+        <ProgSq n={10} mod={mod} text="TP 7" />
       </>
     ) : null}
   </div>
@@ -3016,7 +3023,7 @@ const Section = ({
             marginTop: 6,
             fontFamily: display,
             fontWeight: 800,
-            fontSize: 300,
+            fontSize: big && big.length > 2 && !/^\+/.test(big) ? 210 : 300, // « MCP » tient dans la colonne
             lineHeight: 1,
             letterSpacing: '-0.04em',
             color: '#fff',
@@ -3231,6 +3238,7 @@ const DEFIS = {
   refacto: { label: 'Refactoring', icon: 'wand' as IconName, tone: 'violet' as Tone, aide: 'Tests au vert avant et après chaque étape : le comportement ne bouge pas.' },
   audit: { label: 'Audit de sécurité', icon: 'shield' as IconName, tone: 'coral' as Tone, aide: 'Trouvez, prouvez, corrigez : chaque faille reçoit un test qui l’empêche de revenir.' },
   soutenance: { label: 'Projet de clôture', icon: 'flag' as IconName, tone: 'navy' as Tone, aide: 'Livrez avec vos agents, gardez les deux validations, prouvez. Deux ou trois volontaires présentent.' },
+  mcp: { label: 'Intégrations MCP', icon: 'plug' as IconName, tone: 'teal' as Tone, aide: 'Une intégration à la fois : brancher, lister les outils, un appel qui lit, puis un appel qui écrit.' },
   livraison: { label: 'Livraison orchestrée', icon: 'rocket' as IconName, tone: 'navy' as Tone, aide: 'De l’Issue à la recette : les agents produisent, la CI prouve, Copilot relit en premier, vous décidez en dernier.' },
 };
 type Defi = keyof typeof DEFIS;

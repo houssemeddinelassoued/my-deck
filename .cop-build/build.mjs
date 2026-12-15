@@ -77,6 +77,8 @@ const hasLabs = fs.existsSync(LABS_PDF);
 // TP 6 (prolongation) : énoncé + guide, générés par node .cop-labs/tp6.mjs.
 const TP6 = ['tp6-enonce', 'tp6-guide'].map((n) => path.join(ROOT, 'slides', DECK.id, 'assets', `${n}.pdf`));
 const hasTp6 = hasLabs && TP6.every((f) => fs.existsSync(f));
+// TP 7 (bonus MCP) : guide généré par node .cop-labs/tp7.mjs.
+const hasTp7 = hasTp6 && fs.existsSync(path.join(ROOT, 'slides', DECK.id, 'assets', 'tp7-guide.pdf'));
 let kit = fs.readFileSync(path.join(BUILD, 'kit.tsx'), 'utf8').replace(/\r\n/g, '\n').trimEnd();
 if (hasLabs) {
   const anchor = "import formateur from '@assets/houssem-formateur.png';";
@@ -85,11 +87,11 @@ if (hasLabs) {
     anchor,
     `${anchor}\nimport labsPack from './assets/guide-copilot-avance.pdf?url';${
       hasTp6 ? "\nimport tp6Enonce from './assets/tp6-enonce.pdf?url';\nimport tp6Guide from './assets/tp6-guide.pdf?url';" : ''
-    }`,
+    }${hasTp7 ? "\nimport tp7Guide from './assets/tp7-guide.pdf?url';" : ''}`,
   );
 }
 const labsMeta = hasTp6
-  ? `\n  labs: [\n    { label: 'Guide des TP 1 à 5', url: labsPack },\n    { label: 'TP 6 · Énoncé', url: tp6Enonce },\n    { label: 'TP 6 · Guide', url: tp6Guide },\n  ],`
+  ? `\n  labs: [\n    { label: 'Guide des TP 1 à 5', url: labsPack },\n    { label: 'TP 6 · Énoncé', url: tp6Enonce },\n    { label: 'TP 6 · Guide', url: tp6Guide },${hasTp7 ? "\n    { label: 'TP 7 · Bonus MCP · Guide', url: tp7Guide }," : ''}\n  ],`
   : hasLabs
     ? '\n  labs: labsPack,'
     : '';
