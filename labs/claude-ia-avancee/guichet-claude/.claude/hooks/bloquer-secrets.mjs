@@ -1,4 +1,4 @@
-// Hook PreToolUse (Atelier 4, étape A4.3) — à compléter.
+// Hook PreToolUse (Atelier 2, étape A2.3) — à compléter.
 //
 // Claude Code lance ce script AVANT chaque Write ou Edit, en lui passant l'appel
 // prévu en JSON sur l'entrée standard, par exemple :

@@ -12,45 +12,64 @@ const M1_Section: Page = () => (
 M1_Section.transition = BLOOM;
 
 // ─── Rappel : base → 2026 ───────────────────────────────────────────────────
-const M1Pair = ({ icon, tone, before, after, d }: { icon: IconName; tone: Tone; before: ReactNode; after: ReactNode; d: number }) => (
-  <div className={A.in} style={{ display: 'grid', gridTemplateColumns: '60px minmax(0, 1fr) 60px minmax(0, 1fr)', alignItems: 'center', gap: 18, ...dl(d) }}>
-    <IconTile name={icon} tone="grey" size={52} />
-    <div style={{ fontSize: 23, lineHeight: 1.35, color: C.soft }}>{before}</div>
-    <Icon name="arrow" size={34} color={C.electric} sw={2.6} />
-    <div style={{ fontSize: 23, lineHeight: 1.35, color: C.ink, background: T[tone].bg, borderRadius: 12, padding: '10px 16px', boxShadow: `inset 0 0 0 1.5px ${T[tone].bd}` }}>{after}</div>
+const M1Pair = ({ icon, tone, before, after, how, where }: { icon: IconName; tone: Tone; before: ReactNode; after: ReactNode; how: ReactNode; where: string }) => (
+  <div className={A.in} style={{ display: 'grid', gridTemplateColumns: '600px 64px minmax(0, 1fr)', alignItems: 'stretch', gap: 0 }}>
+    <div style={{ display: 'flex', alignItems: 'center', gap: 20, padding: '0 26px', background: mix(C.panel, 80), borderRadius: 'var(--osd-radius) 0 0 var(--osd-radius)' }}>
+      <IconTile name={icon} tone="grey" size={52} />
+      <span style={{ fontSize: 25, lineHeight: 1.3, color: C.soft }}>{before}</span>
+    </div>
+    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', background: `linear-gradient(90deg, ${mix(C.panel, 80)} 50%, ${C.card} 50%)` }}>
+      <span style={{ width: 46, height: 46, display: 'flex', alignItems: 'center', justifyContent: 'center', background: STRONG[tone], color: tone === 'yellow' ? C.ink : '#fff' }}>
+        <Icon name="arrow" size={28} sw={2.6} />
+      </span>
+    </div>
+    <div style={{ display: 'flex', alignItems: 'center', gap: 20, padding: '14px 26px', background: C.card, borderRadius: '0 var(--osd-radius) var(--osd-radius) 0', boxShadow: `${SHADOW_SM}, inset 6px 0 0 ${STRONG[tone]}` }}>
+      <div style={{ flex: 1, minWidth: 0 }}>
+        <div style={{ fontSize: 26, lineHeight: 1.3, color: C.ink }}>{after}</div>
+        <div style={{ marginTop: 4, fontFamily: mono, fontSize: 19, color: T[tone].fg }}>{how}</div>
+      </div>
+      <Tag tone={tone} size={18}>
+        {where}
+      </Tag>
+    </div>
   </div>
 );
 
 const M1_Rappel: Page = () => (
   <Frame mod={1} beats={5}>
     <Title>Ce que vous savez déjà… et ce qui a changé</Title>
-    <Lede>Le principe ne bouge pas : un modèle prédit la suite d’un texte à partir de son contexte. Ce qui change, c’est tout ce qu’on peut régler autour.</Lede>
-    <div style={{ position: 'absolute', left: 120, top: 262, width: 1680, display: 'grid', gridTemplateColumns: '60px minmax(0, 1fr) 60px minmax(0, 1fr)', gap: 18 }}>
-      <span />
-      <Eyebrow c={C.muted} size={19}>
+    <Lede w={1680}>Le principe ne bouge pas : un modèle prédit la suite d’un texte à partir de son contexte. Ce qui change, c’est tout ce qu’on peut régler autour.</Lede>
+    <div style={{ position: 'absolute', left: 120, top: 284, width: 1680, display: 'grid', gridTemplateColumns: '600px 64px minmax(0, 1fr)' }}>
+      <Eyebrow c={C.muted} size={20} style={{ paddingLeft: 26 }}>
         L’usage « conversation »
       </Eyebrow>
       <span />
-      <Eyebrow c={C.electric} size={19}>
-        L’usage « développeur » en 2026
+      <Eyebrow size={20} style={{ paddingLeft: 26 }}>
+        L’usage « développeur » en 2026, et où on le pratique
       </Eyebrow>
     </div>
-    <div style={{ position: 'absolute', left: 120, top: 310, width: 1680, display: 'flex', flexDirection: 'column', gap: 20 }}>
+    <div style={{ position: 'absolute', left: 120, top: 328, width: 1680, display: 'flex', flexDirection: 'column', gap: 16 }}>
       <div className={b.on(1)}>
-        <M1Pair icon="brain" tone="blue" before="« Réfléchis étape par étape » dans le prompt" after={<><strong>Réflexion adaptative</strong> intégrée, dosée par un niveau d’effort</>} d={0} />
+        <M1Pair icon="brain" tone="blue" before="« Réfléchis étape par étape » dans le prompt" after={<><strong>Réflexion adaptative</strong> intégrée, dosée par un niveau d’effort</>} how={'thinking: { type: "adaptive" } · effort: "high"'} where="M1 · A1" />
       </div>
       <div className={b.on(2)}>
-        <M1Pair icon="doc" tone="navy" before="Coller quelques fichiers dans la conversation" after={<><strong>1 M de jetons</strong> de contexte, et un cache pour ne pas tout repayer</>} d={0} />
+        <M1Pair icon="doc" tone="teal" before="Coller quelques fichiers dans la conversation" after={<><strong>1 M de jetons</strong> de contexte, et un cache pour ne pas tout repayer</>} how={'cache_control: { type: "ephemeral" } sur le préfixe stable'} where="M1" />
       </div>
       <div className={b.on(3)}>
-        <M1Pair icon="code" tone="teal" before="« Réponds uniquement en JSON », puis prier" after={<><strong>Sorties structurées</strong> : un schéma JSON imposé par l’API</>} d={0} />
+        <M1Pair icon="code" tone="green" before="« Réponds uniquement en JSON », puis prier" after={<><strong>Sorties structurées</strong> : un schéma JSON imposé par l’API</>} how={'output_config.format = { type: "json_schema", schema }'} where="M3 · A2" />
       </div>
       <div className={b.on(4)}>
-        <M1Pair icon="tool" tone="violet" before="Copier-coller la réponse dans l’éditeur" after={<><strong>Outils et agents</strong> : Claude lit, exécute, modifie, vérifie</>} d={0} />
+        <M1Pair icon="tool" tone="violet" before="Copier-coller la réponse dans l’éditeur" after={<><strong>Outils et agents</strong> : Claude lit, exécute, modifie, vérifie</>} how="tool use · Claude Code · skills · MCP · sous-agents" where="M4 · M5" />
       </div>
       <div className={b.on(5)}>
-        <M1Pair icon="shield" tone="pink" before="Relire à l’œil et espérer" after={<><strong>Harnais</strong> : contrats, garde-fous, tests et évaluations automatiques</>} d={0} />
+        <M1Pair icon="shield" tone="coral" before="Relire à l’œil et espérer" after={<><strong>Harnais</strong> : contrats, garde-fous, tests et évaluations automatiques</>} how="permissions · hooks · tests · juge · éval" where="M3 · A2" />
       </div>
+    </div>
+    <div className={cx(A.in, b.on(5))} style={{ position: 'absolute', left: 120, top: 890, width: 1680, display: 'flex', alignItems: 'center', gap: 16, fontSize: 25, color: C.soft }}>
+      <MiniSquares size={26} />
+      <span>
+        Fil rouge des deux jours : <strong style={{ color: C.ink }}>régler le modèle</strong> (colonne de droite) ne suffit pas, il faut aussi <strong style={{ color: C.ink }}>l’encadrer</strong> par un harnais.
+      </span>
     </div>
   </Frame>
 );
@@ -382,28 +401,50 @@ const M1_Structured: Page = () => (
 );
 
 // ─── Ce qui ne marche plus ──────────────────────────────────────────────────
-const M1Old = ({ old, now, d }: { old: ReactNode; now: ReactNode; d: number }) => (
-  <div className={A.in} style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) 50px minmax(0, 1fr)', alignItems: 'center', gap: 16, ...dl(d) }}>
-    <div style={{ fontSize: 22, lineHeight: 1.35, color: T.coral.fg, background: T.coral.bg, borderRadius: 12, padding: '12px 16px', textDecoration: 'line-through', textDecorationThickness: 1.5 }}>{old}</div>
-    <Icon name="arrow" size={30} color={C.faint} sw={2.6} />
-    <div style={{ fontSize: 22, lineHeight: 1.35, color: C.ink, background: T.green.bg, borderRadius: 12, padding: '12px 16px' }}>{now}</div>
+const M1OLD_COLS = '640px 190px minmax(0, 1fr)';
+const M1Old = ({ n, old, oldCode, effect, err, now, nowCode }: { n: number; old: ReactNode; oldCode: string; effect: string; err: boolean; now: ReactNode; nowCode: string }) => (
+  <div className={b.on(n)} style={{ display: 'grid', gridTemplateColumns: M1OLD_COLS, alignItems: 'stretch', background: C.card, borderRadius: 'var(--osd-radius)', boxShadow: SHADOW_SM, overflow: 'hidden' }}>
+    <div style={{ padding: '14px 24px', background: mix(T.coral.bg, 70, C.card), boxShadow: `inset 6px 0 0 ${C.coral}` }}>
+      <div style={{ fontSize: 24, lineHeight: 1.3, color: C.ink }}>{old}</div>
+      <div style={{ marginTop: 6, fontFamily: mono, fontSize: 19, color: T.coral.fg, textDecoration: 'line-through', textDecorationThickness: 1.5 }}>{oldCode}</div>
+    </div>
+    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '0 10px' }}>
+      <Tag tone={err ? 'coral' : 'yellow'} size={18}>
+        <Icon name={err ? 'x' : 'alert'} size={18} /> {effect}
+      </Tag>
+    </div>
+    <div style={{ padding: '14px 24px', background: mix(T.green.bg, 60, C.card), boxShadow: `inset 6px 0 0 ${C.green}` }}>
+      <div style={{ fontSize: 24, lineHeight: 1.3, color: C.ink }}>{now}</div>
+      <div style={{ marginTop: 6, fontFamily: mono, fontSize: 19, color: T.green.fg }}>{nowCode}</div>
+    </div>
   </div>
 );
 
 const M1_Pieges: Page = () => (
-  <Frame mod={1}>
-    <Title>Vos prompts de 2024 : ce qui renvoie désormais une erreur</Title>
-    <Lede>Sur les modèles 2026 et la version d’API actuelle, plusieurs habitudes provoquent une erreur 400 ou dégradent le résultat.</Lede>
-    <div style={{ position: 'absolute', left: 120, top: 262, width: 1680, display: 'flex', flexDirection: 'column', gap: 14 }}>
-      <M1Old old="Pré-remplir la réponse de l’assistant avec « { »" now="Sorties structurées, ou consigne de format dans le système" d={100} />
-      <M1Old old="temperature, top_p, top_k pour « stabiliser »" now="Rien : ces paramètres sont refusés. Stabilisez par le prompt, les exemples, le schéma" d={200} />
-      <M1Old old="Un budget de réflexion en nombre de jetons" now="Réflexion adaptative + niveau d’effort" d={300} />
-      <M1Old old="Forcer l’appel d’un outil précis (tool_choice forcé)" now="tool_choice auto + consigne qui nomme l’outil + strict: true" d={400} />
-      <M1Old old="« Tu DOIS ABSOLUMENT… » en majuscules, partout" now="Consignes calmes et motivées : les modèles récents sur-réagissent aux injonctions" d={500} />
+  <Frame mod={1} beats={5}>
+    <Title>Vos prompts de 2024 : à relire avant de les réutiliser</Title>
+    <Lede w={1680}>Avec les modèles 2026, cinq habitudes courantes provoquent une erreur 400 ou dégradent le résultat. Une par clic.</Lede>
+    <div style={{ position: 'absolute', left: 120, top: 270, width: 1680, display: 'grid', gridTemplateColumns: M1OLD_COLS }}>
+      <Eyebrow c={T.coral.fg} size={19} style={{ paddingLeft: 24 }}>
+        L’habitude de 2024
+      </Eyebrow>
+      <Eyebrow c={C.muted} size={19} style={{ textAlign: 'center' }}>
+        Effet en 2026
+      </Eyebrow>
+      <Eyebrow c={T.green.fg} size={19} style={{ paddingLeft: 24 }}>
+        À la place
+      </Eyebrow>
     </div>
-    <div style={{ position: 'absolute', left: 120, top: 830, width: 1680 }}>
-      <Callout tone="yellow" icon="bulb" title="À retenir" size={23} cls={A.in} style={dl(700)}>
-        Un prompt est du code : il a des dépendances (modèle, version d’API) et il vieillit. Relisez vos prompts à chaque changement de modèle.
+    <div style={{ position: 'absolute', left: 120, top: 310, width: 1680, display: 'flex', flexDirection: 'column', gap: 12 }}>
+      <M1Old n={1} old="Pré-remplir la réponse de l’assistant avec « { »" oldCode={'{ role: "assistant", content: "{" }'} effect="Erreur 400" err now="Sorties structurées : le schéma est imposé par l’API" nowCode={'output_config.format: { type: "json_schema", schema }'} />
+      <M1Old n={2} old="Baisser la température pour « stabiliser »" oldCode="temperature: 0, top_p: 0.9, top_k: 40" effect="Erreur 400" err now="Stabiliser par le prompt, des exemples et le schéma" nowCode="exemples few-shot + critères + schéma JSON" />
+      <M1Old n={3} old="Fixer un budget de réflexion en jetons" oldCode={'thinking: { type: "enabled", budget_tokens: 8000 }'} effect="Erreur 400" err now="Réflexion adaptative, dosée par le niveau d’effort" nowCode={'thinking: { type: "adaptive" }, effort: "medium"'} />
+      <M1Old n={4} old="Forcer l’appel d’un outil précis" oldCode={'tool_choice: { type: "tool", name: "enregistrer" }'} effect="Incompatible" err now="Laisser choisir, nommer l’outil dans la consigne, schéma strict" nowCode={'tool_choice: "auto" + strict: true'} />
+      <M1Old n={5} old="« Tu DOIS ABSOLUMENT… » en majuscules, partout" oldCode="IMPORTANT !!! NE JAMAIS… TOUJOURS…" effect="Dégradé" err={false} now="Des consignes calmes, avec la raison de chaque règle" nowCode="« Réponds en français : les clients sont francophones. »" />
+    </div>
+    <div style={{ position: 'absolute', left: 120, top: 878, width: 1680 }}>
+      <Callout tone="blue" icon="bulb" title="À retenir" size={22} cls={b.on(5)}>
+        Un prompt est du code : il dépend d’un modèle et d’une version d’API, il vieillit. Relisez-le à chaque changement de modèle, et testez-le avant.
       </Callout>
     </div>
   </Frame>

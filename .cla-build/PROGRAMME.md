@@ -1,5 +1,7 @@
 # Claude – L'IA avancée pour les développeurs · Programme détaillé
 
+> **Refonte du 21 décembre 2026** : les ateliers suivent désormais le fil conducteur Claude Code (A1 CLAUDE.md et prompts, A2 harnais avec permissions et hooks, A3 Skills, MCP et pipeline, A4 agents et sous-agents, A5 défi par /livrer) ; dépôt en backend Java + frontend TypeScript (plus de ts/, python/, dotnet/). Le détail à jour : `.cla-build/PLAN-V2.md`, les énoncés `labs/claude-ia-avancee/guichet-claude/ateliers/` et le guide PDF. Les tableaux d'ateliers ci-dessous décrivent la version précédente.
+
 > GoMyCode × Wevioo · Formateur : Houssem Eddine Lassoued · 2 jours **en présentiel** (locaux Wevioo), **lundi 21 et mardi 22 décembre 2026**, 10 à 12 participants
 > Horaires : 9 h 00 – 15 h 30, déjeuner 12 h 00 – 12 h 30 → 6 h par jour, 12 h au total
 > Version de travail du 14 novembre 2026, mise à jour le 29 novembre 2026 avec les réponses de Wevioo. Ce fichier sert de contrat entre le deck, les ateliers et le guide PDF.

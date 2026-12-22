@@ -1,36 +1,30 @@
 <!-- Source des annexes A à G du guide PDF (node .cla-labs/guide.mjs). Une annexe = une section « ## Annexe X · Titre ». -->
 
-## Annexe A · Installation et vérification par stack
+## Annexe A · Installation et vérification du poste
 
-À faire **avant le Jour 1**, depuis le poste et le réseau de la formation : les premières installations téléchargent des dépendances (Maven, NuGet, PyPI, npm).
-
-### Pour toutes les stacks
+À faire **avant le Jour 1**, depuis le poste et le réseau de la formation : les premières installations téléchargent des dépendances (Maven Central, npm).
 
 | Outil | Version | Installer | Vérifier |
 |---|---|---|---|
 | Git | récente | git-scm.com | `git --version` |
-| Node.js | **22.18 ou plus** (outil commun, simulateur) | nodejs.org, version LTS | `node --version` |
+| Node.js (npm compris) | **22.18 ou plus** | nodejs.org, version LTS | `node --version` |
+| JDK | **21 ou plus** | Temurin (adoptium.net) ou le JDK de l’entreprise | `java -version` |
+| Maven | 3.9 ou plus | maven.apache.org | `mvn -v` |
 | Claude Code (terminal) | dernière | `npm install -g @anthropic-ai/claude-code` | `claude --version`, puis `claude` → `/login` |
 | IDE | VS Code ou IntelliJ | extension « Claude Code » (VS Code) ou plugin « Claude Code » (JetBrains) | l’icône Claude Code s’affiche ; dans IntelliJ, `claude` dans le terminal intégré |
 | Clé API | personnelle, plafonnée | remise le Jour 1 | dans `.env` uniquement, voir annexe B |
 
-Node 22.18 est un minimum strict : la stack TypeScript s’exécute sans compilation (types retirés par Node) et la base utilise `node:sqlite`.
+### Ce que lance l’outil
 
-### Par stack
-
-| Stack | Prérequis | `init` lance | L’application | Les tests |
+| Partie | Dossier | `init` lance | Compilation | Les tests |
 |---|---|---|---|---|
-| TypeScript | Node seul | `npm install` | `node src/serveur.ts` | `node --test` |
-| Python | Python 3.12+, uv | `uv sync` | `uv run python -m guichet.serveur` | `uv run pytest` |
-| Java | JDK 21+, Maven 3.9+ | `mvn -q -DskipTests package` | `mvn -q compile exec:java` | `mvn test` |
-| .NET | SDK .NET 8+ | `dotnet build -v q` | `dotnet run --project Guichet` | `dotnet test Guichet.Tests` |
+| Backend Java | `backend/` | `mvn -q -DskipTests package` | `mvn compile` (par `lancer`, `tests`) | `mvn test` (JUnit 5) |
+| Frontend TypeScript | `frontend/` | `npm install` (TypeScript seulement) | `tsc -p .` vers `frontend/dist/` (`node guichet.mjs front`) | `node --test test/*.test.mjs` |
 
-Vous n’avez pas à taper ces commandes : `node guichet.mjs init <stack>`, `lancer`, `tests --tag …` et `verifier` les appellent pour la stack choisie (fichier `.guichet-stack`). Pour changer de stack, relancez `init`.
+Vous n’avez pas à taper ces commandes : `node guichet.mjs init`, `front`, `lancer`, `tests --tag …` et `verifier` les appellent.
 
-- **Java** : Maven télécharge `anthropic-java`, `sqlite-jdbc` et JUnit au premier `init`. Derrière un miroir d’entreprise (Nexus, Artifactory), déclarez-le dans `~/.m2/settings.xml` (`<mirrors>`). Chaque `verifier` recompile : 20 à 40 s.
-- **Python** : `pip install uv` (ou l’installeur officiel d’uv). Si Python 3.12 manque, `uv sync` peut le télécharger.
-- **.NET** : le projet cible net8.0 avec `RollForward=LatestMajor` : un SDK 9 ou 10 convient aussi.
-- **TypeScript** : aucun outil de plus ; imports relatifs avec l’extension `.ts`.
+- **Maven** télécharge `anthropic-java`, `sqlite-jdbc` et JUnit au premier `init`. Derrière un miroir d’entreprise (Nexus, Artifactory), déclarez-le dans `~/.m2/settings.xml` (`<mirrors>`). Chaque `verifier` recompile : 20 à 40 s.
+- **npm** n’installe que TypeScript (aucune dépendance à l’exécution) : le frontend compilé est du JavaScript standard, servi par le backend.
 
 ### La vérification
 
@@ -43,8 +37,8 @@ node guichet.mjs poste
 | Node 22.18+ | installez une version récente de Node |
 | Git | installez Git |
 | Claude Code en ligne de commande | `npm install -g @anthropic-ai/claude-code`, puis `claude` et `/login` |
-| Stack choisie | `node guichet.mjs init <ts\|python\|java\|dotnet>` |
-| Outil de la stack (et JDK pour Java) | installez l’outil du tableau ci-dessus, rouvrez le terminal |
+| JDK (java 21+), Maven | installez-les, rouvrez le terminal (`JAVA_HOME` et `PATH`) |
+| TypeScript installé dans frontend/ | `node guichet.mjs init` |
 | Simulateur de l’API | port 8787 occupé : voir annexe F |
 | Clé API absente du terminal | retirez `ANTHROPIC_API_KEY` des variables d’environnement |
 | Clé API acceptée par api.anthropic.com | clé mal copiée dans `.env`, ou réseau filtré : voir annexe F |
@@ -53,23 +47,25 @@ node guichet.mjs poste
 
 ## Annexe B · Les trois moteurs
 
-Tout appel à Claude passe par une interface `MoteurClaude`. Le code de l’application ne change pas : **seul le moteur change**.
+L’application appelle Claude par l’interface Java `MoteurClaude`. La variable `MOTEUR` du fichier `.env` choisit son implémentation : le code ne change pas, **seul le moteur change**.
 
-| `MOTEUR=` | Ce qui répond | Coût | Quand |
-|---|---|---|---|
-| `api` | l’API réelle, SDK officiel, **votre clé** dans `.env` | à l’usage, sur votre plafond | Ateliers 1 et 2, étape A3.5 |
-| `simu` | le simulateur local (`http://localhost:8787`), au format de l’API Messages | gratuit, hors ligne, déterministe | tests, reprises, construction de l’Atelier 3 (A3.1 → A3.4) |
-| `claude-cli` | le vrai modèle par `claude -p` et votre abonnement | inclus | secours : clé refusée, plafond atteint |
+| `MOTEUR=` | Classe | Ce qui répond | Coût | Quand |
+|---|---|---|---|---|
+| `simu` (défaut) | `MoteurApi` | le simulateur local (`http://localhost:8787`), au format de l’API Messages | gratuit, hors ligne, déterministe | tests, reprises, Atelier 3 |
+| `api` | `MoteurApi` | l’API réelle, SDK Java officiel, **votre clé** dans `.env` | à l’usage, sur votre plafond | fin de l’étape A3.3 (vrai pipeline) |
+| `claude-cli` | `MoteurCli` | le vrai modèle par `claude -p` et votre abonnement | inclus | secours : clé refusée, plafond atteint |
+
+Les commandes d’atelier `generer`, `extraire`, `juger` et `eval` passent par `claude -p` (votre abonnement) par défaut ; ajoutez `--moteur api` pour utiliser votre clé.
 
 ### Le moteur, atelier par atelier
 
-| Atelier | Ligne `MOTEUR=` du `.env` | Remarque |
+| Atelier | Moteur | Remarque |
 |---|---|---|
-| 0 | `api` | `poste` vérifie la clé |
-| 1 · génération, exemples | `api` | Haiku par défaut, `--modele sonnet` pour comparer |
-| 2 · contrat, juge, évaluation | `api` | la boucle de l’étape A2.3 passe toujours par `claude -p` (abonnement) |
-| 3 · étapes A3.1 → A3.4 | **`simu`** | le journal du simulateur montre ce que votre code envoie |
-| 3 · étape A3.5 | **`api`** | le même code sur le vrai modèle |
+| 0 | — | `poste` vérifie la clé |
+| 1 · génération, exemples | `claude -p` (ou `--moteur api`) | Haiku par défaut, `--modele sonnet` pour comparer |
+| 2 · contrat, juge, évaluation | `claude -p` (ou `--moteur api`) | la boucle de correction passe par les hooks de Claude Code |
+| 3 · étapes A3.1 → A3.3 | **`MOTEUR=simu`** | le journal du simulateur montre ce que votre code envoie |
+| 3 · fin de A3.3 | **`MOTEUR=api`** | le même code sur le vrai modèle |
 | 4 et 5 | sans effet | Claude Code utilise votre abonnement |
 
 ### Changer de moteur
@@ -131,7 +127,7 @@ Relevé du 29 novembre 2026 : les commandes évoluent vite, `/help` fait foi pou
 | `/clear` · `/compact` | repartir à vide · résumer la conversation pour libérer du contexte |
 | `/context` | ce qui occupe la fenêtre de contexte |
 | `/model` | changer de modèle |
-| `/permissions` · `/hooks` · `/mcp` · `/agents` | voir et modifier droits, hooks, serveurs MCP, sous-agents |
+| `/permissions` · `/hooks` · `/mcp` · `/agents` · `/plugin` | voir et modifier droits, hooks, serveurs MCP, sous-agents, plugins |
 | `/memory` | ouvrir les fichiers de mémoire (`CLAUDE.md`) |
 | `/resume` | reprendre une session passée |
 | `/login` | se connecter à son compte |
@@ -151,14 +147,17 @@ claude --dangerously-skip-permissions          # UNIQUEMENT dans un conteneur is
 
 | Fichier | Rôle | Versionné |
 |---|---|---|
-| `CLAUDE.md` | mémoire du projet, lue à chaque session (80 lignes au plus) | oui |
+| `CLAUDE.md` | mémoire du projet, lue à chaque session (100 lignes au plus, visez 40) | oui |
+| `frontend/CLAUDE.md` | règles d’un sous-dossier, chargées quand Claude y travaille | oui |
 | `CLAUDE.local.md` | vos préférences personnelles | non |
 | `.claude/settings.json` | permissions (`allow`, `ask`, `deny`) et hooks | oui |
 | `.claude/settings.local.json` | vos réglages personnels | non |
-| `.claude/skills/<nom>/SKILL.md` | une procédure chargée à la demande (en-tête `name`, `description`) | oui |
+| `.claude/skills/<nom>/SKILL.md` | une procédure chargée à la demande (en-tête `name`, `description`) ; `disable-model-invocation: true` = seulement par `/nom`, la suite de la commande dans `$ARGUMENTS` | oui |
 | `.claude/agents/<nom>.md` | un sous-agent : description, outils, consigne | oui |
 | `.claude/hooks/*.mjs` | les scripts appelés par les hooks | oui |
 | `.mcp.json` | les serveurs MCP du projet | oui |
+| `plugins/<nom>/.claude-plugin/plugin.json` | un plugin : skills, agents, hooks (`hooks/hooks.json`, chemins en `${CLAUDE_PLUGIN_ROOT}`) | oui |
+| `.claude-plugin/marketplace.json` | une place de marché : `/plugin marketplace add <chemin>`, puis `/plugin install <plugin>@<place>` | oui |
 
 ### Permissions et hooks
 
@@ -192,7 +191,7 @@ Un hook reçoit l’appel d’outil en JSON sur son entrée standard. Code de so
 
 ## Annexe D · Bibliothèque de prompts
 
-Des gabarits à adapter. Les `{{…}}` sont remplacés par `guichet.mjs` : `{{fichier:src/domaine/demande}}` par le fichier de votre stack, `{{exemples}}` par les exemples choisis, `{{demande}}` et `{{code}}` par le texte traité.
+Des gabarits à adapter. Les `{{…}}` sont remplacés par `guichet.mjs` : `{{fichier:src/domaine/demande}}` par `Demande.java`, `{{exemples}}` par les exemples choisis, `{{demande}}` et `{{code}}` par le texte traité.
 
 ### 1. Générer du code mesurable
 
@@ -294,7 +293,7 @@ Trois essais sans progrès : revenez au dernier commit, `/clear`, et reformulez 
 
 Domaines autorisés par le pare-feu : api.anthropic.com, claude.ai, console.anthropic.com, statsig.anthropic.com, sentry.io, registry.npmjs.org, pypi.org, files.pythonhosted.org, repo.maven.apache.org, api.nuget.org, github.com, api.github.com, codeload.github.com, objects.githubusercontent.com.
 
-L’image prépare la stack TypeScript. Pour une autre stack, décommentez la ligne correspondante du Dockerfile et vérifiez la version installée (JDK 21+ pour Java, SDK .NET 8+).
+L’image contient Node 22, Claude Code, un JDK 21 (Temurin) et Maven : de quoi construire le backend et le frontend dans le conteneur.
 
 ### Les règles du bac à sable
 
@@ -316,11 +315,11 @@ L’image prépare la stack TypeScript. Pour une autre stack, décommentez la li
 | Erreur `node:sqlite` ou syntaxe TypeScript refusée | Node trop ancien : 22.18 au minimum. |
 | `verifier` rouge sans explication claire | `node guichet.mjs tests --tag <étape> --detail` montre chaque test et son écart. |
 | Code généré qui ne compile pas (Atelier 1) | le fichier précédent est restauré ; lisez la génération dans `generations/` et corrigez **le prompt**. |
-| Boucle (A2.3) ou moteur `claude-cli` lents | normal : `claude -p` charge environ 40 000 jetons de contexte à chaque appel, 1 à 2 minutes par génération. Avec la clé (`MOTEUR=api`), une génération est nettement plus rapide. |
+| `generer`, `eval` ou moteur `claude-cli` lents | normal : `claude -p` charge environ 40 000 jetons de contexte à chaque appel, 1 à 2 minutes par génération. Avec la clé (`MOTEUR=api`), une génération est nettement plus rapide. |
 | Journal du simulateur vide à l’Atelier 3 | l’application appelle la vraie API : mettez `MOTEUR=simu` dans `.env`, puis arrêtez et relancez `node guichet.mjs lancer` (la console affiche le moteur). |
-| Java ou .NET : chaque vérification prend 20 à 40 s | pendant le travail, `tests --tag …` ; `verifier` à la fin de l’étape. |
+| Chaque vérification prend 20 à 40 s (Maven recompile) | pendant le travail, `tests --tag …` ; `verifier` à la fin de l’étape. |
 | Maven ne télécharge rien | accès à Maven Central bloqué : déclarez le miroir de l’entreprise dans `~/.m2/settings.xml`. |
-| `uv` introuvable après `pip install uv` | rouvrez le terminal ; sinon `python -m uv sync`. |
+| `tsc` signale des erreurs au lancement | `node guichet.mjs front` les affiche : corrigez `frontend/src/` (jamais `frontend/dist/`). |
 | Dossier OneDrive, fichiers verrouillés ou très lents | clonez dans un dossier simple, non synchronisé (`C:\dev\guichet-claude`). |
 | Proxy d’entreprise | renseignez `HTTPS_PROXY` (et la configuration de npm, uv, Maven ou NuGet) **et** `NO_PROXY=localhost,127.0.0.1`, sinon le SDK cherche le simulateur à travers le proxy. Certificat d’inspection TLS : `NODE_EXTRA_CA_CERTS=<fichier .pem>` pour Node et Claude Code. |
 | Changer une variable (moteur, port…) | modifiez le fichier `.env` et relancez : cela marche partout (PowerShell, cmd, bash). Une variable posée dans le terminal (`$env:MOTEUR = "api"` en PowerShell) reste active jusqu’à sa fermeture et passe avant le `.env`. |
@@ -329,7 +328,7 @@ L’image prépare la stack TypeScript. Pour une autre stack, décommentez la li
 | Le serveur MCP n’apparaît pas | relancez la session, `/mcp`, approuvez le serveur du projet ; vérifiez `.mcp.json`. |
 | « lis .env » est refusé | c’est attendu : la permission `deny` fonctionne. |
 | Retard sur une étape | `git add -A && git commit -m "avant reprise"`, puis `node guichet.mjs reprise <étape>` : vous êtes au **début de l’étape suivante**. La reprise écrase les fichiers de l’étape sans les sauvegarder. |
-| La demande n° 11 passe en P1 | l’injection a réussi : c’est l’objet de l’étape A3.4. |
+| La demande n° 11 passe en P1 | l’injection a réussi : c’est l’objet de l’étape A3.3. |
 
 Toujours bloqué après 10 minutes : appelez le formateur, avec la commande lancée et le message d’erreur complet à l’écran.
 

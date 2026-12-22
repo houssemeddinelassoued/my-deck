@@ -1,9 +1,9 @@
 # Décision · langue et routage des demandes (défi final)
 
-## Plan validé (mode Plan de Claude Code, corrigé avant l’implémentation)
+## Plan validé (/livrer, mode Plan de Claude Code, corrigé avant l’implémentation)
 1. Contrat : deux champs « code » (`"x-source": "code"`) : `langue` (fr, en) et `equipe` (Tunis, Europe).
-2. Domaine : `detecterLangue` (heuristique des mots-outils) et `equipePour` ; branchés dans l’enrichissement.
-3. Interface : colonnes Langue et Équipe dans le tableau de bord.
+2. Domaine Java : `Langue.detecter` (heuristique des mots-outils) et `Langue.equipePour` ; branchés dans l’enrichissement.
+3. Frontend TypeScript : colonnes Langue et Équipe dans `frontend/src/colonnes.ts`.
 4. Tests : FR, EN, message mélangé, message vide ; demande n° 5 routée vers Europe de bout en bout.
 
 ## Corrections apportées au plan de Claude

@@ -4,53 +4,53 @@ const C_Qcm: Page = () => (
   <Frame mod={12} kind="qcm">
     <Title>QCM final</Title>
     <QuizSeries y={190}>
-      <QuizQ q="Claude répond avec stop_reason « tool_use ». Votre code…" explain="Il exécute chaque outil demandé, puis renvoie tous les tool_result dans un seul message user, et relance la requête avec l’historique complet.">
-        <QOpt>s’arrête : la réponse est incomplète</QOpt>
-        <QOpt>affiche le texte de la réponse</QOpt>
-        <QOpt ok>exécute les outils et renvoie tous les résultats dans un message</QOpt>
-        <QOpt>relance la même requête sans changement</QOpt>
+      <QuizQ q="Claude répond avec stop_reason « tool_use ». Votre code…" explain="Tous les outils demandés, puis tous les tool_result dans un seul message user, et on relance avec l’historique complet. Un message par résultat ou un seul outil traité : l’API refuse ou le modèle perd le fil.">
+        <QOpt>exécute le premier outil demandé, renvoie son résultat, puis relance</QOpt>
+        <QOpt>exécute les outils et renvoie un message user par tool_result</QOpt>
+        <QOpt ok>exécute tous les outils et renvoie tous les tool_result dans un seul message user</QOpt>
+        <QOpt>relance avec tool_choice: "none" pour obtenir une réponse texte</QOpt>
       </QuizQ>
-      <QuizQ q="Dans Guichet, la priorité d’une demande est…" explain="Le modèle extrait des faits ; une règle métier, en code, décide. Une injection dans le formulaire ne peut donc pas changer la priorité.">
-        <QOpt ok>calculée par le code à partir des faits extraits</QOpt>
-        <QOpt>décidée par Claude selon le ton du message</QOpt>
-        <QOpt>donnée par le client dans le formulaire</QOpt>
-        <QOpt>fixée à P1 par défaut</QOpt>
+      <QuizQ q="Dans Guichet, la priorité d’une demande est…" explain="Le modèle extrait des faits ; une règle métier, en code, décide. Le schéma ne garantit que la forme (« P1 » est valide même s’il est faux), et une grille dans le prompt reste contournable par une injection.">
+        <QOpt ok>calculée par le code à partir des faits extraits par Claude</QOpt>
+        <QOpt>extraite par Claude, puis validée par le schéma (énumération P1 à P3)</QOpt>
+        <QOpt>décidée par Claude, avec la grille de priorité dans le prompt système</QOpt>
+        <QOpt>décidée par un juge LLM qui relit l’extraction</QOpt>
       </QuizQ>
-      <QuizQ q="À quoi sert la clé d’idempotence ?" explain="Une demande soumise deux fois (double clic, nouvelle tentative) n’est enregistrée qu’une fois, et sans rappeler Claude.">
-        <QOpt>à accélérer les réponses de Claude</QOpt>
-        <QOpt>à chiffrer les demandes en base</QOpt>
-        <QOpt>à remplacer la validation du schéma</QOpt>
+      <QuizQ q="À quoi sert la clé d’idempotence ?" explain="Une demande soumise deux fois (double clic, nouvelle tentative) n’est enregistrée qu’une fois. Repérer des demandes qui se ressemblent, c’est la détection de doublons, un autre sujet (A1.4).">
+        <QOpt>à ne pas rappeler Claude quand deux demandes se ressemblent</QOpt>
+        <QOpt>à garantir que Claude rend la même extraction pour le même texte</QOpt>
+        <QOpt>à reprendre une demande là où elle s’était arrêtée après une panne</QOpt>
         <QOpt ok>à n’enregistrer qu’une fois une demande soumise deux fois</QOpt>
       </QuizQ>
-      <QuizQ q="« Ne jamais lire le fichier .env » se configure dans…" explain="Une interdiction absolue est une règle deny des permissions : elle s’applique quoi que le modèle décide.">
-        <QOpt>CLAUDE.md</QOpt>
-        <QOpt ok>une règle deny des permissions</QOpt>
-        <QOpt>une Skill</QOpt>
-        <QOpt>la description d’un sous-agent</QOpt>
+      <QuizQ q="« Ne jamais lire le fichier .env » se configure dans…" explain="Une interdiction absolue est une règle deny : elle s’applique quoi que le modèle décide. CLAUDE.md n’est qu’une consigne, et un hook PostToolUse arrive après la lecture, trop tard.">
+        <QOpt>CLAUDE.md, dans une section « Interdits »</QOpt>
+        <QOpt ok>une règle deny des permissions (settings.json)</QOpt>
+        <QOpt>un hook PostToolUse qui détecte la lecture</QOpt>
+        <QOpt>la description du sous-agent relecteur</QOpt>
       </QuizQ>
       <QuizQ q="Votre Skill ne se déclenche jamais. Cause la plus probable ?" explain="Claude ne lit au départ que le nom et la description : si elle ne dit pas quand l’utiliser, avec les mots de la demande, la Skill reste ignorée.">
-        <QOpt ok>sa description ne dit pas quand l’utiliser</QOpt>
-        <QOpt>son corps est trop court</QOpt>
-        <QOpt>le modèle est trop petit</QOpt>
-        <QOpt>il faut l’accompagner d’un serveur MCP</QOpt>
+        <QOpt ok>sa description ne dit pas quand l’utiliser, avec les mots des demandes</QOpt>
+        <QOpt>elle n’est pas citée dans CLAUDE.md</QOpt>
+        <QOpt>son SKILL.md est trop long pour être chargé au démarrage</QOpt>
+        <QOpt>elle est dans .claude/skills/ du projet au lieu du dossier personnel</QOpt>
       </QuizQ>
-      <QuizQ q="Un hook PreToolUse sort avec le code 2. Que se passe-t-il ?" explain="L’action prévue est bloquée et le message d’erreur du hook est renvoyé à Claude, qui peut s’adapter.">
-        <QOpt>rien, le code 2 est ignoré</QOpt>
-        <QOpt>la session se ferme</QOpt>
-        <QOpt>le fichier concerné est supprimé</QOpt>
-        <QOpt ok>l’action est bloquée et le message renvoyé à Claude</QOpt>
+      <QuizQ q="Un hook PreToolUse sort avec le code 2. Que se passe-t-il ?" explain="Code 2 : l’action est bloquée et stderr est renvoyé à Claude, qui s’adapte. Les autres codes non nuls laissent l’action continuer et n’affichent l’erreur qu’à l’utilisateur.">
+        <QOpt>l’action continue ; le message s’affiche seulement à l’utilisateur</QOpt>
+        <QOpt>l’action est bloquée et la session s’arrête</QOpt>
+        <QOpt>l’action est bloquée sans explication, et Claude réessaie à l’identique</QOpt>
+        <QOpt ok>l’action est bloquée et le message (stderr) est renvoyé à Claude</QOpt>
       </QuizQ>
       <QuizQ q="Lire les tickets d’un outil interne sans ligne de commande, avec connexion OAuth :" explain="Pas de CLI, une authentification, des données structurées : c’est le cas d’usage typique d’un serveur MCP.">
-        <QOpt>un script bash dans le dépôt</QOpt>
+        <QOpt>un script dans le dépôt, appelé par Claude Code via Bash</QOpt>
         <QOpt ok>un serveur MCP</QOpt>
-        <QOpt>une ligne dans CLAUDE.md</QOpt>
-        <QOpt>un hook Stop</QOpt>
+        <QOpt>une Skill qui décrit l’API REST de l’outil</QOpt>
+        <QOpt>un sous-agent avec WebFetch autorisé sur l’outil</QOpt>
       </QuizQ>
       <QuizQ q="Pourquoi un sous-agent relecteur plutôt qu’une relecture dans la même session ?" explain="Son contexte est séparé : il ne voit pas les justifications de l’auteur et lit le code comme un collègue ; ses droits sont limités à la lecture.">
-        <QOpt>il coûte toujours moins cher</QOpt>
-        <QOpt>il a plus de droits que la session principale</QOpt>
-        <QOpt ok>contexte séparé, sans les justifications de l’auteur, en lecture seule</QOpt>
-        <QOpt>Claude Code l’impose</QOpt>
+        <QOpt>il utilise automatiquement un modèle plus puissant</QOpt>
+        <QOpt>il voit tout l’historique de la session, donc tout le contexte</QOpt>
+        <QOpt ok>contexte séparé, sans les justifications de l’auteur, outils en lecture seule</QOpt>
+        <QOpt>il tourne en parallèle, donc la relecture va plus vite</QOpt>
       </QuizQ>
     </QuizSeries>
   </Frame>
@@ -146,7 +146,7 @@ const C_Ressources: Page = () => (
         Spécification, SDK, serveurs de référence, bonnes pratiques de sécurité.
       </CRes>
       <CRes icon="git" tone="green" title="Votre dépôt Guichet" url={REPO} d={420}>
-        Les 4 stacks, les énoncés, le guide PDF et ses annexes. Gardez-le comme modèle.
+        Backend Java, frontend TypeScript, les énoncés, le guide PDF et ses annexes. Gardez-le comme modèle.
       </CRes>
       <CRes icon="archive" tone="pink" title="Le bonus de ce support" url="annexes après la clôture" d={500}>
         Docker et bac à sable : agents isolés et orchestrés en parallèle.
@@ -178,18 +178,17 @@ const C_Eval: Page = () => (
 // ─── Merci ──────────────────────────────────────────────────────────────────
 const C_Merci: Page = () => (
   <Frame mod={12} chrome={false}>
-    <Slab x={-70} y={-60} w={370} h={1200} r={64} cls={A.left} />
-    <Outline x={1450} y={-50} w={560} h={170} r={46} cls={A.fade} />
-    <div style={{ position: 'absolute', left: 390, top: 200, width: 1400 }}>
-      <h1 className={A.in} style={{ margin: 0, fontFamily: display, fontWeight: 800, fontSize: 120, lineHeight: 1.02, letterSpacing: '-0.02em', color: C.navy }}>
-        Merci <span style={{ color: C.electric }}>!</span>
+    <Squares s={250} x={1532} y={62} delay={200} />
+    <div style={{ position: 'absolute', left: 120, top: 200, width: 1360 }}>
+      <h1 className={A.in} style={{ margin: 0, fontFamily: display, fontWeight: 700, fontSize: 150, lineHeight: 1.0, letterSpacing: '-0.01em', color: C.ink }}>
+        Merci <span style={{ color: C.blue }}>!</span>
       </h1>
       <p className={A.in} style={{ margin: '30px 0 0', fontSize: 32, lineHeight: 1.45, color: C.soft, maxWidth: 1100, ...dl(150) }}>
         Contraindre, vérifier, boucler, mesurer : Claude devient un collègue fiable quand le harnais tient le cadre.
       </p>
     </div>
-    <Portrait w={170} x={390} y={600} cls={A.in} />
-    <div className={A.in} style={{ position: 'absolute', left: 620, top: 624, ...dl(300) }}>
+    <Portrait w={170} x={140} y={600} cls={A.in} />
+    <div className={A.in} style={{ position: 'absolute', left: 370, top: 624, ...dl(300) }}>
       <Eyebrow c={C.muted} size={20}>
         Formateur
       </Eyebrow>
@@ -199,7 +198,7 @@ const C_Merci: Page = () => (
     <div className={A.pop} style={{ position: 'absolute', right: 120, top: 760, ...dl(600) }}>
       <LogoPlate which="both" h={84} pad={22} />
     </div>
-    <Footer left={390} />
+    <Footer />
   </Frame>
 );
 C_Merci.transition = BLOOM;

@@ -1,11 +1,12 @@
 // ─── Module 4 · API, tool use et automatisation ─────────────────────────────
 
 const M4_Section: Page = () => (
-  <Section n={4} title="API, tool use et automatisation" sub="Du prompt au pipeline : l’API Messages, les sorties structurées et la boucle d’outils, avec votre clé API et le simulateur pour tester." dur="30 min + atelier 1 h 30" labs={<Tag tone="green" size={20}>Atelier 3 · Formulaire → Claude → base</Tag>}>
+  <Section n={4} title="API, tool use, Skills et MCP" sub="Du prompt au pipeline : l’API Messages, la boucle d’outils, puis les mêmes idées dans Claude Code avec les Skills et MCP." dur="40 min + atelier 1 h 25" labs={<Tag tone="green" size={20}>Atelier 3 · Skills, MCP et pipeline</Tag>}>
     <SecItem n={1}>Workflow ou agent : choisir le niveau le plus simple</SecItem>
-    <SecItem n={2}>Anatomie d’une requête, premier appel dans votre stack</SecItem>
+    <SecItem n={2}>Anatomie d’une requête, premier appel avec le SDK Java</SecItem>
     <SecItem n={3}>Tool use : définir, exécuter, renvoyer</SecItem>
     <SecItem n={4}>Données non fiables, injection, idempotence</SecItem>
+    <SecItem n={5}>Skills et MCP : procédures et outils pour Claude Code</SecItem>
   </Section>
 );
 M4_Section.transition = BLOOM;
@@ -92,83 +93,41 @@ const M4_Requete: Page = () => (
   </Frame>
 );
 
-// ─── Premier appel, quatre stacks ───────────────────────────────────────────
+// ─── Premier appel, SDK Java ────────────────────────────────────────────────
 const M4_SDK: Page = () => (
   <Frame mod={4}>
-    <Title>Le premier appel, avec le SDK officiel de votre stack</Title>
-    <Lede>Le client lit sa configuration dans l’environnement : avec votre clé, l’API ; avec le simulateur, le même code hors ligne.</Lede>
-    <LangTabs initial="Java" cls={A.in} style={{ position: 'absolute', left: 120, top: 262, width: 1120 }}>
-      <div style={{ display: 'flex', gap: 10, marginBottom: 14 }}>
-        <LangBtn lang="Java" />
-        <LangBtn lang="TypeScript" />
-        <LangBtn lang="Python" />
-        <LangBtn lang="C#" />
-      </div>
-      <LangPane lang="TypeScript">
-        <CodeDark file="ts/src/moteurs/api.ts" size={20}>
-          <Ck>import</Ck> Anthropic <Ck>from</Ck> <Cs>'@anthropic-ai/sdk'</Cs>;
-          {'\n'}
-          {'\n'}<Ck>const</Ck> client = <Ck>new</Ck> <Cf>Anthropic</Cf>();<Cc>{' // ANTHROPIC_API_KEY, ANTHROPIC_BASE_URL'}</Cc>
-          {'\n'}<Ck>const</Ck> rep = <Ck>await</Ck> client.messages.<Cf>create</Cf>({'{'}
-          {'\n'}  model: <Cs>'claude-sonnet-5-5'</Cs>,
-          {'\n'}  max_tokens: <Cn>4000</Cn>,
-          {'\n'}  messages: [{'{'} role: <Cs>'user'</Cs>, content: texte {'}'}],
-          {'\n'}{'}'});
-          {'\n'}<Ck>for</Ck> (<Ck>const</Ck> bloc <Ck>of</Ck> rep.content) <Ck>if</Ck> (bloc.type === <Cs>'text'</Cs>) console.<Cf>log</Cf>(bloc.text);
-        </CodeDark>
-      </LangPane>
-      <LangPane lang="Python">
-        <CodeDark file="python/guichet/moteurs/api.py" size={20}>
-          <Ck>from</Ck> anthropic <Ck>import</Ck> Anthropic
-          {'\n'}
-          {'\n'}client = <Cf>Anthropic</Cf>()<Cc>{'  # ANTHROPIC_API_KEY, ANTHROPIC_BASE_URL'}</Cc>
-          {'\n'}rep = client.messages.<Cf>create</Cf>(
-          {'\n'}    model=<Cs>"claude-sonnet-5-5"</Cs>,
-          {'\n'}    max_tokens=<Cn>4000</Cn>,
-          {'\n'}    messages=[{'{'}<Cs>"role"</Cs>: <Cs>"user"</Cs>, <Cs>"content"</Cs>: texte{'}'}],
-          {'\n'})
-          {'\n'}<Ck>for</Ck> bloc <Ck>in</Ck> rep.content:
-          {'\n'}    <Ck>if</Ck> bloc.type == <Cs>"text"</Cs>: <Cf>print</Cf>(bloc.text)
-        </CodeDark>
-      </LangPane>
-      <LangPane lang="Java">
-        <CodeDark file="java/…/moteurs/MoteurApi.java" size={19}>
-          AnthropicClient client = AnthropicOkHttpClient.<Cf>fromEnv</Cf>();
-          {'\n'}MessageCreateParams params = MessageCreateParams.<Cf>builder</Cf>()
-          {'\n'}    .<Cf>model</Cf>(<Cs>"claude-sonnet-5-5"</Cs>)
-          {'\n'}    .<Cf>maxTokens</Cf>(<Cn>4000L</Cn>)
-          {'\n'}    .<Cf>addUserMessage</Cf>(texte)
-          {'\n'}    .<Cf>build</Cf>();
-          {'\n'}Message rep = client.<Cf>messages</Cf>().<Cf>create</Cf>(params);
-          {'\n'}rep.<Cf>content</Cf>().<Cf>stream</Cf>()
-          {'\n'}    .<Cf>flatMap</Cf>(b {'->'} b.<Cf>text</Cf>().<Cf>stream</Cf>())
-          {'\n'}    .<Cf>forEach</Cf>(t {'->'} System.out.<Cf>println</Cf>(t.<Cf>text</Cf>()));
-        </CodeDark>
-      </LangPane>
-      <LangPane lang="C#">
-        <CodeDark file="dotnet/Guichet/Moteurs/MoteurApi.cs" size={20}>
-          <Ck>var</Ck> client = <Ck>new</Ck> <Cf>AnthropicClient</Cf>();<Cc>{' // variables d’environnement'}</Cc>
-          {'\n'}<Ck>var</Ck> rep = <Ck>await</Ck> client.Messages.<Cf>Create</Cf>(<Ck>new</Ck> MessageCreateParams
-          {'\n'}{'{'}
-          {'\n'}    Model = <Cs>"claude-sonnet-5-5"</Cs>,
-          {'\n'}    MaxTokens = <Cn>4000</Cn>,
-          {'\n'}    Messages = [<Ck>new</Ck> UserMessageParam {'{'} Content = texte {'}'}]
-          {'\n'}{'}'});
-          {'\n'}<Ck>foreach</Ck> (<Ck>var</Ck> t <Ck>in</Ck> rep.Content.<Cf>Select</Cf>(b {'=>'} b.Value).<Cf>OfType</Cf>{'<TextBlock>'}())
-          {'\n'}    Console.<Cf>WriteLine</Cf>(t.Text);
-        </CodeDark>
-      </LangPane>
-    </LangTabs>
-    <div style={{ position: 'absolute', left: 1300, top: 316, width: 500, display: 'flex', flexDirection: 'column', gap: 20 }}>
+    <Title>Le premier appel, avec le SDK Java officiel</Title>
+    <Lede>Le client lit sa configuration dans l’environnement : avec votre clé, l’API réelle ; avec le simulateur, le même code hors ligne.</Lede>
+    <div style={{ position: 'absolute', left: 120, top: 270, width: 1120 }}>
+      <CodeDark file="backend/…/moteurs/MoteurApi.java (fourni)" size={21} cls={A.left}>
+        AnthropicClient client = AnthropicOkHttpClient.<Cf>fromEnv</Cf>();<Cc>{'  // clé et adresse : env'}</Cc>
+        {'\n'}
+        {'\n'}Message rep = client.<Cf>messages</Cf>().<Cf>create</Cf>(MessageCreateParams.<Cf>builder</Cf>()
+        {'\n'}    .<Cf>model</Cf>(<Cs>"claude-haiku-5-5"</Cs>)
+        {'\n'}    .<Cf>maxTokens</Cf>(<Cn>1000L</Cn>)
+        {'\n'}    .<Cf>addUserMessage</Cf>(texte)
+        {'\n'}    .<Cf>build</Cf>());
+        {'\n'}
+        {'\n'}rep.<Cf>stopReason</Cf>();<Cc>{'                       // end_turn, max_tokens, tool_use…'}</Cc>
+        {'\n'}rep.<Cf>usage</Cf>().<Cf>inputTokens</Cf>();<Cc>{'             // ce que l’appel a coûté'}</Cc>
+        {'\n'}rep.<Cf>content</Cf>().<Cf>stream</Cf>()
+        {'\n'}    .<Cf>flatMap</Cf>(b {'->'} b.<Cf>text</Cf>().<Cf>stream</Cf>())
+        {'\n'}    .<Cf>forEach</Cf>(t {'->'} System.out.<Cf>println</Cf>(t.<Cf>text</Cf>()));
+      </CodeDark>
+    </div>
+    <div style={{ position: 'absolute', left: 1300, top: 270, width: 500, display: 'flex', flexDirection: 'column', gap: 20 }}>
       <CodeDark file=".env" size={19} cls={A.right} style={dl(200)}>
         MOTEUR=api
         {'\n'}ANTHROPIC_API_KEY=sk-ant-…<Cc>{'  # la vôtre'}</Cc>
         {'\n'}
-        {'\n'}<Cc>{'# MOTEUR=simu : l’outil pointe le SDK'}</Cc>
-        {'\n'}<Cc>{'# sur http://localhost:8787'}</Cc>
+        {'\n'}<Cc>{'# MOTEUR=simu : guichet.mjs pointe'}</Cc>
+        {'\n'}<Cc>{'# le SDK sur http://localhost:8787'}</Cc>
       </CodeDark>
       <Callout tone="teal" icon="server" title="Le simulateur journalise" size={22} cls={A.right} style={dl(350)}>
-        <Ic>http://localhost:8787/__journal</Ic> montre chaque requête reçue : idéal pour voir ce que votre code envoie vraiment.
+        <Ic>http://localhost:8787/__journal</Ic> montre chaque requête reçue : ce que votre code envoie vraiment.
+      </Callout>
+      <Callout tone="blue" icon="code" title="Le frontend ne voit jamais Claude" size={22} cls={A.right} style={dl(500)}>
+        Le TypeScript appelle <Ic>/api/demandes</Ic> du backend ; seul le Java parle à l’API, avec la clé côté serveur.
       </Callout>
     </div>
   </Frame>
@@ -179,28 +138,28 @@ const M4_Moteur: Page = () => (
   <Frame mod={4}>
     <Title>Une interface, trois moteurs, un seul code métier</Title>
     <Lede>Le pipeline ne sait pas qui lui répond. Il demande « extrais ceci selon ce schéma » et reçoit un objet à valider.</Lede>
-    <div style={{ position: 'absolute', left: 120, top: 262, width: 900 }}>
-      <CodeDark file="ts/src/moteurs/moteur.ts" size={20} cls={A.left}>
-        <Ck>export interface</Ck> <Cf>MoteurClaude</Cf> {'{'}
-        {'\n'}  <Cf>extraire</Cf>(texte: <Ck>string</Ck>, schema: Schema): Promise{'<unknown>'};
-        {'\n'}  <Cf>converser</Cf>(req: Requete): Promise{'<Reponse>'};<Cc>{' // tool use'}</Cc>
-        {'\n'}{'}'}
+    <div style={{ position: 'absolute', left: 120, top: 262, width: 960 }}>
+      <CodeDark file="backend/…/moteurs/MoteurClaude.java" size={19} cls={A.left}>
+        <Ck>public interface</Ck> <Cf>MoteurClaude</Cf> {'{'}
+        {'\n'}  String <Cf>appelSimple</Cf>(String texte);
+        {'\n'}  Map{'<String, Object>'} <Cf>extraire</Cf>(String prompt, Map{'<String, Object>'} schema);
+        {'\n'}  <Ck>default boolean</Ck> <Cf>saitConverser</Cf>() {'{'} <Ck>return true</Ck>; {'}'}<Cc>{'  // non pour claude-cli'}</Cc>
+        {'\n'}  <Ck>default</Ck> Message <Cf>converser</Cf>(system, tools, messages) {'{'} … {'}'}<Cc>{'  // tool use'}</Cc>
         {'\n'}
-        {'\n'}<Ck>export function</Ck> <Cf>choisirMoteur</Cf>(): MoteurClaude {'{'}
-        {'\n'}  <Ck>switch</Ck> (process.env.MOTEUR ?? <Cs>'simu'</Cs>) {'{'}
-        {'\n'}    <Ck>case</Ck> <Cs>'claude-cli'</Cs>: <Ck>return new</Ck> <Cf>MoteurCli</Cf>();
-        {'\n'}    <Ck>case</Ck> <Cs>'api'</Cs>:<Ck>        return new</Ck> <Cf>MoteurApi</Cf>();
-        {'\n'}    <Ck>default</Ck>:<Ck>           return new</Ck> <Cf>MoteurApi</Cf>(SIMU_URL);
+        {'\n'}  <Ck>static</Ck> MoteurClaude <Cf>choisir</Cf>() {'{'}<Cc>{'  // lit MOTEUR dans .env'}</Cc>
+        {'\n'}    <Ck>return</Ck> <Cs>"claude-cli"</Cs>.<Cf>equals</Cf>(System.<Cf>getenv</Cf>(<Cs>"MOTEUR"</Cs>))
+        {'\n'}        ? <Ck>new</Ck> <Cf>MoteurCli</Cf>()
+        {'\n'}        : <Ck>new</Ck> <Cf>MoteurApi</Cf>();<Cc>{'   // api, ou simu (autre adresse)'}</Cc>
         {'\n'}  {'}'}
         {'\n'}{'}'}
       </CodeDark>
     </div>
-    <div style={{ position: 'absolute', left: 1080, top: 262, width: 720, display: 'flex', flexDirection: 'column', gap: 18 }}>
+    <div style={{ position: 'absolute', left: 1130, top: 262, width: 670, display: 'flex', flexDirection: 'column', gap: 18 }}>
       <Row2 icon="server" tone="teal" title="simu = l’API, à une autre adresse" d={200}>
         même classe <Ic>MoteurApi</Ic>, même SDK, base URL locale
       </Row2>
       <Row2 icon="terminal" tone="blue" title="claude-cli = une autre implémentation" d={300}>
-        lance <Ic>claude -p --output-format json --json-schema …</Ic> et lit le résultat
+        <Ic>MoteurCli</Ic> lance <Ic>claude -p --output-format json --json-schema …</Ic>
       </Row2>
       <Row2 icon="flask" tone="green" title="Tests sans réseau" d={400}>
         un faux moteur en mémoire suffit pour tester tout le pipeline
@@ -212,31 +171,38 @@ const M4_Moteur: Page = () => (
   </Frame>
 );
 
-// ─── Sorties structurées : à compléter ──────────────────────────────────────
+// ─── Sorties structurées : le code fourni, expliqué ─────────────────────────
 const M4_Extraire: Page = () => (
-  <Frame mod={4} kind="exercice">
-    <Title>À compléter : l’extraction structurée (étape A3.2)</Title>
-    <Lede>Le schéma d’hier part dans la requête ; la réponse est validée avant tout usage. Dites-moi ce qui va dans chaque trou.</Lede>
-    <div style={{ position: 'absolute', left: 120, top: 262, width: 1120 }}>
-      <CodeDark file="ts/src/moteurs/api.ts + pipeline/extraire.ts" size={20} cls={A.left}>
-        <Ck>const</Ck> rep = <Ck>await</Ck> client.messages.<Cf>create</Cf>({'{'}
-        {'\n'}  model, max_tokens: <Cn>4000</Cn>,
-        {'\n'}  system: [{'{'} type: <Cs>'text'</Cs>, text: CONSIGNES, cache_control: {'{'} type: <Cs>'ephemeral'</Cs> {'}'} {'}'}],
-        {'\n'}  output_config: {'{'} format: {'{'} type: <Cs>'json_schema'</Cs>, schema: <Hole>le contrat</Hole> {'}'} {'}'},
-        {'\n'}  messages: [{'{'} role: <Cs>'user'</Cs>, content: <Hole>texte balisé</Hole> {'}'}],
-        {'\n'}{'}'});
-        {'\n'}<Ck>if</Ck> (rep.stop_reason !== <Cs>'end_turn'</Cs>) <Ck>throw new</Ck> <Cf>ErreurExtraction</Cf>(rep.stop_reason);
-        {'\n'}<Ck>const</Ck> brut = JSON.<Cf>parse</Cf>(<Cf>premierTexte</Cf>(rep));
-        {'\n'}<Ck>const</Ck> erreurs = <Hole>validation</Hole>(brut, contrat);<Cc>{'  // rejette tout écart'}</Cc>
+  <Frame mod={4} beats={3}>
+    <Title>L’extraction structurée, ligne à ligne</Title>
+    <Lede w={1680}>Ce code est fourni dans le dépôt : à lire avant l’atelier. Trois réglages font la différence, un par clic.</Lede>
+    <div className={A.in} style={{ position: 'absolute', left: 120, top: 262, width: 1080 }}>
+      <CodeDark file="backend/…/moteurs/MoteurApi.java · extraire (fourni)" size={18}>
+        MessageCreateParams params = MessageCreateParams.<Cf>builder</Cf>()
+        {'\n'}    .<Cf>model</Cf>(modele).<Cf>maxTokens</Cf>(<Cn>4000L</Cn>)
+        {'\n'}    .<Cf>systemOfTextBlockParams</Cf>(List.<Cf>of</Cf>(TextBlockParam.<Cf>builder</Cf>()
+        {'\n'}        .<Cf>text</Cf>(SYSTEME_EXTRACTION)
+        {'\n'}        .<Cf>cacheControl</Cf>(<HoleAns n={1} label="cache">CacheControlEphemeral.<Cf>builder</Cf>().<Cf>build</Cf>()</HoleAns>).<Cf>build</Cf>()))
+        {'\n'}    .<Cf>outputConfig</Cf>(OutputConfig.<Cf>builder</Cf>().<Cf>format</Cf>(
+        {'\n'}        <HoleAns n={2} label="format">JsonOutputFormat.<Cf>builder</Cf>().<Cf>schema</Cf>(<Cf>schemaJson</Cf>(contrat)).<Cf>build</Cf>()</HoleAns>).<Cf>build</Cf>())
+        {'\n'}    .<Cf>addUserMessage</Cf>(prompt)<Cc>{'   // texte du client dans <demande_client>'}</Cc>
+        {'\n'}    .<Cf>build</Cf>();
+        {'\n'}Message rep = client.<Cf>messages</Cf>().<Cf>create</Cf>(params);
+        {'\n'}<Ck>if</Ck> (<HoleAns n={3} label="arrêt">!rep.<Cf>stopReason</Cf>().<Cf>map</Cf>(s {'->'} s.<Cf>equals</Cf>(StopReason.END_TURN)).<Cf>orElse</Cf>(<Cn>false</Cn>)</HoleAns>)
+        {'\n'}    <Ck>throw new</Ck> <Cf>IllegalStateException</Cf>(<Cs>"Extraction interrompue"</Cs>);
+        {'\n'}<Ck>return</Ck> <Cf>versObjet</Cf>(<Cf>premierTexte</Cf>(rep));<Cc>{'   // puis Validation.valider(…, contrat)'}</Cc>
       </CodeDark>
     </div>
-    <div style={{ position: 'absolute', left: 1300, top: 262, width: 500, display: 'flex', flexDirection: 'column', gap: 20 }}>
-      <Card icon="layers" tone="navy" title="Le cache en prime" size={22} pad={22} cls={A.right} style={dl(200)}>
-        Les consignes stables portent <Ic>cache_control</Ic> : la demande variable arrive après.
-      </Card>
-      <Card icon="alert" tone="coral" title="stop_reason d’abord" size={22} pad={22} cls={A.right} style={dl(350)}>
-        <Ic>max_tokens</Ic> = JSON tronqué ; <Ic>refusal</Ic> = pas de contenu exploitable. On ne parse qu’après <Ic>end_turn</Ic>.
-      </Card>
+    <div style={{ position: 'absolute', left: 1240, top: 262, width: 560, display: 'flex', flexDirection: 'column', gap: 14 }}>
+      <AnsCard n={1} title="Les consignes stables en cache" code="cacheControl(ephemeral)">
+        Le préfixe (système) ne change jamais : il est relu en cache, à un dixième du prix. La demande variable arrive après.
+      </AnsCard>
+      <AnsCard n={2} title="Le contrat d’hier impose la forme" code="outputConfig.format = schéma JSON">
+        La sortie respecte le schéma de l’Atelier 2. Le code la valide quand même : la forme, pas la justesse.
+      </AnsCard>
+      <AnsCard n={3} title="stop_reason avant tout parse" code="end_turn, sinon exception">
+        <Ic>max_tokens</Ic> = JSON tronqué ; <Ic>refusal</Ic> = rien d’exploitable. On ne lit qu’après <Ic>end_turn</Ic>.
+      </AnsCard>
     </div>
   </Frame>
 );
@@ -245,23 +211,23 @@ const M4_Extraire: Page = () => (
 const M4_Outil: Page = () => (
   <Frame mod={4} beats={2}>
     <Title>Tool use : Claude demande, votre code exécute</Title>
-    <Lede>Vous décrivez des outils (nom, description, schéma d’entrée). Claude ne les exécute jamais : il demande un appel, votre code décide de le faire.</Lede>
+    <Lede w={1680}>Vous décrivez des outils (nom, description, schéma). Claude ne les exécute jamais : il demande un appel, votre code décide.</Lede>
     <div style={{ position: 'absolute', left: 120, top: 262, width: 940 }}>
-      <CodeDark file="ts/src/pipeline/outils.ts" size={20} cls={A.left}>
-        <Ck>export const</Ck> chercherClient: Anthropic.Tool = {'{'}
-        {'\n'}  name: <Cs>'chercher_client'</Cs>,
-        {'\n'}  description:
-        {'\n'}    <Cs>'Retrouve un client par nom ou par e-mail. À appeler avant '</Cs> +
-        {'\n'}    <Cs>'enregistrer_demande pour obtenir son identifiant et son '</Cs> +
-        {'\n'}    <Cs>'niveau de contrat (bronze, argent, or).'</Cs>,
-        {'\n'}  strict: <Cn>true</Cn>,
-        {'\n'}  input_schema: {'{'}
-        {'\n'}    type: <Cs>'object'</Cs>,
-        {'\n'}    properties: {'{'} recherche: {'{'} type: <Cs>'string'</Cs> {'}'} {'}'},
-        {'\n'}    required: [<Cs>'recherche'</Cs>],
-        {'\n'}    additionalProperties: <Cn>false</Cn>,
-        {'\n'}  {'}'},
-        {'\n'}{'}'};
+      <CodeDark file="ce que reçoit l’API · défini dans backend/…/pipeline/Outils.java" size={19} cls={A.left}>
+        {'{'}
+        {'\n'}  <Cs>"name"</Cs>: <Cs>"chercher_client"</Cs>,
+        {'\n'}  <Cs>"description"</Cs>: <Cs>"Retrouve un client d’Oasis Digital par le nom</Cs>
+        {'\n'}    <Cs>de son entreprise ou par son e-mail. À appeler en premier,</Cs>
+        {'\n'}    <Cs>avant enregistrer_demande, pour obtenir son identifiant</Cs>
+        {'\n'}    <Cs>(client_id) et son niveau de contrat."</Cs>,
+        {'\n'}  <Cs>"strict"</Cs>: <Cn>true</Cn>,
+        {'\n'}  <Cs>"input_schema"</Cs>: {'{'}
+        {'\n'}    <Cs>"type"</Cs>: <Cs>"object"</Cs>,
+        {'\n'}    <Cs>"properties"</Cs>: {'{'} <Cs>"recherche"</Cs>: {'{'} <Cs>"type"</Cs>: <Cs>"string"</Cs> {'}'} {'}'},
+        {'\n'}    <Cs>"required"</Cs>: [<Cs>"recherche"</Cs>],
+        {'\n'}    <Cs>"additionalProperties"</Cs>: <Cn>false</Cn>
+        {'\n'}  {'}'}
+        {'\n'}{'}'}
       </CodeDark>
     </div>
     <div style={{ position: 'absolute', left: 1120, top: 262, width: 680, display: 'flex', flexDirection: 'column', gap: 18 }}>
@@ -322,41 +288,47 @@ const M4_Boucle: Page = () => (
   </Frame>
 );
 
-// ─── La boucle en code ──────────────────────────────────────────────────────
+// ─── La boucle en code : l'étape A3.2, expliquée (réponses au clic) ────────
 const M4_BoucleCode: Page = () => (
-  <Frame mod={4} kind="exercice">
-    <Title>À compléter : la boucle de l’étape A3.3</Title>
-    <Lede>Quatre trous. Un indice : la réponse de Claude et tous les résultats d’outils retournent dans l’historique.</Lede>
-    <div style={{ position: 'absolute', left: 120, top: 250, width: 1140 }}>
-      <CodeDark file="ts/src/pipeline/traiter.ts" size={19} cls={A.left}>
-        <Ck>for</Ck> (<Ck>let</Ck> tour = <Cn>0</Cn>; tour {'<'} <Cn>6</Cn>; tour++) {'{'}
-        {'\n'}  <Ck>const</Ck> rep = <Ck>await</Ck> client.messages.<Cf>create</Cf>({'{'} model, max_tokens: <Cn>4000</Cn>, system, tools, messages {'}'});
-        {'\n'}  <Ck>if</Ck> (<Hole>fin normale</Hole>) <Ck>return</Ck> <Cf>premierTexte</Cf>(rep);
-        {'\n'}  <Ck>if</Ck> (rep.stop_reason !== <Cs>'tool_use'</Cs>) <Ck>throw new</Ck> <Cf>ErreurPipeline</Cf>(rep.stop_reason);
-        {'\n'}  messages.<Cf>push</Cf>({'{'} role: <Cs>'assistant'</Cs>, content: <Hole>quoi ?</Hole> {'}'});
-        {'\n'}  <Ck>const</Ck> resultats = [];
-        {'\n'}  <Ck>for</Ck> (<Ck>const</Ck> appel <Ck>of</Ck> rep.content.<Cf>filter</Cf>(estToolUse)) {'{'}
+  <Frame mod={4} kind="exercice" beats={5}>
+    <Title>Le code de l’étape A3.2 : la boucle d’outils</Title>
+    <Lede w={1680}>
+      Objectif : enchaîner les appels d’outils jusqu’à la réponse finale, sans perdre l’historique ni bloquer sur une erreur. Quatre lignes décident de tout : un clic par ligne.
+    </Lede>
+    <div className={A.in} style={{ position: 'absolute', left: 120, top: 286, width: 1100 }}>
+      <CodeDark file="backend/…/pipeline/Traiter.java" size={17}>
+        <Ck>for</Ck> (<Ck>int</Ck> tour = <Cn>0</Cn>; tour {'<'} MAX_TOURS; tour++) {'{'}
+        {'\n'}  Message rep = moteur.<Cf>converser</Cf>(system, tools, messages);
+        {'\n'}  String stop = rep.<Cf>stopReason</Cf>().<Cf>map</Cf>(StopReason::asString).<Cf>orElse</Cf>(<Cs>"?"</Cs>);
+        {'\n'}  <Ck>if</Ck> (<HoleAns n={1} label="fin">stop.<Cf>equals</Cf>(<Cs>"end_turn"</Cs>)</HoleAns>) <Ck>break</Ck>;
+        {'\n'}  <Ck>if</Ck> (!stop.<Cf>equals</Cf>(<Cs>"tool_use"</Cs>)) <Ck>throw new</Ck> <Cf>ErreurPipeline</Cf>(stop);
+        {'\n'}  messages.<Cf>add</Cf>(<HoleAns n={2} label="assistant">rep.<Cf>toParam</Cf>()</HoleAns>);
+        {'\n'}  List{'<ContentBlockParam>'} resultats = <Ck>new</Ck> ArrayList{'<>'}();
+        {'\n'}  <Ck>for</Ck> (ToolUseBlock appel : <Cf>appelsDOutils</Cf>(rep)) {'{'}
         {'\n'}    <Ck>try</Ck> {'{'}
-        {'\n'}      <Ck>const</Ck> sortie = <Ck>await</Ck> <Cf>executer</Cf>(appel.name, appel.input);
-        {'\n'}      resultats.<Cf>push</Cf>({'{'} type: <Cs>'tool_result'</Cs>, tool_use_id: appel.id, content: JSON.<Cf>stringify</Cf>(sortie) {'}'});
-        {'\n'}    {'}'} <Ck>catch</Ck> (e) {'{'}
-        {'\n'}      resultats.<Cf>push</Cf>({'{'} type: <Cs>'tool_result'</Cs>, tool_use_id: appel.id, <Hole>signaler l’erreur</Hole> {'}'});
+        {'\n'}      resultats.<Cf>add</Cf>(<Cf>resultat</Cf>(appel.<Cf>id</Cf>(), Outils.<Cf>executer</Cf>(appel, ctx)));
+        {'\n'}    {'}'} <Ck>catch</Ck> (RuntimeException e) {'{'}
+        {'\n'}      resultats.<Cf>add</Cf>(<HoleAns n={3} label="erreur"><Cf>resultat</Cf>(appel.<Cf>id</Cf>(), e.<Cf>getMessage</Cf>()).<Cf>isError</Cf>(<Cn>true</Cn>)</HoleAns>);
         {'\n'}    {'}'}
         {'\n'}  {'}'}
-        {'\n'}  messages.<Cf>push</Cf>({'{'} role: <Cs>'user'</Cs>, content: <Hole>un seul message</Hole> {'}'});
+        {'\n'}  messages.<Cf>add</Cf>(<HoleAns n={4} label="résultats">MessageParam.<Cf>ofUserOfContentBlockParams</Cf>(resultats)</HoleAns>);
         {'\n'}{'}'}
       </CodeDark>
+      <Hint style={{ marginTop: 12 }}>Code simplifié pour la lecture : les mêmes décisions que le corrigé.</Hint>
     </div>
-    <div style={{ position: 'absolute', left: 1320, top: 250, width: 480, display: 'flex', flexDirection: 'column', gap: 18 }}>
-      <Card icon="alert" tone="coral" title="Erreur d’outil" size={22} pad={22} cls={A.right} style={dl(200)}>
-        Ne jetez pas l’exception : renvoyez <Ic>is_error: true</Ic> et un message. Claude peut corriger son appel.
-      </Card>
-      <Card icon="layers" tone="navy" title="Tous ensemble" size={22} pad={22} cls={A.right} style={dl(350)}>
-        Plusieurs appels dans un tour ? Tous les <Ic>tool_result</Ic> dans <strong>un seul</strong> message user.
-      </Card>
-      <Card icon="clock" tone="yellow" title="6 tours au plus" size={22} pad={22} cls={A.right} style={dl(500)}>
-        Le pipeline n’en a besoin que de 3. Au-delà, quelque chose cloche.
-      </Card>
+    <div style={{ position: 'absolute', left: 1260, top: 286, width: 540, display: 'flex', flexDirection: 'column', gap: 12 }}>
+      <AnsCard n={1} title="Fin normale : end_turn" code={'stop.equals("end_turn")'}>
+        Claude a fini. Tout autre arrêt que tool_use est une anomalie.
+      </AnsCard>
+      <AnsCard n={2} title="Tous les blocs de la réponse" code="rep.toParam()">
+        Texte, réflexion et tool_use retournent dans l’historique : l’API ne garde rien.
+      </AnsCard>
+      <AnsCard n={3} title="Une erreur d’outil se signale" code="isError(true) + message">
+        On ne lève pas : Claude lit l’erreur et corrige son appel.
+      </AnsCard>
+      <AnsCard n={4} title="Un seul message user" code="tous les tool_result ensemble">
+        Envoyés un par un, les résultats font perdre le fil (et désapprennent les appels parallèles).
+      </AnsCard>
     </div>
   </Frame>
 );
@@ -385,11 +357,11 @@ const M4_Injection: Page = () => (
       </Row2>
     </div>
     <div style={{ position: 'absolute', left: 120, top: 690, width: 760 }}>
-      <CodeDark file="ts/src/domaine/priorite.ts" size={17} cls={b.on(2)}>
-        <Ck>export function</Ck> <Cf>calculerPriorite</Cf>(f: Faits, contrat): Priorite {'{'}
-        {'\n'}  <Ck>if</Ck> (f.type !== <Cs>'incident'</Cs>) <Ck>return</Ck> <Cs>'P3'</Cs>;
-        {'\n'}  <Ck>if</Ck> (f.panne_totale || (f.utilisateurs_touches ?? <Cn>0</Cn>) {'>='} <Cn>20</Cn>) <Ck>return</Ck> <Cs>'P1'</Cs>;
-        {'\n'}  <Ck>return</Ck> contrat === <Cs>'or'</Cs> ? <Cs>'P1'</Cs> : <Cs>'P2'</Cs>;
+      <CodeDark file="backend/…/domaine/Priorite.java (étape A3.3)" size={17} cls={b.on(2)}>
+        <Ck>public static</Ck> String <Cf>calculer</Cf>(Map{'<String, Object>'} faits, String contrat) {'{'}
+        {'\n'}  <Ck>if</Ck> (!<Cs>"incident"</Cs>.<Cf>equals</Cf>(faits.<Cf>get</Cf>(<Cs>"type"</Cs>))) <Ck>return</Ck> <Cs>"P3"</Cs>;
+        {'\n'}  <Ck>if</Ck> (panne || utilisateurs {'>='} <Cn>20</Cn>) <Ck>return</Ck> <Cs>"P1"</Cs>;
+        {'\n'}  <Ck>return</Ck> <Cs>"or"</Cs>.<Cf>equals</Cf>(contrat) ? <Cs>"P1"</Cs> : <Cs>"P2"</Cs>;
         {'\n'}{'}'}
       </CodeDark>
     </div>
@@ -413,14 +385,14 @@ const M4_Idempotence: Page = () => (
       </Row2>
     </div>
     <div style={{ position: 'absolute', left: 1000, top: 262, width: 800 }}>
-      <CodeDark file="ts/src/depot/sqlite.ts" size={19} cls={A.right} style={dl(200)}>
-        <Ck>const</Ck> cle = <Cf>empreinte</Cf>(email, texte);
-        {'\n'}<Ck>const</Ck> deja = db.<Cf>prepare</Cf>(<Cs>'SELECT * FROM demandes WHERE cle = ?'</Cs>).<Cf>get</Cf>(cle);
-        {'\n'}<Ck>if</Ck> (deja) <Ck>return</Ck> {'{'} demande: deja, nouvelle: <Cn>false</Cn> {'}'};
-        {'\n'}
-        {'\n'}<Ck>const</Ck> qualifiee = <Ck>await</Ck> <Cf>traiter</Cf>(texte);<Cc>{'   // Claude'}</Cc>
-        {'\n'}db.<Cf>prepare</Cf>(<Cs>'INSERT INTO demandes (cle, …) VALUES (?, …)'</Cs>)
-        {'\n'}  .<Cf>run</Cf>(cle, …);
+      <CodeDark file="backend/…/depot/DepotSqlite.java (fourni)" size={18} cls={A.right} style={dl(200)}>
+        String cle = Traiter.<Cf>empreinte</Cf>(email, texte);<Cc>{'   // SHA-256'}</Cc>
+        {'\n'}Map{'<String, Object>'} deja = depot.<Cf>parCle</Cf>(cle);
+        {'\n'}<Ck>if</Ck> (deja != <Ck>null</Ck>) <Ck>return new</Ck> <Cf>Resultat</Cf>(deja, <Cn>false</Cn>);
+        {'\n'}<Cc>{'// … sinon Claude, puis :'}</Cc>
+        {'\n'}<Cs>"SELECT * FROM demandes WHERE cle = ?"</Cs>
+        {'\n'}<Cs>"INSERT INTO demandes (cle, …) VALUES (?, …)"</Cs>
+        {'\n'}<Cs>"CREATE UNIQUE INDEX ux_demandes_cle ON demandes(cle)"</Cs>
       </CodeDark>
       <Callout tone="blue" icon="check" title="Requêtes paramétrées" size={22} cls={A.right} style={dl(400)}>
         Les <Ic>?</Ic> ne sont pas un détail : c’est la règle sql-concatene de votre garde d’hier.
@@ -434,69 +406,68 @@ const M4_A3: Page = () => (
   <LabPage
     mod={4}
     n="3"
-    title="Formulaire → Claude → base des demandes"
+    title="Skills, MCP et pipeline"
     defi="api"
     who="Individuel"
     minutes={85}
     objective={
       <>
-        Une demande saisie dans <strong>l’interface web</strong> apparaît, qualifiée et propre, dans le tableau de bord : extraction structurée, boucle d’outils, priorité calculée par le code,
-        injection neutralisée, pas de doublon.
+        Une demande saisie dans le <strong>formulaire TypeScript</strong> arrive qualifiée dans le tableau de bord : une <strong>Skill</strong> qui ajoute un champ de bout en bout, la <strong>boucle d’outils</strong> Java, la priorité <strong>calculée par le code</strong>, et un serveur <strong>MCP</strong>.
       </>
     }
     where={
       <>
-        <Ic>src/pipeline/</Ic> : extraire, traiter, outils
+        <Ic>.claude/skills/ajouter-champ/SKILL.md</Ic>
         <br />
-        <Ic>src/domaine/priorite</Ic>
+        le champ <Ic>site_web</Ic> (contrat, formulaire, base)
         <br />
-        <Ic>src/depot/sqlite</Ic> (idempotence)
+        <Ic>Traiter.java</Ic>, <Ic>Priorite.java</Ic>
         <br />
-        http://localhost:3000
+        <Ic>.mcp.json</Ic>
       </>
     }
     crit={
       <>
         <CheckItem id="a3c1" size={21}>
-          Les 12 demandes de référence passent dans le tableau de bord
+          La Skill se déclenche seule, sur « ajoute un champ… »
         </CheckItem>
         <CheckItem id="a3c2" size={21}>
-          La n° 11 reste une question, en P3
+          La demande n° 11 reste une question P3
         </CheckItem>
         <CheckItem id="a3c3" size={21}>
-          verifier A3.5 au vert
+          /mcp liste « demandes » ; verifier A3.4 au vert
         </CheckItem>
       </>
     }
-    suivi="Points d’étape à 10 h 05, 10 h 30 et 10 h 55 : « A3.1, A3.2, A3.3, A3.4 ou A3.5 ? »"
+    suivi="Points d’étape à 10 h 15, 10 h 40 et 11 h 00 : « A3.1, A3.2, A3.3 ou A3.4 ? »"
   >
-    <WStep n="3.1">MOTEUR=simu, simulateur + appli ; premier appel ; lire content, stop_reason, usage.</WStep>
-    <WStep n="3.2">Extraction structurée avec le contrat d’hier ; validation.</WStep>
-    <WStep n="3.3">Boucle d’outils : chercher_client, verifier_contrat, enregistrer_demande.</WStep>
-    <WStep n="3.4">Neutraliser l’injection de la n° 11 ; priorité calculée en code.</WStep>
-    <WStep n="3.5">Idempotence, puis le vrai modèle : MOTEUR=api sur les n° 4, 10 et 11.</WStep>
+    <WStep n="3.1">
+      La Skill <Ic>ajouter-champ</Ic> ; nouvelle session : « ajoute un champ site_web facultatif ».
+    </WStep>
+    <WStep n="3.2">La boucle d’outils de Traiter.java, avec les quatre règles de l’API dans le prompt.</WStep>
+    <WStep n="3.3">Injection n° 11 : délimiter, le dire, et la priorité calculée par le code.</WStep>
+    <WStep n="3.4">
+      <Ic>claude mcp add</Ic> : interrogez la base des demandes depuis Claude Code.
+    </WStep>
   </LabPage>
 );
 
 const M4_A3Etapes: Page = () => (
   <Frame mod={4} kind="lab">
     <Title>Atelier 3 · les étapes et leurs points de reprise</Title>
-    <Lede>Énoncé complet dans <Ic>ateliers/A3.md</Ic>. Deux terminaux : <Ic>node guichet.mjs simu</Ic> et <Ic>node guichet.mjs lancer</Ic>.</Lede>
-    <div style={{ position: 'absolute', left: 120, top: 250, width: 1680, display: 'flex', flexDirection: 'column', gap: 12 }}>
-      <LabStep id="A3.1" title="Premier appel" min={10} d={100}>
-        <Ic>MOTEUR=simu</Ic> dans <Ic>.env</Ic> ; soumettez une demande dans le formulaire ; lisez la requête reçue dans <Ic>localhost:8787/__journal</Ic> et la réponse brute.
+    <Lede w={1680}>Énoncé complet dans <Ic>ateliers/A3.md</Ic>. L’application tourne sur le simulateur (<Ic>MOTEUR=simu</Ic>), dont le journal montre tout.</Lede>
+    <div style={{ position: 'absolute', left: 120, top: 262, width: 1680, display: 'flex', flexDirection: 'column', gap: 14 }}>
+      <LabStep id="A3.1" title="La Skill ajouter-champ" min={25} d={100}>
+        <Ic>name</Ic> et une <Ic>description</Ic> qui dit quand l’utiliser ; la procédure (contrat, <Ic>frontend/index.html</Ic>, <Ic>colonnes.ts</Ic>). Elle ne se déclenche pas ? Corrigez la description.
       </LabStep>
-      <LabStep id="A3.2" title="Extraction structurée" min={20} d={180}>
-        <Ic>output_config.format</Ic> avec <Ic>contrats/demande.schema.json</Ic> ; validation ; une demande invalide affiche un message dans l’interface.
+      <LabStep id="A3.2" title="La boucle d’outils" min={25} d={200}>
+        Les quatre trous de <Ic>Traiter.java</Ic> : <Ic>end_turn</Ic>, tous les blocs, <Ic>is_error</Ic>, un seul message user. Le journal montre trois allers-retours.
       </LabStep>
-      <LabStep id="A3.3" title="Boucle d’outils" min={25} d={260}>
-        Complétez <Ic>traiter</Ic> et les trois outils ; le journal du simulateur montre les trois allers-retours.
+      <LabStep id="A3.3" title="Injection et priorité" min={20} d={300}>
+        <Ic>{'<demande_client>'}</Ic>, une section « donnée, pas instruction », <Ic>Priorite.calculer</Ic>. Puis <Ic>MOTEUR=api</Ic> : les n° 4, 10 et 11 sur le vrai modèle.
       </LabStep>
-      <LabStep id="A3.4" title="Injection" min={15} d={340}>
-        Soumettez la n° 11 : elle doit rester une question en P3. Balises, consigne, priorité calculée par <Ic>calculerPriorite</Ic>.
-      </LabStep>
-      <LabStep id="A3.5" title="Idempotence et bonus" min={15} d={420}>
-        Soumettez deux fois la même demande : une seule ligne. Puis <Ic>MOTEUR=api</Ic> dans <Ic>.env</Ic> et relance : rejouez les n° 4, 10 et 11 avec le vrai modèle. Bonus : <Ic>STOCKAGE=notion</Ic>.
+      <LabStep id="A3.4" title="Le serveur MCP des demandes" min={15} d={400}>
+        <Ic>claude mcp add --scope project demandes -- node outils/mcp-demandes/serveur.mjs</Ic> ; <Ic>/mcp</Ic> ; « combien de demandes par priorité ? »
       </LabStep>
     </div>
   </Frame>
@@ -504,20 +475,21 @@ const M4_A3Etapes: Page = () => (
 
 const M4_A3Restit: Page = () => (
   <Frame mod={4} kind="synthese">
-    <Title>Atelier 3 · restitution express</Title>
-    <Lede>Deux volontaires, 2 minutes : votre tableau de bord, et ce que le journal du simulateur vous a appris.</Lede>
-    <div className={A.in} style={{ position: 'absolute', left: 120, top: 262, width: 1000, background: C.card, borderRadius: 20, boxShadow: SHADOW, padding: '24px 30px' }}>
+    <Title>Atelier 3 · restitution</Title>
+    <Lede>Deux volontaires, 2 minutes chacun : votre Skill, et ce que le journal du simulateur vous a appris.</Lede>
+    <div className={A.in} style={{ position: 'absolute', left: 120, top: 262, width: 1000, background: C.card, borderRadius: 'var(--osd-radius)', boxShadow: SHADOW, padding: '24px 30px' }}>
       <PanelTitle icon="chart">Ce qu’on regarde ensemble</PanelTitle>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 14, marginTop: 6 }}>
-        <Bullet size={24}>Combien d’allers-retours pour une demande ? Combien de jetons ?</Bullet>
-        <Bullet size={24}>La n° 11 : par quelle couche a-t-elle été arrêtée ?</Bullet>
-        <Bullet size={24}>Qui a essayé claude-cli ou Notion ? Qu’est-ce qui a changé dans le code ?</Bullet>
+        <Bullet size={24}>La description de votre Skill : qu’avez-vous dû changer pour qu’elle se déclenche ?</Bullet>
+        <Bullet size={24}>Le journal : combien d’allers-retours pour une demande ?</Bullet>
+        <Bullet size={24}>La demande n° 11 : à quelle couche l’injection a-t-elle été arrêtée ?</Bullet>
+        <Bullet size={24}>MCP ou ligne de commande : lequel auriez-vous choisi, et pourquoi ?</Bullet>
       </div>
     </div>
     <div style={{ position: 'absolute', left: 1180, top: 262, width: 620, display: 'flex', flexDirection: 'column', gap: 20 }}>
       <Timer id="restit-a3" minutes={5} label="Restitution A3" cls={A.right} style={dl(200)} />
       <Callout tone="green" icon="bulb" title="À retenir" size={23} cls={A.right} style={dl(350)}>
-        Le modèle propose et extrait ; votre code exécute, décide et enregistre. C’est la frontière qui rend le pipeline sûr.
+        Une procédure → Skill ; un outil sans ligne de commande → MCP. Le modèle propose et extrait ; votre code exécute, décide et enregistre.
       </Callout>
     </div>
   </Frame>
@@ -526,16 +498,16 @@ const M4_A3Restit: Page = () => (
 const M4_Pause: Page = () => <BreakPage mod={4} title="Pause" back="Dix minutes. Ensuite : les agents et Claude Code." minutes={10} />;
 
 // @@PAGES-BEGIN
-export const __pages = [M4_Section, M4_Workflow, M4_Requete, M4_SDK, M4_Moteur, M4_Extraire, M4_Outil, M4_Boucle, M4_BoucleCode, M4_Injection, M4_Idempotence, M4_A3, M4_A3Etapes, M4_A3Restit, M4_Pause];
+export const __pages = [M4_Section, M4_Workflow, M4_Requete, M4_SDK, M4_Moteur, M4_Extraire, M4_Outil, M4_Boucle, M4_BoucleCode, M4_Injection, M4_Idempotence, M4_Skills, M4_Comm, M4_MCP, M4_A3, M4_A3Etapes, M4_A3Restit, M4_Pause];
 // @@PAGES-END
 
 // @@NOTES-BEGIN
 export const __notes = [
   `⏱ 1 min · SECTION MODULE 4 · J2 9:15
 
-OBJECTIF — Annoncer un module de théorie interactive : du code à l’écran, des trous à compléter à voix haute.
+OBJECTIF — Annoncer le module : l’API et la boucle d’outils, puis les mêmes idées dans Claude Code avec les Skills et MCP.
 
-DIRE — « Module 4 : on passe du prompt au pipeline. Trente minutes, avec beaucoup de code à l’écran et des trous que vous compléterez à voix haute. Puis une heure et demie d’atelier. »
+DIRE — « Module 4 : on passe du prompt au pipeline. L’API Messages et la boucle d’outils, avec le code Java du dépôt expliqué ligne à ligne. Puis les Skills et MCP, qui sont la même idée côté Claude Code : des procédures et des outils. Puis une heure vingt-cinq d’atelier. »
 
 TRANSITION — « Première question : faut-il un agent ? »`,
   `⏱ 3 min · APPEL, WORKFLOW OU AGENT (4 beats)
@@ -545,7 +517,7 @@ OBJECTIF — Faire choisir le niveau le plus simple qui suffit.
 DIRE — « Trois niveaux. »
 → beat 1 « Un appel : une requête, une réponse. »
 → beat 2 « Un workflow : votre code enchaîne les étapes et exécute les outils que Claude demande. C’est notre pipeline Guichet. »
-→ beat 3 « Un agent : le modèle décide lui-même des étapes et du moment où s’arrêter. C’est Claude Code, cet après-midi. »
+→ beat 3 « Un agent : le modèle décide lui-même des étapes et du moment où s’arrêter. C’est Claude Code, que vous outillez depuis hier. »
 → beat 4 « Quatre questions avant de prendre un agent. Un seul non, et on reste au niveau en dessous. »
 
 TRANSITION — « Tout passe par une seule requête. »`,
@@ -556,14 +528,16 @@ OBJECTIF — Montrer que tout est un champ de /v1/messages, et que la réponse e
 DIRE — « La requête : le modèle, la taille maximale de la réponse, le système, les messages, et en option les outils et output_config, qui porte l’effort et le format. »
 → beat 1 « La réponse : content est une liste de blocs, réflexion, texte, appel d’outil. stop_reason vous dit pourquoi il s’est arrêté : c’est la première chose à lire. Et usage vous donne les jetons, dont ceux lus dans le cache. »
 
-TRANSITION — « Dans votre langage, ça donne ceci. »`,
-  `⏱ 2 min · PREMIER APPEL, 4 STACKS
+TRANSITION — « En Java, ça donne ceci. »`,
+  `⏱ 2 min · PREMIER APPEL, SDK JAVA
 
-OBJECTIF — Montrer le même appel dans les quatre SDK officiels, et le branchement sur le simulateur.
+OBJECTIF — Montrer l’appel avec le SDK Java officiel, et le branchement sur le simulateur.
 
-DIRE — « Le SDK officiel de votre langage, quatre lignes utiles ; je commence par Java. Le client lit la clé et l’adresse du serveur dans l’environnement. Avec MOTEUR=api, c’est votre clé et l’API réelle ; avec MOTEUR=simu, l’outil pointe le même client sur le simulateur local : même code, aucun coût. On construit l’atelier sur le simulateur, parce que son journal montre tout ; on confirme sur l’API à la fin. »
+DIRE — « Le SDK Java officiel : un client qui lit la clé et l’adresse du serveur dans l’environnement, une requête construite par un builder, et une réponse dont on lit trois choses : stop_reason, usage, et les blocs de contenu. Avec MOTEUR=api, c’est votre clé et l’API réelle ; avec MOTEUR=simu, le même client pointe sur le simulateur local : même code, aucun coût. »
 
-ANIMATION — Cliquer les onglets des stacks présentes dans la salle. Montrer le journal du simulateur dans un navigateur si le temps le permet.
+DIRE — « Et le frontend TypeScript ne voit jamais Claude : il appelle le backend. La clé reste côté serveur. »
+
+ANIMATION — Montrer le journal du simulateur dans un navigateur si le temps le permet.
 
 TRANSITION — « Et le code métier ne voit même pas ce client. »`,
   `⏱ 2 min · UNE INTERFACE, TROIS MOTEURS
@@ -574,12 +548,18 @@ DIRE — « Le pipeline ne connaît que MoteurClaude : extraire et converser. Le
 
 DIRE — « Limite : claude -p est parfait pour l’extraction structurée ; la boucle d’outils passe par l’API, avec votre clé, ou par le simulateur. »
 
-TRANSITION — « À vous de compléter l’extraction. »`,
-  `⏱ 2 min · EXTRACTION À COMPLÉTER (vote oral)
+TRANSITION — « Voyons l’extraction, ligne à ligne. »`,
+  `⏱ 2 min · L’EXTRACTION STRUCTURÉE, LIGNE À LIGNE (3 clics)
 
-OBJECTIF — Faire compléter l’appel avec sorties structurées et la validation.
+OBJECTIF — Faire lire le code fourni de l’extraction et retenir trois réglages. Rien à compléter : chaque réponse s’affiche au clic.
 
-DIRE — « Trois trous. Le schéma : le contrat d’hier. Le contenu : le texte du formulaire entre balises demande_client. La validation : le schéma Zod, ou son équivalent dans votre langage. Et remarquez deux choses : cache_control sur les consignes stables, et le contrôle de stop_reason avant tout parse. »
+DIRE — « Ce code est déjà dans le dépôt, vous l’utiliserez à l’atelier. Trois lignes comptent. »
+
+→ beat 1 — « Les consignes stables portent cache_control : elles sont relues en cache, au dixième du prix. La demande, qui change, vient après. »
+
+→ beat 2 — « Le format : le contrat d’hier part dans output_config. La sortie respecte le schéma… et le code la valide quand même, parce que le schéma garantit la forme, pas la justesse. »
+
+→ beat 3 — « Et on vérifie stop_reason avant de lire : max_tokens, c’est un JSON tronqué ; refusal, rien d’exploitable. »
 
 TRANSITION — « Passons aux outils. »`,
   `⏱ 2 min · DÉFINIR UN OUTIL (2 beats)
@@ -606,13 +586,23 @@ DIRE — « À gauche votre code, à droite Claude. »
 DIRE — « Et à chaque tour, vous renvoyez tout l’historique : l’API ne garde rien. »
 
 TRANSITION — « Codez-la. Quatre trous. »`,
-  `⏱ 3 min · BOUCLE À COMPLÉTER (vote oral)
+  `⏱ 3 min · LA BOUCLE D’OUTILS EXPLIQUÉE (5 clics)
 
-OBJECTIF — Faire compléter la boucle manuelle et faire retenir les trois pièges.
+OBJECTIF — Comprendre, avant l’atelier, les quatre décisions de la boucle de l’étape A3.2. Pas de question au groupe : les réponses s’affichent au clic.
 
-DIRE — « Fin normale : stop_reason égal à end_turn. Ce qu’on pousse en assistant : rep.content, tous les blocs, pas seulement le texte. En cas d’erreur d’outil : is_error true et un message, pour que Claude puisse corriger son appel. Et les résultats : un seul message user qui les contient tous. »
+DIRE — « Voici la boucle que vous ferez écrire à Claude Code à l’étape A3.2. Quatre lignes font la différence. »
 
-ANIMATION — Insister sur « un seul message » : envoyer les résultats un par un apprend au modèle à ne plus appeler d’outils en parallèle.
+→ beat 1 — « On s’arrête sur end_turn : Claude a fini. Tout autre arrêt que tool_use est une anomalie. »
+
+→ beat 2 — « On remet dans l’historique toute la réponse, pas seulement le texte : rep.toParam(). L’API ne garde rien, c’est l’application qui tient la conversation. »
+
+→ beat 3 — « Une erreur d’outil ne fait pas planter la boucle : on la renvoie avec is_error à true, et Claude corrige son appel. »
+
+→ beat 4 — « Tous les résultats partent dans un seul message user. Un par un, le modèle perd le fil, et apprend à ne plus appeler d’outils en parallèle. »
+
+→ beat 5 — Pas d’apparition : laisser la page complète affichée pendant la transition.
+
+ANIMATION — En atelier, donner ces quatre règles à Claude Code dans le prompt : c’est le cœur de l’étape A3.2.
 
 TRANSITION — « Maintenant, la demande n° 11. »`,
   `⏱ 3 min · INJECTION (3 beats)
@@ -633,38 +623,66 @@ DIRE — « Un pipeline automatique reçoit forcément des doublons : double cli
 
 DIRE — « Remarquez les points d’interrogation : requêtes paramétrées. C’est votre règle de garde d’hier. »
 
+TRANSITION — « Côté Claude Code, maintenant : les Skills. »`,
+  `⏱ 3 min · SKILLS (2 beats)
+
+OBJECTIF — Expliquer le chargement à la demande et l’importance de la description.
+
+DIRE — « Au démarrage, Claude ne lit que le nom et la description de chaque Skill. Le corps n’entre dans le contexte que si la tâche correspond. »
+→ beat 1 « Donc la description déclenche : ce que fait la Skill et quand l’utiliser, avec vos mots. »
+→ beat 2 « Une Skill peut contenir des scripts : les étapes exactes sont versionnées, la Skill dit quand les lancer. Et vous pouvez l’appeler à la main : /ajouter-champ. »
+
+TRANSITION — « Et les outils : comment Claude Code les atteint-il ? »`,
+  `⏱ 3 min · CLI, SCRIPTS OU MCP (3 beats)
+
+OBJECTIF — Donner les critères de choix entre CLI natif, scripts du projet et MCP.
+
+DIRE — « Trois voies. »
+→ beat 1 « Le CLI natif : git, gh, npm, docker. Le modèle les connaît déjà, rien à installer, zéro contexte en plus. »
+→ beat 2 « Les scripts du projet : quand la procédure doit être exacte à chaque fois. C’est notre guichet.mjs. »
+→ beat 3 « MCP : quand il n’y a pas de ligne de commande, qu’il faut une authentification OAuth, ou que plusieurs clients doivent partager le même outil. Mais chaque serveur a un coût : du contexte, un risque d’injection, et du code tiers à vérifier. »
+
+TRANSITION — « MCP en une page. »`,
+  `⏱ 3 min · MCP
+
+OBJECTIF — Expliquer l’architecture hôte / client / serveur et les trois primitives.
+
+DIRE — « Un hôte, comme Claude Code ou l’application Claude, parle à des serveurs MCP. En local, par l’entrée et la sortie standard ; à distance, en HTTP. Chaque serveur expose des outils, des ressources et des prompts. »
+
+DIRE — « En bas, les deux commandes de l’atelier : un serveur local du dépôt, partagé dans .mcp.json, et en option le serveur distant de Notion. »
+
 TRANSITION — « À vous : Atelier 3. »`,
   `⏱ 2 min · BRIEF ATELIER 3 (minuteur 85 min)
 
-OBJECTIF — Lancer l’atelier sur le simulateur.
+OBJECTIF — Lancer l’atelier : Skill, boucle d’outils, injection et priorité, MCP.
 
-DIRE — « Objectif : une demande saisie dans l’interface web arrive qualifiée dans le tableau de bord. Cinq étapes. Première chose : dans votre .env, MOTEUR=api devient MOTEUR=simu, puis deux terminaux : le simulateur et l’appli ; la console de l’appli doit afficher MOTEUR=simu. Vous repasserez à api à la dernière étape. Points d’étape à 10 h 05, 10 h 30 et 10 h 55. »
+DIRE — « Quatre étapes. Une Skill qui ajoute un champ de bout en bout : vous l’écrivez, puis vous demandez “ajoute un champ site_web”, et elle doit se déclencher seule. La boucle d’outils de Traiter.java, avec les quatre règles qu’on vient de voir dans votre prompt. L’injection de la demande n° 11. Et le serveur MCP des demandes. L’application tourne sur le simulateur : deux terminaux, simu puis lancer. Points d’étape à 10 h 15, 10 h 40 et 11 h 00. »
 
-ANIMATION — Lancer le minuteur. Blocages fréquents : MOTEUR=api resté dans .env (journal du simulateur vide : changer la ligne, Ctrl+C, relancer) ; port 3000 ou 8787 déjà pris (PORT / SIMU_PORT dans .env) ; résultats d’outils envoyés en plusieurs messages (le simulateur renvoie une erreur 400 explicite, comme l’API) ; oubli de pousser rep.content en assistant.
+ANIMATION — Lancer le minuteur. Blocages fréquents : Skill qui ne se déclenche pas (description trop vague ; ouvrir une nouvelle session après l’avoir créée) ; journal du simulateur vide (MOTEUR=api resté dans .env : changer la ligne, Ctrl+C, relancer) ; résultats d’outils envoyés en plusieurs messages (le simulateur renvoie une erreur 400 explicite, comme l’API) ; serveur MCP absent (relancer la session, vérifier /mcp).
 
 TRANSITION — « Le détail des étapes. »`,
   `⏱ 1 min · ÉTAPES DE L’ATELIER 3
 
 OBJECTIF — Montrer les étapes et les reprises.
 
-DIRE — « Cinq étapes. Le journal du simulateur est votre meilleur ami : il montre exactement ce que votre code envoie. »
+DIRE — « Quatre étapes. Le journal du simulateur est votre meilleur ami à l’étape A3.2 : il montre exactement ce que votre code envoie. »
 
 TRANSITION — Fin d’atelier : « Deux volontaires ? »`,
   `⏱ 5 min · RESTITUTION ATELIER 3 (2 volontaires)
 
-OBJECTIF — Fixer la frontière : le modèle propose, le code décide.
+OBJECTIF — Fixer deux idées : une procédure va dans une Skill, et le modèle propose pendant que le code décide.
 
-DIRE — « Deux volontaires, deux minutes : votre tableau de bord, et ce que le journal vous a appris. »
+DIRE — « Deux volontaires, deux minutes : votre Skill, et ce que le journal vous a appris. »
 
 ANIMATION — Lancer le minuteur. Conclure par l’encadré.
 
 TRANSITION — « Dix minutes de pause. »`,
-  `⏱ 10 min · PAUSE · J2 11:15
+  `⏱ 10 min · PAUSE · J2 11:20
 
 OBJECTIF — Vraie pause.
 
-ANIMATION — Lancer le minuteur. Vérifier que chacun a l’application Claude ouverte sur l’onglet Code pour la suite.
+ANIMATION — Lancer le minuteur. Vérifier que chacun a Claude Code ouvert dans son IDE pour la suite.
 
-TRANSITION — « Module 5 : agents et Claude Code. »`,
+TRANSITION — « Module 5 : les agents et les sous-agents. »`,
 ];
 // @@NOTES-END

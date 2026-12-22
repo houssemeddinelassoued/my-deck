@@ -1,11 +1,12 @@
 // ─── Module 3 · Harness engineering ─────────────────────────────────────────
 
 const M3_Section: Page = () => (
-  <Section n={3} title="Harness engineering" sub="Encadrer, vérifier et évaluer ce que produit Claude : par du code, pas par des promesses." dur="20 min + ateliers 2 h 10" labs={<Tag tone="green" size={20}>Atelier 2 · Harnais et évaluation</Tag>}>
+  <Section n={3} title="Harness engineering" sub="Encadrer, vérifier et évaluer ce que produit Claude : par du code, pas par des promesses." dur="25 min + ateliers 2 h 05" labs={<Tag tone="green" size={20}>Atelier 2 · Le harnais avec Claude Code</Tag>}>
     <SecItem n={1}>Garde-fous probabilistes ou déterministes</SecItem>
     <SecItem n={2}>Les cinq couches d’un harnais</SecItem>
     <SecItem n={3}>La boucle générer → vérifier → corriger</SecItem>
-    <SecItem n={4}>Juge LLM et évaluation : mesurer avant d’affirmer</SecItem>
+    <SecItem n={4}>Le harnais de Claude Code : permissions et hooks</SecItem>
+    <SecItem n={5}>Juge LLM et évaluation : mesurer avant d’affirmer</SecItem>
   </Section>
 );
 M3_Section.transition = BLOOM;
@@ -66,17 +67,20 @@ const M3_Familles: Page = () => (
 
 // ─── Les cinq couches ───────────────────────────────────────────────────────
 const M3Layer = ({ n, tone, icon, title, ex, catches, w }: { n: number; tone: Tone; icon: IconName; title: string; ex: ReactNode; catches: string; w: number }) => (
-  <div className={b.on(n)} style={{ display: 'grid', gridTemplateColumns: `${w}px minmax(0, 1fr)`, gap: 26, alignItems: 'center' }}>
-    <div style={{ marginLeft: (1040 - w) / 2, width: w, height: 84, borderRadius: 16, background: STRONG[tone], color: '#fff', display: 'flex', alignItems: 'center', gap: 16, padding: '0 22px', boxSizing: 'border-box', boxShadow: SHADOW_SM }}>
-      <Icon name={icon} size={32} color="#fff" sw={2.3} />
-      <div>
-        <div style={{ fontFamily: display, fontWeight: 800, fontSize: 24 }}>
-          {n}. {title}
+  <div className={b.on(n)} style={{ display: 'grid', gridTemplateColumns: '960px 40px minmax(0, 1fr)', alignItems: 'center' }}>
+    <div style={{ width: 960, display: 'flex', justifyContent: 'flex-end' }}>
+      <div style={{ width: w, height: 92, background: STRONG[tone], color: '#fff', display: 'flex', alignItems: 'center', gap: 18, padding: '0 26px', boxSizing: 'border-box', boxShadow: SHADOW_SM }}>
+        <Icon name={icon} size={34} color="#fff" sw={2.3} />
+        <div style={{ minWidth: 0 }}>
+          <div style={{ fontFamily: display, fontWeight: 700, fontSize: 30, lineHeight: 1.05 }}>
+            {n}. {title}
+          </div>
+          <div style={{ fontSize: 19, opacity: 0.92, whiteSpace: 'nowrap' }}>{ex}</div>
         </div>
-        <div style={{ fontSize: 18, opacity: 0.9 }}>{ex}</div>
       </div>
     </div>
-    <div style={{ fontSize: 21, color: C.soft, lineHeight: 1.35 }}>
+    <div style={{ height: 3, background: mix(STRONG[tone], 45) }} />
+    <div style={{ padding: '12px 20px', background: C.card, boxShadow: `${SHADOW_SM}, inset 5px 0 0 ${STRONG[tone]}`, borderRadius: '0 12px 12px 0', fontSize: 22, color: C.soft, lineHeight: 1.35 }}>
       <strong style={{ color: C.ink }}>Attrape : </strong>
       {catches}
     </div>
@@ -87,12 +91,12 @@ const M3_Couches: Page = () => (
   <Frame mod={3} beats={5}>
     <Title>Les cinq couches d’un harnais</Title>
     <Lede>Aucune couche n’est parfaite ; empilées, leurs trous ne s’alignent pas. Du plus automatique au plus humain :</Lede>
-    <div style={{ position: 'absolute', left: 120, top: 262, width: 1680, display: 'flex', flexDirection: 'column', gap: 14 }}>
-      <M3Layer n={1} tone="navy" icon="code" title="Contrat" ex="schéma JSON, types, signatures" catches="la forme : champs manquants, types faux, valeurs hors liste" w={1040} />
-      <M3Layer n={2} tone="blue" icon="lock" title="Contraintes" ex="outils permis, règles métier, données délimitées" catches="ce que le modèle n’a pas le droit de faire ou de décider" w={960} />
-      <M3Layer n={3} tone="green" icon="shieldCheck" title="Vérification automatique" ex="tests, linter, garde, analyse statique" catches="les défauts connus, à chaque exécution, sans fatigue" w={880} />
-      <M3Layer n={4} tone="violet" icon="scale" title="Juge LLM" ex="grille notée, sortie structurée" catches="ce qui demande du jugement : architecture, clarté, pertinence" w={800} />
-      <M3Layer n={5} tone="pink" icon="humanCheck" title="Humain" ex="revue, décision, signature" catches="le contexte que personne n’a écrit, et la responsabilité" w={720} />
+    <div style={{ position: 'absolute', left: 120, top: 290, width: 1680, display: 'flex', flexDirection: 'column', gap: 18 }}>
+      <M3Layer n={1} tone="navy" icon="code" title="Contrat" ex="schéma JSON, types, signatures" catches="la forme : champs manquants, types faux, valeurs hors liste" w={960} />
+      <M3Layer n={2} tone="blue" icon="lock" title="Contraintes" ex="permissions, outils permis, règles métier" catches="ce que le modèle n’a pas le droit de faire ou de décider" w={880} />
+      <M3Layer n={3} tone="green" icon="shieldCheck" title="Vérification automatique" ex="tests, garde, linter, hooks Claude Code" catches="les défauts connus, à chaque exécution, sans fatigue" w={800} />
+      <M3Layer n={4} tone="violet" icon="scale" title="Juge LLM" ex="grille notée, sortie structurée" catches="ce qui demande du jugement : architecture, clarté, pertinence" w={720} />
+      <M3Layer n={5} tone="pink" icon="humanCheck" title="Humain" ex="revue, décision, signature" catches="le contexte que personne n’a écrit, et la responsabilité" w={640} />
     </div>
   </Frame>
 );
@@ -124,7 +128,7 @@ const M3_Contrat: Page = () => (
         dans <Ic>output_config.format</Ic> (API) ou <Ic>--json-schema</Ic> (claude -p)
       </Row2>
       <Row2 icon="code" tone="navy" title="Au code" d={300}>
-        validation stricte à la réception : validerDemande, dans chacune des 4 stacks
+        validation stricte à la réception : Validation.valider, dans le backend Java
       </Row2>
       <Row2 icon="flask" tone="green" title="Aux tests" d={400}>
         chaque cas de référence est validé contre le même schéma
@@ -165,7 +169,7 @@ const M3_Garde: Page = () => (
       </M3Snip>
     </div>
     <div className={A.fade} style={{ position: 'absolute', left: 120, top: 830, width: 1680, display: 'flex', alignItems: 'center', gap: 12, fontSize: 21, color: C.muted, ...dl(500) }}>
-      <Icon name="terminal" size={24} color={C.electric} /> <Ic>node guichet.mjs garde</Ic> lit les règles de <Ic>garde/regles.json</Ic>, analyse le code de votre stack et sort en erreur au premier défaut.
+      <Icon name="terminal" size={24} color={C.electric} /> <Ic>node guichet.mjs garde</Ic> lit les règles de <Ic>garde/regles.json</Ic>, analyse le backend Java et les sources TypeScript et sort en erreur au premier défaut.
     </div>
   </Frame>
 );
@@ -249,51 +253,47 @@ const M3_Boucle: Page = () => (
   </Frame>
 );
 
-// ─── La boucle en code ──────────────────────────────────────────────────────
+// ─── La boucle en code, expliquée (réponses au clic) ────────────────────────
 const M3_BoucleCode: Page = () => (
-  <Frame mod={3} kind="exercice">
-    <Title>À compléter : la boucle de l’étape A2.3</Title>
-    <Lede>Trois trous. Dites-moi ce qu’on y met.</Lede>
-    <LangTabs initial="Java" cls={A.in} style={{ position: 'absolute', left: 120, top: 250, width: 1140 }}>
-      <div style={{ display: 'flex', gap: 10, marginBottom: 14 }}>
-        <LangBtn lang="Java" />
-        <LangBtn lang="TS" />
+  <Frame mod={3} kind="exercice" beats={4}>
+    <Title>La boucle générer → vérifier → corriger, en douze lignes</Title>
+    <Lede w={1680}>
+      Objectif : laisser le modèle <strong>se corriger seul</strong>, avec des retours <strong>exacts</strong>, et <strong>au plus trois fois</strong>. Trois décisions dans le code : un clic par décision.
+    </Lede>
+    <div className={A.in} style={{ position: 'absolute', left: 120, top: 286, width: 1010 }}>
+      <CodeDark file="backend/…/outils/Boucle.java" size={19}>
+        <Ck>public static</Ck> Resultat <Cf>boucle</Cf>(String tache, … generer, … verifier, <Ck>int</Ck> maxTours) {'{'}
+        {'\n'}  List{'<Verification>'} historique = <Ck>new</Ck> ArrayList{'<>'}();
+        {'\n'}  String retours = <Cs>""</Cs>;
+        {'\n'}  <Ck>for</Ck> (<Ck>int</Ck> tour = <Cn>1</Cn>; tour {'<='} maxTours; tour++) {'{'}
+        {'\n'}    generer.<Cf>accept</Cf>(tache, retours);        <Cc>// claude -p réécrit le fichier</Cc>
+        {'\n'}    Verification r = verifier.<Cf>get</Cf>();      <Cc>// garde + tests</Cc>
+        {'\n'}    historique.<Cf>add</Cf>(r);
+        {'\n'}    <Ck>if</Ck> (<HoleAns n={1} label="condition">r.<Cf>ok</Cf>()</HoleAns>) <Ck>return new</Ck> <Cf>Resultat</Cf>(<Cn>true</Cn>, tour, historique);
+        {'\n'}    retours = <HoleAns n={2} label="quoi renvoyer">r.<Cf>sortie</Cf>()</HoleAns>;
+        {'\n'}  {'}'}
+        {'\n'}  <Ck>return new</Ck> <Cf>Resultat</Cf>(<HoleAns n={3} label="pour l’humain"><Cn>false</Cn>, maxTours, historique</HoleAns>);
+        {'\n'}{'}'}
+      </CodeDark>
+      <div className={b.on(4)} style={{ marginTop: 18, display: 'flex', alignItems: 'center', gap: 18, padding: '16px 22px', background: C.card, borderRadius: 'var(--osd-radius)', boxShadow: `${SHADOW_SM}, inset 6px 0 0 ${C.blue}` }}>
+        <IconTile name="terminal" tone="blue" size={50} />
+        <div style={{ fontSize: 21, lineHeight: 1.4, color: C.soft }}>
+          <strong style={{ color: C.ink }}>Dans Claude Code, la même boucle sans l’écrire :</strong> un hook <Ic>PostToolUse</Ic> lance garde et tests après chaque modification ; en cas d’échec, sa sortie revient à Claude, qui corrige. C’est l’étape A2.3 de l’atelier.
+        </div>
       </div>
-      <LangPane lang="TS">
-        <CodeDark file="ts/src/outils/boucle.ts" size={20}>
-          <Ck>export async function</Ck> <Cf>boucle</Cf>(tache: <Ck>string</Ck>, maxTours = <Cn>3</Cn>) {'{'}
-          {'\n'}  <Ck>let</Ck> retours = <Cs>''</Cs>;
-          {'\n'}  <Ck>for</Ck> (<Ck>let</Ck> tour = <Cn>1</Cn>; tour {'<='} maxTours; tour++) {'{'}
-          {'\n'}    <Ck>await</Ck> <Cf>generer</Cf>(tache, retours);<Cc>{'        // claude -p'}</Cc>
-          {'\n'}    <Ck>const</Ck> r = <Ck>await</Ck> <Cf>verifier</Cf>();<Cc>{'            // garde + tests'}</Cc>
-          {'\n'}    <Ck>if</Ck> (<Hole>condition</Hole>) <Ck>return</Ck> {'{'} ok: <Cn>true</Cn>, tour {'}'};
-          {'\n'}    retours = <Hole>quoi renvoyer</Hole>;
-          {'\n'}  {'}'}
-          {'\n'}  <Ck>return</Ck> {'{'} ok: <Cn>false</Cn>, <Hole>pour l’humain</Hole> {'}'};
-          {'\n'}{'}'}
-        </CodeDark>
-      </LangPane>
-      <LangPane lang="Java">
-        <CodeDark file="java/src/main/java/guichet/outils/Boucle.java" size={19}>
-          <Ck>public</Ck> Resultat <Cf>boucle</Cf>(String tache, <Ck>int</Ck> maxTours) {'{'}
-          {'\n'}  String retours = <Cs>""</Cs>;
-          {'\n'}  <Ck>for</Ck> (<Ck>int</Ck> tour = <Cn>1</Cn>; tour {'<='} maxTours; tour++) {'{'}
-          {'\n'}    generateur.<Cf>generer</Cf>(tache, retours);
-          {'\n'}    Verification r = verificateur.<Cf>verifier</Cf>();
-          {'\n'}    <Ck>if</Ck> (<Hole>condition</Hole>) <Ck>return</Ck> Resultat.<Cf>ok</Cf>(tour);
-          {'\n'}    retours = <Hole>quoi renvoyer</Hole>;
-          {'\n'}  {'}'}
-          {'\n'}  <Ck>return</Ck> Resultat.<Cf>echec</Cf>(<Hole>pour l’humain</Hole>);
-          {'\n'}{'}'}
-        </CodeDark>
-      </LangPane>
-    </LangTabs>
-    <div style={{ position: 'absolute', left: 1320, top: 304, width: 480, display: 'flex', flexDirection: 'column', gap: 20 }}>
-      <Card icon="flask" tone="green" title="Le test qui juge" size={22} pad={22} cls={A.right} style={dl(200)}>
-        Un générateur simulé qui réussit au tour 2 : la boucle doit s’arrêter au tour 2. Un qui échoue toujours : 3 tours, puis échec.
-      </Card>
-      <Callout tone="blue" icon="bulb" title="Indice" size={22} cls={A.right} style={dl(350)}>
-        Ce qu’on renvoie, c’est la sortie de la garde et des tests, pas un résumé.
+    </div>
+    <div style={{ position: 'absolute', left: 1170, top: 286, width: 630, display: 'flex', flexDirection: 'column', gap: 14 }}>
+      <AnsCard n={1} title="On s’arrête dès que tout est vert" code="if (r.ok()) return …ok">
+        Garde et tests passent : inutile de refaire un tour, on rend le numéro du tour gagnant.
+      </AnsCard>
+      <AnsCard n={2} title="On renvoie la sortie exacte" code="retours = r.sortie()">
+        Le message d’erreur du test, mot pour mot : fichier, ligne, attendu, obtenu. Un résumé ferait perdre l’information utile.
+      </AnsCard>
+      <AnsCard n={3} title="Après trois échecs, un humain" code="new Resultat(false, maxTours, historique)">
+        Pas de boucle infinie ni de coût sans fin : on s’arrête et on rend tout l’historique pour comprendre.
+      </AnsCard>
+      <Callout tone="green" icon="flask" title="Le test qui juge" size={20} cls={b.on(4)}>
+        Générateur simulé qui réussit au tour 2 → arrêt au tour 2. Qui échoue toujours → 3 tours, puis échec.
       </Callout>
     </div>
   </Frame>
@@ -391,23 +391,22 @@ const M3_A2: Page = () => (
   <LabPage
     mod={3}
     n="2"
-    title="Harnais : contrat, garde, boucle, juge"
+    title="Le harnais avec Claude Code"
     defi="harnais"
     who="Individuel"
-    minutes={90}
+    minutes={85}
     objective={
       <>
-        Construire autour de l’extraction un harnais qui <strong>refuse</strong> ce qui est mal formé, <strong>bloque</strong> le code dangereux, <strong>fait corriger</strong> automatiquement, et
-        <strong> note</strong> l’architecture.
+        Construire autour de Claude Code un harnais qui <strong>refuse</strong> ce qui est mal formé, <strong>interdit</strong> le dangereux, <strong>bloque</strong> les secrets et <strong>fait corriger</strong> à chaque modification.
       </>
     }
     where={
       <>
-        <Ic>contrats/demande.schema.json</Ic>
+        <Ic>contrats/demande.schema.json</Ic>, <Ic>Validation.java</Ic>
         <br />
-        <Ic>garde/regles.json</Ic> (2 règles ajoutées)
+        <Ic>.claude/settings.json</Ic> : permissions et hooks
         <br />
-        la boucle de votre stack
+        <Ic>garde/regles.json</Ic>, <Ic>.claude/hooks/bloquer-secrets.mjs</Ic>
         <br />
         <Ic>prompts/juge.md</Ic>
       </>
@@ -415,22 +414,22 @@ const M3_A2: Page = () => (
     crit={
       <>
         <CheckItem id="a2c1" size={21}>
-          Une extraction invalide est rejetée avec un message clair
+          « lis .env » refusé, un secret en dur bloqué
         </CheckItem>
         <CheckItem id="a2c2" size={21}>
-          garde attrape les 4 extraits de garde/cas/
+          tronquerResume écrit par Claude Code, sous les hooks
         </CheckItem>
         <CheckItem id="a2c3" size={21}>
-          verifier A2.3 et A2.4 au vert
+          verifier A2.1 à A2.4 au vert
         </CheckItem>
       </>
     }
     suivi="Points d’étape à 13 h 15, 13 h 40 et 14 h 05 : « A2.1, A2.2, A2.3 ou A2.4 ? »"
   >
-    <WStep n="2.1">Compléter le schéma ; extraire 3 cas avec MOTEUR=api ; valider côté code.</WStep>
-    <WStep n="2.2">Ajouter les règles sql-concatene et execution-dynamique à la garde.</WStep>
-    <WStep n="2.3">Compléter la boucle générer → vérifier → corriger, 3 tours au plus.</WStep>
-    <WStep n="2.4">Écrire la grille du juge, l’appliquer à 2 fichiers, comparer à votre avis.</WStep>
+    <WStep n="2.1">Le contrat, puis la validation Java écrite par Claude Code (plan d’abord).</WStep>
+    <WStep n="2.2">Permissions allow / ask / deny ; deux règles de garde de plus.</WStep>
+    <WStep n="2.3">Hooks : PreToolUse bloque les secrets, PostToolUse lance la garde. Puis une tâche sous les hooks.</WStep>
+    <WStep n="2.4">Une grille de juge ; comparez ses notes aux vôtres.</WStep>
   </LabPage>
 );
 
@@ -440,16 +439,16 @@ const M3_A2Etapes: Page = () => (
     <Lede>Énoncé complet dans <Ic>ateliers/A2.md</Ic>. Une étape réussie : <Ic>node guichet.mjs verifier A2.x</Ic>.</Lede>
     <div style={{ position: 'absolute', left: 120, top: 250, width: 1680, display: 'flex', flexDirection: 'column', gap: 14 }}>
       <LabStep id="A2.1" title="Le contrat" min={20} d={100}>
-        Complétez les énumérations et les champs requis ; <Ic>extraire --cas 3</Ic> (votre clé, <Ic>MOTEUR=api</Ic>) ; la validation rejette le cas n° 12 (incomplet) avec un message lisible.
+        Énumérations et champs requis dans le schéma ; les trois trous de <Ic>Validation.java</Ic> par Claude Code ; <Ic>extraire --cas 12</Ic> doit être rejeté.
       </LabStep>
-      <LabStep id="A2.2" title="La garde" min={25} d={200}>
-        Deux règles à écrire dans <Ic>garde/regles.json</Ic> ; chaque règle a un nom, un motif, un message et la correction attendue ; <Ic>garde --cas</Ic> doit tout attraper.
+      <LabStep id="A2.2" title="Permissions et garde" min={20} d={200}>
+        <Ic>allow</Ic> les commandes du projet, <Ic>ask</Ic> avant commit, <Ic>deny</Ic> sur <Ic>.env</Ic> ; deux règles dans <Ic>garde/regles.json</Ic> ; <Ic>garde --cas</Ic> attrape tout.
       </LabStep>
-      <LabStep id="A2.3" title="La boucle" min={30} d={300}>
-        Complétez la boucle de votre stack ; <Ic>boucle taches/tronquer-resume.md</Ic> : combien de tours ? Lisez ce que la garde a renvoyé.
+      <LabStep id="A2.3" title="Les hooks : bloquer, et faire corriger" min={30} d={300}>
+        Complétez <Ic>bloquer-secrets.mjs</Ic> (code 2) ; branchez PreToolUse et PostToolUse ; confiez <Ic>taches/tronquer-resume.md</Ic> à Claude : combien de tours ?
       </LabStep>
       <LabStep id="A2.4" title="Le juge" min={15} d={400}>
-        Grille de 4 critères ; <Ic>juger src/pipeline</Ic> ; notez vous-même les 2 fichiers et comparez vos notes à celles du juge.
+        Grille de 4 critères dans <Ic>prompts/juge.md</Ic> ; <Ic>juger pipeline</Ic> ; notez vous-même et comparez vos notes à celles du juge.
       </LabStep>
     </div>
   </Frame>
@@ -480,7 +479,7 @@ const M3_A2Eval: Page = () => (
     crit={
       <>
         <CheckItem id="a25c1" size={21}>
-          4 mesures : v1 et v3, Haiku et Sonnet
+          3 mesures : v1 et v3 sur Haiku, v3 sur Sonnet
         </CheckItem>
         <CheckItem id="a25c2" size={21}>
           Les échecs de la meilleure version sont expliqués
@@ -493,10 +492,10 @@ const M3_A2Eval: Page = () => (
     suivi="Point d’étape à 14 h 50 : « Combien de mesures avez-vous ? »"
   >
     <WStep n="2.5">
-      <Ic>eval --prompt extraction.v1 --modele haiku</Ic>, puis v3, puis Sonnet.
+      <Ic>eval --prompt extraction.v1 --modele haiku</Ic>, puis la v3, puis Sonnet (par <Ic>claude -p</Ic>, ou <Ic>--moteur api</Ic>).
     </WStep>
     <WStep n="+">Ouvrez le détail des cas ratés : erreur du prompt, des règles, ou du jeu ?</WStep>
-    <WStep n="+">Corrigez une seule chose, re-mesurez, notez le Δ.</WStep>
+    <WStep n="+">Corrigez une seule chose, re-mesurez, notez l’écart.</WStep>
     <TpBonus>Ajoutez un 13ᵉ cas qui piège votre meilleure version, et gardez-le dans le jeu.</TpBonus>
   </LabPage>
 );
@@ -504,11 +503,11 @@ const M3_A2Eval: Page = () => (
 const M3_Restit: Page = () => (
   <Frame mod={3} kind="synthese">
     <Title>Atelier 2 · restitution</Title>
-    <Lede>Deux ou trois volontaires, 2 minutes chacun : votre rapport d’évaluation et une règle de garde qui vous a surpris.</Lede>
+    <Lede>Deux ou trois volontaires, 2 minutes chacun : un hook qui s’est déclenché, et votre rapport d’évaluation.</Lede>
     <div className={A.in} style={{ position: 'absolute', left: 120, top: 262, width: 1000, background: C.card, borderRadius: 20, boxShadow: SHADOW, padding: '24px 30px' }}>
       <PanelTitle icon="chart">Ce qu’on regarde ensemble</PanelTitle>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 14, marginTop: 6 }}>
-        <Bullet size={24}>Combien de tours la boucle a-t-elle pris ? Qu’a dit la garde ?</Bullet>
+        <Bullet size={24}>Sous les hooks, combien de tours pour tronquerResume ? Qu’a dit la garde ?</Bullet>
         <Bullet size={24}>Le juge était-il d’accord avec vous ? Sur quel critère pas ?</Bullet>
         <Bullet size={24}>Qu’a rapporté le plus : changer le prompt ou changer le modèle ?</Bullet>
         <Bullet size={24}>La demande n° 11 (injection) : qui l’a laissée passer ?</Bullet>
@@ -529,40 +528,40 @@ const M3_Qcm: Page = () => (
     <Title>QCM du Jour 1</Title>
     <QuizSeries y={190}>
       <QuizQ q="Le code généré ne doit jamais contenir de secret. Le garde-fou adapté :" explain="Ce qui doit être vrai à chaque fois passe par du code : une règle de garde ou un hook qui bloque. Une consigne réduit le risque sans le supprimer.">
-        <QOpt>une consigne ferme dans le prompt système</QOpt>
-        <QOpt ok>une règle déterministe (garde, hook) qui bloque</QOpt>
-        <QOpt>un juge LLM qui relit chaque fichier</QOpt>
-        <QOpt>des exemples de code sans secret</QOpt>
+        <QOpt>une consigne explicite dans le prompt système, répétée dans CLAUDE.md</QOpt>
+        <QOpt ok>une règle déterministe (garde, hook) qui bloque l’écriture</QOpt>
+        <QOpt>un juge LLM qui note chaque fichier et refuse sous 3 / 4</QOpt>
+        <QOpt>des exemples few-shot de code sans secret</QOpt>
       </QuizQ>
-      <QuizQ q="Les sorties structurées garantissent…" explain="La forme : un JSON valide conforme au schéma. Pas la justesse des valeurs, d’où les couches suivantes du harnais.">
-        <QOpt>que les valeurs extraites sont justes</QOpt>
-        <QOpt>l’absence d’hallucination</QOpt>
-        <QOpt>que le code généré compile</QOpt>
-        <QOpt ok>un JSON conforme au schéma fourni</QOpt>
+      <QuizQ q="Les sorties structurées garantissent…" explain="La forme : un JSON valide et conforme au schéma, sans champ en trop. Pas la justesse des valeurs : un téléphone peut être inventé dans le bon format. D’où les couches suivantes du harnais.">
+        <QOpt>que les valeurs extraites sont exactes, puisque le schéma les contraint</QOpt>
+        <QOpt>un JSON valide, mais pas forcément conforme au schéma</QOpt>
+        <QOpt>que le modèle ne peut plus inventer de champ ni de valeur</QOpt>
+        <QOpt ok>un JSON conforme au schéma fourni, pas la justesse des valeurs</QOpt>
       </QuizQ>
-      <QuizQ q="Dans la boucle générer → vérifier → corriger, on renvoie au modèle…" explain="Les erreurs exactes : règle, fichier, ligne, correction attendue. « Recommence » ne donne aucune information ; 2 000 lignes de log noient l’essentiel.">
-        <QOpt ok>les erreurs précises : règle, fichier, ligne, correction attendue</QOpt>
-        <QOpt>« c’est faux, recommence »</QOpt>
-        <QOpt>tout le journal d’exécution, sans tri</QOpt>
-        <QOpt>rien : on régénère avec un autre modèle</QOpt>
+      <QuizQ q="Dans la boucle générer → vérifier → corriger, on renvoie au modèle…" explain="Les erreurs exactes, mot pour mot. Un résumé perd l’information utile ; un journal brut de 2 000 lignes la noie ; un simple compte ne dit pas quoi corriger.">
+        <QOpt ok>la sortie exacte de la garde et des tests : règle, fichier, ligne, attendu</QOpt>
+        <QOpt>un résumé des erreurs rédigé par un second appel au modèle</QOpt>
+        <QOpt>le journal complet de la compilation et des tests, sans filtrer</QOpt>
+        <QOpt>seulement le nombre de tests en échec, pour économiser des jetons</QOpt>
       </QuizQ>
       <QuizQ q="Votre prompt commence par un identifiant de requête unique. Conséquence ?" explain="Le cache repose sur un préfixe identique : un identifiant unique en tête rend chaque préfixe différent, le cache ne sert jamais.">
-        <QOpt>les réponses sont plus précises</QOpt>
-        <QOpt>aucune</QOpt>
-        <QOpt ok>le prompt caching ne sert plus jamais</QOpt>
-        <QOpt>une erreur 400</QOpt>
+        <QOpt>le cache sert quand même : il ignore les premières lignes</QOpt>
+        <QOpt>le cache ne sert qu’aux requêtes du même utilisateur</QOpt>
+        <QOpt ok>le préfixe change à chaque appel : le cache ne sert jamais</QOpt>
+        <QOpt>l’API renvoie une erreur 400 : le préfixe doit être stable</QOpt>
       </QuizQ>
-      <QuizQ q="Avant de faire confiance à un juge LLM…" explain="On compare ses notes à un jugement humain sur 20 à 30 cas, et on corrige la grille en cas de désaccord.">
-        <QOpt ok>on compare ses notes à un jugement humain sur un échantillon</QOpt>
-        <QOpt>on vérifie qu’il utilise le modèle le plus cher</QOpt>
-        <QOpt>on le laisse remplacer les tests</QOpt>
-        <QOpt>on lui donne le même prompt que le générateur</QOpt>
+      <QuizQ q="Avant de faire confiance à un juge LLM…" explain="Constance, modèle plus fort et justifications sont de bonnes pratiques, mais elles ne prouvent pas que les notes sont justes. Seule la comparaison avec un jugement humain le mesure ; en cas de désaccord, on corrige la grille.">
+        <QOpt ok>on compare ses notes à celles d’un humain sur 20 à 30 cas</QOpt>
+        <QOpt>on lui fait noter deux fois le même code et on vérifie qu’il donne la même note</QOpt>
+        <QOpt>on prend un modèle plus puissant que celui qui a généré le code</QOpt>
+        <QOpt>on lui demande de justifier chaque note par une citation du code</QOpt>
       </QuizQ>
-      <QuizQ q="Votre v3 fait 24 / 24 aux tests et 9 / 12 à l’évaluation. Vous…" explain="On analyse les échecs, on corrige une chose, on re-mesure, sans toucher au jeu de référence. Retirer des cas, c’est se mentir.">
-        <QOpt>passez en production, les tests sont verts</QOpt>
-        <QOpt>retirez les 3 cas ratés du jeu de référence</QOpt>
-        <QOpt>mettez l’effort au maximum partout</QOpt>
-        <QOpt ok>analysez les 3 échecs, corrigez, re-mesurez sans toucher au jeu</QOpt>
+      <QuizQ q="Votre v3 fait 24 / 24 aux tests et 9 / 12 à l’évaluation. Vous…" explain="On analyse d’abord : erreur du prompt, des règles ou du jeu ? Des exemples taillés pour les cas ratés font monter le score sans améliorer le système (surapprentissage du jeu).">
+        <QOpt>passez en production : les tests unitaires font foi</QOpt>
+        <QOpt>passez à Sonnet partout : un modèle plus fort réglera les 3 cas</QOpt>
+        <QOpt>ajoutez des exemples taillés pour les 3 cas ratés, puis re-mesurez</QOpt>
+        <QOpt ok>analysez les 3 échecs, corrigez une seule chose, re-mesurez sans toucher au jeu</QOpt>
       </QuizQ>
     </QuizSeries>
   </Frame>
@@ -596,7 +595,7 @@ const M3_BilanJ1: Page = () => (
 );
 
 // @@PAGES-BEGIN
-export const __pages = [M3_Section, M3_Familles, M3_Couches, M3_Contrat, M3_Garde, M3_GardeSortie, M3_Boucle, M3_BoucleCode, M3_Juge, M3_Eval, M3_A2, M3_A2Etapes, M3_Pause, M3_A2Eval, M3_Restit, M3_Qcm, M3_BilanJ1];
+export const __pages = [M3_Section, M3_Familles, M3_Couches, M3_Contrat, M3_Permissions, M3_Garde, M3_GardeSortie, M3_Boucle, M3_BoucleCode, M3_Hooks, M3_Juge, M3_Eval, M3_A2, M3_A2Etapes, M3_Pause, M3_A2Eval, M3_Restit, M3_Qcm, M3_BilanJ1];
 // @@PAGES-END
 
 // @@NOTES-BEGIN
@@ -605,7 +604,7 @@ export const __notes = [
 
 OBJECTIF — Annoncer le cœur du Jour 1 : le harnais autour du modèle.
 
-DIRE — « Ce matin, vous avez amélioré le prompt. Mais même le meilleur prompt se trompe parfois. Cet après-midi, on construit ce qui attrape l’erreur : un contrat, une garde, une boucle de correction, un juge, et une évaluation. »
+DIRE — « Ce matin, vous avez donné une mémoire à Claude Code et amélioré vos prompts. Mais même le meilleur prompt se trompe parfois. Cet après-midi, on construit ce qui attrape l’erreur : un contrat, des permissions, une garde, des hooks qui font corriger, un juge, et une évaluation. »
 
 TRANSITION — « Première distinction, la plus importante. »`,
   `⏱ 2 min · DEUX FAMILLES (1 beat)
@@ -636,7 +635,16 @@ DIRE — « Voici le schéma de la demande qualifiée. additionalProperties fals
 
 DIRE — « Le piège : une priorité en texte libre. “Très urgent” ne se vérifie pas ; P1 se vérifie. »
 
-TRANSITION — « Couche 3 : la garde. À vous de trouver les défauts. »`,
+TRANSITION — « Couche 2 : les contraintes. Dans Claude Code, ce sont les permissions. »`,
+  `⏱ 3 min · PERMISSIONS
+
+OBJECTIF — Montrer allow / ask / deny et les modes de permission : la couche « contraintes » du harnais, côté Claude Code.
+
+DIRE — « Trois listes : ce qu’il fait seul, ce qu’il doit demander, ce qui est interdit. Les refus l’emportent toujours. Ici : il lance nos scripts et lit le diff seul, il demande avant de commiter, il ne lit jamais .env et ne pousse jamais. »
+
+DIRE — « À droite, les modes : par défaut il demande, Plan il lit sans rien modifier, Accepter les modifications il écrit sans demander, et sans permissions… seulement dans un bac à sable isolé, c’est le bonus Docker. »
+
+TRANSITION — « Couche 3 : la vérification automatique. La garde d’abord. À vous de trouver les défauts. »`,
   `⏱ 3 min · TROUVER LE DÉFAUT (4 beats, vote oral)
 
 OBJECTIF — Faire nommer quatre défauts que la garde doit bloquer.
@@ -667,15 +675,32 @@ DIRE — « On génère, on vérifie. »
 → beat 3 « Si trois tours ne suffisent pas, on s’arrête et on escalade vers un humain. Une boucle sans limite brûle du temps et des jetons. Claude Code fait exactement ça quand un hook lance les tests après chaque modification. »
 
 TRANSITION — « Vous la coderez. Trois trous. »`,
-  `⏱ 2 min · BOUCLE À COMPLÉTER (vote oral)
+  `⏱ 3 min · LA BOUCLE EXPLIQUÉE (4 clics)
 
-OBJECTIF — Faire compléter oralement la boucle de l’étape A2.3.
+OBJECTIF — Comprendre la boucle générer → vérifier → corriger, puis faire le lien avec le hook PostToolUse de Claude Code que l’on écrira en atelier. Pas de question posée au groupe : chaque réponse s’affiche au clic, avec sa raison.
 
-DIRE — « La condition de sortie : r.ok. Ce qu’on renvoie : la sortie de la garde et des tests, r.sortie. Et en cas d’échec, ce qu’on donne à l’humain : l’historique des tours. »
+DIRE — « Voici la troisième couche en action : le modèle écrit, la garde et les tests vérifient, et si ça échoue, on lui renvoie l’erreur pour qu’il corrige. Trois décisions font la différence entre une boucle utile et une boucle qui tourne pour rien. »
 
-ANIMATION — Onglet Java pour les participants Java ; le dépôt contient la même boucle dans les quatre stacks.
+→ beat 1 — « Un : on s’arrête dès que tout est vert. r.ok(), c’est la garde ET les tests. »
 
-TRANSITION — « Couche 4 : le juge. »`,
+→ beat 2 — « Deux : ce qu’on renvoie au modèle, c’est la sortie exacte, mot pour mot : le nom du test, l’attendu, l’obtenu. Si on renvoie “ça ne marche pas”, il devine. »
+
+→ beat 3 — « Trois : une limite. Après trois tours, on s’arrête et on rend tout l’historique à un humain. Pas de boucle infinie, pas de facture sans fin. »
+
+→ beat 4 — « Et la bonne nouvelle : dans Claude Code, vous n’écrivez pas cette boucle. Un hook PostToolUse lance la garde et les tests après chaque modification ; s’ils échouent, leur sortie revient à Claude, qui corrige. C’est exactement ce que vous allez brancher à l’étape A2.3. »
+
+ANIMATION — Cette Boucle.java est fournie complète dans le dépôt : « node guichet.mjs boucle taches/tronquer-resume.md » la lance pour qui veut la voir tourner en bonus.
+
+TRANSITION — « Et dans Claude Code, cette boucle s’écrit en deux lignes de configuration : les hooks. »`,
+  `⏱ 3 min · HOOKS (2 beats)
+
+OBJECTIF — Expliquer PreToolUse / PostToolUse et le code de sortie 2 : la vérification automatique, à chaque modification.
+
+DIRE — « Un hook est une commande lancée par Claude Code à un moment précis. Elle ne dépend pas de la bonne volonté du modèle. »
+→ beat 1 « Avant un Write ou un Edit, un script lit l’appel prévu. S’il sort avec le code 2, l’action est bloquée et son message est renvoyé à Claude. C’est comme ça qu’on bloque un secret. »
+→ beat 2 « Après la modification, la garde tourne ; si elle échoue, Claude voit la sortie et corrige. C’est la boucle de la page précédente, sans l’écrire. Il existe d’autres événements : début de session, envoi d’un prompt, fin de tour. »
+
+TRANSITION — « Quatrième couche : le juge. »`,
   `⏱ 2 min · JUGE LLM (2 beats)
 
 OBJECTIF — Présenter le juge LLM, ses biais, et l’obligation de le calibrer.
@@ -694,13 +719,13 @@ DIRE — « Douze demandes de référence, un score par champ, plusieurs version
 → beat 2 « Et on lit l’écart : ici, passer à Sonnet rapporte un cas sur la priorité pour un temps doublé, alors que le prompt v3 avait rapporté bien plus. Ces chiffres sont des illustrations : vous mesurerez les vôtres. »
 
 TRANSITION — « À vous. Atelier 2. »`,
-  `⏱ 2 min · BRIEF ATELIER 2 (minuteur 90 min)
+  `⏱ 2 min · BRIEF ATELIER 2 (minuteur 85 min)
 
-OBJECTIF — Lancer l’atelier : contrat, garde, boucle, juge.
+OBJECTIF — Lancer l’atelier : contrat, permissions et garde, hooks, juge.
 
-DIRE — « Quatre étapes. Le contrat et sa validation ; la garde, avec deux règles à écrire ; la boucle de correction ; et le juge. Points d’étape à 13 h 15, 13 h 40 et 14 h 05. »
+DIRE — « Quatre étapes, une par couche. Le contrat et sa validation, écrite par Claude Code après un plan. Les permissions et deux règles de garde. Les hooks : l’un bloque les secrets, l’autre lance la garde après chaque modification ; puis vous confiez une tâche à Claude sous ces hooks, et vous comptez les tours. Et le juge. Points d’étape à 13 h 15, 13 h 40 et 14 h 05. »
 
-ANIMATION — Lancer le minuteur. Passer dans les rangs. Blocages fréquents : schéma refusé par --json-schema (vérifier la syntaxe JSON, un seul schéma racine) ; règle de garde trop large qui attrape aussi le code sain (faire tourner garde sur src/ et sur garde/cas/).
+ANIMATION — Lancer le minuteur. Blocages fréquents : hook qui ne bloque pas (code de sortie 1 au lieu de 2, ou matcher qui ne correspond pas) ; hooks invisibles (relancer la session, vérifier /hooks) ; règle de garde trop large qui attrape aussi le code sain (garde sur le code ET garde --cas).
 
 TRANSITION — « Le détail des étapes. »`,
   `⏱ 1 min · ÉTAPES DE L’ATELIER 2
@@ -750,7 +775,7 @@ TRANSITION — « Le bilan. »`,
 
 OBJECTIF — Récapituler et annoncer le Jour 2.
 
-DIRE — « Aujourd’hui : des prompts mesurés, un harnais, une évaluation. Demain, on branche tout ça sur l’interface web par l’API et le tool use, puis on confie le dépôt à Claude Code, encadré par vos garde-fous. Commitez votre travail ; si vous êtes en retard, reprise A2.5 demain matin. Merci et à demain. »
+DIRE — « Aujourd’hui : une mémoire pour Claude Code, des prompts mesurés, un harnais complet, permissions et hooks compris, et une évaluation. Demain matin : une Skill, un serveur MCP et la boucle d’outils du pipeline ; demain après-midi, une équipe d’agents sur le dépôt. Commitez votre travail ; si vous êtes en retard, reprise A2.5 demain matin. Merci et à demain. »
 
 TRANSITION — Fin du Jour 1.`,
 ];

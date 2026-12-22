@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// guichet.mjs — l'outil commun des ateliers « Claude · IA avancée pour les développeurs ».
-// Une seule commande pour les 4 stacks (TypeScript, Python, Java, .NET). Node 22.18+ requis.
+// guichet.mjs — l'outil des ateliers « Claude · IA avancée pour les développeurs ».
+// Backend Java 21 (Maven, dossier backend/) · frontend TypeScript (tsc, dossier frontend/). Node 22.18+ requis.
 //
 //   node guichet.mjs aide
 import { spawn, spawnSync } from 'node:child_process';
@@ -50,128 +50,56 @@ if (existe(R('.env'))) {
   }
 }
 
-// ─── Les stacks ─────────────────────────────────────────────────────────────
+// ─── La stack : backend Java + frontend TypeScript ─────────────────────────
 const pascal = (s) => s.charAt(0).toUpperCase() + s.slice(1);
-const STACKS = {
-  ts: {
-    nom: 'TypeScript (Node 22.18+)',
-    dossier: 'ts',
-    bloc: 'typescript',
-    conventions: 'le code est exécuté par Node sans compilation : imports relatifs avec l’extension .ts (« ./demande.ts ») et « import type » pour les types ; pas d’enum ni de paramètres de constructeur « readonly x ».',
-    fichiers: {
-      'src/domaine/demande': 'ts/src/domaine/demande.ts',
-      'src/domaine/normaliser': 'ts/src/domaine/normaliser.ts',
-      'src/domaine/texte': 'ts/src/domaine/texte.ts',
-    },
-    installer: [['npm', ['install']]],
-    test: (stem) => ['node', ['--test', `test/${stem}.test.ts`]],
-    lancer: ['node', ['src/serveur.ts']],
-    boucle: (tache) => ['node', ['scripts/boucle.ts', tache]],
-    score: (out) => {
-      const p = out.match(/^(?:#|ℹ) pass (\d+)/m);
-      const f = out.match(/^(?:#|ℹ) fail (\d+)/m);
-      return p ? { passes: +p[1], total: +p[1] + +(f?.[1] ?? 0) } : null;
-    },
-    outil: ['node', ['--version']],
+const S = {
+  id: 'java',
+  nom: 'backend Java 21 (Maven) + frontend TypeScript',
+  dossier: 'backend',
+  bloc: 'java',
+  conventions: 'paquet guichet.domaine ; classe finale Normaliseur avec une méthode statique ; Java 21, bibliothèque standard uniquement.',
+  fichiers: {
+    'src/domaine/demande': 'backend/src/main/java/guichet/domaine/Demande.java',
+    'src/domaine/normaliser': 'backend/src/main/java/guichet/domaine/Normaliseur.java',
+    'src/domaine/texte': 'backend/src/main/java/guichet/domaine/Texte.java',
   },
-  python: {
-    nom: 'Python 3.12+ (uv)',
-    dossier: 'python',
-    bloc: 'python',
-    conventions: 'imports absolus depuis le paquet guichet (« from guichet.domaine.demande import … ») ; bibliothèque standard uniquement.',
-    fichiers: {
-      'src/domaine/demande': 'python/guichet/domaine/demande.py',
-      'src/domaine/normaliser': 'python/guichet/domaine/normaliser.py',
-      'src/domaine/texte': 'python/guichet/domaine/texte.py',
-    },
-    installer: [['uv', ['sync']]],
-    test: (stem) => ['uv', ['run', 'pytest', '-q', '-p', 'no:cacheprovider', `tests/test_${stem}.py`]],
-    lancer: ['uv', ['run', 'python', '-m', 'guichet.serveur']],
-    boucle: (tache) => ['uv', ['run', 'python', '-m', 'guichet.outils.boucle', tache]],
-    score: (out) => {
-      const p = out.match(/(\d+) passed/);
-      const f = out.match(/(\d+) failed/);
-      const e = out.match(/(\d+) errors?/);
-      if (!p && !f) return null;
-      return { passes: +(p?.[1] ?? 0), total: +(p?.[1] ?? 0) + +(f?.[1] ?? 0) + +(e?.[1] ?? 0) };
-    },
-    outil: ['uv', ['--version']],
-  },
-  java: {
-    nom: 'Java 21+ (Maven)',
-    dossier: 'java',
-    bloc: 'java',
-    conventions: 'paquet guichet.domaine ; classe finale Normaliseur avec une méthode statique ; Java 21, bibliothèque standard uniquement.',
-    fichiers: {
-      'src/domaine/demande': 'java/src/main/java/guichet/domaine/Demande.java',
-      'src/domaine/normaliser': 'java/src/main/java/guichet/domaine/Normaliseur.java',
-      'src/domaine/texte': 'java/src/main/java/guichet/domaine/Texte.java',
-    },
-    installer: [['mvn', ['-q', '-DskipTests', 'package']]],
-    test: (stem) => ['mvn', ['test', `-Dtest=${pascal(stem)}Test`, '-Dsurefire.failIfNoSpecifiedTests=false', '-B']],
-    lancer: ['mvn', ['-q', 'compile', 'exec:java']],
-    boucle: (tache) => ['mvn', ['-q', 'compile', 'exec:java', '-Dexec.mainClass=guichet.outils.Boucle', `-Dexec.args=${tache}`]],
-    score: (out) => {
-      const t = [...out.matchAll(/Tests run: (\d+), Failures: (\d+), Errors: (\d+)/g)].at(-1);
-      if (!t) return null;
-      return { passes: +t[1] - +t[2] - +t[3], total: +t[1] };
-    },
-    outil: ['mvn', ['-v']],
-  },
-  dotnet: {
-    nom: '.NET 8+ (C#)',
-    dossier: 'dotnet',
-    bloc: 'csharp',
-    conventions: 'espace de noms Guichet.Domaine ; classe statique Normaliseur ; .NET 8, bibliothèque standard uniquement (usings implicites activés).',
-    fichiers: {
-      'src/domaine/demande': 'dotnet/Guichet/Domaine/Demande.cs',
-      'src/domaine/normaliser': 'dotnet/Guichet/Domaine/Normaliseur.cs',
-      'src/domaine/texte': 'dotnet/Guichet/Domaine/Texte.cs',
-    },
-    installer: [['dotnet', ['build', '-v', 'q']]],
-    test: (stem) => ['dotnet', ['test', 'Guichet.Tests', '--filter', `FullyQualifiedName~${pascal(stem)}Tests`, '-v', 'q', '--nologo']],
-    lancer: ['dotnet', ['run', '--project', 'Guichet']],
-    boucle: (tache) => ['dotnet', ['run', '--project', 'Guichet', '--', 'boucle', tache]],
-    score: (out) => {
-      const p = out.match(/(?:Passed|Réussi)\s*:\s*(\d+)/);
-      const f = out.match(/(?:Failed|Échec)\s*:\s*(\d+)/);
-      const t = out.match(/(?:Total)\s*:\s*(\d+)/);
-      if (!p && !f) return null;
-      return { passes: +(p?.[1] ?? 0), total: t ? +t[1] : +(p?.[1] ?? 0) + +(f?.[1] ?? 0) };
-    },
-    outil: ['dotnet', ['--version']],
+  test: (stem) => ['mvn', ['test', `-Dtest=${pascal(stem)}Test`, '-Dsurefire.failIfNoSpecifiedTests=false', '-B']],
+  tousLesTests: ['mvn', ['test', '-B']],
+  lancer: ['mvn', ['-q', 'compile', 'exec:java']],
+  boucle: (tache) => ['mvn', ['-q', 'compile', 'exec:java', '-Dexec.mainClass=guichet.outils.Boucle', `-Dexec.args=${tache}`]],
+  score: (out) => {
+    const t = [...out.matchAll(/Tests run: (\d+), Failures: (\d+), Errors: (\d+)/g)].at(-1);
+    if (!t) return null;
+    return { passes: +t[1] - +t[2] - +t[3], total: +t[1] };
   },
 };
 
-// Tag → fichier de tests (même nom dans les 4 stacks).
+// Tag → fichier de tests (backend : <Stem>Test.java ; frontend : frontend/test/<stem>.test.mjs).
 const TAGS = {
   'A1.2': 'normalisation',
   'A1.3': 'exemples',
   'A2.1': 'validation',
-  'A2.3': 'boucle',
-  BOUCLE: 'texte',
-  'A3.1': 'appel',
-  'A3.2': 'extraction',
-  'A3.3': 'outils',
-  'A3.4': 'priorite',
-  'A3.5': 'idempotence',
-  'A4.2': 'siteweb',
-  'A4.5': 'filtre',
+  'A2.3': 'texte',
+  'A3.1': 'siteweb',
+  'A3.2': 'outils',
+  'A3.3': 'priorite',
+  'A4.2': 'filtre',
   A5: 'langue',
+  // fournis (verts dès le départ) :
+  APPEL: 'appel',
+  EXTRACTION: 'extraction',
+  IDEMPOTENCE: 'idempotence',
+  BOUCLE: 'boucle',
+  FRONT: 'format',
 };
 const AVEC_SIMU = new Set(['appel', 'extraction', 'outils', 'priorite', 'idempotence', 'siteweb', 'langue']);
+const FRONT_SEUL = new Set(['format']);
+const AVEC_FRONT = new Set(['siteweb', 'filtre', 'langue', 'format']);
 
-const ETAPES = ['A1.1', 'A1.2', 'A1.3', 'A1.4', 'A2.1', 'A2.2', 'A2.3', 'A2.4', 'A2.5', 'A3.1', 'A3.2', 'A3.3', 'A3.4', 'A3.5', 'A4.1', 'A4.2', 'A4.3', 'A4.4', 'A4.5', 'A5'];
+const ETAPES = ['A1.1', 'A1.2', 'A1.3', 'A1.4', 'A2.1', 'A2.2', 'A2.3', 'A2.4', 'A2.5', 'A3.1', 'A3.2', 'A3.3', 'A3.4', 'A4.1', 'A4.2', 'A4.3', 'A4.4', 'A5'];
 
-function stackActive({ silencieux = false } = {}) {
-  const f = R('.guichet-stack');
-  const nom = (process.env.GUICHET_STACK || (existe(f) ? fs.readFileSync(f, 'utf8').trim() : '')).toLowerCase();
-  if (STACKS[nom]) return { id: nom, ...STACKS[nom] };
-  if (!silencieux) {
-    console.error(ROUGE('Aucune stack choisie. Lancez : node guichet.mjs init <ts|python|java|dotnet>'));
-    process.exit(1);
-  }
-  return null;
+function stackActive() {
+  return S;
 }
 
 // ─── Exécution de commandes ─────────────────────────────────────────────────
@@ -229,12 +157,32 @@ function envStack(simuUrl) {
   };
 }
 
-async function lancerTests(S, tag, { afficher = false } = {}) {
+// Frontend : tsc compile src/ vers dist/, puis node --test sur le fichier du tag.
+function construireFront({ afficher = false } = {}) {
+  const tsc = R('frontend', 'node_modules', 'typescript', 'bin', 'tsc');
+  if (!existe(tsc)) return { code: 1, sortie: 'TypeScript absent : lancez « node guichet.mjs init » (npm install dans frontend/).' };
+  return executer(process.execPath, [tsc, '-p', '.'], { cwd: R('frontend'), afficher });
+}
+function testsFront(stem, { afficher = false } = {}) {
+  const b = construireFront({ afficher });
+  if (b.code !== 0) return { code: b.code, sortie: `tsc a échoué :\n${b.sortie}`, score: null };
+  const r = executer(process.execPath, ['--test', `test/${stem}.test.mjs`], { cwd: R('frontend'), afficher });
+  const p = r.sortie.match(/^ℹ pass (\d+)/m);
+  const f = r.sortie.match(/^ℹ fail (\d+)/m);
+  return { ...r, score: p ? { passes: +p[1], total: +p[1] + +(f?.[1] ?? 0) } : null };
+}
+
+async function lancerTests(_S, tag, { afficher = false } = {}) {
   const stem = TAGS[tag] ?? tag;
+  if (FRONT_SEUL.has(stem)) return { ...testsFront(stem, { afficher }), stem };
   const [cmd, args] = S.test(stem);
   const run = (url) => executer(cmd, args, { cwd: R(S.dossier), env: { ...envStack(url), MOTEUR: 'simu', ANTHROPIC_BASE_URL: url, ANTHROPIC_API_KEY: 'simu-local' }, afficher });
   const r = AVEC_SIMU.has(stem) ? await avecSimulateur(async (url) => run(url)) : run('http://localhost:8787');
-  return { ...r, score: S.score(r.sortie), stem };
+  const res = { ...r, score: S.score(r.sortie), stem };
+  if (!AVEC_FRONT.has(stem)) return res;
+  const fr = testsFront(stem, { afficher });
+  const score = res.score && fr.score ? { passes: res.score.passes + fr.score.passes, total: res.score.total + fr.score.total } : null;
+  return { code: res.code || fr.code, sortie: `${res.sortie}\n── frontend ──\n${fr.sortie}`, score, stem };
 }
 
 // ─── Validation de référence (JS) ───────────────────────────────────────────
@@ -390,44 +338,46 @@ const ALIAS = { haiku: 'haiku', sonnet: 'sonnet', opus: 'opus', fable: 'fable' }
 const COMMANDES = {};
 
 COMMANDES.aide = () => {
-  console.log(`${GRAS('guichet.mjs')} · outil commun des ateliers (4 stacks)
+  console.log(`${GRAS('guichet.mjs')} · outil des ateliers (backend Java + frontend TypeScript)
 
-  init <ts|python|java|dotnet>        choisir sa stack (une fois)
+  init                                installer les dépendances (Maven, npm) : une fois
   poste                               vérifier les prérequis du poste
   simu                                lancer le simulateur de l’API (port 8787)
-  lancer                              lancer l’application web (http://localhost:3000)
-  tests [--tag A3.2]                  lancer les tests de la stack (tous, ou ceux d’une étape)
+  front                               compiler le frontend TypeScript (tsc → frontend/dist/)
+  lancer                              compiler le frontend puis lancer l’application (http://localhost:3000)
+  tests [--tag A3.2] [--detail]       lancer les tests (tous, ou ceux d’une étape)
   garde [--cas] [--rapide]            appliquer les règles de garde/regles.json
-  verifier <étape>                    l’étape est-elle réussie ? (A1.1 … A5)
+  verifier <étape>                    l’étape est-elle réussie ? (A0, A1.1 … A5)
   reprise <étape>                     se remettre à l’état de FIN de l’étape (en cas de retard)
   generer normaliser <v1|v2|v3> [--modele m] [--moteur api|claude-cli]   générer le code puis le noter (Atelier 1)
   extraire --cas <n> [--prompt p] [--moteur simu|claude-cli|api] [--sans-exemples]
   eval [--prompt p] [--modele haiku|sonnet] [--moteur api|claude-cli|simu]
   juger <chemin> [--modele m] [--moteur api|claude-cli]   faire noter du code par le juge (Atelier 2)
-  boucle <taches/x.md>                boucle générer → vérifier → corriger (Atelier 2)
+  boucle <taches/x.md>                bonus : la boucle générer → vérifier → corriger, en Java
   budget                              dépense de votre clé API (moteur api), d’après couts-api.csv
   contrat                             afficher les champs du contrat et leur source
 
-  Moteur par défaut : MOTEUR du fichier .env (simu, claude-cli ou api).`);
+  Moteur de l’application : MOTEUR du fichier .env (simu, claude-cli ou api).`);
 };
 
 COMMANDES.init = () => {
-  const id = (positionnels[0] || '').toLowerCase();
-  if (!STACKS[id]) {
-    console.error('Usage : node guichet.mjs init <ts|python|java|dotnet>');
-    process.exit(1);
-  }
-  fs.writeFileSync(R('.guichet-stack'), `${id}\n`);
-  ok(`Stack active : ${STACKS[id].nom} (dossier ${id === 'ts' ? 'ts' : STACKS[id].dossier}/)`);
-  console.log(GRIS('Installation des dépendances…'));
-  for (const [c, a] of STACKS[id].installer) {
-    const r = executer(c, a, { cwd: R(STACKS[id].dossier), afficher: true });
+  console.log(GRIS('Installation des dépendances du backend (Maven) et du frontend (npm)…'));
+  for (const [c, a, dossier] of [
+    ['mvn', ['-q', '-DskipTests', 'package'], 'backend'],
+    ['npm', ['install', '--no-audit', '--no-fund'], 'frontend'],
+  ]) {
+    const r = executer(c, a, { cwd: R(dossier), afficher: true });
     if (r.code !== 0) {
-      ko(`${c} ${a.join(' ')} a échoué : voyez l’annexe A du guide.`);
+      ko(`${c} ${a.join(' ')} (dans ${dossier}/) a échoué : voyez l’annexe A du guide.`);
       process.exit(1);
     }
   }
-  ok('Dépendances installées. Ensuite : node guichet.mjs poste');
+  const b = construireFront();
+  if (b.code !== 0) {
+    ko(`Compilation du frontend impossible :\n${b.sortie}`);
+    process.exit(1);
+  }
+  ok('Dépendances installées, frontend compilé. Ensuite : node guichet.mjs poste');
 };
 
 COMMANDES.poste = async () => {
@@ -444,12 +394,9 @@ COMMANDES.poste = async () => {
   ligne(disponible('git', ['--version']), 'Git', 'installez Git');
   const claude = executer('claude', ['--version'], { temps: 60_000 });
   ligne(claude.code === 0, `Claude Code en ligne de commande ${claude.code === 0 ? GRIS(claude.sortie.trim()) : ''}`, 'installez Claude Code puis connectez-vous (claude, puis /login)');
-  const S = stackActive({ silencieux: true });
-  ligne(Boolean(S), `Stack choisie${S ? ` : ${S.nom}` : ''}`, 'node guichet.mjs init <ts|python|java|dotnet>');
-  if (S) {
-    ligne(disponible(...S.outil), `Outil de la stack (${S.outil[0]})`, 'voyez l’annexe A du guide');
-    if (S.id === 'java') ligne(disponible('java', ['-version']), 'JDK', 'installez un JDK 21+');
-  }
+  ligne(disponible('java', ['-version']), 'JDK (java 21+)', 'installez un JDK 21+');
+  ligne(disponible('mvn', ['-v']), 'Maven', 'installez Maven 3.9+ (annexe A du guide)');
+  ligne(existe(R('frontend', 'node_modules', 'typescript')), 'TypeScript installé dans frontend/', 'node guichet.mjs init');
   const simu = await avecSimulateur(async (url) => {
     try {
       const r = await fetch(`${url}/v1/messages`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ model: 'claude-sonnet-5-5', max_tokens: 50, messages: [{ role: 'user', content: 'ping' }] }) });
@@ -478,17 +425,28 @@ COMMANDES.poste = async () => {
   process.exitCode = bon ? 0 : 1;
 };
 
+COMMANDES.front = () => {
+  const b = construireFront({ afficher: true });
+  if (b.code === 0) ok('frontend compilé : frontend/dist/');
+  else ko('tsc a signalé des erreurs (ci-dessus).');
+  process.exitCode = b.code;
+};
+
 COMMANDES.simu = () => {
   const enfant = spawn(process.execPath, [R('simulateur', 'serveur.mjs'), ...ARGS.slice(1)], { stdio: 'inherit' });
   enfant.on('exit', (c) => process.exit(c ?? 0));
 };
 
 COMMANDES.lancer = async () => {
-  const S = stackActive();
+  const b = construireFront();
+  if (b.code !== 0) {
+    ko(`Le frontend ne compile pas (tsc) :\n${b.sortie}`);
+    process.exit(1);
+  }
   const url = `http://localhost:${process.env.SIMU_PORT || 8787}`;
   if ((process.env.MOTEUR || 'simu') === 'simu' && !(await simuEnLigne(url))) console.log(ROUGE(`Le simulateur ne répond pas sur ${url} : lancez « node guichet.mjs simu » dans un autre terminal.`));
   const [cmd, args] = S.lancer;
-  console.log(GRIS(`MOTEUR=${process.env.MOTEUR || 'simu'} · stack ${S.nom} · http://localhost:${process.env.PORT || 3000}`));
+  console.log(GRIS(`MOTEUR=${process.env.MOTEUR || 'simu'} · ${S.nom} · http://localhost:${process.env.PORT || 3000}`));
   const enfant = spawn(WIN ? [cmd, ...args].map(citer).join(' ') : cmd, WIN ? [] : args, { cwd: R(S.dossier), env: { ...process.env, ...envStack(url) }, stdio: 'inherit', shell: WIN });
   enfant.on('exit', (c) => process.exit(c ?? 0));
 };
@@ -516,19 +474,22 @@ COMMANDES.tests = async () => {
 // ─── Garde ──────────────────────────────────────────────────────────────────
 const lireRegles = () => lireJson(R('garde', 'regles.json')).regles.map((r) => ({ ...r, re: new RegExp(r.motif, `${r.drapeaux ?? ''}`.replace(/g/g, '')) }));
 function fichiersSource(dossier) {
-  const exclus = new Set(['node_modules', 'target', 'bin', 'obj', '.venv', '__pycache__', 'test', 'tests', 'Guichet.Tests', '.pytest_cache', 'generations']);
+  const exclus = new Set(['node_modules', 'target', 'dist', 'test', 'generations']);
   const out = [];
   const parcourir = (d) => {
     if (!existe(d)) return;
     for (const e of fs.readdirSync(d, { withFileTypes: true })) {
       if (e.isDirectory()) {
         if (!exclus.has(e.name) && !(e.name === 'test' && d.endsWith('src'))) parcourir(path.join(d, e.name));
-      } else if (/\.(ts|js|mjs|py|java|cs)$/.test(e.name)) out.push(path.join(d, e.name));
+      } else if (/\.(ts|js|mjs|java)$/.test(e.name)) out.push(path.join(d, e.name));
     }
   };
   parcourir(dossier);
   return out;
 }
+// Le code analysé par la garde : backend (sans les tests) et sources du frontend.
+const codeSource = () => [...fichiersSource(R('backend')), ...fichiersSource(R('frontend', 'src'))];
+
 function analyser(fichiers, regles) {
   const defauts = [];
   for (const f of fichiers) {
@@ -563,10 +524,9 @@ COMMANDES.garde = () => {
     process.exitCode = n === res.length ? 0 : 1;
     return;
   }
-  const S = stackActive();
-  const defauts = analyser(fichiersSource(R(S.dossier)), lireRegles());
+  const defauts = analyser(codeSource(), lireRegles());
   if (!defauts.length) {
-    if (!drapeau('rapide')) ok(`garde : aucun défaut (${fichiersSource(R(S.dossier)).length} fichiers, ${lireRegles().length} règles)`);
+    if (!drapeau('rapide')) ok(`garde : aucun défaut (${codeSource().length} fichiers, ${lireRegles().length} règles)`);
     return;
   }
   const txt = `${rapportGarde(defauts)}\n${GRIS(`${defauts.length} défaut(s) · code de sortie 2`)}`;
@@ -622,42 +582,90 @@ async function mcpRepond() {
   });
 }
 
+const lireSettings = () => {
+  try {
+    return JSON.parse(lire('.claude/settings.json') ?? '{}');
+  } catch {
+    return {};
+  }
+};
+const lignes = (t) => (t ?? '').split(/\r?\n/).length;
+const lireJsonSur = (rel) => {
+  try {
+    return JSON.parse(lire(rel) ?? 'null');
+  } catch {
+    return null;
+  }
+};
+
 const CONTROLES = {
-  'A1.1': async () => [[/v1/.test(lire('resultats.csv') ?? ''), 'resultats.csv contient la mesure de la v1', 'node guichet.mjs generer normaliser v1']],
-  'A1.2': async (S) => {
+  // ─── Atelier 1 · CLAUDE.md et prompts de code ───
+  'A1.1': async () => {
+    const md = lire('CLAUDE.md') ?? '';
+    const front = lire('frontend/CLAUDE.md') ?? '';
+    return [
+      [md.length > 0 && lignes(md) <= 100, `CLAUDE.md présent et court (≤ 100 lignes${md ? `, actuel : ${lignes(md)}` : ''})`, 'dans Claude Code : /init, puis réduisez'],
+      [/guichet\.mjs (tests|garde)/.test(md), 'CLAUDE.md : les commandes de test et de garde (node guichet.mjs …)'],
+      [/backend\//.test(md) && /frontend\//.test(md), 'CLAUDE.md : l’architecture (backend/ Java, frontend/ TypeScript)'],
+      [/fini/i.test(md), 'CLAUDE.md : une définition de « fini »'],
+      [front.length > 0 && lignes(front) <= 40 && /tsc|TypeScript/i.test(front), 'frontend/CLAUDE.md : règles du frontend (TypeScript, tsc), 40 lignes au plus'],
+    ];
+  },
+  'A1.2': async () => {
     const v2 = lire('prompts/normaliser.v2.md') ?? '';
     const t = await lancerTests(S, 'A1.2');
     return [
+      [/;v1;/.test(lire('resultats.csv') ?? ''), 'resultats.csv contient la mesure de la v1', 'node guichet.mjs generer normaliser v1'],
       [/<contexte>/.test(v2) && /<criteres>/.test(v2), 'prompts/normaliser.v2.md structuré (contexte, critères…)'],
       [t.score && t.score.passes >= 20, `tests de normalisation ≥ 20 / 24 (actuel : ${t.score ? `${t.score.passes} / ${t.score.total}` : 'ne compile pas'})`],
     ];
   },
-  'A1.3': async (S) => {
+  'A1.3': async () => {
     const t = await lancerTests(S, 'A1.3');
     return [
-      [t.code === 0, 'choisirExemples : tests verts'],
+      [t.code === 0, 'choisir (Exemples.java) : tests verts'],
       [/\{\{exemples\}\}/.test(lire('prompts/extraction.md') ?? ''), 'prompts/extraction.md utilise {{exemples}}'],
     ];
   },
   'A1.4': async () => [[sectionsRemplies(lire('decisions/doublons.md') ?? '', ['Piste A', 'Piste B', 'Piste C', 'Critères', 'Choix']), 'decisions/doublons.md : 3 pistes, critères et choix remplis']],
-  'A2.1': async (S) => {
-    const s = lireJson(R('contrats', 'demande.schema.json'));
+  // ─── Atelier 2 · Le harnais avec Claude Code ───
+  'A2.1': async () => {
+    const sc = lireJson(R('contrats', 'demande.schema.json'));
     const t = await lancerTests(S, 'A2.1');
     return [
-      [s.additionalProperties === false && Array.isArray(s.properties?.type?.enum) && Array.isArray(s.properties?.priorite?.enum), 'contrat : énumérations et champs en trop interdits'],
-      [Object.keys(s.properties ?? {}).filter((k) => !s.properties[k]['x-source']).every((k) => s.required?.includes(k)), 'contrat : tous les champs du modèle sont requis'],
+      [sc.additionalProperties === false && Array.isArray(sc.properties?.type?.enum) && Array.isArray(sc.properties?.priorite?.enum), 'contrat : énumérations et champs en trop interdits'],
+      [Object.keys(sc.properties ?? {}).filter((k) => !sc.properties[k]['x-source']).every((k) => sc.required?.includes(k)), 'contrat : tous les champs du modèle sont requis'],
       [t.code === 0, 'validation : tests verts'],
     ];
   },
-  'A2.2': async (S) => {
+  'A2.2': async () => {
     const cas = gardeCas();
-    const defauts = analyser(fichiersSource(R(S.dossier)), lireRegles());
+    const defauts = analyser(codeSource(), lireRegles());
+    const st = lireSettings();
+    const deny = st.permissions?.deny ?? [];
+    const allow = st.permissions?.allow ?? [];
     return [
       [cas.every((c) => c.ok), `garde --cas : ${cas.filter((c) => c.ok).length} / ${cas.length} extraits attrapés`],
       [defauts.length === 0, `garde sur votre code : ${defauts.length} défaut(s)`],
+      [deny.some((r) => /\.env/.test(r)), 'permissions : lecture de .env refusée (deny)'],
+      [allow.some((r) => /guichet\.mjs/.test(r)), 'permissions : commandes node guichet.mjs autorisées (allow)'],
+      [(st.permissions?.ask ?? []).some((r) => /git commit/.test(r)), 'permissions : git commit demande confirmation (ask)'],
     ];
   },
-  'A2.3': async (S) => [[(await lancerTests(S, 'A2.3')).code === 0, 'boucle : tests verts']],
+  'A2.3': async () => {
+    const st = lireSettings();
+    const pre = JSON.stringify(st.hooks?.PreToolUse ?? '');
+    const post = JSON.stringify(st.hooks?.PostToolUse ?? '');
+    const t = await lancerTests(S, 'A2.3');
+    return [
+      [hookBloque({ tool_name: 'Write', tool_input: { file_path: 'backend/src/main/java/guichet/Config.java', content: 'String NOTION_TOKEN = "ntn_51b2f8c3d9e0a1b2c3d4e5f6a9";' } }) === 2, 'hook : un secret dans le code est bloqué (code 2)'],
+      [hookBloque({ tool_name: 'Write', tool_input: { file_path: '.env', content: 'X=1' } }) === 2, 'hook : l’écriture de .env est bloquée'],
+      [hookBloque({ tool_name: 'Edit', tool_input: { file_path: 'frontend/src/app.ts', old_string: 'a', new_string: 'const port = 3000;' } }) === 0, 'hook : une modification saine passe (code 0)'],
+      [/bloquer-secrets/.test(pre) && /Write|Edit/.test(pre), 'settings.json : hook PreToolUse sur Write|Edit'],
+      [/guichet\.mjs garde/.test(post), 'settings.json : garde lancée en PostToolUse (la boucle de correction)'],
+      [t.code === 0, 'tronquerResume (Texte.java), écrit par Claude Code : tests verts'],
+    ];
+  },
   'A2.4': async () => {
     const j = lire('prompts/juge.md') ?? '';
     const grille = (j.match(/<grille>([\s\S]*?)<\/grille>/) || [])[1] ?? '';
@@ -670,70 +678,56 @@ const CONTROLES = {
       [sectionsRemplies(r, ['Décision']), 'eval/rapport.md : décision écrite'],
     ];
   },
-  'A3.1': async (S) => [[(await lancerTests(S, 'A3.1')).code === 0, 'premier appel : tests verts']],
-  'A3.2': async (S) => [[(await lancerTests(S, 'A3.2')).code === 0, 'extraction structurée : tests verts']],
-  'A3.3': async (S) => [[(await lancerTests(S, 'A3.3')).code === 0, 'boucle d’outils : tests verts']],
-  'A3.4': async (S) => [[(await lancerTests(S, 'A3.4')).code === 0, 'priorité calculée et injection neutralisée : tests verts']],
-  'A3.5': async (S) => [[(await lancerTests(S, 'A3.5')).code === 0, 'idempotence : tests verts']],
-  'A4.1': async () => {
-    const md = lire('CLAUDE.md') ?? '';
-    let st = {};
-    try {
-      st = JSON.parse(lire('.claude/settings.json') ?? '{}');
-    } catch {
-      /* contrôlé plus bas */
-    }
-    const deny = st.permissions?.deny ?? [];
-    const allow = st.permissions?.allow ?? [];
-    return [
-      [md.length > 0 && md.split('\n').length <= 80 && /guichet\.mjs/.test(md), 'CLAUDE.md : présent, court (≤ 80 lignes), avec les commandes'],
-      [deny.some((r) => /\.env/.test(r)), 'permissions : lecture de .env refusée'],
-      [allow.some((r) => /guichet\.mjs/.test(r)), 'permissions : commandes guichet.mjs autorisées'],
-    ];
-  },
-  'A4.2': async (S) => {
+  // ─── Atelier 3 · Skills, MCP et pipeline ───
+  'A3.1': async () => {
     const fm = frontmatter(lire('.claude/skills/ajouter-champ/SKILL.md'));
-    const s = lireJson(R('contrats', 'demande.schema.json'));
-    const t = await lancerTests(S, 'A4.2');
+    const sc = lireJson(R('contrats', 'demande.schema.json'));
+    const t = await lancerTests(S, 'A3.1');
     return [
       [fm?.name === 'ajouter-champ' && (fm?.description ?? '').length >= 60, 'Skill ajouter-champ : nom et description qui dit quand l’utiliser'],
-      [Boolean(s.properties?.site_web), 'contrat : champ site_web'],
-      [/name="site_web"/.test(lire('web/index.html') ?? ''), 'interface : champ site_web dans le formulaire'],
-      [t.code === 0, 'site_web enregistré de bout en bout : tests verts'],
+      [Boolean(sc.properties?.site_web), 'contrat : champ site_web'],
+      [t.code === 0, 'site_web du formulaire TypeScript jusqu’à la base : tests verts (backend + frontend)'],
     ];
   },
-  'A4.3': async () => {
-    let st = {};
-    try {
-      st = JSON.parse(lire('.claude/settings.json') ?? '{}');
-    } catch {
-      /* */
-    }
-    const pre = JSON.stringify(st.hooks?.PreToolUse ?? '');
-    const post = JSON.stringify(st.hooks?.PostToolUse ?? '');
-    return [
-      [hookBloque({ tool_name: 'Write', tool_input: { file_path: 'ts/src/config.ts', content: 'const NOTION_TOKEN = "ntn_51b2f8c3d9e0a1b2c3d4e5f6a9";' } }) === 2, 'hook : un secret dans le code est bloqué (code 2)'],
-      [hookBloque({ tool_name: 'Write', tool_input: { file_path: '.env', content: 'X=1' } }) === 2, 'hook : l’écriture de .env est bloquée'],
-      [hookBloque({ tool_name: 'Edit', tool_input: { file_path: 'ts/src/serveur.ts', old_string: 'a', new_string: 'const port = 3000;' } }) === 0, 'hook : une modification saine passe (code 0)'],
-      [/bloquer-secrets/.test(pre) && /Write|Edit/.test(pre), 'settings.json : hook PreToolUse sur Write|Edit'],
-      [/guichet\.mjs garde/.test(post), 'settings.json : garde lancée en PostToolUse'],
-    ];
-  },
-  'A4.4': async () => [[await mcpRepond(), '.mcp.json : serveur « demandes » déclaré et qui répond (tools/list)']],
-  'A4.5': async (S) => {
+  'A3.2': async () => [[(await lancerTests(S, 'A3.2')).code === 0, 'boucle d’outils (Traiter.java) : tests verts']],
+  'A3.3': async () => [[(await lancerTests(S, 'A3.3')).code === 0, 'priorité calculée par le code, injection neutralisée : tests verts']],
+  'A3.4': async () => [[await mcpRepond(), '.mcp.json : serveur « demandes » déclaré et qui répond (tools/list)']],
+  // ─── Atelier 4 · Agents et sous-agents ───
+  'A4.1': async () => {
     const fm = frontmatter(lire('.claude/agents/relecteur-securite.md'));
-    const t = await lancerTests(S, 'A4.5');
     return [
-      [fm?.name === 'relecteur-securite' && Boolean(fm?.description), 'sous-agent relecteur-securite : nom et description'],
-      [Boolean(fm?.tools) && !/\b(Write|Edit)\b/.test(fm.tools), 'sous-agent : outils en lecture seule (ni Write ni Edit)'],
-      [t.code === 0, 'filtre par client : tests verts'],
+      [fm?.name === 'relecteur-securite' && (fm?.description ?? '').length >= 40, 'sous-agent relecteur-securite : nom et description (quand l’utiliser)'],
+      [Boolean(fm?.tools) && !/\b(Write|Edit|MultiEdit)\b/.test(fm.tools), 'sous-agent : outils en lecture seule (ni Write ni Edit)'],
     ];
   },
-  A5: async (S) => {
+  'A4.2': async () => [[(await lancerTests(S, 'A4.2')).code === 0, 'filtre par client (Java + TypeScript) : tests verts']],
+  'A4.3': async () => {
+    const txt = lire('.claude/skills/livrer/SKILL.md') ?? '';
+    const fm = frontmatter(txt);
+    return [
+      [fm?.name === 'livrer' && (fm?.description ?? '').length >= 40, 'Skill livrer : nom et description'],
+      [fm?.['disable-model-invocation'] === 'true', 'Skill livrer : lancée seulement par /livrer (disable-model-invocation: true)'],
+      [/relecteur-securite/.test(txt) && /guichet\.mjs tests/.test(txt) && /guichet\.mjs garde/.test(txt), 'Skill livrer : enchaîne tests, garde et relecteur-securite'],
+    ];
+  },
+  'A4.4': async () => {
+    const base = 'plugins/guichet-outils';
+    const pj = lireJsonSur(`${base}/.claude-plugin/plugin.json`);
+    const mk = lireJsonSur('.claude-plugin/marketplace.json');
+    const hooks = lire(`${base}/hooks/hooks.json`) ?? '';
+    return [
+      [pj?.name === 'guichet-outils' && Boolean(pj?.description), `${base}/.claude-plugin/plugin.json : nom et description`],
+      [existe(R(base, 'skills', 'ajouter-champ', 'SKILL.md')) && existe(R(base, 'agents', 'relecteur-securite.md')), 'plugin : la skill ajouter-champ et le sous-agent relecteur-securite'],
+      [/PreToolUse/.test(hooks) && /CLAUDE_PLUGIN_ROOT/.test(hooks), 'plugin : hooks/hooks.json, chemins en ${CLAUDE_PLUGIN_ROOT}'],
+      [Array.isArray(mk?.plugins) && mk.plugins.some((p) => p.name === 'guichet-outils'), '.claude-plugin/marketplace.json : la place de marché locale qui le publie'],
+    ];
+  },
+  // ─── Atelier 5 · Défi ───
+  A5: async () => {
     const t = await lancerTests(S, 'A5');
     return [
       [(lire('decisions/langue.md') ?? '').trim().length > 40, 'decisions/langue.md : plan relu et enregistré'],
-      [t.code === 0, 'langue et routage : tests verts'],
+      [t.code === 0, 'langue et routage (Java + TypeScript) : tests verts'],
     ];
   },
 };
@@ -745,8 +739,7 @@ COMMANDES.verifier = async () => {
     console.error(`Étape inconnue. Étapes : A0, ${ETAPES.join(', ')}`);
     process.exit(1);
   }
-  const S = stackActive();
-  console.log(GRIS(`Vérification de ${etape} · ${S.nom}`));
+  console.log(GRIS(`Vérification de ${etape}`));
   const res = await CONTROLES[etape](S);
   for (const [v, txt, aide] of res) (v ? ok : ko)(`${txt}${!v && aide ? GRIS(`  → ${aide}`) : ''}`);
   const bon = res.every(([v]) => v);
@@ -762,21 +755,19 @@ COMMANDES.reprise = () => {
     console.error(`Étape inconnue. Étapes : ${ETAPES.join(', ')}`);
     process.exit(1);
   }
-  const S = stackActive();
-  const autres = Object.values(STACKS).map((s) => `${s.dossier}/`).filter((d) => d !== `${S.dossier}/`);
   let n = 0;
   for (const e of ETAPES.slice(0, idx + 1)) {
     const f = R('reprises', `${e}.paquet`);
     if (!existe(f)) continue;
     const paquet = JSON.parse(zlib.gunzipSync(Buffer.from(fs.readFileSync(f, 'utf8'), 'base64')).toString('utf8'));
     for (const [rel, contenu] of Object.entries(paquet.fichiers)) {
-      if (autres.some((d) => rel.startsWith(d))) continue;
       fs.mkdirSync(path.dirname(R(rel)), { recursive: true });
       fs.writeFileSync(R(rel), contenu);
       n++;
     }
   }
-  ok(`Reprise ${etape} appliquée (${n} fichier(s) écrits pour ${S.nom}). Vous êtes au début de l’étape suivante.`);
+  ok(`Reprise ${etape} appliquée (${n} fichier(s) écrits). Vous êtes au début de l’étape suivante.`);
+  if (n) construireFront();
   console.log(GRIS('Pensez à commiter avant et après une reprise : git add -A && git commit -m "reprise"'));
 };
 
@@ -945,7 +936,7 @@ COMMANDES.juger = async () => {
     console.error('Usage : node guichet.mjs juger <chemin> (ex. src/api, ou un fichier)');
     process.exit(1);
   }
-  const base = [R(cible), R(S.dossier, cible), R(S.dossier, 'src', 'main', 'java', 'guichet', cible.replace(/^src\//, '')), R(S.dossier, 'guichet', cible.replace(/^src\//, '')), R(S.dossier, 'Guichet', pascal(cible.replace(/^src\//, '')))].find(existe);
+  const base = [R(cible), R('backend', cible), R('backend', 'src', 'main', 'java', 'guichet', cible.replace(/^src\//, '')), R('frontend', cible)].find(existe);
   if (!base) {
     console.error(`Introuvable : ${cible}`);
     process.exit(1);

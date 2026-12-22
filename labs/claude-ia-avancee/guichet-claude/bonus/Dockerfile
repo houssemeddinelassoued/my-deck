@@ -1,4 +1,4 @@
-# Bonus · image d'agent isolée pour le dépôt Guichet (stack TypeScript par défaut).
+# Bonus · image d'agent isolée pour le dépôt Guichet (backend Java + frontend TypeScript).
 #   docker build -t guichet-agent -f bonus/Dockerfile .
 #   docker run --rm -it -v "$PWD:/travail" -w /travail --cap-add NET_ADMIN guichet-agent bash
 FROM node:22-bookworm
@@ -11,10 +11,10 @@ RUN apt-get update \
 # Claude Code en ligne de commande.
 RUN npm install -g @anthropic-ai/claude-code
 
-# Autres stacks (décommentez selon la vôtre) :
-# RUN curl -LsSf https://astral.sh/uv/install.sh | sh                      # Python (uv)
-# RUN apt-get update && apt-get install -y openjdk-17-jdk maven            # Java
-# RUN apt-get update && apt-get install -y dotnet-sdk-8.0                  # .NET
+# Backend Java : JDK 21 (copié de l'image Temurin officielle) et Maven.
+COPY --from=eclipse-temurin:21-jdk /opt/java/openjdk /opt/java/openjdk
+ENV JAVA_HOME=/opt/java/openjdk PATH=/opt/java/openjdk/bin:$PATH
+RUN apt-get update && apt-get install -y --no-install-recommends maven && rm -rf /var/lib/apt/lists/*
 
 COPY bonus/pare-feu.sh /usr/local/bin/pare-feu.sh
 RUN chmod +x /usr/local/bin/pare-feu.sh \

@@ -24,6 +24,6 @@ for (const e of ETAPES) {
 }
 fs.writeFileSync(
   path.join(sortie, 'LISEZMOI.md'),
-  '# Points de reprise\n\nEn retard au point d’étape ? `node guichet.mjs reprise A3.2` remet votre stack (et les fichiers communs) dans l’état de **fin** de l’étape A3.2.\nCommitez avant et après : `git add -A && git commit -m "reprise A3.2"`.\n\nLes paquets sont compressés : ne les modifiez pas.\n',
+  '# Points de reprise\n\nEn retard au point d’étape ? `node guichet.mjs reprise A3.2` remet le dépôt dans l’état de **fin** de l’étape A3.2.\nCommitez avant et après : `git add -A && git commit -m "reprise A3.2"`.\n\nLes paquets sont compressés : ne les modifiez pas.\n',
 );
 console.log(`${total} fichiers empaquetés dans ${path.relative(process.cwd(), sortie)}`);

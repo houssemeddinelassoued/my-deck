@@ -1,14 +1,14 @@
-// Test de bout en bout d'une stack Guichet : simulateur + application, puis l'API web.
-//   node .cla-labs/e2e.mjs <dossier-du-depot> <ts|python|java|dotnet>
+// Test de bout en bout de Guichet (backend Java + frontend TypeScript) : simulateur + application, puis l'API web.
+//   node .cla-labs/e2e.mjs <dossier-du-depot>    (un état A5 : node .cla-labs/solution.mjs <dossier>)
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 
-const [depot, stack] = process.argv.slice(2);
+const [depot] = process.argv.slice(2);
+const stack = 'java';
 const SIMU = 18700 + Math.floor(Math.random() * 100);
 const APP = 18800 + Math.floor(Math.random() * 100);
 const base = `http://localhost:${APP}`;
-fs.writeFileSync(path.join(depot, '.guichet-stack'), `${stack}\n`);
 const db = path.join(depot, 'donnees', `e2e-${stack}.db`);
 fs.rmSync(db, { force: true });
 
@@ -65,7 +65,11 @@ try {
   const atlas = await (await fetch(`${base}/api/demandes?client=atlas`)).json();
   verifier(atlas.length === 1, `filtre « atlas » : ${atlas.length}`);
   const html = await (await fetch(`${base}/`)).text();
-  verifier(html.includes('Guichet'), 'interface web servie');
+  verifier(html.includes('Guichet') && html.includes('dist/app.js'), 'interface web servie');
+  const js = await fetch(`${base}/dist/app.js`);
+  verifier(js.status === 200 && (await js.text()).includes('urlDemandes'), 'frontend compilé servi (dist/app.js)');
+  const src = await fetch(`${base}/src/app.ts`);
+  verifier(src.status === 404, 'les sources TypeScript ne sont pas servies');
   const refsWeb = await (await fetch(`${base}/api/references`)).json();
   verifier(refsWeb.length === 12, 'demandes de référence servies');
 } catch (e) {

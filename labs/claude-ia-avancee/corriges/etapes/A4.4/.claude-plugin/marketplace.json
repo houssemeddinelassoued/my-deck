@@ -1,0 +1,13 @@
+{
+  "name": "guichet",
+  "owner": {
+    "name": "Équipe Guichet · Oasis Digital"
+  },
+  "plugins": [
+    {
+      "name": "guichet-outils",
+      "source": "./plugins/guichet-outils",
+      "description": "Skills, sous-agent et hook de l’équipe Guichet."
+    }
+  ]
+}

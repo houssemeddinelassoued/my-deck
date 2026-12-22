@@ -1,0 +1,8 @@
+{
+  "name": "guichet-outils",
+  "version": "1.0.0",
+  "description": "Les outils Claude Code de l’équipe Guichet : skills ajouter-champ et livrer, sous-agent relecteur-securite, hook qui bloque les secrets.",
+  "author": {
+    "name": "Équipe Guichet · Oasis Digital"
+  }
+}

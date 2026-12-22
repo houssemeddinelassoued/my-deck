@@ -183,7 +183,7 @@ TRANSITION — « Deuxième option : un conteneur. »`,
 
 OBJECTIF — Montrer le principe du devcontainer avec pare-feu, et le seul cadre acceptable pour --dangerously-skip-permissions.
 
-DIRE — « Le dépôt de Claude Code fournit une configuration de référence avec un pare-feu en liste blanche. Le principe : une image avec votre stack et Claude Code, seul le dépôt monté, et un script qui n’autorise que les registres de paquets, GitHub et l’API de Claude. Dans ce conteneur, et seulement là, on peut lancer Claude Code sans permissions. »
+DIRE — « Le dépôt de Claude Code fournit une configuration de référence avec un pare-feu en liste blanche. Le principe : une image avec le JDK, Node et Claude Code, seul le dépôt monté, et un script qui n’autorise que les registres de paquets, GitHub et l’API de Claude. Dans ce conteneur, et seulement là, on peut lancer Claude Code sans permissions. »
 
 DIRE — « Docker Desktop propose aussi des bacs à sable prêts à l’emploi pour les agents de code. »
 

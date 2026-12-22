@@ -1,0 +1,13 @@
+{
+  "name": "guichet-frontend",
+  "private": true,
+  "type": "module",
+  "description": "Frontend de Guichet : TypeScript compilé par tsc vers dist/, servi par le backend Java.",
+  "scripts": {
+    "build": "tsc -p .",
+    "test": "tsc -p . && node --test test/*.test.mjs"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3"
+  }
+}

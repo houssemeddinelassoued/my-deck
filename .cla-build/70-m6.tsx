@@ -16,7 +16,7 @@ const M6_A5: Page = () => (
     title="La demande métier d’Oasis Digital"
     defi="livrer"
     who="Individuel"
-    minutes={30}
+    minutes={35}
     objective={
       <>
         « Nos clients européens écrivent en anglais. Détectez la <strong>langue</strong> de chaque demande, affichez-la dans le tableau de bord, et routez les demandes en anglais vers
@@ -27,9 +27,9 @@ const M6_A5: Page = () => (
       <>
         le plan relu dans <Ic>decisions/langue.md</Ic>
         <br />
-        le champ <Ic>langue</Ic> (via la Skill)
+        <Ic>Langue.java</Ic>, branché dans l’enrichissement
         <br />
-        la règle de routage dans <Ic>domaine/</Ic>
+        les colonnes Langue et Équipe (TypeScript)
         <br />
         un commit propre
       </>
@@ -49,9 +49,11 @@ const M6_A5: Page = () => (
     }
     suivi="Point d’étape à 14 h 45 : « Plan validé ? Implémentation ? Relecture ? »"
   >
-    <WStep n="1">Mode Plan : faites proposer un plan ; corrigez-le ; enregistrez-le.</WStep>
-    <WStep n="2">Implémentation : la Skill ajouter-champ doit se déclencher ; les hooks tournent.</WStep>
-    <WStep n="3">Le routage est une règle métier en code, avec ses tests (FR, EN, mélange).</WStep>
+    <WStep n="1">
+      <Ic>/livrer</Ic> avec la demande ; corrigez le plan proposé ; enregistrez-le.
+    </WStep>
+    <WStep n="2">La Skill ajouter-champ se déclenche ; les hooks tournent à chaque modification.</WStep>
+    <WStep n="3">Le routage est une règle métier en Java, avec ses tests (FR, EN, mélange, vide).</WStep>
     <WStep n="4">Relecture par relecteur-securite ; corrections ; verifier A5 ; commit.</WStep>
     <TpBonus>Lancez la même demande sur claude.ai/code depuis votre dépôt GitHub, et comparez la PR obtenue à votre version.</TpBonus>
   </LabPage>
@@ -65,7 +67,7 @@ const M6_Restit: Page = () => (
       <PanelTitle icon="eye">Ce qu’on regarde ensemble</PanelTitle>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 14, marginTop: 6 }}>
         <Bullet size={24}>Qu’avez-vous corrigé dans le plan de Claude ?</Bullet>
-        <Bullet size={24}>La Skill s’est-elle déclenchée seule ? Les hooks ont-ils bloqué quelque chose ?</Bullet>
+        <Bullet size={24}>/livrer a-t-elle tenu ses étapes ? La Skill et les hooks se sont-ils déclenchés ?</Bullet>
         <Bullet size={24}>Qu’a trouvé le relecteur que vous n’aviez pas vu ?</Bullet>
         <Bullet size={24}>Combien de temps, et combien d’interventions de votre part ?</Bullet>
       </div>
@@ -92,13 +94,13 @@ OBJECTIF — Lancer le défi final : tout le harnais au service d’une vraie de
 DIRE — « Dernier atelier : une demande métier, livrée en autonomie, avec tout ce que vous avez construit. Vous êtes le chef de projet : Claude Code fait le travail, vous cadrez et vous vérifiez. »
 
 TRANSITION — « Voici la demande. »`,
-  `⏱ 2 min · BRIEF ATELIER 5 (minuteur 30 min)
+  `⏱ 2 min · BRIEF ATELIER 5 (minuteur 35 min)
 
-OBJECTIF — Lancer le défi : plan, implémentation, relecture, livraison.
+OBJECTIF — Lancer le défi : une fonctionnalité complète, livrée en autonomie avec /livrer et tout le harnais.
 
-DIRE — « La demande d’Oasis Digital : détecter la langue, l’afficher, et router les demandes en anglais vers l’équipe Europe. Quatre temps : le plan en mode Plan, que vous corrigez ; l’implémentation, où la Skill et les hooks doivent jouer leur rôle ; le routage comme règle métier testée ; et la relecture par votre sous-agent. Trente minutes. »
+DIRE — « Voici la demande d’Oasis Digital. Vous êtes le chef de projet : lancez /livrer avec la demande, corrigez le plan, et laissez Claude Code faire, sous vos hooks, avec vos Skills et votre relecteur. La règle : la langue et l’équipe sont calculées par le code Java, pas demandées au modèle. »
 
-ANIMATION — Lancer le minuteur. Point d’étape à 14 h 45. Retard sur l’Atelier 4 : reprise A4.5 d’abord (2 minutes).
+ANIMATION — Lancer le minuteur. Point d’étape à 14 h 45. Retard sur l’Atelier 4 : reprise A4.4 d’abord (2 minutes).
 
 TRANSITION — « Qui veut nous montrer sa session ? »`,
   `⏱ 8 min · RESTITUTION FINALE (2–3 volontaires, minuteur 3 min chacun)

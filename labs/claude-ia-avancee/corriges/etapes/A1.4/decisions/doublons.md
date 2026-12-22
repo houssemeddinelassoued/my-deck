@@ -1,6 +1,6 @@
 # Décision · détecter les demandes en double
 
-Atelier 1, étape A1.4. Trois conceptions produites par Claude (plan explicite, puis comparaison), notées sur nos critères.
+Atelier 1, étape A1.4. Trois conceptions produites par Claude Code en mode Plan, notées sur nos critères.
 
 ## Piste A
 Hachage du texte normalisé (minuscules, espaces réduits) + e-mail. Simple, déterministe, gratuit.

@@ -22,7 +22,7 @@ ZIP_LABS = os.path.join(RACINE, "slides", "claude-ia-avancee-developpeurs", "ass
 ZIP_CORRIGES = os.path.join(LABS, "Corriges-formateur-guichet-claude.zip")
 
 # Dossiers jamais copiés (dépendances, builds, caches, dépôt git local).
-DOSSIERS_EXCLUS = {".git", "node_modules", ".venv", "__pycache__", ".pytest_cache", "target", "bin", "obj", "generations", ".idea", ".vscode"}
+DOSSIERS_EXCLUS = {".git", "node_modules", "target", "dist", "generations", ".idea", ".vscode"}
 # Fichiers personnels ou produits pendant les ateliers (cf. .gitignore du dépôt).
 FICHIERS_EXCLUS = [".env", ".guichet-stack", "*.db", "*.db-*", "*.log", "couts-api.csv", "resultats.csv", "CLAUDE.local.md", "settings.local.json", "*.pyc", ".DS_Store", "Thumbs.db"]
 

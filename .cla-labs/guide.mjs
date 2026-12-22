@@ -4,6 +4,7 @@
 // Sources : guichet-claude/ateliers/A*.md (énoncés, source unique), ateliers/BONUS-docker.md (dans l’annexe E)
 // et .cla-labs/guide-annexes.md (annexes A à G). Impression : Chrome via playwright-core.
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 
@@ -184,7 +185,7 @@ const pageAtelier = (a) => `
   <header>
     <div class="num"><span>ATELIER</span><b>${a.n}</b></div>
     <div class="ttl">
-      <div class="kick">Fil rouge Guichet · 4 stacks</div>
+      <div class="kick">Fil rouge Guichet · Claude Code · Java + TypeScript</div>
       <h2>${inline(a.titre)}</h2>
       <div class="chips">${chips(a.meta)}<span class="chip">énoncé : ateliers/${a.fichier}</span></div>
     </div>
@@ -239,13 +240,13 @@ const html = `<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>
   <div class="kicker">Formation · 2 jours · présentiel</div>
   <h1>Claude<span>L’IA avancée pour les développeurs</span></h1>
   <p class="sub">Guide des ateliers<br>et annexes A à G</p>
-  <div class="tiles"><span>Fil rouge : Guichet</span><span>Java · TypeScript · Python · .NET</span><span>6 ateliers individuels + bonus</span><span>21 et 22 décembre 2026</span></div>
+  <div class="tiles"><span>Fil rouge : Guichet</span><span>Backend Java · frontend TypeScript</span><span>6 ateliers individuels + bonus</span><span>21 et 22 décembre 2026</span></div>
   <div class="who">Houssem Eddine LASSOUED<small>Formateur · GoMyCode × Wevioo</small></div>
   <div class="foot">${VERSION} · dépôt <code>guichet-claude</code> · ce guide est aussi à la racine du dépôt</div>
 </section>
 <section class="intro">
   <h2>Mode d’emploi</h2>
-  <p>Pendant deux jours, vous construisez <strong>Guichet</strong>, le portail des demandes d’<strong>Oasis Digital</strong>, une ESN fictive : un formulaire web libre → Claude extrait et qualifie la demande → des garde-fous vérifient → la demande arrive dans une base SQLite, visible dans un tableau de bord. La même application existe en <strong>4 stacks</strong> (Java, TypeScript, Python, .NET), avec les mêmes étapes, les mêmes tests et les mêmes reprises : prenez celle de votre projet. Tout est fictif, aucune donnée réelle.</p>
+  <p>Pendant deux jours, vous construisez <strong>Guichet</strong>, le portail de support client d’<strong>Oasis Digital</strong>, une ESN fictive qui maintient les applications d’une vingtaine d’entreprises : un formulaire web libre → Claude extrait et qualifie la demande → des garde-fous vérifient → la demande arrive dans une base SQLite, visible dans un tableau de bord. Le backend est en <strong>Java 21</strong>, le frontend en <strong>TypeScript</strong> (avec HTML et CSS). Le fil conducteur : <strong>Claude Code</strong>, dont chaque atelier ajoute une pièce (CLAUDE.md, permissions, hooks, skills, MCP, sous-agents, plugin). Tout est fictif, aucune donnée réelle.</p>
   <div class="toc">${toc}</div>
   <h3>Démarrer</h3>${md(readme['Démarrer'])}
       <h3>Les commandes de tous les jours</h3>
@@ -302,8 +303,9 @@ const trop = await p.evaluate(() =>
     .map((e) => `${e.tagName.toLowerCase()}.${e.className} « ${(e.textContent || '').trim().slice(0, 50)} »`),
 );
 if (trop.length) console.log(`⚠ débordement horizontal (le PDF serait réduit) :\n  ${trop.join('\n  ')}`);
+const TEMP_PDF = path.join(os.tmpdir(), `guide-cla-${process.pid}.pdf`);
 await p.pdf({
-  path: SORTIE_PDF,
+  path: TEMP_PDF,
   format: 'A4',
   printBackground: true,
   preferCSSPageSize: true,
@@ -315,6 +317,13 @@ await p.pdf({
     '<div style="width:100%;padding:0 13mm;font:6.5pt Segoe UI,sans-serif;color:#6e6e7a;display:flex;justify-content:space-between"><span>Guide des ateliers · Claude, l’IA avancée pour les développeurs · GoMyCode × Wevioo</span><span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>',
 });
 await b.close();
-fs.copyFileSync(SORTIE_PDF, path.join(DEPOT, path.basename(SORTIE_PDF))); // aussi à la racine du dépôt participant
-const pages = (fs.readFileSync(SORTIE_PDF, 'latin1').match(/\/Type\s*\/Page[^s]/g) || []).length;
-console.log('pdf', path.relative(RACINE, SORTIE_PDF), `${pages} pages, ${Math.round(fs.statSync(SORTIE_PDF).size / 1024)} Ko (+ copie dans guichet-claude/)`);
+// Le PDF va à la racine du dépôt participant ET dans le dossier formateur ; un fichier ouvert dans un lecteur PDF est signalé, pas bloquant.
+for (const cible of [path.join(DEPOT, path.basename(SORTIE_PDF)), SORTIE_PDF]) {
+  try {
+    fs.copyFileSync(TEMP_PDF, cible);
+  } catch (e) {
+    console.log(`⚠ ${path.relative(RACINE, cible)} non remplacé (${e.code}) : fermez-le dans votre lecteur PDF, puis relancez.`);
+  }
+}
+const pages = (fs.readFileSync(TEMP_PDF, 'latin1').match(/\/Type\s*\/Page[^s]/g) || []).length;
+console.log('pdf', path.relative(RACINE, SORTIE_PDF), `${pages} pages, ${Math.round(fs.statSync(TEMP_PDF).size / 1024)} Ko (+ copie dans guichet-claude/)`);

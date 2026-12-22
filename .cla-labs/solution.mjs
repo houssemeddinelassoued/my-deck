@@ -10,8 +10,8 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const DEPOT = path.join(ROOT, 'labs', 'claude-ia-avancee', 'guichet-claude');
 export const CORRIGES = path.join(ROOT, 'labs', 'claude-ia-avancee', 'corriges', 'etapes');
-export const ETAPES = ['A1.1', 'A1.2', 'A1.3', 'A1.4', 'A2.1', 'A2.2', 'A2.3', 'A2.4', 'A2.5', 'A3.1', 'A3.2', 'A3.3', 'A3.4', 'A3.5', 'A4.1', 'A4.2', 'A4.3', 'A4.4', 'A4.5', 'A5'];
-const EXCLUS = new Set(['node_modules', '.venv', 'target', 'bin', 'obj', '__pycache__', '.pytest_cache', '.git', 'generations']);
+export const ETAPES = ['A1.1', 'A1.2', 'A1.3', 'A1.4', 'A2.1', 'A2.2', 'A2.3', 'A2.4', 'A2.5', 'A3.1', 'A3.2', 'A3.3', 'A3.4', 'A4.1', 'A4.2', 'A4.3', 'A4.4', 'A5'];
+const EXCLUS = new Set(['node_modules', 'target', 'dist', '.git', 'generations']);
 
 export function copier(src, dst) {
   fs.mkdirSync(dst, { recursive: true });

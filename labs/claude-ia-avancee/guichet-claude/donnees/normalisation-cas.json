@@ -1,5 +1,5 @@
 {
-  "_lisezmoi": "24 cas de l'Atelier 1, partagés par les 4 stacks. Date de référence (aujourdhui) : 2026-11-14.",
+  "_lisezmoi": "24 cas de l'Atelier 1 (étape A1.2), lus par les tests JUnit du backend. Date de référence (aujourdhui) : 2026-11-14.",
   "aujourdhui": "2026-11-14",
   "cas": [
     { "categorie": "telephone", "entree": "22 333 444", "attendu": "+21622333444" },

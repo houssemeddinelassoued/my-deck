@@ -25,27 +25,58 @@ import formateur from '@assets/houssem-formateur.png';
 import logoGoMyCode from '@assets/gomycode/logo-gomycode.png';
 import logoWevioo from './assets/logos/logo-wevioo.png';
 import logoNationalQuantum from '@assets/national-quantum/logo-national-quantum.png';
+import clientLogo_docaposte from '@assets/clients/docaposte.svg';
+import clientLogo_freelanceProvider from '@assets/clients/freelance-provider.png';
+import clientLogo_atos from '@assets/clients/atos.png';
+import clientLogo_sogeti from '@assets/clients/sogeti.svg';
+import clientLogo_sanofi from '@assets/clients/sanofi.svg';
+import clientLogo_nasa from '@assets/clients/nasa.svg';
+import clientLogo_skillsoft from '@assets/clients/skillsoft.svg';
+import clientLogo_globalKnowledge from '@assets/clients/global-knowledge.svg';
+import clientLogo_computacenter from '@assets/clients/computacenter.png';
+import clientLogo_esprit from '@assets/clients/esprit.svg';
+import clientLogo_studi from '@assets/clients/studi.svg';
+import clientLogo_elitek from '@assets/clients/elitek.svg';
+import clientLogo_plb from '@assets/clients/plb.svg';
+import clientLogo_spark from '@assets/clients/spark.svg';
+import clientLogo_weeLearn from '@assets/clients/wee-learn.png';
+import clientLogo_gdg from '@assets/clients/gdg.png';
+import clientLogo_wecode from '@assets/clients/wecode.png';
+import clientLogo_droidcon from '@assets/clients/droidcon.png';
+import clientLogo_waves from '@assets/clients/waves.png';
+import clientLogo_iace from '@assets/clients/iace.png';
+import clientLogo_millenia from '@assets/clients/millenia.png';
+import clientLogo_gark from '@assets/clients/gark.png';
+import clientLogo_giz from '@assets/clients/giz.svg';
+import clientLogo_fuzyo from '@assets/clients/fuzyo.svg';
+import clientLogo_shoppmoney from '@assets/clients/shoppmoney.svg';
+import clientLogo_tunisieTelecom from '@assets/clients/tunisie-telecom.svg';
+import clientLogo_fitec from '@assets/clients/fitec.png';
+import clientLogo_omicrone from '@assets/clients/omicrone.png';
+import clientLogo_gfa from '@assets/clients/gfa.png';
+import clientLogo_sotetel from '@assets/clients/sotetel.png';
+import clientLogo_mercyCorps from '@assets/clients/mercy-corps.webp';
 
 // Every colour below is editable from the Design panel (D). Keys beyond
 // bg / text / accent become CSS variables --osd-<key> (camelCase → kebab),
 // read by the palette `C` further down; `logos` drive the footer strip.
 export const design: DesignSystem = {
   palette: {
-    bg: '#F7F7F8',
-    text: '#141418',
-    accent: '#C4161C',
-    accent2: '#E31E26',
-    accentDark: '#8E1B2E',
-    dark: '#18181D',
-    soft: '#3D3D47',
-    muted: '#6E6E7A',
+    bg: '#F4F7F9',
+    text: '#2B2F33',
+    accent: '#1F78C1',
+    accent2: '#3D9FCB',
+    accentDark: '#1A65A3',
+    dark: '#2B2F33',
+    soft: '#4B545B',
+    muted: '#77818A',
     card: '#FFFFFF',
-    panel: '#EFEFF2',
-    rule: '#E3E3E8',
-    info: '#0E9AAE',
-    success: '#0E9F6E',
-    warning: '#F2A20C',
-    danger: '#D9480F',
+    panel: '#EAF0F4',
+    rule: '#DCE3E8',
+    info: '#22A6B3',
+    success: '#3A9F45',
+    warning: '#FFD000',
+    danger: '#E0573D',
   },
   logos: { client: true, provider: true, nationalQuantum: false },
   labels: {
@@ -66,16 +97,16 @@ export const design: DesignSystem = {
     'logos.nationalQuantum': 'National Quantum',
   },
   fonts: {
-    display: '"Montserrat", "Segoe UI", system-ui, sans-serif',
-    body: '"Open Sans", "Segoe UI", system-ui, -apple-system, sans-serif',
+    display: '"Barlow Condensed", "Arial Narrow", "Segoe UI", sans-serif',
+    body: '"Barlow", "Segoe UI", system-ui, -apple-system, sans-serif',
   },
-  typeScale: { hero: 112, body: 28 },
+  typeScale: { hero: 128, body: 28 },
   radius: 18,
 };
 
 // ─── Webfonts (module-level, slide-keyed) ───────────────────────────────────
 const FONT_HREF =
-  'https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,500;0,600;0,700;0,800;1,700&family=Open+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;700&display=swap';
+  'https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Barlow+Condensed:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap';
 const FONT_LINK_ID = 'osd-webfont-claude-ia-avancee-developpeurs';
 if (typeof document !== 'undefined') {
   let link = document.getElementById(FONT_LINK_ID) as HTMLLinkElement | null;
@@ -141,7 +172,7 @@ const MOD_TITLES: Record<number, string> = {
   1: 'Au-delà des bases',
   2: 'Prompt engineering avancé',
   3: 'Harness engineering',
-  4: 'API, tool use et automatisation',
+  4: 'API, tool use, Skills et MCP',
   5: 'Agents et Claude Code',
   6: 'Défi final',
   10: 'Jour 2 · Reprise',
@@ -149,32 +180,67 @@ const MOD_TITLES: Record<number, string> = {
   13: 'Bonus · Docker et bac à sable',
 };
 
+// Clients and partners shown on the trainer page (no Technologia logo here).
+const CLIENT_LOGOS: [string, string][] = [
+  ['docaposte', clientLogo_docaposte],
+  ['freelance-provider', clientLogo_freelanceProvider],
+  ['atos', clientLogo_atos],
+  ['sogeti', clientLogo_sogeti],
+  ['sanofi', clientLogo_sanofi],
+  ['nasa', clientLogo_nasa],
+  ['skillsoft', clientLogo_skillsoft],
+  ['global-knowledge', clientLogo_globalKnowledge],
+  ['computacenter', clientLogo_computacenter],
+  ['esprit', clientLogo_esprit],
+  ['studi', clientLogo_studi],
+  ['elitek', clientLogo_elitek],
+  ['plb', clientLogo_plb],
+  ['spark', clientLogo_spark],
+  ['wee-learn', clientLogo_weeLearn],
+  ['gdg', clientLogo_gdg],
+  ['wecode', clientLogo_wecode],
+  ['droidcon', clientLogo_droidcon],
+  ['waves', clientLogo_waves],
+  ['iace', clientLogo_iace],
+  ['millenia', clientLogo_millenia],
+  ['gark', clientLogo_gark],
+  ['giz', clientLogo_giz],
+  ['fuzyo', clientLogo_fuzyo],
+  ['shoppmoney', clientLogo_shoppmoney],
+  ['tunisie-telecom', clientLogo_tunisieTelecom],
+  ['fitec', clientLogo_fitec],
+  ['omicrone', clientLogo_omicrone],
+  ['gfa', clientLogo_gfa],
+  ['sotetel', clientLogo_sotetel],
+  ['mercy-corps', clientLogo_mercyCorps],
+];
+
 // ─── Palette — driven by the design tokens (Design panel) ──────────────────
-// `tv('accent2', '#E31E26')` → var(--osd-accent2, #E31E26). Derived shades use
+// `tv('accent2', '#3D9FCB')` → var(--osd-accent2, #3D9FCB). Derived shades use
 // color-mix, so changing one token in the panel recolours the whole family.
 const tv = (key: string, fallback: string) =>
   `var(--osd-${key.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase()}, ${fallback})`;
 const mix = (c: string, pct: number, other = 'white') => `color-mix(in srgb, ${c} ${pct}%, ${other})`;
 
 const C = {
-  ink: tv('text', '#141418'),
-  soft: tv('soft', '#3D3D47'),
-  muted: tv('muted', '#6E6E7A'),
-  faint: mix(tv('muted', '#6E6E7A'), 55),
-  rule: tv('rule', '#E3E3E8'),
-  panel: tv('panel', '#EFEFF2'),
+  ink: tv('text', '#2B2F33'),
+  soft: tv('soft', '#4B545B'),
+  muted: tv('muted', '#77818A'),
+  faint: mix(tv('muted', '#77818A'), 55),
+  rule: tv('rule', '#DCE3E8'),
+  panel: tv('panel', '#EAF0F4'),
   card: tv('card', '#FFFFFF'),
-  navy: tv('dark', '#18181D'),
-  electric: tv('accent2', '#E31E26'),
-  blue: tv('accent', '#C4161C'),
-  teal: tv('info', '#0E9AAE'),
-  green: tv('success', '#0E9F6E'),
-  yellow: tv('warning', '#F2A20C'),
-  amber: mix(tv('warning', '#F2A20C'), 88, 'black'),
-  coral: tv('danger', '#D9480F'),
-  violet: tv('accent-dark', '#8E1B2E'),
-  plum: mix(tv('accent-dark', '#8E1B2E'), 78, 'black'),
-  pink: mix(tv('accent2', '#E31E26'), 72),
+  navy: tv('dark', '#2B2F33'),
+  electric: tv('accent2', '#3D9FCB'),
+  blue: tv('accent', '#1F78C1'),
+  teal: tv('info', '#22A6B3'),
+  green: tv('success', '#3A9F45'),
+  yellow: tv('warning', '#FFD000'),
+  amber: mix(tv('warning', '#FFD000'), 88, 'black'),
+  coral: tv('danger', '#E0573D'),
+  violet: tv('accent-dark', '#1A65A3'),
+  plum: mix(tv('accent-dark', '#1A65A3'), 78, 'black'),
+  pink: mix(tv('accent2', '#3D9FCB'), 72),
 };
 
 // Light tint / border / deep text of one colour.
@@ -206,11 +272,15 @@ const STRONG: Record<Tone, string> = {
 };
 
 const G = {
+  // Technologia-style brand squares: blue → aqua, green, yellow.
+  sqBlue: 'linear-gradient(135deg, #2A74BF 0%, #3D9FCB 55%, #6CCBD0 100%)',
+  sqGreen: 'linear-gradient(135deg, #0F9A4A 0%, #47A83F 60%, #7DB83A 100%)',
+  sqYellow: 'linear-gradient(135deg, #FFE24D 0%, #FFD000 55%, #F4B400 100%)',
   blue: `linear-gradient(120deg, ${C.blue} 0%, ${C.electric} 100%)`,
   navy: `linear-gradient(160deg, ${C.navy} 0%, ${mix(C.navy, 84)} 100%)`,
   violet: `linear-gradient(120deg, ${C.violet} 0%, ${C.pink} 100%)`,
   green: `linear-gradient(120deg, ${C.green} 0%, ${C.teal} 100%)`,
-  brand: `linear-gradient(90deg, ${C.navy} 0%, ${C.electric} 55%, ${C.violet} 100%)`,
+  brand: `linear-gradient(90deg, ${C.blue} 0%, ${C.electric} 55%, #6CCBD0 100%)`,
 };
 
 const display = 'var(--osd-font-display)';
@@ -222,8 +292,8 @@ const EASE_OUT = 'cubic-bezier(0, 0, 0.2, 1)';
 const EASE_IN = 'cubic-bezier(0.4, 0, 1, 1)';
 const EASE_BACK = 'cubic-bezier(0.34, 1.56, 0.64, 1)';
 
-const SHADOW = '0 0 0 1px rgba(20,20,24, 0.06), 0 18px 40px -26px rgba(20,20,24, 0.40)';
-const SHADOW_SM = '0 0 0 1px rgba(20,20,24, 0.07), 0 8px 20px -14px rgba(20,20,24, 0.45)';
+const SHADOW = '0 0 0 1px rgba(20,60,100, 0.06), 0 18px 40px -26px rgba(20,60,100, 0.40)';
+const SHADOW_SM = '0 0 0 1px rgba(20,60,100, 0.07), 0 8px 20px -14px rgba(20,60,100, 0.45)';
 
 // ─── Small helpers ──────────────────────────────────────────────────────────
 // CSS custom properties as inline style (React's CSSProperties has no index signature).
@@ -250,6 +320,14 @@ const k = (name: string) => `${P}-${name}`;
 const at = (n: number) => `.${P}-page:has([data-osd-step="revealed"] > .${P}-k${n})`;
 
 // Entrance animations — play each time the page becomes the active page.
+CSS.push(`
+@keyframes ${P}-sqa{from{opacity:0;transform:translate(-46px,-46px)}to{opacity:1;transform:none}}
+@keyframes ${P}-sqb{from{opacity:0;transform:translate(46px,46px)}to{opacity:1;transform:none}}
+@keyframes ${P}-sqc{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+.${P}-live .${P}-sqa{animation:${P}-sqa 1100ms cubic-bezier(0.22, 1, 0.36, 1) var(--d,0ms) both}
+.${P}-live .${P}-sqb{animation:${P}-sqb 1100ms cubic-bezier(0.22, 1, 0.36, 1) var(--d,0ms) both}
+.${P}-live .${P}-sqc{animation:${P}-sqc 800ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--d,0ms) + 700ms) both}
+`);
 const A = {
   in: k('in'),
   fade: k('in-fade'),
@@ -283,6 +361,7 @@ const b = {
   dim: (n: number) => k(`dm${n}`), // fades back to 28 %
   off: (n: number) => k(`of${n}`), // disappears
   hi: (n: number) => k(`hi${n}`), // highlight ring + lift
+  ul: (n: number) => k(`ul${n}`), // text always visible, red wavy underline appears
 };
 
 CSS.push(`
@@ -825,16 +904,53 @@ const IconTile = ({
   </div>
 );
 
-// ─── Brand motif: red « drop » mark, black slabs, outlined frames ──────────
-// A rounded square with one sharp corner (echoes the red O of the provider
-// logo without copying it). Used as bullet / header ornament.
-const Mark = ({ h = 22, color = C.electric, cls, style }: { h?: number; color?: string; cls?: string; style?: CSSProperties }) => (
-  <span
-    aria-hidden
-    className={cls}
-    style={{ display: 'block', flex: 'none', width: h, height: h, borderRadius: `${h / 2}px ${h / 2}px ${h / 2}px ${h * 0.12}px`, background: color, transform: 'rotate(45deg) scale(.82)', ...style }}
-  />
-);
+// ─── Brand motif: overlapping squares (Technologia style, no logo) ─────────
+// Blue square top-left, yellow square bottom-right, green where they overlap.
+// Square corners everywhere — never round them.
+const Squares = ({
+  s: sz,
+  x,
+  y,
+  anim = true,
+  delay = 0,
+  cls,
+  style,
+  children,
+}: {
+  s: number;
+  x: number;
+  y: number;
+  anim?: boolean;
+  delay?: number;
+  cls?: string;
+  style?: CSSProperties;
+  children?: ReactNode;
+}) => {
+  const o = Math.round(sz * 0.33);
+  return (
+    <div className={cls} style={{ position: 'absolute', left: x, top: y, width: sz + o, height: sz + o, ...style }}>
+      <div className={anim ? k('sqb') : undefined} style={{ position: 'absolute', left: o, top: o, width: sz, height: sz, background: G.sqYellow, ...dl(delay) }} />
+      <div className={anim ? k('sqa') : undefined} style={{ position: 'absolute', left: 0, top: 0, width: sz, height: sz, background: G.sqBlue, ...dl(delay) }} />
+      <div className={anim ? k('sqc') : undefined} style={{ position: 'absolute', left: o, top: o, width: sz - o, height: sz - o, background: G.sqGreen, ...dl(delay) }} />
+      {children}
+    </div>
+  );
+};
+
+// Tiny static version used as a bullet / header mark.
+const MiniSquares = ({ size = 22 }: { size?: number }) => {
+  const sq = Math.round(size * 0.75);
+  const o = size - sq;
+  return (
+    <span aria-hidden style={{ position: 'relative', display: 'inline-block', flex: 'none', width: size, height: size }}>
+      <span style={{ position: 'absolute', left: o, top: o, width: sq, height: sq, background: '#FFD000' }} />
+      <span style={{ position: 'absolute', left: 0, top: 0, width: sq, height: sq, background: '#3D9FCB' }} />
+      <span style={{ position: 'absolute', left: o, top: o, width: sq - o, height: sq - o, background: '#3A9F45' }} />
+    </span>
+  );
+};
+const Mark = ({ h = 22 }: { h?: number; color?: string; cls?: string; style?: CSSProperties }) => <MiniSquares size={h} />;
+const MiniMark = ({ size = 22 }: { size?: number }) => <MiniSquares size={size} />;
 
 // Partner logos (both PNGs have a white ground: always shown on a white plate).
 const LogoImg = ({ src, alt, h }: { src: string; alt: string; h: number }) => (
@@ -843,7 +959,7 @@ const LogoImg = ({ src, alt, h }: { src: string; alt: string; h: number }) => (
 const LogoPlate = ({ which = 'both', h = 56, pad = 18, cls, style }: { which?: 'both' | 'provider' | 'client'; h?: number; pad?: number; cls?: string; style?: CSSProperties }) => (
   <div
     className={cls}
-    style={{ display: 'inline-flex', alignItems: 'center', gap: pad * 1.4, padding: `${pad * 0.7}px ${pad * 1.3}px`, background: '#fff', borderRadius: 18, boxShadow: SHADOW_SM, ...style }}
+    style={{ display: 'inline-flex', alignItems: 'center', gap: pad * 1.4, padding: `${pad * 0.7}px ${pad * 1.3}px`, background: '#fff', borderRadius: 4, boxShadow: SHADOW_SM, ...style }}
   >
     {which !== 'client' ? <LogoImg src={logoGoMyCode} alt={PROVIDER} h={h * 0.62} /> : null}
     {which === 'both' ? <span style={{ width: 2, alignSelf: 'stretch', background: C.rule, margin: `${pad * 0.3}px 0` }} /> : null}
@@ -851,78 +967,13 @@ const LogoPlate = ({ which = 'both', h = 56, pad = 18, cls, style }: { which?: '
   </div>
 );
 
-// Black rounded slab (cover / section pages).
-const Slab = ({
-  x,
-  y,
-  w,
-  h,
-  r = 44,
-  cls,
-  style,
-  children,
-}: {
-  x: number;
-  y: number;
-  w: number;
-  h: number;
-  r?: number;
-  cls?: string;
-  style?: CSSProperties;
-  children?: ReactNode;
-}) => (
-  <div
-    className={cls}
-    style={{
-      position: 'absolute',
-      left: x,
-      top: y,
-      width: w,
-      height: h,
-      borderRadius: r,
-      background: G.navy,
-      boxShadow: '0 30px 60px -30px rgba(20,20,24,.55)',
-      ...style,
-    }}
-  >
-    {children}
-  </div>
-);
-
-// Outlined rounded frame (decorative, peeks from the edges).
-const Outline = ({
-  x,
-  y,
-  w,
-  h,
-  r = 34,
-  color = C.navy,
-  cls,
-  style,
-}: {
-  x: number;
-  y: number;
-  w: number;
-  h: number;
-  r?: number;
-  color?: string;
-  cls?: string;
-  style?: CSSProperties;
-}) => (
-  <div
-    className={cls}
-    style={{ position: 'absolute', left: x, top: y, width: w, height: h, borderRadius: r, boxShadow: `inset 0 0 0 2.5px ${color}`, ...style }}
-  />
-);
-
-// Tiny mark used as a bullet / header ornament.
-const MiniMark = ({ size = 22 }: { size?: number }) => <Mark h={Math.round(size * 0.78)} color={C.electric} />;
-
+// Brand stripe (8 px, top of every page): blue → aqua, flat green, yellow.
 const BrandStripe = () => (
-  <>
-    <div style={{ position: 'absolute', left: 0, top: 0, right: 0, height: 7, background: G.brand }} />
-    <div style={{ position: 'absolute', left: 0, top: 7, bottom: 0, width: 16, background: C.navy, borderRadius: '0 16px 16px 0' }} />
-  </>
+  <div style={{ position: 'absolute', left: 0, top: 0, right: 0, height: 8, display: 'flex', zIndex: 2 }}>
+    <div style={{ flex: 6, background: 'linear-gradient(90deg, #2A74BF, #6CCBD0)' }} />
+    <div style={{ flex: 2, background: '#3A9F45' }} />
+    <div style={{ flex: 3, background: G.sqYellow }} />
+  </div>
 );
 
 // ─── Frame: header (module + day progress), footer (logo + page), beats ─────
@@ -984,9 +1035,9 @@ const KindBadge = ({ kind }: { kind: Kind }) => {
         alignItems: 'center',
         gap: 8,
         padding: '5px 14px 5px 10px',
-        borderRadius: 8,
+        borderRadius: 4,
         background: STRONG[kd.tone],
-        color: '#fff',
+        color: kd.tone === 'yellow' ? C.ink : '#fff',
         fontFamily: display,
         fontWeight: 700,
         fontSize: 17,
@@ -1029,20 +1080,20 @@ const ProgSq = ({ n, mod, text }: { n: number; mod: number; text?: string }) => 
       onPointerDown={(e) => e.stopPropagation()}
       style={{
         position: 'relative',
-        minWidth: 34,
-        height: 30,
+        minWidth: 36,
+        height: 34,
         padding: '0 6px',
         boxSizing: 'border-box',
-        borderRadius: 8,
+        borderRadius: 0,
         display: 'inline-flex',
         alignItems: 'center',
         justifyContent: 'center',
         fontFamily: display,
         fontWeight: 700,
-        fontSize: 15,
+        fontSize: 18,
         cursor: live && target !== undefined ? 'pointer' : 'default',
-        background: now ? C.electric : past ? mix(C.electric, 17) : 'transparent',
-        color: now ? '#fff' : past ? C.electric : C.faint,
+        background: now ? C.blue : past ? mix(C.blue, 19) : 'transparent',
+        color: now ? '#fff' : past ? C.blue : C.faint,
         boxShadow: now || past ? 'none' : `inset 0 0 0 2px ${C.rule}`,
       }}
     >
@@ -1066,7 +1117,7 @@ CSS.push(`
 `);
 
 const ProgLabel = ({ children }: { children: ReactNode }) => (
-  <span style={{ fontFamily: display, fontWeight: 700, fontSize: 15, letterSpacing: '0.12em', color: C.muted, margin: '0 6px 0 4px' }}>{children}</span>
+  <span style={{ fontFamily: display, fontWeight: 700, fontSize: 18, letterSpacing: '0.12em', color: C.muted, margin: '0 6px 0 4px' }}>{children}</span>
 );
 
 // Jour 1 : M1–M3 · Jour 2 : M4–M6.
@@ -1101,11 +1152,11 @@ const Header = ({ mod, label, kind }: { mod: number; label?: string; kind?: Kind
       <span
         style={{
           fontFamily: display,
-          fontWeight: 700,
-          fontSize: 19,
-          letterSpacing: '0.1em',
+          fontWeight: 600,
+          fontSize: 23,
+          letterSpacing: '0.14em',
           textTransform: 'uppercase',
-          color: C.navy,
+          color: C.ink,
         }}
       >
         {label ??
@@ -1205,7 +1256,7 @@ const Frame = ({
           inset: 0,
           pointerEvents: 'none',
           background:
-            `radial-gradient(ellipse 55% 50% at 10% 6%, rgba(255,255,255,0.95), rgba(255,255,255,0) 70%), radial-gradient(ellipse 45% 45% at 100% 100%, ${mix(C.violet, 7, 'transparent')}, transparent 70%), radial-gradient(ellipse 40% 40% at 100% 0%, ${mix(C.electric, 5, 'transparent')}, transparent 70%)`,
+            'radial-gradient(ellipse 60% 55% at 12% 8%, rgba(255,255,255,0.9), rgba(255,255,255,0) 70%), radial-gradient(ellipse 50% 50% at 100% 100%, rgba(108,203,208,0.10), rgba(108,203,208,0) 70%)',
         }}
       />
       {chrome ? <BrandStripe /> : null}
@@ -1220,8 +1271,8 @@ const Frame = ({
 // ─── Typography ─────────────────────────────────────────────────────────────
 const Title = ({
   children,
-  top = 104,
-  size = 54,
+  top = 100,
+  size = 64,
   w = 1680,
   cls,
 }: {
@@ -1240,11 +1291,11 @@ const Title = ({
       margin: 0,
       maxWidth: w,
       fontFamily: display,
-      fontWeight: 800,
+      fontWeight: 700,
       fontSize: size,
-      lineHeight: 1.12,
-      letterSpacing: '-0.01em',
-      color: C.navy,
+      lineHeight: 1.08,
+      letterSpacing: '-0.005em',
+      color: C.ink,
     }}
   >
     {children}
@@ -1304,7 +1355,7 @@ const Strong = ({ children, c = C.blue }: { children: ReactNode; c?: string }) =
 );
 
 // Uppercase condensed label.
-const Eyebrow = ({ children, c = C.electric, size = 22, cls, style }: { children: ReactNode; c?: string; size?: number; cls?: string; style?: CSSProperties }) => (
+const Eyebrow = ({ children, c = C.blue, size = 22, cls, style }: { children: ReactNode; c?: string; size?: number; cls?: string; style?: CSSProperties }) => (
   <div
     className={cls}
     style={{
@@ -1342,7 +1393,7 @@ const Bullet = ({
         width: Math.round(size * 0.42),
         height: Math.round(size * 0.42),
         marginTop: Math.round((size * 1.4 - size * 0.42) / 2),
-        borderRadius: Math.round(size * 0.12),
+        borderRadius: 0,
         background: STRONG[tone],
       }}
     />
@@ -1361,9 +1412,9 @@ const Num = ({ n, tone = 'blue', size = 48, cls, style }: { n: number | string; 
       display: 'inline-flex',
       alignItems: 'center',
       justifyContent: 'center',
-      borderRadius: Math.round(size * 0.24),
+      borderRadius: 0,
       background: STRONG[tone],
-      color: '#fff',
+      color: tone === 'yellow' ? C.ink : '#fff',
       fontFamily: display,
       fontWeight: 800,
       fontSize: Math.round(size * 0.5),
@@ -1852,7 +1903,7 @@ const Btn = ({
       padding: `${Math.round(size * 0.55)}px ${Math.round(size * 1.05)}px`,
       borderRadius: 12,
       border: 'none',
-      boxShadow: ghost ? `inset 0 0 0 2px ${STRONG[tone]}` : '0 6px 16px -10px rgba(20,20,24,.6)',
+      boxShadow: ghost ? `inset 0 0 0 2px ${STRONG[tone]}` : '0 6px 16px -10px rgba(20,60,100,.6)',
       background: ghost ? '#fff' : STRONG[tone],
       color: ghost ? T[tone].fg : tone === 'yellow' ? C.ink : '#fff',
       cursor: disabled ? 'default' : 'pointer',
@@ -1986,10 +2037,10 @@ const LETTERS = 'ABCDEF';
 
 CSS.push(`
 .${P}-q-opt{display:flex;align-items:center;gap:22px;width:100%;min-height:92px;box-sizing:border-box;padding:10px 22px 10px 14px;
-  border:none;border-radius:16px;background:#fff;box-shadow:inset 0 0 0 2px ${C.rule},0 8px 20px -16px rgba(20,20,24,.5);
+  border:none;border-radius:16px;background:#fff;box-shadow:inset 0 0 0 2px ${C.rule},0 8px 20px -16px rgba(20,60,100,.5);
   font-family:${body};font-size:28px;line-height:1.3;color:${C.ink};text-align:left;cursor:pointer;
   transition:box-shadow 300ms ${EASE},background-color 300ms ${EASE},transform 200ms ${EASE}}
-.${P}-q-opt:hover{box-shadow:inset 0 0 0 3px ${T.blue.bd},0 12px 24px -16px rgba(20,20,24,.55);transform:translateX(4px)}
+.${P}-q-opt:hover{box-shadow:inset 0 0 0 3px ${T.blue.bd},0 12px 24px -16px rgba(20,60,100,.55);transform:translateX(4px)}
 .${P}-q-letter{flex:none;width:58px;height:58px;display:flex;align-items:center;justify-content:center;border-radius:12px;
   background:${T.grey.bg};color:${C.soft};font-family:${display};font-weight:700;font-size:32px;transition:all 300ms ${EASE}}
 .${P}-q-mark{flex:none;width:52px;height:52px;border-radius:999px;display:flex;align-items:center;justify-content:center;
@@ -2359,7 +2410,7 @@ const Drag = ({
         padding: '12px 18px 12px 14px',
         background: C.card,
         borderRadius: 12,
-        boxShadow: drag ? `0 0 0 3px ${STRONG[tone]}, 0 24px 40px -18px rgba(20,20,24,.6)` : `inset 5px 0 0 ${STRONG[tone]}, ${SHADOW_SM}`,
+        boxShadow: drag ? `0 0 0 3px ${STRONG[tone]}, 0 24px 40px -18px rgba(20,60,100,.6)` : `inset 5px 0 0 ${STRONG[tone]}, ${SHADOW_SM}`,
         fontSize: size,
         fontWeight: 500,
         lineHeight: 1.25,
@@ -2902,37 +2953,17 @@ const Hotspot = ({
   );
 };
 
-// ─── Formateur portrait (rounded photo + offset outline) ────────────────────
+// ─── Formateur portrait (square photo framed by the brand squares) ─────────
 const Portrait = ({ w = 240, x, y, cls }: { w?: number; x: number; y: number; cls?: string }) => {
   const h = Math.round((w * 275) / 230);
   return (
     <div className={cls} style={{ position: 'absolute', left: x, top: y, width: w, height: h }}>
+      <div className={k('sqb')} style={{ position: 'absolute', left: Math.round(w * 0.2), top: Math.round(h * 0.2), width: w, height: h, background: G.sqYellow }} />
       <div
-        style={{
-          position: 'absolute',
-          left: Math.round(w * 0.1),
-          top: Math.round(w * 0.1),
-          width: w,
-          height: h,
-          borderRadius: 26,
-          boxShadow: `inset 0 0 0 3px ${C.violet}`,
-        }}
+        className={k('sqa')}
+        style={{ position: 'absolute', left: -Math.round(w * 0.14), top: -Math.round(w * 0.14), width: Math.round(w * 0.55), height: Math.round(w * 0.55), background: G.sqBlue }}
       />
-      <img
-        src={formateur}
-        alt={AUTHOR}
-        style={{
-          position: 'relative',
-          display: 'block',
-          width: w,
-          height: h,
-          objectFit: 'cover',
-          borderRadius: 22,
-          border: `4px solid ${C.navy}`,
-          boxSizing: 'border-box',
-          boxShadow: '0 24px 50px -24px rgba(20,20,24,.6)',
-        }}
-      />
+      <img src={formateur} alt={AUTHOR} style={{ position: 'relative', display: 'block', width: w, height: h, objectFit: 'cover', boxShadow: '0 24px 50px -24px rgba(0,0,0,.55)' }} />
     </div>
   );
 };
@@ -2967,34 +2998,32 @@ const Section = ({
   const num = numIn ?? n;
   return (
   <Frame mod={n} chrome={false}>
-    <Slab x={-60} y={-60} w={700} h={1200} r={56} cls={A.left}>
-      <div style={{ position: 'absolute', left: 150, top: 240 }}>
-        <div className={A.in} style={{ fontFamily: display, fontWeight: 700, fontSize: 26, letterSpacing: '0.24em', color: '#C9C9D2', ...dl(300) }}>
-          {n === 13 ? 'HORS PROGRAMME' : num <= 3 ? 'MODULE · JOUR 1' : 'MODULE · JOUR 2'}
-        </div>
-        <div
-          className={A.pop}
-          style={{
-            marginTop: 6,
-            fontFamily: display,
-            fontWeight: 800,
-            fontSize: 300,
-            lineHeight: 1,
-            letterSpacing: '-0.04em',
-            color: '#fff',
-            ...dl(450),
-          }}
-        >
-          {n === 13 ? '+' : pad(num)}
-        </div>
-        <div className={A.grow} style={{ marginTop: 26, width: 150, height: 8, borderRadius: 4, background: G.violet, ...dl(650) }} />
+    <Squares s={430} x={130} y={250}>
+      <div
+        className={A.pop}
+        style={{
+          position: 'absolute',
+          left: 0,
+          top: 0,
+          width: 430,
+          height: 430,
+          padding: '18px 0 0 34px',
+          boxSizing: 'border-box',
+          fontFamily: display,
+          fontWeight: 700,
+          fontSize: 300,
+          lineHeight: 1,
+          color: '#fff',
+          letterSpacing: '-0.02em',
+          ...dl(500),
+        }}
+      >
+        {n === 13 ? '+' : pad(num)}
       </div>
-      <div style={{ position: 'absolute', left: 150, bottom: 150 }}>
-        <LogoPlate which="provider" h={50} pad={14} />
-      </div>
-    </Slab>
-    <Outline x={1480} y={-40} w={520} h={150} r={40} />
-    <Outline x={1700} y={930} w={300} h={200} r={40} color={C.violet} />
+    </Squares>
+    <div className={A.in} style={{ position: 'absolute', left: 130, top: 190, fontFamily: display, fontWeight: 600, fontSize: 26, letterSpacing: '0.2em', color: C.muted, ...dl(300) }}>
+      {n === 13 ? 'HORS PROGRAMME' : num <= 3 ? 'MODULE · JOUR 1' : 'MODULE · JOUR 2'}
+    </div>
     <div style={{ position: 'absolute', left: 760, top: 200, width: 1040 }}>
       <div className={A.in} style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
         <Tag tone="grey" size={22}>
@@ -3007,11 +3036,11 @@ const Section = ({
         style={{
           margin: '24px 0 0',
           fontFamily: display,
-          fontWeight: 800,
-          fontSize: 76,
-          lineHeight: 1.06,
-          letterSpacing: '-0.015em',
-          color: C.navy,
+          fontWeight: 700,
+          fontSize: 96,
+          lineHeight: 1.0,
+          letterSpacing: '-0.01em',
+          color: C.ink,
           ...dl(120),
         }}
       >
@@ -3055,15 +3084,15 @@ const CodeDark = ({
     className={cls}
     style={{
       boxSizing: 'border-box',
-      background: '#17171C',
+      background: '#1F2328',
       borderRadius: 16,
-      boxShadow: '0 22px 44px -26px rgba(20,20,24,.8)',
+      boxShadow: '0 22px 44px -26px rgba(20,60,100,.8)',
       overflow: 'hidden',
       ...style,
     }}
   >
     {file ? (
-      <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '12px 20px', background: '#25252C' }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '12px 20px', background: '#2B3036' }}>
         <span style={{ width: 12, height: 12, borderRadius: 99, background: '#FF5F57' }} />
         <span style={{ width: 12, height: 12, borderRadius: 99, background: '#FEBC2E' }} />
         <span style={{ width: 12, height: 12, borderRadius: 99, background: '#28C840' }} />
@@ -3087,6 +3116,33 @@ const Hole = ({ children }: { children: ReactNode }) => (
   <span style={{ color: '#FFD27A', background: 'rgba(255,210,122,.12)', borderRadius: 6, boxShadow: 'inset 0 0 0 1.5px rgba(255,210,122,.55)', padding: '0 6px' }}>
     [___ {children} ___]
   </span>
+);
+
+for (let n = 1; n <= 12; n++) CSS.push(`.${P}-ul${n}{text-decoration:underline wavy transparent;text-decoration-thickness:2px;text-underline-offset:7px;border-radius:4px;transition:text-decoration-color 400ms ease,background-color 400ms ease}${at(n)} .${P}-ul${n}{text-decoration-color:#FF6B6B;background-color:rgba(255,107,107,.16)}`);
+
+// A hole that reveals its answer on beat n: « [ ① ? ] » becomes the real code, in green.
+for (let n = 1; n <= 12; n++) CSS.push(`.${P}-ha${n}{display:none}${at(n)} .${P}-ha${n}{display:inline}${at(n)} .${P}-hq${n}{display:none}`);
+const HoleAns = ({ n, label, children }: { n: number; label: string; children: ReactNode }) => (
+  <>
+    <span className={k(`hq${n}`)} style={{ color: '#FFD27A', background: 'rgba(255,210,122,.12)', borderRadius: 6, boxShadow: 'inset 0 0 0 1.5px rgba(255,210,122,.55)', padding: '0 6px' }}>
+      [ {n} · {label} ? ]
+    </span>
+    <span className={k(`ha${n}`)} style={{ color: '#9BE29B', background: 'rgba(155,226,155,.13)', borderRadius: 6, boxShadow: 'inset 0 0 0 1.5px rgba(155,226,155,.55)', padding: '0 6px' }}>
+      {children}
+    </span>
+  </>
+);
+
+// One explained answer (numbered, revealed on beat n).
+const AnsCard = ({ n, title, code, children }: { n: number; title: ReactNode; code: ReactNode; children: ReactNode }) => (
+  <div className={b.on(n)} style={{ display: 'flex', gap: 16, alignItems: 'flex-start', padding: '14px 20px', background: C.card, borderRadius: 'var(--osd-radius)', boxShadow: `${SHADOW_SM}, inset 6px 0 0 ${C.green}` }}>
+    <Num n={n} tone="green" size={40} />
+    <div style={{ minWidth: 0 }}>
+      <div style={{ fontSize: 23, fontWeight: 700, color: C.ink, lineHeight: 1.25 }}>{title}</div>
+      <div style={{ marginTop: 4, fontFamily: mono, fontSize: 17, color: T.green.fg, overflowWrap: 'anywhere' }}>{code}</div>
+      <div style={{ marginTop: 4, fontSize: 20, lineHeight: 1.4, color: C.soft }}>{children}</div>
+    </div>
+  </div>
 );
 
 // Mono path chip ("où créer le fichier ?").
@@ -3160,7 +3216,7 @@ const LangBtn = ({ lang, tone = 'blue' }: { lang: string; tone?: Tone }) => {
         fontSize: 20,
         background: on ? STRONG[tone] : C.card,
         color: on ? '#fff' : C.soft,
-        boxShadow: on ? '0 6px 16px -10px rgba(20,20,24,.6)' : `inset 0 0 0 1.5px ${C.rule}`,
+        boxShadow: on ? '0 6px 16px -10px rgba(20,60,100,.6)' : `inset 0 0 0 1.5px ${C.rule}`,
         transition: `all 200ms ${EASE}`,
       }}
     >
@@ -3306,7 +3362,7 @@ const LabPage = ({
       ) : null}
     </div>
     <div style={{ position: 'absolute', left: 120, bottom: 84, display: 'flex', alignItems: 'center', gap: 10, fontSize: 19, color: C.muted }}>
-      <Icon name="code" size={20} color={C.electric} /> Fil rouge <strong style={{ color: C.navy }}>{PROJECT}</strong> · dépôt <span style={{ fontFamily: mono, color: C.electric }}>{REPO}</span> · TypeScript · Python · Java · .NET · Claude Code
+      <Icon name="code" size={20} color={C.electric} /> Fil rouge <strong style={{ color: C.navy }}>{PROJECT}</strong> · dépôt <span style={{ fontFamily: mono, color: C.electric }}>{REPO}</span> · backend Java · frontend TypeScript · Claude Code
     </div>
   </Frame>
 );
@@ -3363,7 +3419,7 @@ const QOpt = ({ ok = false, children, oi = 0 }: { ok?: boolean; children: ReactN
         color: C.ink,
         background: state === 'ok' ? T.green.bg : state === 'ko' ? T.coral.bg : '#fff',
         boxShadow:
-          state === 'ok' ? `inset 0 0 0 3px ${C.green}` : state === 'ko' ? `inset 0 0 0 3px ${C.coral}` : `inset 0 0 0 2px ${C.rule}, 0 8px 18px -14px rgba(20,20,24,.5)`,
+          state === 'ok' ? `inset 0 0 0 3px ${C.green}` : state === 'ko' ? `inset 0 0 0 3px ${C.coral}` : `inset 0 0 0 2px ${C.rule}, 0 8px 18px -14px rgba(20,60,100,.5)`,
         transition: `all 250ms ${EASE}`,
       }}
     >
