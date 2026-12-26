@@ -1,5 +1,5 @@
 import type { CSSProperties, ReactNode } from 'react';
-import { type DesignSystem, type Page, type SlideMeta, type SlideTransition, Step, Steps, useIsActivePage, useSlidePageNumber } from '@open-slide/core';
+import { type DesignSystem, type Page, type SlideMeta, type SlideTransition, useIsActivePage, useSlidePageNumber } from '@open-slide/core';
 
 export const design: DesignSystem = {
   palette: { bg: '#F6F8FC', text: '#101828', accent: '#0A62D0' },
@@ -398,16 +398,16 @@ const Cover: Page = () => (
         dans le génie logiciel
       </h1>
       <div style={{ marginTop: 32, width: 150, height: 8, borderRadius: 4, background: `linear-gradient(120deg, ${C.violet} 0%, ${C.pink} 100%)` }} />
-      <p style={{ margin: '32px 0 0', fontSize: 34, lineHeight: 1.38, color: C.soft }}>État de l’art technique, verrous publiés et comparaison de 4 axes de thèse</p>
+      <p style={{ margin: '32px 0 0', fontSize: 34, lineHeight: 1.38, color: C.soft }}>État de l’art technique, verrous publiés et comparaison de 4 axes de recherche</p>
       <p style={{ margin: '64px 0 0', fontFamily: display, fontWeight: 700, fontSize: 29, color: C.navy }}>{AUTHOR}</p>
-      <p style={{ margin: '8px 0 0', fontSize: 24, color: C.muted }}>Réunion d’orientation scientifique avec mon encadrant · liens directs DOI &amp; arXiv</p>
+      <p style={{ margin: '8px 0 0', fontSize: 24, color: C.muted }}>Réunion d’orientation scientifique</p>
     </div>
     <Footer left={390} />
   </Root>
 );
 
-const Point = ({ n, c, title, children }: { n: number; c: string; title: ReactNode; children: ReactNode }) => (
-  <div style={{ display: 'flex', gap: 26, alignItems: 'flex-start', marginBottom: 46 }}>
+const Point = ({ n, c, title, children, d = 0 }: { n: number; c: string; title: ReactNode; children: ReactNode; d?: number }) => (
+  <div className="iag-in" style={{ display: 'flex', gap: 26, alignItems: 'flex-start', marginBottom: 46, ...dl(d) }}>
     <Num n={n} c={c} />
     <div>
       <H size={31} c={C.navy}>{title}</H>
@@ -418,23 +418,15 @@ const Point = ({ n, c, title, children }: { n: number; c: string; title: ReactNo
 const Essentiel: Page = () => (
   <Frame part={0} title="L’objectif de cette présentation : choisir le bon axe de thèse">
     <Box y={220} w={1640}>
-      <Steps>
-        <Step>
-          <Point n={1} c={C.blue} title="Un champ en explosion, à l’interface IA et Génie Logiciel">
-            De 17 à 126 articles en un an dans 6 supports majeurs du GL (TOSEM, PACMSE, TSE, IST, JSS, EMSE), doublés d’une vague ICML / NeurIPS / ICLR sur l’entraînement et les benchmarks longs.
-          </Point>
-        </Step>
-        <Step>
-          <Point n={2} c={C.violet} title="Six verrous techniques mesurés par des études récentes">
-            Validité des benchmarks (+6,4 pts d’inflation), coût et compaction du harness, dette cognitive (+39 %), failles à l’exécution (6/6 agents détournés), violations de règles (43,1 %) et cécité des relecteurs humains (94 %).
-          </Point>
-        </Step>
-        <Step>
-          <Point n={3} c={C.pink} title="Quatre axes doctoraux comparés en profondeur pour décider ensemble">
-            Preuves &amp; supervision humaine (A) · Ingénierie &amp; non-régression des harness (B) · Sécurité &amp; provenance formelle (C) · Orchestration multi-agents &amp; maintenabilité (D), chacun avec verrous, méthodologie et revues visées.
-          </Point>
-        </Step>
-      </Steps>
+      <Point n={1} c={C.blue} d={0} title="Un champ en explosion, à l’interface IA et Génie Logiciel">
+        De 17 à 126 articles en un an dans 6 supports majeurs du GL (TOSEM, PACMSE, TSE, IST, JSS, EMSE), doublés d’une vague ICML / NeurIPS / ICLR sur l’entraînement et les benchmarks longs.
+      </Point>
+      <Point n={2} c={C.violet} d={120} title="Six verrous techniques mesurés par des études récentes">
+        Validité des benchmarks (+6,4 pts d’inflation), coût et compaction du harness, dette cognitive (+39 %), failles à l’exécution (6/6 agents détournés), violations de règles (43,1 %) et cécité des relecteurs humains (94 %).
+      </Point>
+      <Point n={3} c={C.pink} d={240} title="Quatre axes doctoraux comparés en profondeur pour décider ensemble">
+        Preuves &amp; supervision humaine (A) · Ingénierie &amp; non-régression des harness (B) · Sécurité &amp; provenance formelle (C) · Orchestration multi-agents &amp; maintenabilité (D), chacun avec verrous, méthodologie et revues visées.
+      </Point>
     </Box>
     <Take y={880} c={C.green}>Attendu de la réunion : arbitrer entre les 4 axes (ou un hybride A+B), le terrain et la première publication.</Take>
   </Frame>
@@ -1424,28 +1416,18 @@ const Plan: Page = () => (
 const Decisions: Page = () => (
   <Frame part={4} title="Quatre décisions à trancher ensemble aujourd’hui" lede="Pour passer de l’exploration bibliographique au démarrage effectif de la thèse.">
     <Box y={248} w={1640}>
-      <Steps>
-        <Step>
-          <Point n={1} c={C.pink} title="Quel axe doctoral retenons-nous ?">
-            Axe A (preuves &amp; supervision humaine), hybride A+B (harness + preuves), Axe C (sécurité/formel) ou Axe D (multi-agents/ML) ?
-          </Point>
-        </Step>
-        <Step>
-          <Point n={2} c={C.teal} title="Quel terrain d’application pour démarrer ?">
-            Dépôts open-source généralistes (recrutement plus simple), logiciel médical ouvert (OpenMRS / 3D Slicer), ou les deux en séquence ?
-          </Point>
-        </Step>
-        <Step>
-          <Point n={3} c={C.blue} title="Premier papier : revue systématique ou étude empirique ?">
-            Lancer la revue systématique (IST/JSS) en parallèle du socle expérimental (MSR/EMSE) pour ne pas se faire devancer.
-          </Point>
-        </Step>
-        <Step>
-          <Point n={4} c={C.violet} title="Quels moyens et collaborations activer dès maintenant ?">
-            Accès GPU / budget API, vivier de relecteurs développeurs, comité d’éthique, co-encadrement ou partenaire industriel / santé.
-          </Point>
-        </Step>
-      </Steps>
+      <Point n={1} c={C.pink} d={0} title="Quel axe doctoral retenons-nous ?">
+        Axe A (preuves &amp; supervision humaine), hybride A+B (harness + preuves), Axe C (sécurité/formel) ou Axe D (multi-agents/ML) ?
+      </Point>
+      <Point n={2} c={C.teal} d={110} title="Quel terrain d’application pour démarrer ?">
+        Dépôts open-source généralistes (recrutement plus simple), logiciel médical ouvert (OpenMRS / 3D Slicer), ou les deux en séquence ?
+      </Point>
+      <Point n={3} c={C.blue} d={220} title="Premier papier : revue systématique ou étude empirique ?">
+        Lancer la revue systématique (IST/JSS) en parallèle du socle expérimental (MSR/EMSE) pour ne pas se faire devancer.
+      </Point>
+      <Point n={4} c={C.violet} d={330} title="Quels moyens et collaborations activer dès maintenant ?">
+        Accès GPU / budget API, vivier de relecteurs développeurs, comité d’éthique, co-encadrement ou partenaire industriel / santé.
+      </Point>
     </Box>
   </Frame>
 );
@@ -1564,9 +1546,10 @@ export const notes: (string | undefined)[] = [
 DIRE — « Merci pour ce rendez-vous. L’objectif aujourd’hui est de partager un état de l’art vérifié sur l’IA agentique en génie logiciel et de comparer quatre axes de thèse possibles afin de faire le meilleur choix ensemble. »`,
   `⏱ 2 min
 
-→ beat 1 : « Le champ explose : ×7,4 en un an dans six revues/actes majeurs du génie logiciel, et une forte vague ICML/NeurIPS/ICLR côté IA. »
-→ beat 2 : « Six verrous techniques majeurs sont documentés par des chiffres solides. »
-→ beat 3 : « À partir de là, je compare quatre axes doctoraux — avec leur profondeur scientifique, leur faisabilité et les revues visées — pour décider ensemble. »`,
+DIRE —
+1. « Le champ explose : ×7,4 en un an dans six revues/actes majeurs du génie logiciel, et une forte vague ICML/NeurIPS/ICLR côté IA. »
+2. « Six verrous techniques majeurs sont documentés par des chiffres solides. »
+3. « À partir de là, je compare quatre axes doctoraux — avec leur profondeur scientifique, leur faisabilité et les revues visées — pour décider ensemble. »`,
   `⏱ 2 min
 
 OBJECTIF — Fixer le vocabulaire : modèle, harness (7 sous-systèmes), boucle agir-observer, relecteur humain.
@@ -1642,10 +1625,10 @@ DIRE — « Quel que soit l’axe choisi, quatre risques doivent être gérés d
 DIRE — « L’avantage de cette feuille de route : les étapes 0 et 1 (revue systématique ciblée + harness instrumenté et jeu de règles) forment un socle commun aux Axes A, B et C. On sécurise deux publications rapides avant de verrouiller la spécialisation. »`,
   `⏱ 5 min — ÉCHANGE & DÉCISION
 
-→ beat 1 : Arbitrage entre Axe A, B, C, D (ou hybride A+B).
-→ beat 2 : Terrain open-source généraliste vs santé (OpenMRS / 3D Slicer).
-→ beat 3 : Ordre de lancement (SLR + socle empirique en parallèle ?).
-→ beat 4 : Moyens (GPU/API, vivier relecteurs, éthique, collaborations).`,
+1. Arbitrage entre Axe A, B, C, D (ou hybride A+B).
+2. Terrain open-source généraliste vs santé (OpenMRS / 3D Slicer).
+3. Ordre de lancement (SLR + socle empirique en parallèle ?).
+4. Moyens (GPU/API, vivier relecteurs, éthique, collaborations).`,
   'RÉSERVE — Bibliographie publiée 1/2 (24 références cliquables DOI / arXiv).',
   'RÉSERVE — Bibliographie publiée 2/2 (26 références cliquables DOI / arXiv).',
   'RÉSERVE — Préprints 2025–2026 cités et veille prioritaire (22 références cliquables arXiv).',
