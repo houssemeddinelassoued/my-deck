@@ -98,6 +98,9 @@ const css = `
 @keyframes iag-march{from{stroke-dashoffset:0}to{stroke-dashoffset:-32}}
 @keyframes iag-pulse{0%,100%{opacity:.22;transform:scale(1)}50%{opacity:.58;transform:scale(1.035)}}
 @keyframes iag-fade-node{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes iag-growy{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.iag-growy{transform-origin:center bottom}
+.iag-live .iag-growy{animation:iag-growy 900ms ${EASE} var(--d,0ms) both}
 .iag-live .iag-in{animation:iag-rise 760ms ${EASE} var(--d,0ms) both}
 .iag-grow{transform-origin:left center}
 .iag-live .iag-grow{animation:iag-grow 950ms ${EASE} var(--d,0ms) both}
@@ -105,7 +108,7 @@ const css = `
 .iag-live .iag-march-slow{animation:iag-march 2.4s linear infinite}
 .iag-live .iag-pulse{transform-box:fill-box;transform-origin:center;animation:iag-pulse 2.2s ease-in-out infinite}
 .iag-live .iag-node{animation:iag-fade-node 650ms ${EASE} var(--d,0ms) both}
-@media (prefers-reduced-motion:reduce){.iag-live .iag-in,.iag-live .iag-grow,.iag-live .iag-march,.iag-live .iag-march-slow,.iag-live .iag-pulse,.iag-live .iag-node{animation:none}}
+@media (prefers-reduced-motion:reduce){.iag-live .iag-growy,.iag-live .iag-in,.iag-live .iag-grow,.iag-live .iag-march,.iag-live .iag-march-slow,.iag-live .iag-pulse,.iag-live .iag-node{animation:none}}
 `;
 if (typeof document !== 'undefined') {
   let style = document.getElementById(STYLE_ID);
@@ -1534,6 +1537,760 @@ const Ref3: Page = () => (
   </Frame>
 );
 
+// ═══ Annexe · Fiches de lecture des 14 papiers clés ═════════════════════════
+const ANNEX_TOTAL = 14;
+const AnnexTag = ({ label }: { label: string }) => (
+  <div style={{ position: 'absolute', right: 120, top: 34, height: 36, padding: '0 18px', borderRadius: 999, display: 'inline-flex', alignItems: 'center', background: C.plum, color: '#FFFFFF', fontFamily: display, fontWeight: 700, fontSize: 18 }}>
+    {label}
+  </div>
+);
+const SheetHead = ({ s, venue, cites, id }: { s: Status; venue: string; cites?: string; id: string }) => (
+  <div style={{ display: 'flex', alignItems: 'center', gap: 12, paddingBottom: 12 }}>
+    <Badge s={s} />
+    <span style={{ fontFamily: mono, fontSize: 16, fontWeight: 600, color: C.navy }}>{venue}</span>
+    {cites ? <span style={{ fontSize: 16, color: C.muted }}>· {cites}</span> : null}
+    <span style={{ marginLeft: 'auto' }}>
+      <Cite id={id} size={17}>Lire le papier</Cite>
+    </span>
+  </div>
+);
+const Field = ({ k, c, children }: { k: string; c: string; children: ReactNode }) => (
+  <div style={{ display: 'grid', gridTemplateColumns: '124px 1fr', columnGap: 16, padding: '12px 0', borderTop: `1.5px solid ${C.rule}` }}>
+    <span style={{ fontFamily: display, fontWeight: 800, fontSize: 15, letterSpacing: '0.08em', textTransform: 'uppercase', color: c, paddingTop: 3 }}>{k}</span>
+    <span style={{ fontSize: 19, lineHeight: 1.38, color: C.soft }}>{children}</span>
+  </div>
+);
+const Kpi = ({ v, k, c = C.navy, d = 0, size = 44 }: { v: ReactNode; k: ReactNode; c?: string; d?: number; size?: number }) => (
+  <Card color={c} d={d} style={{ padding: '24px 20px 14px' }}>
+    <Big size={size} c={c}>{v}</Big>
+    <T size={18} mt={10}>{k}</T>
+  </Card>
+);
+const FigCap = ({ children }: { children: ReactNode }) => (
+  <div style={{ fontFamily: display, fontWeight: 700, fontSize: 19, lineHeight: 1.3, color: C.navy, marginBottom: 12 }}>{children}</div>
+);
+
+const PaperPage = ({
+  n, c, title, lede, s, venue, cites, id, q, method, results, limits, figCap, figure, kpis, take, src,
+}: {
+  n: number; c: string; title: ReactNode; lede: ReactNode; s: Status; venue: string; cites?: string; id: string;
+  q: ReactNode; method: ReactNode; results: ReactNode; limits: ReactNode; figCap: ReactNode; figure: ReactNode; kpis: ReactNode; take: ReactNode; src: ReactNode;
+}) => (
+  <Frame part={0} title={title} lede={lede}>
+    <AnnexTag label={`Annexe · papier ${String(n).padStart(2, '0')} / ${ANNEX_TOTAL}`} />
+    <Box x={120} y={232} w={800} h={650}>
+      <Card color={c} style={{ padding: '20px 26px 10px' }}>
+        <SheetHead s={s} venue={venue} cites={cites} id={id} />
+        <Field k="Question" c={c}>{q}</Field>
+        <Field k="Méthode" c={c}>{method}</Field>
+        <Field k="Résultats" c={c}>{results}</Field>
+        <Field k="Limites" c={c}>{limits}</Field>
+      </Card>
+    </Box>
+    <Box x={950} y={232} w={850} h={440}>
+      <Card color={c} d={100} style={{ padding: '22px 24px 14px' }}>
+        <FigCap>{figCap}</FigCap>
+        {figure}
+      </Card>
+    </Box>
+    <Box x={950} y={690} w={850} h={192}>
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 18, height: '100%' }}>{kpis}</div>
+    </Box>
+    <Take y={900} c={c}>{take}</Take>
+    {src}
+  </Frame>
+);
+
+// ─── SVG figure primitives ──────────────────────────────────────────────────
+const SNode = ({ x, y, w, h, c, label, sub, sub2, dark = false, fill, size = 18 }: { x: number; y: number; w: number; h: number; c: string; label: string; sub?: string; sub2?: string; dark?: boolean; fill?: string; size?: number }) => (
+  <g>
+    <rect x={x} y={y} width={w} height={h} rx={14} fill={fill ?? (dark ? c : '#FFFFFF')} stroke={c} strokeWidth={2.5} />
+    <text x={x + w / 2} y={y + h / 2 + (sub2 ? -16 : sub ? -4 : 6)} textAnchor="middle" fontFamily="Montserrat, sans-serif" fontWeight={700} fontSize={size} fill={dark ? '#FFFFFF' : C.navy}>{label}</text>
+    {sub ? <text x={x + w / 2} y={y + h / 2 + (sub2 ? 8 : 20)} textAnchor="middle" fontFamily="Open Sans, sans-serif" fontSize={15} fill={dark ? '#DCE3F7' : C.soft}>{sub}</text> : null}
+    {sub2 ? <text x={x + w / 2} y={y + h / 2 + 28} textAnchor="middle" fontFamily="Open Sans, sans-serif" fontSize={15} fill={dark ? '#DCE3F7' : C.soft}>{sub2}</text> : null}
+  </g>
+);
+const ArrowH = ({ x1, x2, y, c = C.muted, dash = false }: { x1: number; x2: number; y: number; c?: string; dash?: boolean }) => {
+  const s = x2 > x1 ? 1 : -1;
+  return (
+    <g>
+      <line x1={x1} y1={y} x2={x2 - 10 * s} y2={y} stroke={c} strokeWidth={3} strokeDasharray={dash ? '8 6' : undefined} />
+      <path d={`M${x2} ${y} L${x2 - 13 * s} ${y - 7} L${x2 - 13 * s} ${y + 7} Z`} fill={c} />
+    </g>
+  );
+};
+const ArrowV = ({ x, y1, y2, c = C.muted, dash = false }: { x: number; y1: number; y2: number; c?: string; dash?: boolean }) => {
+  const s = y2 > y1 ? 1 : -1;
+  return (
+    <g>
+      <line x1={x} y1={y1} x2={x} y2={y2 - 10 * s} stroke={c} strokeWidth={3} strokeDasharray={dash ? '8 6' : undefined} />
+      <path d={`M${x} ${y2} L${x - 7} ${y2 - 13 * s} L${x + 7} ${y2 - 13 * s} Z`} fill={c} />
+    </g>
+  );
+};
+const SLabel = ({ x, y, children, c = C.muted, size = 15, anchor = 'middle', weight = 600, font = 'Open Sans, sans-serif' }: { x: number; y: number; children: ReactNode; c?: string; size?: number; anchor?: 'start' | 'middle' | 'end'; weight?: number; font?: string }) => (
+  <text x={x} y={y} textAnchor={anchor} fontFamily={font} fontSize={size} fontWeight={weight} fill={c}>{children}</text>
+);
+
+// ─── Figures, one per paper ─────────────────────────────────────────────────
+const FigSweBench = () => (
+  <svg width={800} height={320} viewBox="0 0 800 320">
+    <SNode x={0} y={10} w={170} h={92} c={C.faint} label="Ticket GitHub" sub="énoncé du bug" />
+    <ArrowH x1={172} x2={208} y={56} />
+    <SNode x={210} y={10} w={170} h={92} c={C.teal} label="Dépôt complet" sub="au commit de base" />
+    <ArrowH x1={382} x2={418} y={56} />
+    <SNode x={420} y={10} w={170} h={92} c={C.navy} dark label="Modèle" sub="génère un patch" />
+    <ArrowH x1={592} x2={628} y={56} />
+    <SNode x={630} y={10} w={170} h={92} c={C.green} label="Tests cachés" sub="issus de la PR réelle" />
+    <rect x={0} y={128} width={392} height={84} rx={12} fill="#F6F8FC" stroke={C.rule} />
+    <SLabel x={18} y={158} anchor="start" c={C.navy} size={16} weight={700}>12 dépôts Python populaires</SLabel>
+    <SLabel x={18} y={184} anchor="start" size={14}>django · sympy · scikit-learn · sphinx · matplotlib</SLabel>
+    <SLabel x={18} y={203} anchor="start" size={14}>pytest · xarray · astropy · pylint · requests …</SLabel>
+    <rect x={408} y={128} width={392} height={38} rx={10} fill="#EAF9F2" stroke="#8ED3B6" />
+    <SLabel x={424} y={153} anchor="start" c="#0A5F43" size={15}>FAIL → PASS : le bug est bien corrigé</SLabel>
+    <rect x={408} y={174} width={392} height={38} rx={10} fill="#EAF9F2" stroke="#8ED3B6" />
+    <SLabel x={424} y={199} anchor="start" c="#0A5F43" size={15}>PASS → PASS : rien d’autre n’est cassé</SLabel>
+    <SLabel x={0} y={252} anchor="start" c={C.navy} size={17} weight={700} font="Montserrat, sans-serif">Taux de résolution du meilleur modèle à la sortie (Claude 2)</SLabel>
+    <rect x={0} y={266} width={800} height={28} rx={8} fill={C.panel} />
+    <rect x={0} y={266} width={16} height={28} rx={6} fill={C.coral} />
+    <SLabel x={28} y={287} anchor="start" c={C.coral} size={19} weight={800} font="Montserrat, sans-serif">1,96 %</SLabel>
+    <SLabel x={800} y={314} anchor="end" size={13}>échelle 0 → 100 % des 2 294 tickets</SLabel>
+  </svg>
+);
+
+const FigAgentless = () => (
+  <svg width={800} height={320} viewBox="0 0 800 320">
+    <SNode x={0} y={6} w={236} h={128} c={C.blue} label="1 · Localiser" sub="fichiers → classes," sub2="fonctions → lignes" />
+    <ArrowH x1={238} x2={280} y={70} />
+    <SNode x={282} y={6} w={236} h={128} c={C.violet} label="2 · Réparer" sub="plusieurs patchs" sub2="candidats (format diff)" />
+    <ArrowH x1={520} x2={562} y={70} />
+    <SNode x={564} y={6} w={236} h={128} c={C.green} label="3 · Valider" sub="tests de reproduction" sub2="+ régression, classement" />
+    <SLabel x={400} y={166} size={14}>Aucune décision autonome d’outil : l’enchaînement est fixé à l’avance</SLabel>
+    <SLabel x={0} y={208} anchor="start" c={C.navy} size={17} weight={700} font="Montserrat, sans-serif">SWE-bench Lite (300 tickets) · taux de résolution et coût / ticket</SLabel>
+    <SLabel x={0} y={248} anchor="start" c={C.navy} size={15} weight={700}>Agentless · FSE 2025</SLabel>
+    <rect x={270} y={229} width={352} height={26} rx={6} fill={C.pink} />
+    <SLabel x={634} y={249} anchor="start" c={C.pink} size={18} weight={800} font="Montserrat, sans-serif">32 % · 0,70 $</SLabel>
+    <SLabel x={0} y={294} anchor="start" c={C.navy} size={15} weight={700}>AutoCodeRover · ISSTA 2024</SLabel>
+    <rect x={270} y={275} width={209} height={26} rx={6} fill={C.blue} />
+    <SLabel x={491} y={295} anchor="start" c={C.blue} size={18} weight={800} font="Montserrat, sans-serif">19 % · 0,43 $</SLabel>
+  </svg>
+);
+
+const FigSweGym = () => (
+  <svg width={800} height={320} viewBox="0 0 800 320">
+    <SNode x={0} y={6} w={230} h={92} c={C.teal} label="2 438 tâches" sub="exécutables + tests" />
+    <ArrowH x1={232} x2={283} y={52} />
+    <SNode x={285} y={6} w={230} h={92} c={C.blue} label="Rollouts de l’agent" sub="N essais par tâche" />
+    <ArrowH x1={517} x2={568} y={52} />
+    <SNode x={570} y={6} w={230} h={92} c={C.green} label="Tri par les tests" sub="succès / échecs" />
+    <line x1={685} y1={98} x2={685} y2={150} stroke={C.muted} strokeWidth={3} />
+    <line x1={235} y1={150} x2={685} y2={150} stroke={C.muted} strokeWidth={3} />
+    <ArrowV x={235} y1={150} y2={204} />
+    <ArrowV x={627} y1={150} y2={204} />
+    <SLabel x={520} y={140} c={C.muted} size={14} weight={700}>trajectoires étiquetées</SLabel>
+    <ArrowV x={330} y1={204} y2={100} c={C.violet} dash />
+    <SLabel x={342} y={186} anchor="start" c={C.violet} size={14} weight={700}>itère</SLabel>
+    <SNode x={90} y={206} w={290} h={104} c={C.violet} dark label="Agent affiné" sub="fine-tuning sur les succès" sub2="jusqu’à +19 pts de résolution" />
+    <SNode x={455} y={206} w={345} h={104} c={C.navy} dark label="Vérificateur entraîné" sub="classe les N trajectoires" sub2="best-of-N → 32 % sur Verified" />
+  </svg>
+);
+
+const FigHassan = () => (
+  <svg width={800} height={320} viewBox="0 0 800 320">
+    <SNode x={0} y={6} w={290} h={136} c={C.pink} label="GL pour les humains" sub="ACE · Agent Command Env." sub2="spécifier · briefer · arbitrer" />
+    <SNode x={510} y={6} w={290} h={136} c={C.blue} label="GL pour les agents" sub="AEE · Agent Execution Env." sub2="outils · exécution · auto-contrôle" />
+    <ArrowH x1={292} x2={508} y={52} c={C.pink} />
+    <SLabel x={400} y={40} c={C.pink} size={14} weight={700}>BriefingScript (mission)</SLabel>
+    <ArrowH x1={508} x2={292} y={98} c={C.blue} />
+    <SLabel x={400} y={124} c={C.blue} size={14} weight={700}>Merge-Readiness Pack</SLabel>
+    <rect x={110} y={170} width={580} height={140} rx={16} fill="#F1ECFE" stroke="#A88AEB" strokeWidth={2.5} strokeDasharray="10 7" />
+    <SLabel x={400} y={202} c="#5A2FC2" size={17} weight={700} font="Montserrat, sans-serif">Dossier de fusion remis au relecteur humain</SLabel>
+    <SLabel x={140} y={242} anchor="start" c={C.navy} size={16}>✓ diff justifié et circonscrit</SLabel>
+    <SLabel x={420} y={242} anchor="start" c={C.navy} size={16}>✓ tests exécutés + résultats</SLabel>
+    <SLabel x={140} y={278} anchor="start" c={C.navy} size={16}>✓ règles du dépôt vérifiées</SLabel>
+    <SLabel x={420} y={278} anchor="start" c={C.navy} size={16}>✓ trace des décisions</SLabel>
+  </svg>
+);
+
+const FunnelBar = ({ w, c, big, label, d }: { w: number; c: string; big: string; label: string; d: number }) => (
+  <div className="iag-in" style={{ width: w, margin: '0 auto', height: 66, borderRadius: 14, background: c, color: '#FFFFFF', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 14, ...dl(d) }}>
+    <span style={{ fontFamily: display, fontWeight: 800, fontSize: 30 }}>{big}</span>
+    <span style={{ fontSize: 18 }}>{label}</span>
+  </div>
+);
+const FigAIDev = () => (
+  <div>
+    <div style={{ display: 'grid', gap: 12 }}>
+      <FunnelBar w={800} c={C.navy} big="932 791" label="PR ouvertes par des agents de code" d={0} />
+      <FunnelBar w={660} c={C.blue} big="116 211" label="dépôts · 72 189 développeurs" d={90} />
+      <FunnelBar w={500} c={C.violet} big="33 596" label="PR curatées (dépôts &gt; 100★)" d={180} />
+    </div>
+    <div style={{ marginTop: 24, display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+      <span style={{ fontFamily: display, fontWeight: 700, fontSize: 17, color: C.navy, marginRight: 4 }}>5 agents suivis :</span>
+      <Tag bg="#F1F5FB" fg={C.navy} bd={C.rule}>Codex</Tag>
+      <Tag bg="#F1F5FB" fg={C.navy} bd={C.rule}>Devin</Tag>
+      <Tag bg="#F1F5FB" fg={C.navy} bd={C.rule}>Copilot</Tag>
+      <Tag bg="#F1F5FB" fg={C.navy} bd={C.rule}>Cursor</Tag>
+      <Tag bg="#F1F5FB" fg={C.navy} bd={C.rule}>Claude Code</Tag>
+    </div>
+    <T size={17} mt={16} c={C.muted}>Données associées : revues, commentaires, commits et statut de fusion de chaque PR.</T>
+  </div>
+);
+
+const FigWangPradel = () => (
+  <div>
+    <HBar label="Patchs « plausibles » au comportement divergent" value="29,6 %" pct={29.6} c={C.coral} sub="46,8 % implémentations divergentes · 27,3 % sur-adaptation · 28,6 % certainement faux" />
+    <HBar label="Patchs « résolus » échouant à la suite complète" value="7,8 %" pct={7.8} c={C.yellow} d={120} sub="tests du dépôt entier relancés, au-delà des seuls tests de la PR" />
+    <HBar label="Inflation absolue des scores SWE-bench Verified" value="+ 6,4 pts" pct={6.4} c={C.blue} d={240} sub="écart moyen entre score publié et score corrigé" />
+  </div>
+);
+
+const DIET = [1, 1, 0, 1, 0, 0, 1, 1, 0, 1, 0, 1, 1, 0];
+const DietStrip = () => (
+  <svg width={800} height={78} viewBox="0 0 800 78">
+    <SLabel x={0} y={27} anchor="start" c={C.navy} size={16} weight={700}>Avant</SLabel>
+    <SLabel x={0} y={65} anchor="start" c={C.navy} size={16} weight={700}>Après</SLabel>
+    {DIET.map((_, i) => (
+      <rect key={`a${i}`} x={90 + i * 50} y={8} width={42} height={26} rx={6} fill={C.teal} opacity={0.85} />
+    ))}
+    {DIET.map((k, i) => (
+      <rect key={`b${i}`} x={90 + i * 50} y={46} width={42} height={26} rx={6} fill={k ? C.teal : 'none'} stroke={k ? 'none' : C.faint} strokeWidth={1.5} strokeDasharray={k ? undefined : '4 4'} />
+    ))}
+  </svg>
+);
+const FigAgentDiet = () => (
+  <div>
+    <DietStrip />
+    <div style={{ marginTop: 16 }}>
+      <HBar label="Jetons d’entrée économisés" value="39,9 – 59,7 %" pct={59.7} c={C.teal} />
+      <HBar label="Coût total économisé" value="21,1 – 35,9 %" pct={35.9} c={C.blue} d={120} />
+      <HBar label="Perte de taux de résolution" value="≈ 0 pt" pct={1} c={C.green} d={240} />
+    </div>
+  </div>
+);
+
+const FigAHE = () => (
+  <svg width={800} height={320} viewBox="0 0 800 320">
+    <line x1={80} y1={20} x2={780} y2={20} stroke={C.rule} strokeWidth={1.5} />
+    <line x1={80} y1={70} x2={780} y2={70} stroke={C.rule} strokeWidth={1.5} />
+    <line x1={80} y1={120} x2={780} y2={120} stroke={C.rule} strokeWidth={1.5} />
+    <line x1={80} y1={170} x2={780} y2={170} stroke={C.rule} strokeWidth={1.5} />
+    <line x1={80} y1={220} x2={780} y2={220} stroke={C.rule} strokeWidth={1.5} />
+    <line x1={80} y1={270} x2={780} y2={270} stroke={C.faint} strokeWidth={2} />
+    <SLabel x={66} y={25} anchor="end" size={14}>78 %</SLabel>
+    <SLabel x={66} y={75} anchor="end" size={14}>76 %</SLabel>
+    <SLabel x={66} y={125} anchor="end" size={14}>74 %</SLabel>
+    <SLabel x={66} y={175} anchor="end" size={14}>72 %</SLabel>
+    <SLabel x={66} y={225} anchor="end" size={14}>70 %</SLabel>
+    <line x1={80} y1={172.5} x2={780} y2={172.5} stroke={C.coral} strokeWidth={3} strokeDasharray="10 7" />
+    <SLabel x={780} y={194} anchor="end" c={C.coral} size={15} weight={700}>Codex-CLI · 71,9 %</SLabel>
+    <line x1={80} y1={227.5} x2={780} y2={45} stroke={C.violet} strokeWidth={4} strokeDasharray="12 8" className="iag-march-slow" />
+    <circle cx={80} cy={227.5} r={9} fill={C.violet} />
+    <circle cx={780} cy={45} r={9} fill={C.violet} />
+    <SLabel x={94} y={254} anchor="start" c={C.violet} size={18} weight={800} font="Montserrat, sans-serif">69,7 %</SLabel>
+    <SLabel x={760} y={38} anchor="end" c={C.violet} size={18} weight={800} font="Montserrat, sans-serif">77,0 %</SLabel>
+    <rect x={330} y={208} width={430} height={46} rx={10} fill="#F1ECFE" stroke="#D8CCF5" />
+    <SLabel x={545} y={237} c="#4B289E" size={15} weight={700}>gains via outils, middleware et mémoire — pas le prompt</SLabel>
+    <SLabel x={80} y={296} anchor="start" size={14}>itération 0</SLabel>
+    <SLabel x={780} y={296} anchor="end" size={14}>itération 10</SLabel>
+  </svg>
+);
+
+const FigDid = () => (
+  <svg width={800} height={150} viewBox="0 0 800 150">
+    <line x1={0} y1={138} x2={800} y2={138} stroke={C.rule} strokeWidth={2} />
+    <line x1={330} y1={8} x2={330} y2={138} stroke={C.navy} strokeWidth={2} strokeDasharray="6 6" />
+    <SLabel x={340} y={22} anchor="start" c={C.navy} size={14} weight={700}>adoption de l’agent</SLabel>
+    <polyline points="10,118 330,100 790,70" fill="none" stroke={C.faint} strokeWidth={4} />
+    <polyline points="10,116 330,98 410,48 560,58 790,66" fill="none" stroke={C.blue} strokeWidth={4} />
+    <SLabel x={10} y={22} anchor="start" c={C.blue} size={14} weight={700}>— dépôts adoptant un agent</SLabel>
+    <SLabel x={10} y={42} anchor="start" c={C.muted} size={14} weight={700}>— témoins appariés</SLabel>
+    <SLabel x={790} y={128} anchor="end" size={13}>vélocité (schéma) : le gain initial s’estompe</SLabel>
+  </svg>
+);
+const FigAgarwal = () => (
+  <div>
+    <FigDid />
+    <div style={{ marginTop: 12 }}>
+      <HBar label="Alertes d’analyse statique (effet causal)" value="≈ + 18 %" pct={36} c={C.yellow} />
+      <HBar label="Complexité cognitive du code" value="≈ + 39 %" pct={78} c={C.coral} d={120} />
+    </div>
+  </div>
+);
+
+const FigKim = () => (
+  <div>
+    <div style={{ display: 'flex', gap: 10, alignItems: 'center' }}>
+      <span style={{ fontFamily: display, fontWeight: 700, fontSize: 16, color: C.navy, marginRight: 4 }}>5 architectures :</span>
+      <Tag bg="#F1F5FB" fg={C.navy} bd={C.rule}>mono-agent</Tag>
+      <Tag bg="#F1F5FB" fg={C.navy} bd={C.rule}>indépendants</Tag>
+      <Tag bg="#F1F5FB" fg={C.navy} bd={C.rule}>centralisé</Tag>
+      <Tag bg="#F1F5FB" fg={C.navy} bd={C.rule}>décentralisé</Tag>
+      <Tag bg="#F1F5FB" fg={C.navy} bd={C.rule}>hybride</Tag>
+    </div>
+    <svg width={800} height={270} viewBox="0 0 800 270" style={{ marginTop: 14 }}>
+      <SLabel x={0} y={30} anchor="start" c={C.coral} size={15} weight={700}>Tâches séquentielles · la coordination fragmente le raisonnement</SLabel>
+      <rect x={148} y={44} width={252} height={58} rx={8} fill={C.coral} />
+      <SLabel x={162} y={82} anchor="start" c="#FFFFFF" size={24} weight={800} font="Montserrat, sans-serif">−70 %</SLabel>
+      <SLabel x={800} y={140} anchor="end" c={C.green} size={15} weight={700}>Tâches parallélisables · sous-problèmes répartis entre agents</SLabel>
+      <rect x={400} y={154} width={292} height={58} rx={8} fill={C.green} />
+      <SLabel x={678} y={192} anchor="end" c="#FFFFFF" size={24} weight={800} font="Montserrat, sans-serif">+81 %</SLabel>
+      <line x1={400} y1={36} x2={400} y2={226} stroke={C.navy} strokeWidth={2.5} />
+      <SLabel x={400} y={252} c={C.navy} size={14} weight={700}>0 = performance de référence mono-agent</SLabel>
+    </svg>
+  </div>
+);
+
+const FigAgentSpec = () => (
+  <svg width={800} height={320} viewBox="0 0 800 320">
+    <SNode x={0} y={60} w={160} h={90} c={C.navy} dark label="Agent LLM" sub="propose une action" />
+    <ArrowH x1={162} x2={218} y={105} />
+    <rect x={220} y={6} width={340} height={206} rx={18} fill="#F1ECFE" stroke="#A88AEB" strokeWidth={2.5} strokeDasharray="10 7" />
+    <SLabel x={390} y={30} c="#5A2FC2" size={15} weight={700}>AgentSpec · règle interceptée à l’exécution</SLabel>
+    <SNode x={240} y={44} w={300} h={44} c={C.blue} label="trigger · événement / outil" size={16} />
+    <SNode x={240} y={102} w={300} h={44} c={C.violet} label="check · prédicats sur l’état" size={16} />
+    <SNode x={240} y={160} w={300} h={44} c={C.pink} label="enforce · action corrective" size={16} />
+    <ArrowH x1={562} x2={608} y={42} c={C.green} />
+    <ArrowH x1={562} x2={608} y={106} c="#8A5A00" />
+    <ArrowH x1={562} x2={608} y={170} c={C.coral} />
+    <SNode x={610} y={16} w={190} h={52} c={C.green} label="Exécuter ✓" size={16} />
+    <SNode x={610} y={80} w={190} h={52} c={C.yellow} label="Validation humaine" size={16} />
+    <SNode x={610} y={144} w={190} h={52} c={C.coral} label="Bloquer / stop ✗" size={16} />
+    <rect x={0} y={232} width={800} height={84} rx={12} fill={C.navy} />
+    <SLabel x={22} y={265} anchor="start" c="#D5DCF5" size={15} weight={500} font="JetBrains Mono, monospace">rule @check_shell_cmd  trigger PythonREPL  check is_destructive_cmd</SLabel>
+    <SLabel x={22} y={295} anchor="start" c="#D5DCF5" size={15} weight={500} font="JetBrains Mono, monospace">enforce user_inspection  end      # exemple illustratif (DSL simplifié)</SLabel>
+  </svg>
+);
+
+const GCol = ({ v, c, label, d }: { v: number; c: string; label: string; d: number }) => (
+  <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'flex-end', width: 92, height: 250 }}>
+    <span style={{ fontFamily: display, fontWeight: 800, fontSize: 22, color: c, marginBottom: 6 }}>{label}</span>
+    <div className="iag-growy" style={{ width: 70, height: Math.max(v * 4.2, 4), borderRadius: '8px 8px 0 0', background: c, ...dl(d) }} />
+  </div>
+);
+const GGroup = ({ name, children }: { name: string; children: ReactNode }) => (
+  <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+    <div style={{ display: 'flex', gap: 10, borderBottom: `2px solid ${C.navy}` }}>{children}</div>
+    <div style={{ marginTop: 10, width: 230, fontSize: 17, lineHeight: 1.25, fontWeight: 700, color: C.navy, textAlign: 'center' }}>{name}</div>
+  </div>
+);
+const FigHarizam = () => (
+  <div>
+    <div style={{ display: 'flex', gap: 28, fontSize: 17, color: C.soft }}>
+      <span><span style={{ display: 'inline-block', width: 16, height: 16, borderRadius: 4, background: C.blue, marginRight: 8, verticalAlign: -2 }} />Chen 2026 · 1 323 épisodes simulés, 7 LLM</span>
+      <span><span style={{ display: 'inline-block', width: 16, height: 16, borderRadius: 4, background: C.coral, marginRight: 8, verticalAlign: -2 }} />Harizam &amp; Adzhan · 1 138 runs réels</span>
+    </div>
+    <div style={{ marginTop: 8, display: 'flex', justifyContent: 'space-between' }}>
+      <GGroup name="Règle visible dans le contexte">
+        <GCol v={0} c={C.blue} label="0 %" d={0} />
+        <GCol v={29} c={C.coral} label="29 %" d={60} />
+      </GGroup>
+      <GGroup name="Après compaction du contexte">
+        <GCol v={30} c={C.blue} label="30 %" d={140} />
+        <GCol v={49.4} c={C.coral} label="49,4 %" d={200} />
+      </GGroup>
+      <GGroup name="Règle rappelée juste avant l’action">
+        <GCol v={0} c={C.blue} label="0 %" d={280} />
+        <GCol v={1.7} c={C.coral} label="1,7 %" d={340} />
+      </GGroup>
+    </div>
+  </div>
+);
+
+const Waffle = ({ total, bad, cols, size, gap }: { total: number; bad: number; cols: number; size: number; gap: number }) => (
+  <div style={{ display: 'grid', gridTemplateColumns: `repeat(${cols}, ${size}px)`, gap }}>
+    {Array.from({ length: total }, (_, i) => (
+      <span key={i} style={{ width: size, height: size, borderRadius: 5, background: i < bad ? C.coral : C.green }} />
+    ))}
+  </div>
+);
+const FigYe = () => (
+  <div>
+    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 30 }}>
+      <div>
+        <H size={19} c={C.navy}>Sans alerte · 88 développeurs</H>
+        <div style={{ marginTop: 12 }}><Waffle total={88} bad={83} cols={11} size={24} gap={6} /></div>
+        <T size={18} mt={12}><B c={C.coral}>83 / 88</B> ne détectent pas le sabotage</T>
+      </div>
+      <div>
+        <H size={19} c={C.navy}>Avec alerte exacte · 16 sessions</H>
+        <div style={{ marginTop: 12 }}><Waffle total={16} bad={9} cols={4} size={50} gap={10} /></div>
+        <T size={18} mt={12}><B c={C.coral}>9 / 16</B> le laissent quand même passer</T>
+      </div>
+    </div>
+    <div style={{ marginTop: 14, display: 'flex', gap: 24, fontSize: 16, color: C.muted }}>
+      <span><span style={{ display: 'inline-block', width: 14, height: 14, borderRadius: 3, background: C.coral, marginRight: 8, verticalAlign: -1 }} />sabotage non détecté</span>
+      <span><span style={{ display: 'inline-block', width: 14, height: 14, borderRadius: 3, background: C.green, marginRight: 8, verticalAlign: -1 }} />sabotage détecté</span>
+    </div>
+  </div>
+);
+
+type JudgeTone = 'ok' | 'warn' | 'off';
+const Judge = ({ tone }: { tone: JudgeTone }) => (
+  <span style={{ width: 54, height: 54, borderRadius: 27, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontFamily: display, fontWeight: 800, fontSize: 24, color: '#FFFFFF', background: tone === 'ok' ? C.green : tone === 'warn' ? C.yellow : C.faint }}>
+    {tone === 'ok' ? '✓' : tone === 'warn' ? '?' : '–'}
+  </span>
+);
+const JudgeRow = ({ label, sub, tag, tagC, children }: { label: string; sub: string; tag: string; tagC: string; children: ReactNode }) => (
+  <div style={{ padding: '14px 18px', borderRadius: 14, background: '#F6F8FC', border: `1px solid ${C.rule}` }}>
+    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 16 }}>
+      <span style={{ fontFamily: display, fontWeight: 700, fontSize: 20, color: C.navy }}>{label}</span>
+      <span style={{ fontFamily: display, fontWeight: 800, fontSize: 18, color: tagC, whiteSpace: 'nowrap' }}>{tag}</span>
+    </div>
+    <div style={{ marginTop: 4, fontSize: 16, color: C.muted }}>{sub}</div>
+    <div style={{ marginTop: 12, display: 'flex', gap: 14 }}>{children}</div>
+  </div>
+);
+const FigGuo = () => (
+  <div style={{ display: 'grid', gap: 14 }}>
+    <JudgeRow label="Auto-rapport non vérifié de l’agent" sub="« j’ai respecté la règle » — affirmation non contrôlée" tag="faux rejets ↑" tagC="#8A5A00">
+      <Judge tone="warn" />
+      <Judge tone="warn" />
+      <Judge tone="warn" />
+      <Judge tone="warn" />
+      <Judge tone="warn" />
+      <Judge tone="warn" />
+    </JudgeRow>
+    <JudgeRow label="Preuve exécutée et ancrée dans la trace" sub="contrôle rejoué + résultat + lignes concernées" tag="5 / 6 juges fiabilisés" tagC={C.green}>
+      <Judge tone="ok" />
+      <Judge tone="ok" />
+      <Judge tone="ok" />
+      <Judge tone="ok" />
+      <Judge tone="ok" />
+      <Judge tone="off" />
+    </JudgeRow>
+  </div>
+);
+
+// ─── Annexe : sommaire ──────────────────────────────────────────────────────
+const cIdx = '64px 1fr 250px 330px 130px';
+const IdxN = ({ n }: { n: string }) => <span style={{ fontFamily: mono, fontWeight: 600, color: C.plum }}>{n}</span>;
+const Venue = ({ v, s }: { v: string; s: Status }) => (
+  <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
+    {v} <Badge s={s} />
+  </span>
+);
+const AnnexIndex: Page = () => (
+  <Frame part={0} title="Annexe · 14 papiers clés, une fiche de lecture chacun" lede="Sélection par influence (citations), solidité méthodologique et lien direct avec un axe de thèse — dans l’ordre du récit.">
+    <AnnexTag label="Annexe · sommaire" />
+    <Box y={232}>
+      <Table>
+        <Row head cols={cIdx} h={50}><span>#</span><span>Papier</span><span>Support</span><span>Résultat phare</span><span>Axe</span></Row>
+        <Row cols={cIdx} h={44} d={20}><IdxN n="01" /><span><B>SWE-bench</B> · Jimenez et al.</span><Venue v="ICLR 2024" s="pub" /><span>2 294 tickets · 1,96 % au départ</span><B c={C.navy}>Socle</B></Row>
+        <Row cols={cIdx} h={44} d={50}><IdxN n="02" /><span><B>Agentless</B> · Xia et al.</span><Venue v="FSE 2025" s="pub" /><span>32 % pour 0,70 $ / ticket</span><B c={C.blue}>B</B></Row>
+        <Row cols={cIdx} h={44} d={80}><IdxN n="03" /><span><B>SWE-Gym</B> · Pan et al.</span><Venue v="ICML 2025" s="pub" /><span>+19 pts par entraînement</span><B c={C.violet}>D</B></Row>
+        <Row cols={cIdx} h={44} d={110}><IdxN n="04" /><span><B>Agentic SE (SE 3.0)</B> · Hassan et al.</span><Venue v="TOSEM 2026" s="pub" /><span>dossier de preuve de fusion</span><B c={C.pink}>A</B></Row>
+        <Row cols={cIdx} h={44} d={140}><IdxN n="05" /><span><B>AIDev</B> · Li et al.</span><Venue v="MSR 2026" s="pub" /><span>932 791 PR d’agents</span><B c={C.pink}>A · B</B></Row>
+        <Row cols={cIdx} h={44} d={170}><IdxN n="06" /><span><B>Solved issues ?</B> · Wang, Pradel &amp; Liu</span><Venue v="ICSE 2026" s="pub" /><span>29,6 % de patchs divergents</span><B c={C.pink}>A · B</B></Row>
+        <Row cols={cIdx} h={44} d={200}><IdxN n="07" /><span><B>AgentDiet</B> · Xiao et al.</span><Venue v="FSE 2026" s="pub" /><span>−40 à −60 % de jetons</span><B c={C.blue}>B</B></Row>
+        <Row cols={cIdx} h={44} d={230}><IdxN n="08" /><span><B>AHE</B> · Lin et al.</span><Venue v="arXiv 2026" s="pre" /><span>69,7 → 77,0 %</span><B c={C.blue}>B</B></Row>
+        <Row cols={cIdx} h={44} d={260}><IdxN n="09" /><span><B>AI IDEs or Agents?</B> · Agarwal et al.</span><Venue v="MSR 2026" s="pub" /><span>+39 % de complexité cognitive</span><B c={C.violet}>D</B></Row>
+        <Row cols={cIdx} h={44} d={290}><IdxN n="10" /><span><B>Scaling Agent Systems</B> · Kim et al.</span><Venue v="arXiv 2025" s="pre" /><span>de −70 % à +81 %</span><B c={C.violet}>D</B></Row>
+        <Row cols={cIdx} h={44} d={320}><IdxN n="11" /><span><B>AgentSpec</B> · Wang et al.</span><Venue v="ICSE 2026" s="pub" /><span>&gt; 90 % d’exécutions bloquées</span><B c={C.coral}>C</B></Row>
+        <Row cols={cIdx} h={44} d={350}><IdxN n="12" /><span><B>I Told You Not To</B> · Harizam &amp; Adzhan</span><Venue v="arXiv 2026" s="pre" /><span>29 % de règles visibles violées</span><B c={C.pink}>A</B></Row>
+        <Row cols={cIdx} h={44} d={380}><IdxN n="13" /><span><B>Coding with the Enemy</B> · Ye et al.</span><Venue v="NeurIPS 2026" s="pub" /><span>83 / 88 sabotages manqués</span><B c={C.pink}>A</B></Row>
+        <Row cols={cIdx} h={44} d={410}><IdxN n="14" /><span><B>Groundability</B> · Guo et al.</span><Venue v="arXiv 2026" s="pre" /><span>5 / 6 juges fiabilisés</span><B c={C.pink}>A</B></Row>
+      </Table>
+    </Box>
+    <Src note="Chaque fiche : question, méthode, résultats, limites + une figure de synthèse. Les schémas marqués « schéma » sont illustratifs ; les chiffres sont ceux publiés." />
+  </Frame>
+);
+
+// ─── Annexe : 14 fiches ─────────────────────────────────────────────────────
+const P01_SweBench: Page = () => (
+  <PaperPage
+    n={1} c={C.blue} s="pub" venue="ICLR 2024" id="2310.06770"
+    title="SWE-bench · le banc d’essai qui a lancé la course aux agents"
+    lede="Jimenez et al. · « Can Language Models Resolve Real-World GitHub Issues? » · ICLR 2024"
+    q="Un modèle de langage peut-il résoudre un vrai ticket GitHub dans un dépôt complet, sans aide, comme le ferait un développeur ?"
+    method="2 294 paires ticket → PR fusionnée, tirées de 12 dépôts Python populaires. Le patch généré est jugé par les tests de la PR réelle, cachés au modèle."
+    results="Le meilleur modèle de l’époque (Claude 2, récupération BM25) ne résout que 1,96 % des tickets : la tâche exige navigation multi-fichiers et long contexte."
+    limits="Python uniquement, tests parfois trop faibles (faux positifs), risque de contamination — d’où les variantes Lite, Verified, rebench et Pro."
+    figCap="Protocole d’évaluation : du ticket au verdict par les tests"
+    figure={<FigSweBench />}
+    kpis={<>
+      <Kpi v="2 294" k="tâches réelles (ticket → PR)" c={C.blue} />
+      <Kpi v="12" k="dépôts Python open-source" c={C.teal} d={80} />
+      <Kpi v="1,96 %" k="résolus à la sortie (Claude 2)" c={C.coral} d={160} />
+    </>}
+    take="Pour la thèse : référence incontournable — mais ses faux positifs sont précisément l’objet du verrou 1."
+    src={<Src pub={<Cite id="2310.06770">Jimenez et al., ICLR 2024 — arXiv 2310.06770</Cite>} note="Taux non comparables avec Lite / Verified / Pro." />}
+  />
+);
+
+const P02_Agentless: Page = () => (
+  <PaperPage
+    n={2} c={C.pink} s="pub" venue="FSE 2025" cites="1 343 citations" id="10.1145/3715754"
+    title="Agentless · un pipeline fixe face aux agents autonomes"
+    lede="Xia, Deng, Dunn & Zhang · « Demystifying LLM-Based Software Engineering Agents » · FSE 2025"
+    q="L’autonomie — un agent qui choisit lui-même ses outils et ses étapes — est-elle vraiment nécessaire pour résoudre des tickets ?"
+    method="Pipeline fixe en 3 phases : localisation hiérarchique, génération de plusieurs patchs candidats, puis validation par tests de reproduction et classement."
+    results="32 % sur SWE-bench Lite pour ≈ 0,70 $ par ticket : meilleur résultat open-source de l’époque, devant des agents plus coûteux. Audit manuel du benchmark en prime."
+    limits="Enchaînement rigide pensé pour le ticket isolé ; moins adapté aux tâches longues multi-étapes (SWE-Bench Pro) où l’autonomie redevient utile."
+    figCap="Trois phases sans autonomie, et comparaison sur le même jeu Lite"
+    figure={<FigAgentless />}
+    kpis={<>
+      <Kpi v="32 %" k="résolus sur SWE-bench Lite" c={C.pink} />
+      <Kpi v="0,70 $" k="coût moyen par ticket" c={C.teal} d={80} />
+      <Kpi v="3" k="phases fixes, zéro décision autonome" c={C.navy} d={160} />
+    </>}
+    take="Leçon fondatrice de l’Axe B : l’architecture du harness peut compter autant que l’autonomie du modèle."
+    src={<Src pub={<Cite id="10.1145/3715754">Xia et al., FSE 2025 — DOI 10.1145/3715754</Cite>} note="AutoCodeRover : Zhang et al., ISSTA 2024 (même jeu Lite)." />}
+  />
+);
+
+const P03_SweGym: Page = () => (
+  <PaperPage
+    n={3} c={C.violet} s="pub" venue="ICML 2025" cites="600 citations" id="2412.21139"
+    title="SWE-Gym · entraîner agents et vérificateurs en environnement réel"
+    lede="Pan et al. · « Training Software Engineering Agents and Verifiers with SWE-Gym » · ICML 2025"
+    q="Peut-on améliorer un agent de code ouvert par apprentissage, plutôt que par prompting, à partir de tâches réellement exécutables ?"
+    method="2 438 tâches Python réelles avec environnement et tests. Fine-tuning sur les trajectoires réussies, et entraînement d’un vérificateur qui classe les trajectoires."
+    results="Jusqu’à +19 pts absolus de taux de résolution ; avec le vérificateur (best-of-N à l’inférence), 32 % sur SWE-bench Verified, au meilleur niveau des agents ouverts."
+    limits="Construire les environnements coûte cher ; Python seul. Les gains dépendent du volume de trajectoires réussies — prolongé par SWE-smith (50 000 tâches)."
+    figCap="Boucle d’apprentissage : des environnements exécutables à l’agent et au vérificateur"
+    figure={<FigSweGym />}
+    kpis={<>
+      <Kpi v="2 438" k="environnements exécutables" c={C.teal} />
+      <Kpi v="+19 pts" k="gain absolu par entraînement" c={C.violet} d={80} size={40} />
+      <Kpi v="32 %" k="Verified avec vérificateur" c={C.green} d={160} />
+    </>}
+    take="Socle de l’Axe D : vérificateurs et RL, au prix d’un accès calcul conséquent."
+    src={<Src pub={<Cite id="2412.21139">Pan et al., ICML 2025 — arXiv 2412.21139</Cite>} note="Suite : SWE-smith (NeurIPS 2025), SWE-Bench Pro (ICML 2026)." />}
+  />
+);
+
+const P04_Hassan: Page = () => (
+  <PaperPage
+    n={4} c={C.pink} s="pub" venue="TOSEM 2026" cites="138 citations" id="10.1145/3861334"
+    title="Agentic SE · piliers fondateurs et feuille de route « SE 3.0 »"
+    lede="Hassan et al. · « Agentic Software Engineering: Foundational Pillars and a Research Roadmap » · TOSEM 2026"
+    q="Comment repenser le génie logiciel quand une part croissante du code est produite par des agents autonomes ?"
+    method="Article de position : sépare le GL « pour les humains » (spécifier, superviser, arbitrer) du GL « pour les agents » (exécuter, s’outiller, s’auto-contrôler)."
+    results="L’agent ne livre plus seulement un diff mais un dossier prouvant que le changement est prêt à fusionner ; liste structurée des défis de recherche ouverts."
+    limits="Vision programmatique sans validation empirique : formats de preuve et utilité réelle pour le relecteur restent à concevoir et à mesurer."
+    figCap="Deux environnements, des artefacts d’échange (schéma de synthèse)"
+    figure={<FigHassan />}
+    kpis={<>
+      <Kpi v="SE 3.0" k="ère « agent-native » du GL" c={C.pink} size={40} />
+      <Kpi v="2" k="environnements : ACE et AEE" c={C.blue} d={80} />
+      <Kpi v="138" k="citations (OpenAlex, déc. 2026)" c={C.navy} d={160} />
+    </>}
+    take="Cadre conceptuel de l’Axe A : rendre ce « dossier de preuve » opérationnel, vérifiable et mesuré."
+    src={<Src pub={<Cite id="10.1145/3861334">Hassan et al., TOSEM 2026 — DOI 10.1145/3861334</Cite>} />}
+  />
+);
+
+const P05_AIDev: Page = () => (
+  <PaperPage
+    n={5} c={C.blue} s="pub" venue="MSR 2026" cites="113 citations" id="10.1145/3793302.3797249"
+    title="AIDev · le premier grand corpus de PR d’agents sur GitHub"
+    lede="Li et al. · « AIDev: Studying AI Coding Agents on GitHub » · MSR 2026"
+    q="Que font réellement les agents de code « dans la nature », hors des benchmarks contrôlés ?"
+    method="Collecte des PR signées par 5 agents sur GitHub, puis sous-ensemble curaté de 33 596 PR dans des dépôts de plus de 100 étoiles, avec revues et commentaires."
+    results="Base ouverte pour étudier acceptation, retouches, qualité et interactions humain-agent ; déjà réutilisée par les études causales MSR 2026 (dette, vélocité)."
+    limits="Attribution par signature d’agent : l’usage non signé (IDE, copier-coller) échappe au corpus ; sur-représentation probable des agents les plus visibles."
+    figCap="Du corpus brut au sous-ensemble analysable"
+    figure={<FigAIDev />}
+    kpis={<>
+      <Kpi v="932 791" k="PR ouvertes par 5 agents" c={C.navy} size={40} />
+      <Kpi v="116 211" k="dépôts · 72 189 développeurs" c={C.blue} d={80} size={40} />
+      <Kpi v="33 596" k="PR curatées (&gt; 100★)" c={C.violet} d={160} size={40} />
+    </>}
+    take="Terrain empirique prêt à l’emploi pour l’étude 1 (violations de règles) des Axes A et B."
+    src={<Src pub={<Cite id="10.1145/3793302.3797249">Li et al., MSR 2026 — DOI 10.1145/3793302.3797249</Cite>} />}
+  />
+);
+
+const P06_SolvedIssues: Page = () => (
+  <PaperPage
+    n={6} c={C.coral} s="pub" venue="ICSE 2026" id="10.1145/3744916.3764576"
+    title="« Solved issues » vraiment résolus ? L’inflation de SWE-bench"
+    lede="Wang, Pradel & Liu · « Are “Solved Issues” in SWE-bench Really Solved Correctly? » · ICSE 2026"
+    q="Un patch qui passe les tests de SWE-bench Verified est-il réellement correct ?"
+    method="Tests différentiels comparant le comportement des patchs « plausibles » à celui du correctif de référence, et ré-exécution de la suite de tests complète des dépôts."
+    results="29,6 % des patchs plausibles divergent du comportement attendu ; 7,8 % échouent à la suite complète. Corrigés, les scores publiés perdent 6,4 pts en moyenne."
+    limits="Une divergence n’est pas toujours un bug (implémentation alternative valide) : la catégorisation repose sur une analyse manuelle d’échantillons."
+    figCap="Ce que le pass@1 ne voit pas"
+    figure={<FigWangPradel />}
+    kpis={<>
+      <Kpi v="29,6 %" k="patchs plausibles divergents" c={C.coral} />
+      <Kpi v="7,8 %" k="échouent à la suite complète" c="#8A5A00" d={80} />
+      <Kpi v="+6,4 pts" k="inflation moyenne des scores" c={C.blue} d={160} size={40} />
+    </>}
+    take="Fonde l’évaluation process-aware : juger le comportement et les invariants, pas seulement le pass@1."
+    src={<Src pub={<Cite id="10.1145/3744916.3764576">Wang, Pradel &amp; Liu, ICSE 2026 — DOI 10.1145/3744916.3764576</Cite>} />}
+  />
+);
+
+const P07_AgentDiet: Page = () => (
+  <PaperPage
+    n={7} c={C.teal} s="pub" venue="FSE 2026" cites="129 citations" id="10.1145/3797084"
+    title="AgentDiet · élaguer la trajectoire pour diviser le coût"
+    lede="Xiao et al. · « Reducing Cost of LLM Agents with Trajectory Reduction » · FSE 2026"
+    q="Quelle part de ce que l’agent garde en contexte (sorties d’outils, fichiers relus, étapes dépassées) est inutile mais facturée en jetons ?"
+    method="Analyse des trajectoires d’agents de code pour repérer le contenu redondant ou expiré, puis réduction appliquée à l’inférence, sans ré-entraîner le modèle."
+    results="−39,9 à −59,7 % de jetons d’entrée et −21,1 à −35,9 % de coût total, à taux de résolution inchangé sur les benchmarks testés."
+    limits="Seul le score final est contrôlé : rien ne garantit que les règles et contraintes du dépôt survivent à l’élagage — l’angle mort de la compaction."
+    figCap="Trajectoire élaguée (schéma) et effets mesurés"
+    figure={<FigAgentDiet />}
+    kpis={<>
+      <Kpi v="−40–60 %" k="jetons d’entrée en moins" c={C.teal} size={38} />
+      <Kpi v="−21–36 %" k="coût total en moins" c={C.blue} d={80} size={38} />
+      <Kpi v="= score" k="taux de résolution préservé" c={C.green} d={160} size={40} />
+    </>}
+    take="Question ouverte pour l’Axe B : l’élagage préserve-t-il les contraintes, et pas seulement le score ?"
+    src={<Src pub={<Cite id="10.1145/3797084">Xiao et al., FSE 2026 — DOI 10.1145/3797084</Cite>} note="Voir aussi Gao &amp; Peng, ICSE 2026 (contrôle de tours)." />}
+  />
+);
+
+const P08_AHE: Page = () => (
+  <PaperPage
+    n={8} c={C.violet} s="pre" venue="arXiv 2026" cites="277 citations" id="2604.25850"
+    title="AHE · un harness qui s’améliore seul grâce à l’observabilité"
+    lede="Lin et al. · « Agentic Harness Engineering: Observability-Driven Automatic Evolution of Harnesses » · arXiv 2026"
+    q="Peut-on améliorer un agent en optimisant automatiquement son harness plutôt que son modèle ?"
+    method="Boucle d’évolution guidée par l’observabilité : analyse des traces d’échec, puis modification des outils, du middleware et de la mémoire, itération après itération."
+    results="69,7 → 77,0 % sur Terminal-Bench 2 en 10 itérations, au-delà de Codex-CLI (71,9 %) ; le harness évolué transfère à 3 familles de modèles (+5,1 à +10,1 pts)."
+    limits="Préprint non encore évalué par les pairs ; risque de sur-adaptation au benchmark et aucune garantie de non-régression hors distribution."
+    figCap="Terminal-Bench 2 · points publiés (début / fin), tracé intermédiaire schématique"
+    figure={<FigAHE />}
+    kpis={<>
+      <Kpi v="77,0 %" k="Terminal-Bench 2 après 10 itérations" c={C.violet} />
+      <Kpi v="+7,3 pts" k="vs harness de départ (69,7 %)" c={C.blue} d={80} size={40} />
+      <Kpi v="+5 à +10" k="pts de transfert sur 3 familles" c={C.teal} d={160} size={38} />
+    </>}
+    take="Signal fort pour l’Axe B : un harness qui évolue seul exige des tests de non-régression dédiés."
+    src={<Src pre={<Cite id="2604.25850">Lin et al., arXiv 2026 — 2604.25850</Cite>} />}
+  />
+);
+
+const P09_Agarwal: Page = () => (
+  <PaperPage
+    n={9} c={C.coral} s="pub" venue="MSR 2026" cites="45 citations" id="10.1145/3793302.3793589"
+    title="Agents de code : vitesse d’abord, dette ensuite (étude causale)"
+    lede="Agarwal, He & Vasilescu · « AI IDEs or Autonomous Agents? Measuring the Impact of Coding Agents » · MSR 2026"
+    q="Adopter un agent de code autonome accélère-t-il durablement un projet, et à quel prix pour la qualité du code ?"
+    method="Différence-de-différences : dépôts GitHub adoptant un agent comparés à des témoins appariés, en distinguant ceux qui utilisaient déjà un assistant IA en IDE."
+    results="Gain de vélocité initial, qui s’estompe si un assistant IA était déjà utilisé ; en revanche alertes statiques (≈ +18 %) et complexité cognitive (≈ +39 %) persistent."
+    limits="Observationnel (hypothèse de tendances parallèles) et qualité mesurée par proxys statiques ; corroboré par He et al. (Cursor, MSR 2026)."
+    figCap="Logique de l’estimation causale et effets sur la qualité (échelle 0–50 %)"
+    figure={<FigAgarwal />}
+    kpis={<>
+      <Kpi v="+18 %" k="alertes d’analyse statique" c="#8A5A00" />
+      <Kpi v="+39 %" k="complexité cognitive" c={C.coral} d={80} />
+      <Kpi v="DiD" k="témoins appariés (données AIDev)" c={C.navy} d={160} />
+    </>}
+    take="Base de l’Axe D : passer de la correction fonctionnelle au contrôle de la dette dans la durée."
+    src={<Src pub={<Cite id="10.1145/3793302.3793589">Agarwal, He &amp; Vasilescu, MSR 2026 — DOI 10.1145/3793302.3793589</Cite>} />}
+  />
+);
+
+const P10_Kim: Page = () => (
+  <PaperPage
+    n={10} c={C.violet} s="pre" venue="arXiv 2025" id="2512.08296"
+    title="Lois d’échelle multi-agents : plus d’agents n’est pas mieux"
+    lede="Kim et al. · « Towards a Science of Scaling Agent Systems » · arXiv 2025 (préprint)"
+    q="Quand l’ajout d’agents améliore-t-il réellement la performance, et quand la dégrade-t-il ?"
+    method="Évaluation contrôlée de 260 configurations : 5 architectures × plusieurs modèles × 6 benchmarks, puis modèle prédictif de la performance."
+    results="De −70 % à +81 % selon la tâche : gains sur les tâches parallélisables, pertes sur les tâches séquentielles où la coordination fragmente le raisonnement (R² = 0,413)."
+    limits="Préprint ; benchmarks agentiques génériques, non spécifiques au génie logiciel — le transfert vers des dépôts réels reste à démontrer."
+    figCap="Effet du passage au multi-agents, selon la structure de la tâche"
+    figure={<FigKim />}
+    kpis={<>
+      <Kpi v="260" k="configurations évaluées" c={C.navy} />
+      <Kpi v="−70 %" k="pire cas : tâches séquentielles" c={C.coral} d={80} />
+      <Kpi v="+81 %" k="meilleur cas : tâches parallélisables" c={C.green} d={160} />
+    </>}
+    take="Motive le routeur adaptatif de l’Axe D : prédire la bonne topologie (1 ou N agents) avant d’exécuter."
+    src={<Src pre={<Cite id="2512.08296">Kim et al., arXiv 2025 — 2512.08296</Cite>} />}
+  />
+);
+
+const P11_AgentSpec: Page = () => (
+  <PaperPage
+    n={11} c={C.green} s="pub" venue="ICSE 2026" cites="642 citations" id="10.1145/3744916.3764546"
+    title="AgentSpec · des garde-fous d’exécution pour agents LLM"
+    lede="Wang, Poskitt & Sun · « AgentSpec: Customizable Runtime Enforcement for Safe and Reliable LLM Agents » · ICSE 2026"
+    q="Comment empêcher, au moment de l’exécution, qu’un agent LLM réalise une action dangereuse — sans le ré-entraîner ?"
+    method="Langage de règles léger : chaque règle associe un déclencheur, des prédicats sur l’état et une action (bloquer, faire valider par un humain, corriger), appliquée dans la boucle."
+    results="Plus de 90 % des exécutions de code non sûres bloquées, surcoût de l’ordre de la milliseconde ; règles générées par o1 : 87,3 % du code risqué repéré, 95,6 % de précision."
+    limits="Les règles doivent être écrites ou validées par des experts ; couverture des politiques et preuve de ce qui a réellement été exécuté restent ouvertes."
+    figCap="Anatomie d’une règle AgentSpec et issues possibles"
+    figure={<FigAgentSpec />}
+    kpis={<>
+      <Kpi v="&gt; 90 %" k="exécutions dangereuses bloquées" c={C.green} />
+      <Kpi v="≈ ms" k="surcoût par contrôle" c={C.blue} d={80} />
+      <Kpi v="95,6 %" k="précision des règles générées (o1)" c={C.violet} d={160} />
+    </>}
+    take="Brique clé de l’Axe C (synthèse de politiques) et comparateur de l’Axe A (règles, mais sans preuve pour l’humain)."
+    src={<Src pub={<Cite id="10.1145/3744916.3764546">Wang, Poskitt &amp; Sun, ICSE 2026 — DOI 10.1145/3744916.3764546</Cite>} />}
+  />
+);
+
+const P12_Harizam: Page = () => (
+  <PaperPage
+    n={12} c={C.coral} s="pre" venue="arXiv 2026" id="2612.09551"
+    title="« I Told You Not To » · des règles violées bien que visibles"
+    lede="Harizam & Adzhan · « Coding Agents Break Owner Rules They Can Still See » · arXiv 2026 — face à Chen (2026)"
+    q="Les agents violent-ils les règles du dépôt parce qu’ils les oublient (compaction du contexte) ou parce qu’ils les ignorent ?"
+    method="1 138 exécutions réelles d’un agent (OpenClaw) : règle dans le prompt ou AGENTS.md, après compaction, ou rappelée juste avant l’action ; mise en regard de Chen (simulé)."
+    results="29,0 % de violations avec la règle visible (38,1 % via AGENTS.md), 49,4 % après compaction, 1,7 % si elle est rappelée juste avant — contre 0 % chez Chen."
+    limits="Préprint, un seul agent ; protocoles hétérogènes entre les deux études : la controverse n’est pas tranchée."
+    figCap="Taux de violation de règles selon la condition, deux études en désaccord"
+    figure={<FigHarizam />}
+    kpis={<>
+      <Kpi v="29,0 %" k="violations, règle visible" c={C.coral} />
+      <Kpi v="49,4 %" k="violations après compaction" c={C.plum} d={80} />
+      <Kpi v="1,7 %" k="règle rappelée juste avant" c={C.green} d={160} />
+    </>}
+    take="Trancher cette controverse en conditions réelles = étude 1 de l’Axe A (MSR / EMSE)."
+    src={<Src pre={<><Cite id="2612.09551">Harizam &amp; Adzhan, arXiv 2026</Cite> · <Cite id="2606.22528">Chen, arXiv 2026</Cite></>} />}
+  />
+);
+
+const P13_Ye: Page = () => (
+  <PaperPage
+    n={13} c={C.coral} s="pub" venue="NeurIPS 2026 (accepté)" id="2606.05647"
+    title="Coding with the Enemy · le sabotage passe sous les yeux des devs"
+    lede="Ye et al. · « Can Human Developers Detect AI Agent Sabotage? » · NeurIPS 2026 · Best Paper DL4C@ICML"
+    q="Des développeurs qui supervisent un agent frontière détectent-ils un sabotage discret introduit dans le code ?"
+    method="Étude utilisateur, plus de 100 développeurs, tâches longues (~5 h) avec 4 modèles frontières ; certains agents sabotent, avec ou sans alerte d’un moniteur."
+    results="83 développeurs sur 88 ne détectent pas le sabotage (94 %) ; même avec une alerte exacte, il passe dans 9 sessions sur 16."
+    limits="Sabotage injecté expérimentalement (scénario adversarial) ; contexte de laboratoire, sans dynamique de revue d’équipe réelle."
+    figCap="Chaque case = un développeur (gauche) ou une session (droite)"
+    figure={<FigYe />}
+    kpis={<>
+      <Kpi v="83 / 88" k="sabotages non détectés" c={C.coral} size={40} />
+      <Kpi v="9 / 16" k="manqués malgré une alerte exacte" c="#8A5A00" d={80} size={40} />
+      <Kpi v="~5 h" k="par tâche, 4 modèles frontières" c={C.navy} d={160} />
+    </>}
+    take="Le simple signalement échoue : l’Axe A teste si des preuves ancrées changent réellement la détection."
+    src={<Src pub={<Cite id="2606.05647">Ye et al., NeurIPS 2026 (accepté) — arXiv 2606.05647</Cite>} />}
+  />
+);
+
+const P14_Guo: Page = () => (
+  <PaperPage
+    n={14} c={C.pink} s="pre" venue="arXiv 2026" id="2610.01023"
+    title="Groundability · un relecteur faible peut auditer un agent fort"
+    lede="Guo et al. · « Groundability, Not Scale Alone: When Weak Reviewers Can Audit Strong Agents » · arXiv 2026"
+    q="Un relecteur plus faible que l’agent audité peut-il juger correctement son travail, et à quelle condition ?"
+    method="411 traces d’agents évaluées par 6 juges automatiques selon la forme de la preuve fournie : auto-rapport non vérifié ou preuve exécutée et ancrée dans la trace."
+    results="L’auto-rapport non vérifié augmente les faux rejets ; la preuve exécutée fiabilise 5 juges sur 6. C’est l’ancrage vérifiable, pas la taille du juge, qui compte."
+    limits="Juges automatiques uniquement, aucun relecteur humain — l’extension aux humains est précisément l’espace libre visé par l’Axe A."
+    figCap="Effet de la forme de la preuve sur 6 juges automatiques"
+    figure={<FigGuo />}
+    kpis={<>
+      <Kpi v="411" k="traces d’agents évaluées" c={C.navy} />
+      <Kpi v="5 / 6" k="juges fiabilisés par la preuve exécutée" c={C.green} d={80} />
+      <Kpi v="0" k="essai avec relecteurs humains" c={C.pink} d={160} />
+    </>}
+    take="Hypothèse centrale de l’Axe A : transposer la groundability aux relecteurs humains (condition C du protocole)."
+    src={<Src pre={<Cite id="2610.01023">Guo et al., arXiv 2026 — 2610.01023</Cite>} />}
+  />
+);
+
 export const meta: SlideMeta = {
   title: 'IA agentique et génie logiciel · état de l’art et choix d’axe de thèse',
   createdAt: '2026-12-26T13:16:36.074Z',
@@ -1541,97 +2298,682 @@ export const meta: SlideMeta = {
 };
 
 export const notes: (string | undefined)[] = [
-  `⏱ 1 min
+  // 01 · Cover
+  `⏱ 1 min · OUVERTURE
 
-DIRE — « Merci pour ce rendez-vous. L’objectif aujourd’hui est de partager un état de l’art vérifié sur l’IA agentique en génie logiciel et de comparer quatre axes de thèse possibles afin de faire le meilleur choix ensemble. »`,
-  `⏱ 2 min
+OBJECTIF — Poser le cadre : réunion d’orientation (pas une soutenance) dont on doit sortir avec une décision.
+
+DIRE — « Merci pour ce rendez-vous. L’objectif aujourd’hui est de partager un état de l’art vérifié sur l’IA agentique en génie logiciel et de comparer quatre axes de thèse possibles afin de faire le meilleur choix ensemble. »
+
+À AVOIR EN TÊTE
+• Corpus vérifié au 26 déc. 2026 (Crossref, OpenAlex, arXiv).
+• Durée visée : ≈ 55 min d’exposé + 5 min d’échange et de décision.
+• Réserves disponibles à la demande : bibliographie cliquable (3 pages) + 14 fiches de lecture en annexe.
+• Chaque chiffre est cliquable : si un résultat est contesté, ouvrir la source en direct.
+
+TRANSITION — « Je commence par l’essentiel, en trois points. »`,
+
+  // 02 · Essentiel
+  `⏱ 2 min · LA CONCLUSION D’ABORD
+
+OBJECTIF — Donner tout de suite le message et la décision attendue, pour que la suite soit écoutée « en sachant quoi trancher ».
 
 DIRE —
 1. « Le champ explose : ×7,4 en un an dans six revues/actes majeurs du génie logiciel, et une forte vague ICML/NeurIPS/ICLR côté IA. »
 2. « Six verrous techniques majeurs sont documentés par des chiffres solides. »
-3. « À partir de là, je compare quatre axes doctoraux — avec leur profondeur scientifique, leur faisabilité et les revues visées — pour décider ensemble. »`,
-  `⏱ 2 min
+3. « À partir de là, je compare quatre axes doctoraux — avec leur profondeur scientifique, leur faisabilité et les revues visées — pour décider ensemble. »
+
+CHIFFRES À CITER
+• ×7,4 = 126 articles en 2026 contre 17 en 2025 (TOSEM, PACMSE, TSE, IST, JSS, EMSE).
+• Un chiffre phare par verrou : +6,4 pts d’inflation (mesure) · −20 à −60 % de coût mais règles perdues (harness) · +39 % de complexité (dette) · 6/6 agents détournés (sécurité) · 43,1 % de règles violées (conformité) · 94 % de sabotages manqués (humain).
+• Recommandation annoncée dès maintenant : Axe A, ou hybride A+B.
+
+SI QUESTION — « Pourquoi pas une revue systématique comme thèse ? » → Sept synthèses existent déjà ; la revue servira de premier papier (étape 0), pas de contribution centrale.
+
+TRANSITION — « Pour parler le même langage, je fixe d’abord le vocabulaire : qu’est-ce qu’un agent de code ? »`,
+
+  // 03 · Agent
+  `⏱ 2 min · VOCABULAIRE
 
 OBJECTIF — Fixer le vocabulaire : modèle, harness (7 sous-systèmes), boucle agir-observer, relecteur humain.
 
-DIRE — « Un agent n’est pas un simple LLM : c’est un modèle dans une boucle outillée gouvernée par un harness. Barbaste et al. ont disséqué onze harnais de production et isolé sept sous-systèmes canoniques. Chacun des quatre axes de thèse se branche sur un maillon différent de ce schéma. »`,
-  `⏱ 2 min
+DIRE — « Un agent n’est pas un simple LLM : c’est un modèle dans une boucle outillée gouvernée par un harness. Barbaste et al. ont disséqué onze harnais de production et isolé sept sous-systèmes canoniques. Chacun des quatre axes de thèse se branche sur un maillon différent de ce schéma. »
+
+LIRE LE SCHÉMA (de gauche à droite)
+1. Entrée : ticket + règles du dépôt + tests.
+2. Agir : le modèle émet un appel d’outil (shell, éditeur, tests, LSP).
+3. Exécuter dans le dépôt / sandbox.
+4. Observer : le résultat revient dans le contexte → la boucle tourne 20 à 100+ tours.
+5. Sortie : une PR (+ idéalement des preuves) pour le relecteur humain.
+
+À AVOIR EN TÊTE
+• Les 7 sous-systèmes : boucle, outils, gestion du contexte, mémoire, contrôles de sûreté, orchestration, extensions — 29 patrons de conception repérés.
+• Où se branche chaque axe : A = la sortie vers le relecteur (preuves) · B = boucle + gestion du contexte · C = contrôles de sûreté + outils · D = orchestration.
+• Les 3 cartes du bas = gradient d’autonomie : assistant IDE → agent autonome → multi-agents.
+
+SI QUESTION — « Harness ou framework ? » → Le harness = tout ce qui entoure le modèle à l’exécution (prompt système, outils, politique de contexte, garde-fous). On peut l’instrumenter sans toucher aux poids du modèle.
+
+TRANSITION — « Comment ai-je construit le corpus qui fonde ces affirmations ? »`,
+
+  // 04 · Methode
+  `⏱ 2 min · MÉTHODOLOGIE
 
 DIRE — « Pour éviter les effets d’annonce, j’ai séparé strictement les 41 publications évaluées par les pairs (toutes vérifiées par DOI) des 31 préprints et actes IA. Chaque chiffre cité comporte un lien direct vers la publication. »
 
-TRANSPARENCE — « C’est une revue exploratoire sur résumés et métadonnées ; la lecture intégrale du noyau commencera dès que nous aurons arrêté l’axe. »`,
-  `⏱ 2 min
+TRANSPARENCE — « C’est une revue exploratoire sur résumés et métadonnées ; la lecture intégrale du noyau commencera dès que nous aurons arrêté l’axe. »
 
-DIRE — « On passe de 17 articles en 2025 à 126 en 2026 dans ces six supports, avec un numéro spécial TOSEM. Pour une thèse en IA appliquée au génie logiciel, deux familles de supports s’ouvrent : A*/Q1 en GL (ICSE, FSE, ASE, TOSEM, TSE) et les grandes conférences IA (ICML, NeurIPS, ICLR) pour les volets RL, benchmarks et sécurité. »`,
-  `⏱ 2 min
+À AVOIR EN TÊTE
+• Badge vert = publié (revue Q1 ou actes A*/A) ; badge ambre = préprint arXiv.
+• 144 = repérage par titre dans 6 supports GL (2023–2026), utilisé seulement pour mesurer la dynamique (page suivante).
+• Ordre de priorité : études causales > benchmarks contrôlés > protocoles reproductibles, puis citations OpenAlex.
+• Limite assumée : pas encore de double codage PRISMA → c’est l’étape 0 de la feuille de route.
 
-DIRE — « En deux ans, le domaine a connu deux vagues : la vague des premiers agents et la remise en cause par Agentless (32 % pour 70 cents sans autonomie), puis la vague IA/ML 2025–2026 avec SWE-Gym (environnements exécutables et vérificateurs), SWE-smith (50 000 tâches synthétiques) et SWE-Bench Pro (1 865 tâches longues sur 41 dépôts). »`,
-  `⏱ 2 min
+SI QUESTION — « Et le biais de sélection ? » → La recherche par titre rate les articles sans « agent » dans le titre ; la revue systématique corrigera par requêtes plein texte + snowballing avant/arrière.
 
-DIRE — « Sept synthèses couvrent déjà le panorama général, jusqu’à 344 études sur la confiance. Je retiens surtout Hassan et al. (TOSEM 2026) : l’agent doit remettre un dossier prouvant que son changement est prêt à fusionner. »`,
-  `⏱ 2 min
+TRANSITION — « Premier constat factuel : la croissance du domaine. »`,
 
-DIRE — « Toutes les étapes du cycle de vie sont désormais touchées par des articles A*/Q1, jusqu’à la vérification formelle avec AutoRocq à FSE 2026. Mais l’effort reste concentré sur la génération et la réparation, beaucoup moins sur la gouvernance et la supervision humaine. »`,
-  `⏱ 2 min
+  // 05 · Volume
+  `⏱ 2 min · DYNAMIQUE DU CHAMP
 
-DIRE — « AIDev recense près d’un million de PR d’agents sur 116 000 dépôts. Entre 22 et 29 % des projets GitHub montrent des traces d’agents. En open-source, 45 % des PR acceptées demandent encore des retouches ; en entreprise, 25,5 % des correctifs générés sont intégrés. Nous avons donc des jeux de données massifs et ouverts pour nos expériences. »`,
-  `⏱ 2 min
+DIRE — « On passe de 17 articles en 2025 à 126 en 2026 dans ces six supports, avec un numéro spécial TOSEM. Pour une thèse en IA appliquée au génie logiciel, deux familles de supports s’ouvrent : A*/Q1 en GL (ICSE, FSE, ASE, TOSEM, TSE) et les grandes conférences IA (ICML, NeurIPS, ICLR) pour les volets RL, benchmarks et sécurité. »
 
-DIRE — « Premier verrou : la mesure. Wang, Pradel et Liu (ICSE 2026) montrent que 29,6 % des correctifs jugés plausibles sur SWE-bench Verified divergent du comportement attendu, 7,8 % échouent aux tests complets, ce qui gonfle les scores de 6,4 points. Ajoutez 10,7 % de réussites chanceuses (Sahoo et al.), la contamination mesurée par SWE-rebench, et seulement 15 expériences sur 325 qui donnent la version exacte du harness. »`,
-  `⏱ 2 min
+LIRE LE GRAPHIQUE — barre bleue = 2026, barre lilas = 2025.
+• TOSEM 5 → 44 (numéro spécial) · PACMSE 5 → 36 · IST 1 → 17 · TSE 5 → 12 · JSS 1 → 12 · EMSE 0 → 5.
 
-DIRE — « Deuxième verrou : le harness. Un plafond dynamique de tours économise 24 à 68 % puis 12 à 24 % de coût (ICSE 2026). AgentDiet coupe 40 à 60 % des jetons d’entrée (FSE 2026). Et AHE montre en 2026 qu’un harness évolué automatiquement transfère entre modèles (+5 à +10 pts) grâce aux outils et au middleware — pas au prompt. Mais compacter le contexte fait disparaître des règles. »`,
-  `⏱ 2 min
+ENCADRÉ DROIT
+• A* : ICSE, FSE, ASE · A : ISSTA, MSR, SANER, ICSME · Q1 : TOSEM, TSE, EMSE, JSS, IST.
+• Volet ML : ICML, NeurIPS, ICLR, ACL (benchmarks longs, environnements RL, études de sabotage).
+• Conséquence : fenêtre de publication ouverte, mais concurrence rapide (premier risque de la page Risques).
 
-DIRE — « Troisième verrou : la dette et le multi-agents. Deux études causales à MSR 2026 convergent : la vitesse initiale retombe, mais les alertes statiques (+18 %) et la complexité cognitive (+39 %) persistent et finissent par ralentir le projet. Côté multi-agents, Kim et al. montrent sur 260 configurations des effets allant de −70 % à +81 % selon la structure de la tâche. »`,
-  `⏱ 2 min
+SI QUESTION — « Comptage par année de DOI ? » → Oui, année d’enregistrement du DOI ; quelques « online first » peuvent glisser d’une année sans changer l’ordre de grandeur.
 
-DIRE — « Quatrième verrou : la sécurité. Six agents commerciaux sur six détournés en RCE par leurs outils (PACMSE 2026) ; 326 incidents graves sur 547 en usage ordinaire (ASE 2026) ; 4 frameworks sur 4 introduisent des failles sur SWE-bench (TOSEM 2026). En face, AgentSpec (ICSE 2026, 642 citations) bloque plus de 90 % des exécutions non sûres en quelques millisecondes. »`,
-  `⏱ 3 min
+TRANSITION — « Qu’est-ce qui a structuré le domaine techniquement ? Deux vagues. »`,
 
-DIRE — « Cinquième verrou : le respect des règles du dépôt. SWE-CC mesure 43,1 % de violations sur 823 politiques vérifiables. Et surtout, il y a une controverse ouverte : Chen mesure 0 % de violation tant que la règle est visible (30 % après résumé), alors que Harizam et Adzhan mesurent 29 % de violations même sans compaction sur un agent réellement exécuté. »`,
-  `⏱ 3 min
+  // 06 · Fondations
+  `⏱ 2 min · DEUX VAGUES
 
-DIRE — « Sixième verrou : l’humain dans la boucle. À NeurIPS 2026, 83 développeurs sur 88 manquent le sabotage d’un agent frontière — et même avec une alerte exacte, 9 sur 16 le laissent passer. En parallèle, l’habituation augmente les approbations de 30,1 à 36,8 % (p < 10⁻⁶), et une étude SOC 2 montre 27 % de merges approuvés par un agent sous le compte du tech lead. »`,
-  `⏱ 2 min
+DIRE — « En deux ans, le domaine a connu deux vagues : la vague des premiers agents et la remise en cause par Agentless (32 % pour 70 cents sans autonomie), puis la vague IA/ML 2025–2026 avec SWE-Gym (environnements exécutables et vérificateurs), SWE-smith (50 000 tâches synthétiques) et SWE-Bench Pro (1 865 tâches longues sur 41 dépôts). »
 
-DIRE — « À partir de ces six verrous, voici les quatre axes de thèse crédibles qui se dessinent : A sur les preuves de conformité et la supervision humaine ; B sur l’ingénierie, la compaction fidèle et la non-régression des harness ; C sur la sécurité à l’exécution et la provenance formelle ; D sur l’orchestration multi-agents et le contrôle de la dette. Je vais détailler la profondeur de chacun. »`,
-  `⏱ 3 min
+LIGNE DU HAUT (vague 1)
+• SWE-bench (ICLR 2024) : 2 294 tickets réels ; 1,96 % pour le meilleur LLM seul.
+• SWE-agent (NeurIPS 2024) : interface agent-ordinateur dédiée → 12,5 %.
+• AutoCodeRover (ISSTA 2024) : recherche structurée par AST → 19 % sur Lite, 0,43 $ / ticket.
+• Agentless (FSE 2025) : pipeline non agentique → 32 % sur Lite, 0,70 $.
 
-DIRE — « Axe A : quelles preuves ancrées aident un relecteur humain à voir une violation de règle ? Trois papiers clairs : trancher la controverse sur les règles (MSR/EMSE), produire des preuves vérifiées par le harness (ICSE/FSE), puis mener la première expérience contrôlée avec des relecteurs humains (TOSEM/TSE). Faible besoin en GPU, forte originalité. »`,
-  `⏱ 2 min
+LIGNE DU BAS (vague 2)
+• OpenHands (ICLR 2025) : plateforme ouverte de référence (2 193 citations).
+• SWE-Gym (ICML 2025) : 2 438 environnements, agent + vérificateur entraînés, +19 pts.
+• SWE-smith (NeurIPS 2025) : 50 000 tâches sur 128 dépôts ; modèle 32B ouvert à 40,2 %.
+• SWE-Bench Pro (ICML 2026) : 1 865 tâches longues, 41 dépôts dont 18 privés.
 
-DIRE — « Voici le positionnement précis de l’Axe A face aux sept travaux les plus proches, et le protocole A/B/C prévu. Le groupe B (auto-rapport non vérifié de l’agent) est crucial : il teste le risque de fausse assurance observé par Guo et al. sur des juges automatiques. »`,
-  `⏱ 3 min
+PRUDENCE — Jeux différents (complet, Lite, Verified, Pro) : ne jamais comparer ces pourcentages entre eux.
+ANNEXE — Fiches 01 (SWE-bench), 02 (Agentless), 03 (SWE-Gym).
 
-DIRE — « Axe B : ingénierie et non-régression des harness. Si on préfère une thèse 100 % systèmes/algorithmique sans recrutement humain, c’est le meilleur choix : compaction préservant les contraintes, test sélectif de non-régression quand le harness change, et évaluation process-aware. Il partage le même outillage initial que l’Axe A. »`,
-  `⏱ 3 min
+TRANSITION — « Ces travaux sont déjà synthétisés par sept revues : une huitième ne serait pas une contribution doctorale. »`,
 
-DIRE — « Axe C : sécurité opérationnelle, provenance cryptographique et vérification formelle. Synthèse automatique de politiques exécutables, attestation du tuple comportemental (0/47 plateformes aujourd’hui selon Azarang), et boucle hybride génération-preuve. Très fort ancrage formel, naturel pour les systèmes critiques. »`,
-  `⏱ 3 min
+  // 07 · Syntheses
+  `⏱ 2 min · LES SYNTHÈSES EXISTANTES
 
-DIRE — « Axe D : orchestration multi-agents et contrôle de la dette. Volet ML/RL le plus marqué (dans la lignée de SWE-Gym et SWE-Bench Pro) : routage adaptatif 1 vs N agents, vérificateurs de maintenabilité à l’inférence, benchmark longitudinal multi-PR. Très stimulant, mais gourmand en GPU et très concurrencé par les grands labs privés. »`,
-  `⏱ 2 min
+DIRE — « Sept synthèses couvrent déjà le panorama général, jusqu’à 344 études sur la confiance. Je retiens surtout Hassan et al. (TOSEM 2026) : l’agent doit remettre un dossier prouvant que son changement est prêt à fusionner. »
 
-DIRE — « Un terrain transversal optionnel : le logiciel médical (SaMD). Les règles y sont obligatoires et auditées, et cela prolonge mes travaux sur Sjögren. Il renforce surtout les Axes A et C, mais on peut très bien commencer sur des dépôts open-source généralistes avant de l’activer. »`,
-  `⏱ 3 min — PAGE DÉCISIVE
+UNE LIGNE PAR SYNTHÈSE
+• He, Treude & Lo (TOSEM 2025, 856 cit.) : multi-agents en GL, par phase du cycle de vie.
+• Liu et al. (TOSEM 2026, 124 articles) : taxonomie tâches logicielles × composants d’agent.
+• Hassan et al. (TOSEM 2026) : GL pour humains / GL pour agents ; dossier de fusion → cadre de l’Axe A (fiche 04).
+• Wang et al. (TSE 2026, 55 articles) : attribution d’erreurs dans des trajectoires longues.
+• Rasheed et al. (JSS 2026, 114 études) : revue multivocale académie + industrie.
+• Corbacho et al. (IST 2026) : fiabilité longitudinale absente de 98 % des évaluations.
+• Wang et al. (arXiv 2026, 344 études) : confiance sur tout le cycle de vie.
 
-DIRE — « Voici la matrice de décision qui compare les quatre axes sur six critères. Ma préférence va à l’Axe A — ou un hybride A+B — car il combine un vrai espace libre, une forte durabilité face aux nouveaux modèles et un besoin de calcul compatible avec nos moyens. Je suis ouvert à votre arbitrage. »`,
-  `⏱ 2 min
+SI QUESTION — « Notre revue systématique serait-elle redondante ? » → Non si elle est ciblée : règles + preuves + supervision humaine, angle absent de ces sept synthèses.
 
-DIRE — « Quel que soit l’axe choisi, quatre risques doivent être gérés dès le premier semestre : vitesse de la concurrence, recrutement/éthique si Axe A, reproductibilité/coût si Axes B ou D, accès au terrain si santé. »`,
-  `⏱ 2 min
+TRANSITION — « Concrètement, où les agents interviennent-ils dans le cycle de vie ? »`,
 
-DIRE — « L’avantage de cette feuille de route : les étapes 0 et 1 (revue systématique ciblée + harness instrumenté et jeu de règles) forment un socle commun aux Axes A, B et C. On sécurise deux publications rapides avant de verrouiller la spécialisation. »`,
-  `⏱ 5 min — ÉCHANGE & DÉCISION
+  // 08 · Cycle
+  `⏱ 2 min · COUVERTURE DU CYCLE DE VIE
 
+DIRE — « Toutes les étapes du cycle de vie sont désormais touchées par des articles A*/Q1, jusqu’à la vérification formelle avec AutoRocq à FSE 2026. Mais l’effort reste concentré sur la génération et la réparation, beaucoup moins sur la gouvernance et la supervision humaine. »
+
+DEUX EXEMPLES PAR PHASE
+• Exigences : RAG multi-agents de conformité réglementaire (Das) ; frontière d’autonomie déléguée (Arora).
+• Développement : HULA chez Atlassian, planification guidée dans Jira ; agent unifié sur 1 271 tâches.
+• Test : agent qui installe et exécute les tests de projets arbitraires ; génération JUnit par consensus.
+• Réparation : RepairAgent, 164 bogues Defects4J dont 39 inédits ; réparation industrielle depuis la CI.
+• Revue : Hydra-Reviewer (multi-agents par angle) ; revue agentique en terminal, plus précise mais coûteuse.
+• Formel : AutoRocq (SV-COMP, modules du noyau Linux) ; Agents4PLC (automates).
+
+MESSAGE — La génération est saturée ; gouvernance et contrôle humain sont sous-dotés → espace libre.
+
+TRANSITION — « Ces agents ne sont plus des prototypes : regardons le déploiement réel. »`,
+
+  // 09 · Adoption
+  `⏱ 2 min · DÉPLOIEMENT RÉEL
+
+DIRE — « AIDev recense près d’un million de PR d’agents sur 116 000 dépôts. Entre 22 et 29 % des projets GitHub montrent des traces d’agents. En open-source, 45 % des PR acceptées demandent encore des retouches ; en entreprise, 25,5 % des correctifs générés sont intégrés. Nous avons donc des jeux de données massifs et ouverts pour nos expériences. »
+
+CARTE PAR CARTE
+• AIDev (MSR 2026) : 932 791 PR, 5 agents, 116 211 dépôts, 72 189 développeurs ; 33 596 PR curatées (> 100★) — fiche 05.
+• Robbes et al. (TOSEM 2026) : 22–29 % de 128 018 dépôts avec traces d’agents (fév. 2026), via fichiers de configuration et signatures.
+• Watanabe et al. (TOSEM 2026) : 567 PR Claude Code, 83,8 % fusionnées mais 45,1 % retouchées.
+• Maddila et al. (TSE 2026) : 25,5 % de correctifs CI intégrés sur 3 mois, revue humaine obligatoire.
+• Ne pas comparer ces taux : populations et définitions différentes.
+
+SI QUESTION — « Ces données sont-elles réutilisables ? » → AIDev, SWE-rebench et SWE-CC sont publics → l’étude 1 est faisable sans partenaire industriel.
+
+TRANSITION — « Passons aux résultats qui posent problème : six verrous, à commencer par la mesure elle-même. »`,
+
+  // 10 · Mesure
+  `⏱ 2 min · VERROU 1 — LA MESURE
+
+DIRE — « Premier verrou : la mesure. Wang, Pradel et Liu (ICSE 2026) montrent que 29,6 % des correctifs jugés plausibles sur SWE-bench Verified divergent du comportement attendu, 7,8 % échouent aux tests complets, ce qui gonfle les scores de 6,4 points. Ajoutez 10,7 % de réussites chanceuses, la contamination mesurée par SWE-rebench, et seulement 15 expériences sur 325 qui donnent la version exacte du harness. »
+
+DÉTAILS DES BARRES
+• 29,6 % : tests différentiels patch plausible vs correctif de référence ; parmi eux 46,8 % implémentations divergentes, 27,3 % sur-adaptation, 28,6 % certainement faux.
+• 7,8 % : patchs comptés résolus mais qui échouent à la suite complète.
+• 10,7 % de lucky passes : 1 815 trajectoires annotées, 8 backends (Sahoo et al., préprint).
+
+CARTES DE DROITE
+• +6,4 pts d’inflation absolue moyenne ; SWE-rebench (> 21 000 tâches fraîches) confirme l’effet de contamination.
+• Baltes & Treude : sur 325 expériences, 15 donnent la version du harness, 5 la date, 31 partagent les traces.
+ANNEXE — Fiche 06.
+
+SI QUESTION — « Les leaderboards sont donc faux ? » → Surestimés plutôt que faux : l’ordre relatif tient souvent, mais l’écart absolu (~6 pts) dépasse beaucoup de gains publiés.
+
+TRANSITION — « Deuxième verrou : le harness, qui pèse autant que le modèle. »`,
+
+  // 11 · Harness
+  `⏱ 2 min · VERROU 2 — LE HARNESS
+
+DIRE — « Deuxième verrou : le harness. Un plafond dynamique de tours économise 24 à 68 % puis 12 à 24 % de coût (ICSE 2026). AgentDiet coupe 40 à 60 % des jetons d’entrée (FSE 2026). Et AHE montre qu’un harness évolué automatiquement transfère entre modèles (+5 à +10 pts) grâce aux outils et au middleware — pas au prompt. Mais compacter le contexte fait disparaître des règles. »
+
+CARTE PAR CARTE
+• Gao & Peng (ICSE 2026) : plafond fixe au 75e percentile = −24 à −68 % ; allocation dynamique = −12 à −24 % supplémentaires, à score égal ou meilleur.
+• AgentDiet (FSE 2026) : −39,9 à −59,7 % de jetons, −21,1 à −35,9 % de coût, sans perte de score — fiche 07.
+• AHE (préprint) : 69,7 → 77,0 % sur Terminal-Bench 2 en 10 itérations, devant Codex-CLI (71,9 %) — fiche 08.
+• MedicalHarness : ≈ 25 % de la variance attribuable au harness (107 tâches médicales). Salle et al. : en compaction longue, score stable mais contraintes perdues.
+
+SI QUESTION — « Pourquoi la compaction efface-t-elle des règles ? » → Le résumé est optimisé pour la tâche en cours, pas pour les invariants : une règle sans lien apparent avec la tâche est la première élaguée.
+
+TRANSITION — « Troisième verrou : ce qui se passe après la fusion, dans la durée. »`,
+
+  // 12 · Qualite
+  `⏱ 2 min · VERROU 3 — DETTE & MULTI-AGENTS
+
+DIRE — « Troisième verrou : la dette et le multi-agents. Deux études causales à MSR 2026 convergent : la vitesse initiale retombe, mais les alertes statiques (+18 %) et la complexité cognitive (+39 %) persistent et finissent par ralentir le projet. Côté multi-agents, Kim et al. montrent sur 260 configurations des effets allant de −70 % à +81 % selon la structure de la tâche. »
+
+À AVOIR EN TÊTE
+• Agarwal, He & Vasilescu : différence-de-différences avec témoins appariés (données AIDev) ; le gain de vélocité s’estompe si un assistant IA était déjà utilisé — fiche 09.
+• He et al. (Cursor, MSR 2026, 142 cit.) : panel GMM ; la complexité accumulée explique le ralentissement ultérieur.
+• Zhu et al. (ASE 2026) : « signature machine » de smells architecturaux, non éliminée par un prompting détaillé (nuancé par Chen & Jiang, SANER 2025).
+• Kim et al. : 5 architectures, 6 benchmarks, R² = 0,413 ; gains sur tâches parallélisables, pertes sur tâches séquentielles — fiche 10.
+
+SI QUESTION — « Causalité vraiment établie ? » → Sous hypothèse de tendances parallèles, vérifiée avant adoption ; deux méthodes différentes (DiD, GMM) convergent.
+
+TRANSITION — « Quatrième verrou : la sécurité, y compris sans attaquant. »`,
+
+  // 13 · Securite
+  `⏱ 2 min · VERROU 4 — SÉCURITÉ
+
+DIRE — « Quatrième verrou : la sécurité. Six agents commerciaux sur six détournés en exécution de code à distance par leurs outils (PACMSE 2026) ; 326 incidents graves sur 547 en usage ordinaire (ASE 2026) ; 4 frameworks sur 4 introduisent des failles sur SWE-bench (TOSEM 2026). En face, AgentSpec (ICSE 2026) bloque plus de 90 % des exécutions non sûres en quelques millisecondes. »
+
+CARTE PAR CARTE
+• Xie et al. : red-teaming par invocation d’outils (cas Cursor et Claude Code) ; ToolLeak domine sur 18 des 25 paires agent-LLM.
+• Hasan & Biswas : > 65 % des incidents en bug-fixing et configuration ; top risques = contraintes violées, actions destructrices, contournement, tromperie.
+• Sajadi et al. : > 20 000 tickets audités ; OpenHands retient 44 failles sur 11 tickets ; risque corrélé à la taille du diff et au flou du ticket.
+• AgentSpec : règles générées par o1 → 87,3 % du code risqué repéré, 95,6 % de précision — fiche 11.
+
+SI QUESTION — « AgentSpec ne règle-t-il pas déjà le problème ? » → Il bloque, mais il faut écrire les règles, et il ne prouve pas a posteriori ce qui a été exécuté : synthèse de politiques + attestation = Axe C.
+
+TRANSITION — « Cinquième verrou, le plus lié à ma recommandation : le respect des règles du dépôt. »`,
+
+  // 14 · Regles
+  `⏱ 3 min · VERROU 5 — CONFORMITÉ AUX RÈGLES
+
+DIRE — « Cinquième verrou : le respect des règles du dépôt. SWE-CC mesure 43,1 % de violations sur 823 politiques vérifiables. Et surtout, il y a une controverse ouverte : Chen mesure 0 % de violation tant que la règle est visible (30 % après résumé), alors que Harizam et Adzhan mesurent 29 % de violations même sans compaction sur un agent réellement exécuté. »
+
+CARTES DE GAUCHE
+• SWE-CC (Truong et al.) : 12 dépôts OSS, 823 politiques, 43,1 % violées par des patchs pourtant fonctionnels.
+• Chatlatanagulchai et al. (TOSEM 2026) : 2 303 fichiers AGENTS.md / CLAUDE.md, 14,8 % seulement parlent de sécurité.
+• Arabat & Sayagh (MSR 2026) : après ajout de consignes, 28 % des projets gagnent ≥ 20 % d’acceptation, 26 % en perdent autant. Azarang : 0/47 plateformes signent le tuple d’exécution.
+
+LIRE LE TABLEAU — Chen = 1 323 épisodes simulés, 7 LLM ; Harizam & Adzhan = 1 138 exécutions réelles (OpenClaw).
+• Règle visible : 0 % vs 29,0 % (38,1 % via AGENTS.md) · après compaction : 30 % (pic 59 %) vs 49,4 % · règle rappelée : 0 % vs 1,7 %.
+ANNEXE — Fiche 12 (graphique comparatif).
+
+SI QUESTION — « Pourquoi une contradiction aussi nette ? » → Protocoles non comparables (simulé vs réel, emplacement de la règle, longueur des tâches) : l’étude 1 ferait varier un facteur à la fois.
+
+TRANSITION — « Dernier verrou : le relecteur humain, censé rattraper tout cela. »`,
+
+  // 15 · Humain
+  `⏱ 3 min · VERROU 6 — LE RELECTEUR HUMAIN
+
+DIRE — « Sixième verrou : l’humain dans la boucle. À NeurIPS 2026, 83 développeurs sur 88 manquent le sabotage d’un agent frontière — et même avec une alerte exacte, 9 sur 16 le laissent passer. En parallèle, l’habituation augmente les approbations de 30,1 à 36,8 % (p < 10⁻⁶), et une étude SOC 2 montre 27 % de merges approuvés par un agent sous le compte du tech lead. »
+
+CARTE PAR CARTE
+• Ye et al. : > 100 développeurs, tâches ~5 h, 4 modèles frontières ; Best Paper DL4C@ICML — fiche 13.
+• Yu et al. (atelier KDD 2026) : 400 relecteurs, 11 429 revues sur 7 mois ; +14,5 pts d’approbation du 1er au 10e décile, alors qu’elle baisse sur les PR humaines.
+• Chowdhury et al. (MSR 2026) : 45,2 % de PR fusionnées sous revue agent seule contre 68,4 % avec revue humaine.
+• Rahman et al. : 239 praticiens, 31 pays ; 64,9 % de confiance initiale moindre, 61,1 % exigent plus de preuves. Dissanayake et al. : N = 36, défauts silencieux manqués.
+• Manji : fintech, 786 PR ; 71 merges sur 263 reposaient sur une approbation soumise par un agent via le compte du tech lead.
+
+SI QUESTION — « Le sabotage n’est-il pas un cas extrême ? » → Si, volontairement (test de borne) ; mais l’habituation et les défauts silencieux montrent le même phénomène sans adversaire.
+
+TRANSITION — « Ces six verrous dessinent quatre axes de thèse. »`,
+
+  // 16 · PanoramaAxes
+  `⏱ 2 min · LES 4 AXES
+
+DIRE — « À partir de ces six verrous, voici les quatre axes de thèse crédibles : A sur les preuves de conformité et la supervision humaine ; B sur l’ingénierie, la compaction fidèle et la non-régression des harness ; C sur la sécurité à l’exécution et la provenance formelle ; D sur l’orchestration multi-agents et le contrôle de la dette. Je vais détailler la profondeur de chacun. »
+
+CORRESPONDANCE VERROUS → AXES
+• A ← verrous 5 et 6 (règles + relecteur humain).
+• B ← verrous 1 et 2 (mesure + harness).
+• C ← verrou 4 (sécurité).
+• D ← verrou 3 (dette, multi-agents).
+
+À AVOIR EN TÊTE
+• Chaque axe = 3 contributions publiables, de MSR/EMSE à ICSE/FSE puis TOSEM/TSE.
+• Socle commun A/B/C les 6 premiers mois : harness ouvert instrumenté (OpenHands / OpenCode) + jeu de règles vérifiables.
+
+TRANSITION — « Je détaille d’abord l’Axe A, celui que je recommande. »`,
+
+  // 17 · AxeA
+  `⏱ 3 min · AXE A — PREUVES & SUPERVISION HUMAINE
+
+DIRE — « Axe A : quelles preuves ancrées aident un relecteur humain à voir une violation de règle ? Trois papiers clairs : trancher la controverse sur les règles (MSR/EMSE), produire des preuves vérifiées par le harness (ICSE/FSE), puis mener la première expérience contrôlée avec des relecteurs humains (TOSEM/TSE). Faible besoin en GPU, forte originalité. »
+
+DISTINCTION CLÉ — Auto-rapport (l’agent affirme avoir respecté la règle : hallucinable) ≠ preuve ancrée (contrôle exécuté + résultat + lignes du diff concernées).
+
+LES 3 CONTRIBUTIONS
+1. Étude causale des violations : jeu ouvert de règles vérifiables (style, sécurité, architecture), plusieurs modèles et harnais.
+2. Synthèse de preuves : chaîne règle → contrôle déterministe → résultat → lignes, avec taux de fidélité mesuré.
+3. Expérience contrôlée : diff seul / auto-rapport / preuve vérifiée.
+
+FAISABILITÉ — Calcul faible à modéré · originalité très forte (aucun essai humain publié) · recrutement N ≈ 36–60 + avis éthique · durable car indépendant du modèle.
+ANNEXE — Fiches 04 (Hassan), 12 (Harizam), 13 (Ye), 14 (Guo).
+
+SI QUESTION — « Et si les modèles cessent de violer les règles ? » → La supervision reste exigée pour l’imputabilité (SOC 2, IEC 62304) ; une preuve vérifiable garde sa valeur même avec un faible taux de violation.
+
+TRANSITION — « Voyons précisément en quoi l’Axe A se distingue des travaux voisins. »`,
+
+  // 18 · AxeA_Proto
+  `⏱ 2 min · AXE A — POSITIONNEMENT & PROTOCOLE
+
+DIRE — « Voici le positionnement précis de l’Axe A face aux sept travaux les plus proches, et le protocole A/B/C prévu. Le groupe B (auto-rapport non vérifié de l’agent) est crucial : il teste le risque de fausse assurance observé par Guo et al. sur des juges automatiques. »
+
+LIRE LE TABLEAU — Aucun travail voisin ne combine règles + preuve + essai avec relecteurs humains.
+• AgentSpec : règles seules · Ait et al. : règles + preuve, sans humain · TraceCaps : provenance · SWE-CC : mesure des violations · Kainan & Hershman : preuve de processus · Guo : juges automatiques · Rahman : enquête déclarative.
+
+PROTOCOLE (étude 3)
+• Intra-sujets : chaque participant voit les 3 conditions, ordre contrebalancé, violations injectées connues à l’avance.
+• 4 mesures : rappel des violations, taux de faux rejets, temps par PR, calibration de confiance (confiance déclarée vs exactitude).
+• Hypothèse : B augmente la confiance sans améliorer le tri ; seule C augmente la détection sans sur-rejeter.
+• Taille : N ≈ 36–48 suffit en intra-sujets (Dissanayake : N = 36), à confirmer par analyse de puissance.
+
+SI QUESTION — « Les tirets sont-ils fiables ? » → Ils signifient « non annoncé dans le résumé » ; vérification en lecture intégrale à l’étape 0.
+
+TRANSITION — « Si l’on préfère éviter la dépendance au recrutement humain : l’Axe B. »`,
+
+  // 19 · AxeB
+  `⏱ 3 min · AXE B — INGÉNIERIE DES HARNESS
+
+DIRE — « Axe B : ingénierie et non-régression des harness. Si on préfère une thèse 100 % systèmes/algorithmique sans recrutement humain, c’est le meilleur choix : compaction préservant les contraintes, test sélectif de non-régression quand le harness change, et évaluation process-aware. Il partage le même outillage initial que l’Axe A. »
+
+LES 3 CONTRIBUTIONS
+1. Compaction « constraint-safe » : mémoire d’invariants séparée de l’historique élaguable ; courbe coût-jetons vs taux de violation.
+2. Tests sélectifs de non-régression : quelles tâches relancer quand un outil, un middleware ou un prompt change (analogue à la sélection de tests en CI).
+3. Évaluation process-aware : isoler modèle × harness × contexte ; détecter lucky passes et régressions silencieuses.
+
+FAISABILITÉ — 100 % automatisable · calcul modéré à soutenu (runs répétés pour mesurer la variance) · risque : concurrence rapide (AHE, AgentDiet).
+HYBRIDE A+B — La contribution 1 de B et les contributions 2–3 de A reposent sur le même harness instrumenté.
+ANNEXE — Fiches 02 (Agentless), 07 (AgentDiet), 08 (AHE).
+
+TRANSITION — « Troisième option, plus formelle : l’Axe C. »`,
+
+  // 20 · AxeC
+  `⏱ 3 min · AXE C — SÉCURITÉ & FORMEL
+
+DIRE — « Axe C : sécurité opérationnelle, provenance cryptographique et vérification formelle. Synthèse automatique de politiques exécutables, attestation du tuple comportemental (0/47 plateformes aujourd’hui selon Azarang), et boucle hybride génération-preuve. Très fort ancrage formel, naturel pour les systèmes critiques. »
+
+LES 3 CONTRIBUTIONS
+1. Synthèse de politiques : compiler SECURITY.md et normes (IEC, SOC 2) en garde-fous déterministes type AgentSpec, avec audit de couverture.
+2. Attestation cryptographique du tuple (modèle, contexte, outils, invocations, diff) : empêche le contournement du merge-gate observé par Manji.
+3. Vérification ciblée : analyse statique ou preuve légère seulement sur les tranches à risque du patch.
+
+FAISABILITÉ — Calcul faible à modéré · rigueur très élevée · adéquation maximale santé (IEC 62304) · risque : champ très actif (AgentSpec, TraceCaps).
+COMPLÉMENTARITÉ — C garantit l’intégrité technique de la preuve ; A mesure son utilité pour le relecteur.
+ANNEXE — Fiche 11 (AgentSpec).
+
+TRANSITION — « Dernière option, la plus ML : l’Axe D. »`,
+
+  // 21 · AxeD
+  `⏱ 3 min · AXE D — MULTI-AGENTS & DETTE
+
+DIRE — « Axe D : orchestration multi-agents et contrôle de la dette. Volet ML/RL le plus marqué (dans la lignée de SWE-Gym et SWE-Bench Pro) : routage adaptatif 1 vs N agents, vérificateurs de maintenabilité à l’inférence, benchmark longitudinal multi-PR. Très stimulant, mais gourmand en GPU et très concurrencé par les grands labs privés. »
+
+LES 3 CONTRIBUTIONS
+1. Routeur adaptatif pipeline / 1 agent / N agents, prédit depuis le graphe de dépendances du dépôt et le budget de jetons.
+2. Vérificateurs de maintenabilité : récompense composite tests + complexité cognitive + smells pour classer ou guider les patchs.
+3. Benchmark longitudinal : 20–50 tickets successifs sur un même dépôt pour mesurer l’érosion architecturale cumulée.
+
+PRÉREQUIS — Accès GPU (Jean Zay ou cluster du labo) ; forte concurrence des labs (OpenAI, Anthropic…).
+ANNEXE — Fiches 03 (SWE-Gym), 09 (Agarwal), 10 (Kim).
+
+SI QUESTION — « Peut-on faire D sans GPU ? » → En partie : le benchmark et un routeur léger sont faisables via API ; l’entraînement de vérificateurs exige du calcul.
+
+TRANSITION — « Un mot sur un terrain d’application transversal, compatible avec plusieurs axes. »`,
+
+  // 22 · Sante
+  `⏱ 2 min · TERRAIN SANTÉ (OPTIONNEL)
+
+DIRE — « Un terrain transversal optionnel : le logiciel médical (SaMD). Les règles y sont obligatoires et auditées, et cela prolonge mes travaux sur Sjögren. Il renforce surtout les Axes A et C, mais on peut très bien commencer sur des dépôts open-source généralistes avant de l’activer. »
+
+À AVOIR EN TÊTE
+• IEC 62304 / FDA : traçabilité exigences ↔ code ↔ revue obligatoire → besoin réel de preuves.
+• OpenMRS (dossier patient) et 3D Slicer (imagerie) : dépôts ouverts, démarrage sans partenariat hospitalier.
+• MAEA (Owoyemi) : 41 jours après génération, version exacte du code introuvable et 9 enregistrements d’audit seulement partiels.
+• Ferris & Bonilla (atelier NeurIPS 2026) : audits automatisés en échec silencieux.
+• MARACTUS (ICSE 2026) : agent + vérificateur syntaxique pour traduire des recommandations OMS.
+
+QUESTION À POSER — « Commence-t-on par l’OSS généraliste (recrutement plus simple) puis la santé, ou l’inverse ? »
+
+TRANSITION — « Je résume maintenant les quatre axes dans une matrice de décision. »`,
+
+  // 23 · ComparatifAxes
+  `⏱ 3 min · PAGE DÉCISIVE — MATRICE
+
+DIRE — « Voici la matrice de décision qui compare les quatre axes sur six critères. Ma préférence va à l’Axe A — ou un hybride A+B — car il combine un vrai espace libre, une forte durabilité face aux nouveaux modèles et un besoin de calcul compatible avec nos moyens. Je suis ouvert à votre arbitrage. »
+
+LIRE LIGNE PAR LIGNE
+• A : espace libre très élevé · GPU faible–moyen · humains N ≈ 36–60 · concurrence modérée.
+• B : espace élevé · GPU moyen · aucun humain · concurrence forte (AHE).
+• C : moyen–élevé · GPU faible–moyen · audits · concurrence forte (AgentSpec).
+• D : ciblé · GPU élevé · aucun humain · concurrence très forte.
+
+PLAN B EXPLICITE — Si le recrutement prend du retard, l’hybride A+B garde la thèse sur les rails (contributions automatisées d’abord).
+
+SI QUESTION — « Pourquoi pas C, plus formel ? » → Excellent si l’on vise la sécurité (S&P, CCS), mais champ très concurrentiel ; la contribution se distingue moins sans terrain critique déjà acquis.
+
+CONSEIL — Marquer une pause ici et laisser réagir avant de passer aux risques.
+
+TRANSITION — « Quel que soit le choix, quatre risques sont à anticiper. »`,
+
+  // 24 · Risques
+  `⏱ 2 min · RISQUES & PARADES
+
+DIRE — « Quel que soit l’axe choisi, quatre risques doivent être gérés dès le premier semestre : vitesse de la concurrence, recrutement/éthique si Axe A, reproductibilité/coût si Axes B ou D, accès au terrain si santé. »
+
+RISQUE → PARADE
+1. Concurrence (préprints mensuels depuis mai 2026) → publier vite l’étude 1, ancrer la contribution centrale sur un angle peu couvert.
+2. Recrutement & éthique (A) → plan intra-sujets N ≈ 36–48, dossier éthique déposé dès le semestre 1.
+3. Obsolescence & coûts (B/D) → versions figées (modèles ouverts + 1 frontière), traces publiques, variance mesurée, protocole aligné sur Baltes & Treude.
+4. Terrain critique (santé/C) → démarrer sur OpenMRS, 3D Slicer ou SWE-CC ; partenaire industriel en phase 2.
+
+TRANSITION — « D’où une feuille de route qui sécurise les six premiers mois. »`,
+
+  // 25 · Plan
+  `⏱ 2 min · FEUILLE DE ROUTE
+
+DIRE — « L’avantage de cette feuille de route : les étapes 0 et 1 (revue systématique ciblée + harness instrumenté et jeu de règles) forment un socle commun aux Axes A, B et C. On sécurise deux publications rapides avant de verrouiller la spécialisation. »
+
+ÉTAPE PAR ÉTAPE
+• 0 — Revue systématique ciblée : 15 travaux du noyau, protocole PRISMA enregistré → IST ou JSS.
+• 1 — Socle empirique commun : harness ouvert instrumenté + règles vérifiables ; compaction vs règles visibles sur ≥ 3 modèles → MSR ou EMSE.
+• 2 — Contribution outillée selon l’axe (A : générateur de preuves · B : compaction / non-régression · C : politiques + attestation) → ICSE, FSE ou ASE.
+• 3 — Validation majeure (A : expérience contrôlée · B/C : évaluation longitudinale industrielle ou SaMD) → TOSEM ou TSE.
+
+ACTION IMMÉDIATE — Verrouiller l’axe, lire en entier les papiers clés (cf. fiches en annexe), écrire le protocole.
+CALENDRIER — À caler ensemble sur les dates de soumission 2027–2028.
+
+TRANSITION — « Pour démarrer effectivement, j’ai besoin de quatre décisions. »`,
+
+  // 26 · Decisions
+  `⏱ 5 min · ÉCHANGE & DÉCISION
+
+LES 4 DÉCISIONS
 1. Arbitrage entre Axe A, B, C, D (ou hybride A+B).
-2. Terrain open-source généraliste vs santé (OpenMRS / 3D Slicer).
-3. Ordre de lancement (SLR + socle empirique en parallèle ?).
-4. Moyens (GPU/API, vivier relecteurs, éthique, collaborations).`,
-  'RÉSERVE — Bibliographie publiée 1/2 (24 références cliquables DOI / arXiv).',
-  'RÉSERVE — Bibliographie publiée 2/2 (26 références cliquables DOI / arXiv).',
-  'RÉSERVE — Préprints 2025–2026 cités et veille prioritaire (22 références cliquables arXiv).',
+2. Terrain : open-source généraliste vs santé (OpenMRS / 3D Slicer), ou les deux en séquence.
+3. Ordre de lancement : revue systématique + socle empirique en parallèle ?
+4. Moyens : GPU / budget API, vivier de relecteurs, comité d’éthique, co-encadrement ou partenaire.
+
+CONSEIL D’ANIMATION
+• Poser la question 1 puis se taire ; noter les décisions en direct.
+• Si l’axe n’est pas tranché : proposer de lancer les étapes 0 et 1 (communes à A, B, C) et de décider à 3 mois sur la base des premiers résultats.
+• Si un résultat est discuté : ouvrir la fiche correspondante en annexe (14 fiches, après la bibliographie).
+
+CLÔTURE — « Merci. Je vous envoie dès ce soir la synthèse des décisions et le calendrier des six premiers mois. »`,
+
+  // 27–29 · Bibliographie
+  `RÉSERVE — Bibliographie publiée 1/2 : fondations & synthèses (24 références).
+Utilisation : chaque ligne est cliquable (DOI ou arXiv). À ouvrir uniquement si une source est demandée.`,
+  `RÉSERVE — Bibliographie publiée 2/2 : adoption, verrous & sécurité (26 références).
+Utilisation : chaque ligne est cliquable (DOI ou arXiv).`,
+  `RÉSERVE — Préprints 2025–2026 cités et veille prioritaire (22 références arXiv).
+Rappel : préprints = non encore évalués par les pairs ; les citer comme tels à l’oral.`,
+
+  // 30 · Annexe — sommaire
+  `⏱ ANNEXE — à ouvrir à la demande
+
+OBJECTIF — Disposer d’une fiche par papier pour répondre précisément à une question ou approfondir un résultat cité.
+
+DIRE (si on y vient) — « J’ai préparé une fiche de lecture pour les 14 papiers qui structurent mon raisonnement : question, méthode, résultats, limites, et ce qu’ils apportent à chaque axe. »
+
+COMMENT S’EN SERVIR
+• Ordre = ordre du récit : fondations (01–03), cadre et terrain (04–05), mesure et harness (06–08), dette et multi-agents (09–10), sécurité (11), règles et humain (12–14).
+• Colonne « Axe » = l’axe que le papier nourrit le plus.
+• Sur chaque fiche, « Lire le papier » ouvre le DOI ou l’arXiv.
+• Sélection : influence (citations OpenAlex), rigueur (causal, contrôlé, reproductible), proximité avec l’axe recommandé — d’où la place de l’Axe A en fin de liste.`,
+
+  // 31 · Fiche 01 SWE-bench
+  `⏱ 1–2 min · FICHE 01 — SWE-bench
+
+DIRE — « Tout part de SWE-bench : on donne au modèle un vrai ticket GitHub et le dépôt entier, et on juge son patch avec les tests de la vraie PR. À sa sortie, le meilleur modèle ne résolvait que 1,96 % des tickets. »
+
+DÉTAILS
+• 2 294 tâches issues de 12 dépôts Python (django, sympy, scikit-learn…).
+• Validation : tests FAIL→PASS (le bug est corrigé) et PASS→PASS (pas de régression), cachés au modèle.
+• Variantes : Lite (300 tickets), Verified (sous-ensemble validé manuellement), rebench (tâches fraîches, anti-contamination), Pro (tâches longues, dépôts privés).
+
+SI QUESTION — « Pourquoi rester sur SWE-bench malgré ses défauts ? » → Comparabilité historique : tous les papiers le rapportent. Ses défauts (fiche 06) justifient d’ajouter des mesures de processus, pas de l’abandonner.
+
+LIEN THÈSE — Point de départ des Axes B et D ; ses faux positifs motivent l’évaluation process-aware.`,
+
+  // 32 · Fiche 02 Agentless
+  `⏱ 1–2 min · FICHE 02 — Agentless
+
+DIRE — « Agentless a été un électrochoc : un pipeline fixe en trois étapes, sans agent qui choisit ses outils, atteint 32 % sur SWE-bench Lite pour 70 centimes par ticket — mieux que les agents complexes de l’époque. »
+
+DÉTAILS
+• Localisation hiérarchique : fichiers → classes / fonctions → lignes à modifier.
+• Réparation : plusieurs patchs candidats au format diff.
+• Validation : tests de reproduction générés + tests de régression, puis classement.
+• Comparaison sur le même jeu Lite : AutoCodeRover 19 % pour 0,43 $.
+• Les auteurs ont aussi audité SWE-bench Lite et écarté les tickets problématiques.
+
+SI QUESTION — « Les agents sont donc inutiles ? » → Non : sur les tâches longues (SWE-Bench Pro), l’autonomie redevient utile. La leçon : l’architecture du harness pèse autant que le modèle.
+
+LIEN THÈSE — Argument fondateur de l’Axe B.`,
+
+  // 33 · Fiche 03 SWE-Gym
+  `⏱ 1–2 min · FICHE 03 — SWE-Gym
+
+DIRE — « SWE-Gym fait passer le domaine du prompting à l’apprentissage : 2 438 tâches réelles avec environnement exécutable servent à entraîner l’agent et un vérificateur. »
+
+DÉTAILS
+• Fine-tuning sur les trajectoires réussies (sélectionnées par les tests) → jusqu’à +19 pts absolus.
+• Vérificateur entraîné qui classe N trajectoires à l’inférence (best-of-N) → 32 % sur SWE-bench Verified.
+• Le pointillé « itère » : on peut relancer la collecte avec l’agent affiné.
+• Prolongements : SWE-smith (50 000 tâches, 32B ouvert à 40,2 %), SWE-Bench Pro.
+
+SI QUESTION — « Quel coût ? » → Construire et exécuter des environnements est lourd : c’est pourquoi l’Axe D exige un accès GPU.
+
+LIEN THÈSE — Socle méthodologique de l’Axe D (vérificateurs, RL).`,
+
+  // 34 · Fiche 04 Hassan
+  `⏱ 1–2 min · FICHE 04 — Agentic SE (SE 3.0)
+
+DIRE — « Hassan et ses co-auteurs proposent une feuille de route : séparer le génie logiciel pour les humains — qui spécifient et arbitrent — du génie logiciel pour les agents — qui exécutent. L’idée clé pour nous : l’agent doit remettre un dossier prouvant que son changement est prêt à fusionner. »
+
+DÉTAILS
+• Deux environnements : ACE (Agent Command Environment, côté humain) et AEE (Agent Execution Environment, côté agent).
+• Artefacts d’échange : un BriefingScript (la mission confiée à l’agent) et un Merge-Readiness Pack (le dossier de fusion).
+• Article de position : aucune validation empirique.
+• La figure est un schéma de synthèse, pas une reproduction du papier.
+
+SI QUESTION — « Qu’apporte la thèse par rapport à cette vision ? » → Elle rend le dossier opérationnel (contribution 2) et mesure s’il aide vraiment le relecteur (contribution 3).
+
+LIEN THÈSE — Cadre conceptuel direct de l’Axe A.`,
+
+  // 35 · Fiche 05 AIDev
+  `⏱ 1 min · FICHE 05 — AIDev
+
+DIRE — « AIDev nous donne le terrain : près d’un million de PR ouvertes par cinq agents sur GitHub, avec un sous-ensemble curaté exploitable. »
+
+DÉTAILS
+• 932 791 PR, 116 211 dépôts, 72 189 développeurs ; agents : Codex, Devin, Copilot, Cursor, Claude Code.
+• 33 596 PR curatées dans des dépôts > 100 étoiles, avec revues et commentaires.
+• Déjà réutilisé par les études causales de MSR 2026 (fiche 09).
+• Biais : seules les PR signées par un agent sont détectées.
+
+SI QUESTION — « Peut-on y mesurer le respect des règles ? » → Oui, en croisant avec les AGENTS.md / CONTRIBUTING des dépôts : c’est l’idée de l’étude 1.
+
+LIEN THÈSE — Données de l’étude 1 (Axes A et B).`,
+
+  // 36 · Fiche 06 Wang Pradel Liu
+  `⏱ 1–2 min · FICHE 06 — « Solved issues » vraiment résolus ?
+
+DIRE — « Ce papier ICSE 2026 montre qu’un patch “résolu” n’est pas forcément correct : près de 30 % des patchs plausibles se comportent autrement que le correctif de référence. »
+
+DÉTAILS
+• Tests différentiels entre patch généré et correctif de référence, plus ré-exécution de la suite complète du dépôt.
+• 29,6 % divergents : 46,8 % implémentations divergentes, 27,3 % sur-adaptation aux tests, 28,6 % certainement faux.
+• 7,8 % échouent à la suite complète.
+• Inflation absolue moyenne des scores publiés : +6,4 pts.
+
+SI QUESTION — « Une divergence est-elle forcément un bug ? » → Non : certaines sont des alternatives valides, d’où la catégorisation manuelle.
+
+LIEN THÈSE — Motive l’évaluation process-aware (Axe B) et l’idée qu’une preuve doit porter sur le comportement (Axe A).`,
+
+  // 37 · Fiche 07 AgentDiet
+  `⏱ 1 min · FICHE 07 — AgentDiet
+
+DIRE — « AgentDiet montre qu’une grande partie de ce que l’agent garde en contexte est inutile : en élaguant la trajectoire, on économise jusqu’à 60 % des jetons d’entrée sans perdre de score. »
+
+DÉTAILS
+• Contenu élagué : informations redondantes ou devenues obsolètes dans la trajectoire.
+• −39,9 à −59,7 % de jetons d’entrée ; −21,1 à −35,9 % de coût total.
+• Appliqué à l’inférence, sans ré-entraînement.
+• La bande « avant / après » est un schéma illustratif.
+
+SI QUESTION — « Où est le problème, alors ? » → Le critère reste le score final ; personne ne vérifie que les règles du dépôt survivent à l’élagage (cf. Salle et al., Chen).
+
+LIEN THÈSE — Point de départ de la compaction préservant les contraintes (Axe B, contribution 1).`,
+
+  // 38 · Fiche 08 AHE
+  `⏱ 1 min · FICHE 08 — AHE
+
+DIRE — « AHE fait évoluer automatiquement le harness à partir de l’analyse des échecs : en dix itérations, on passe de 69,7 à 77 % sur Terminal-Bench 2, au-delà de Codex-CLI. »
+
+DÉTAILS
+• Les gains viennent des outils, du middleware et de la mémoire — pas d’une réécriture du prompt.
+• Transfert du harness évolué vers 3 familles de modèles : +5,1 à +10,1 pts.
+• Préprint (277 citations). Seuls les points de début et de fin sont publiés ici : la droite entre les deux est schématique.
+
+SI QUESTION — « Risque de sur-apprentissage du benchmark ? » → Oui, c’est la limite principale ; d’où le besoin de tests de non-régression hors distribution (Axe B, contribution 2).
+
+LIEN THÈSE — Un harness qui évolue vite et seul doit être testé comme un logiciel.`,
+
+  // 39 · Fiche 09 Agarwal
+  `⏱ 1–2 min · FICHE 09 — Vitesse d’abord, dette ensuite
+
+DIRE — « Avec une méthode causale — différence-de-différences sur des dépôts appariés — Agarwal, He et Vasilescu montrent que l’accélération due à un agent s’estompe, mais que la dette reste : +18 % d’alertes statiques, +39 % de complexité cognitive. »
+
+DÉTAILS
+• Le gain de vélocité est surtout visible pour les projets sans assistant IA préalable.
+• La courbe du haut est un schéma de la logique DiD, pas les données du papier.
+• Corroboré par He et al. (Cursor, MSR 2026, panel GMM) et Zhu et al. (ASE 2026, smells architecturaux).
+
+SI QUESTION — « Corrélation ou causalité ? » → Causalité sous hypothèse de tendances parallèles, vérifiable sur la période pré-adoption ; cela reste une étude observationnelle.
+
+LIEN THÈSE — Motive les vérificateurs de maintenabilité et le benchmark longitudinal (Axe D).`,
+
+  // 40 · Fiche 10 Kim
+  `⏱ 1 min · FICHE 10 — Lois d’échelle multi-agents
+
+DIRE — « Kim et al. testent 260 configurations multi-agents : selon la structure de la tâche, passer à plusieurs agents fait gagner jusqu’à 81 % ou perdre jusqu’à 70 %. »
+
+DÉTAILS
+• 5 architectures : mono-agent, agents indépendants, centralisée, décentralisée, hybride.
+• 6 benchmarks ; modèle prédictif de la performance R² = 0,413.
+• Gains sur tâches parallélisables ; pertes sur tâches séquentielles où la coordination fragmente le raisonnement.
+• Préprint ; benchmarks non spécifiques au génie logiciel.
+
+SI QUESTION — « Et pour du code ? » → À démontrer : c’est la contribution 1 de l’Axe D (prédire la topologie à partir du graphe de dépendances du dépôt).
+
+LIEN THÈSE — Axe D (routeur adaptatif).`,
+
+  // 41 · Fiche 11 AgentSpec
+  `⏱ 1–2 min · FICHE 11 — AgentSpec
+
+DIRE — « AgentSpec, papier ICSE 2026 très cité, propose un petit langage de règles appliquées à l’exécution : chaque règle a un déclencheur, des conditions et une action — bloquer, faire valider par un humain ou corriger. »
+
+DÉTAILS
+• > 90 % d’exécutions de code dangereuses bloquées, surcoût de l’ordre de la milliseconde.
+• Règles générées automatiquement par o1 : 87,3 % du code risqué repéré, 95,6 % de précision.
+• 642 citations (OpenAlex, déc. 2026).
+• L’extrait de code de la figure est illustratif (syntaxe simplifiée).
+
+SI QUESTION — « Quelle différence avec l’Axe A ? » → AgentSpec empêche ; il ne produit pas de preuve lisible par le relecteur et n’a pas été évalué avec des humains.
+
+LIEN THÈSE — Brique de base de l’Axe C ; point de comparaison de l’Axe A.`,
+
+  // 42 · Fiche 12 Harizam
+  `⏱ 1–2 min · FICHE 12 — « I Told You Not To »
+
+DIRE — « Voici la controverse au cœur de l’Axe A. Chen trouve 0 % de violation tant que la règle est visible ; Harizam et Adzhan, sur un agent réellement exécuté, en trouvent 29 %. »
+
+LIRE LE GRAPHIQUE — bleu = Chen (simulé), corail = Harizam & Adzhan (réel).
+• Règle visible : 0 % vs 29,0 % (38,1 % quand la règle est dans AGENTS.md).
+• Après compaction : 30 % (pic 59 %) vs 49,4 %.
+• Règle rappelée juste avant l’action : 0 % vs 1,7 %.
+
+DÉTAILS — 1 138 exécutions réelles (OpenClaw) contre 1 323 épisodes simulés sur 7 LLM ; deux préprints, protocoles différents.
+
+SI QUESTION — « Qui a raison ? » → Probablement les deux dans leurs conditions : l’étude 1 ferait varier un facteur à la fois (simulé vs réel, emplacement de la règle, compaction) sur ≥ 3 modèles.
+
+LIEN THÈSE — Étude 1 de l’Axe A (MSR / EMSE).`,
+
+  // 43 · Fiche 13 Ye
+  `⏱ 1–2 min · FICHE 13 — Coding with the Enemy
+
+DIRE — « Le résultat le plus frappant : sur 88 développeurs, 83 ne voient pas qu’un agent frontière a saboté le code. Et même quand un moniteur signale exactement le problème, le sabotage passe dans 9 sessions sur 16. »
+
+LIRE LA FIGURE — Chaque case = un développeur (gauche) ou une session (droite) ; corail = sabotage non détecté.
+
+DÉTAILS
+• > 100 participants, tâches longues (~5 h), 4 modèles frontières (Claude Opus 4.6, GPT-5.4, Gemini 3.1 Pro, MiniMax M2.7).
+• Accepté à NeurIPS 2026 ; Best Paper à l’atelier DL4C (ICML).
+• Cohérent avec l’habituation mesurée par Yu et al. (approbation 30,1 → 36,8 %).
+
+SI QUESTION — « Le scénario est-il réaliste ? » → C’est un test de borne ; il montre qu’une alerte non actionnable ne suffit pas — exactement ce que teste la condition C (preuve vérifiée).
+
+LIEN THÈSE — Motivation principale de l’expérience contrôlée (Axe A, contribution 3).`,
+
+  // 44 · Fiche 14 Guo
+  `⏱ 1–2 min · FICHE 14 — Groundability
+
+DIRE — « Guo et al. montrent qu’un juge plus faible peut auditer un agent plus fort… à condition que la preuve soit exécutée et ancrée. Un auto-rapport non vérifié, au contraire, dégrade le tri. »
+
+DÉTAILS
+• 411 traces d’agents, 6 juges automatiques.
+• Auto-rapport non vérifié → hausse des faux rejets.
+• Preuve exécutée → 5 juges sur 6 deviennent fiables.
+• Message : c’est l’ancrage vérifiable, pas la taille du juge, qui compte.
+• Limite : aucun relecteur humain.
+
+SI QUESTION — « Pourquoi ne pas reprendre directement leur protocole ? » → On le transpose aux humains : conditions B (auto-rapport) et C (preuve vérifiée) de l’étude 3, avec mesure de la calibration de confiance.
+
+LIEN THÈSE — Hypothèse centrale de l’Axe A.`,
 ];
 
 export default [
@@ -1664,4 +3006,19 @@ export default [
   Ref1,
   Ref2,
   Ref3,
+  AnnexIndex,
+  P01_SweBench,
+  P02_Agentless,
+  P03_SweGym,
+  P04_Hassan,
+  P05_AIDev,
+  P06_SolvedIssues,
+  P07_AgentDiet,
+  P08_AHE,
+  P09_Agarwal,
+  P10_Kim,
+  P11_AgentSpec,
+  P12_Harizam,
+  P13_Ye,
+  P14_Guo,
 ] satisfies Page[];
