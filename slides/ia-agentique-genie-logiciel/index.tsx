@@ -537,24 +537,24 @@ const Agent: Page = () => {
 };
 
 const Methode: Page = () => (
-  <Frame part={1} title="Méthodologie du corpus : revue exploratoire vérifiée" lede="Croisement systématique Crossref, OpenAlex et arXiv afin de fonder le choix de l’axe sur des données vérifiables.">
+  <Frame part={1} title="Méthodologie &amp; périmètre : revue exploratoire vérifiée" lede="Sélection ciblée (non exhaustive) croisant Crossref, OpenAlex et arXiv pour fonder le choix d’axe sur des sources vérifiables.">
     <Box y={238} h={400}>
       <Grid cols="1fr 1fr 1fr 1fr" h="100%">
-        <Card color={C.blue}><Big size={60}>41</Big><H>articles publiés vérifiés</H><T>Tous résolus par DOI Crossref / OpenAlex dans TOSEM, TSE, PACMSE, ICSE, FSE, ASE, ISSTA, MSR, JSS, IST, ACL, SANER.</T></Card>
+        <Card color={C.blue}><Big size={60}>41</Big><H>articles publiés vérifiés</H><T>Résolus par DOI (Crossref / OpenAlex) dans TOSEM, TSE, PACMSE, ICSE, FSE, ASE, ISSTA, MSR, JSS, IST, ACL, SANER.</T></Card>
         <Card color={C.violet} d={80}><Big size={60} c={C.violet}>31</Big><H>préprints &amp; actes IA</H><T>Dont ICLR, NeurIPS, ICML (SWE-bench, SWE-Gym, SWE-smith, SWE-rebench, SWE-Bench Pro, Ye et al.) et veille 2026.</T></Card>
-        <Card color={C.teal} d={160}><Big size={60} c={C.teal}>144</Big><H>articles de revues comptés</H><T>Repérage par titre dans 6 supports de référence du génie logiciel (2023–2026) pour mesurer la dynamique.</T></Card>
-        <Card color={C.green} d={240}><Big size={60} c={C.green}>100 %</Big><H>liens directs cliquables</H><T>Chaque chiffre technique de ce support renvoie vers son DOI ou son identifiant arXiv, vérifié le 26 déc. 2026.</T></Card>
+        <Card color={C.teal} d={160}><Big size={60} c={C.teal}>144</Big><H>articles comptés (6 revues)</H><T>Repérage par titre dans 6 supports GL (2023–2026) ; l’ensemble du champ Q1 / A* / A (GL + IA + sécu) dépasse 300–500 articles.</T></Card>
+        <Card color={C.green} d={240}><Big size={60} c={C.green}>70 / 72</Big><H>en accès libre (vérifiés)</H><T><B>72/72</B> références résolues (0 lien mort) : 31/31 arXiv + 39/41 DOI ouverts, 1 paywall IEEE TSE (Hydra-Reviewer), 1 OA non renseigné.</T></Card>
       </Grid>
     </Box>
     <Box y={672} h={210}>
       <Grid cols="1fr 1fr" h="100%">
         <Card color={C.navy}>
-          <H size={24} c={C.navy}>Critères de tri appliqués</H>
-          <T size={21} mt={10}>Distinction stricte entre <B>articles évalués par les pairs</B> (badge vert) et <B>préprints arXiv</B> (badge ambre). Priorité aux études empiriques causales, benchmarks contrôlés et protocoles reproductibles.</T>
+          <H size={24} c={C.navy}>Critères de sélection appliqués</H>
+          <T size={21} mt={10}>Distinction stricte entre <B>articles évalués par les pairs</B> (badge vert) et <B>préprints arXiv</B> (badge ambre). Priorité aux études causales, benchmarks contrôlés, protocoles reproductibles et papiers les plus cités.</T>
         </Card>
         <Card color={C.coral} d={100}>
-          <H size={24} c={C.coral}>Limites méthodologiques assumées</H>
-          <T size={21} mt={10}>Revue exploratoire basée sur les résumés et métadonnées (pas encore de double codage PRISMA). Les 10 à 15 articles du noyau de l’axe choisi seront lus intégralement dès validation.</T>
+          <H size={24} c={C.coral}>Périmètre actuel &amp; non-exhaustivité assumée</H>
+          <T size={21} mt={10}><B>Revue exploratoire ciblée</B> (sur résumés/métadonnées), non exhaustive de tout le domaine Q1/A*/A. L’exhaustivité <B>PRISMA</B> (plein texte + snowballing) sera menée en <B>Étape 0</B> sur le sous-périmètre de l’axe retenu.</T>
         </Card>
       </Grid>
     </Box>
@@ -607,7 +607,7 @@ const Volume: Page = () => (
         </div>
       </Card>
     </Box>
-    <Src note="Comptage Crossref du 26 déc. 2026 (repérage par titre). Les deux communautés (GL et IA) convergent désormais sur les mêmes objets." />
+    <Src note="Comptage Crossref du 26 déc. 2026 (repérage par titre sur 6 supports GL). Le volume total Q1 / A* / A (GL + IA + sécurité) dépasse 300–500 articles." />
   </Frame>
 );
 
@@ -1474,6 +1474,7 @@ const Ref1: Page = () => (
       <Ref who="Xu et al." v="TOSEM 2026" id="10.1145/3803418">Hallucination to Consensus: Multi-Agent LLMs for JUnit Test Generation</Ref>
       <Ref who="Maddila et al." v="TSE 2026" id="10.1109/tse.2026.3696849">Agentic Program Repair From Test Failures at Scale</Ref>
     </RefGrid>
+    <Src note="Sélection ciblée (non exhaustive) · 41 DOI vérifiés via Crossref/OpenAlex : 39 Open Access, 1 paywall IEEE TSE (Hydra-Reviewer), 1 OA non renseigné." />
   </Frame>
 );
 const Ref2: Page = () => (
@@ -1534,6 +1535,7 @@ const Ref3: Page = () => (
       <Ref who="Apostolou et al." v="arXiv 2026" id="2605.15245">Assistance to Autonomy: A Systematic Review of Agentic AI across the SDLC</Ref>
       <Ref who="Treude" v="arXiv 2026" id="2612.01434">Software Engineering After Human Comprehension? Review the Checks</Ref>
     </RefGrid>
+    <Src note="31 références arXiv (préprints 2025–2026 + actes IA) toutes vérifiées et disponibles en accès libre (PDF ouvert)." />
   </Frame>
 );
 
@@ -1992,7 +1994,7 @@ const AnnexIndex: Page = () => (
         <Row cols={cIdx} h={44} d={410}><IdxN n="14" /><span><B>Groundability</B> · Guo et al.</span><Venue v="arXiv 2026" s="pre" /><span>5 / 6 juges fiabilisés</span><B c={C.pink}>A</B></Row>
       </Table>
     </Box>
-    <Src note="Chaque fiche : question, méthode, résultats, limites + une figure de synthèse. Les schémas marqués « schéma » sont illustratifs ; les chiffres sont ceux publiés." />
+    <Src note="14/14 papiers vérifiés et disponibles en ligne · sélection ciblée (non exhaustive). Les schémas marqués « schéma » sont illustratifs ; les chiffres sont ceux publiés." />
   </Frame>
 );
 
@@ -2356,19 +2358,19 @@ SI QUESTION — « Harness ou framework ? » → Le harness = tout ce qui entour
 TRANSITION — « Comment ai-je construit le corpus qui fonde ces affirmations ? »`,
 
   // 04 · Methode
-  `⏱ 2 min · MÉTHODOLOGIE
+  `⏱ 2 min · MÉTHODOLOGIE & PÉRIMÈTRE
 
-DIRE — « Pour éviter les effets d’annonce, j’ai séparé strictement les 41 publications évaluées par les pairs (toutes vérifiées par DOI) des 31 préprints et actes IA. Chaque chiffre cité comporte un lien direct vers la publication. »
+DIRE — « Pour éviter les effets d’annonce, j’ai séparé strictement les 41 publications évaluées par les pairs (toutes vérifiées par DOI) des 31 préprints et actes IA. Les 72 références ont été vérifiées en ligne : zéro lien mort, et 70 sur 72 sont en accès libre. »
 
-TRANSPARENCE — « C’est une revue exploratoire sur résumés et métadonnées ; la lecture intégrale du noyau commencera dès que nous aurons arrêté l’axe. »
+TRANSPARENCE — « Ce n’est pas une liste exhaustive de tout le domaine Q1/A*/A — qui compte déjà plus de 300 à 500 articles en croisant GL, IA et sécurité. C’est une revue exploratoire ciblée ; la revue systématique PRISMA exhaustive portera sur le sous-périmètre de l’axe que nous allons choisir. »
 
 À AVOIR EN TÊTE
+• Vérification (Crossref, OpenAlex, arXiv) : 72/72 résolues et conformes ; 31/31 arXiv ouvertes ; 39/41 DOI en Open Access, 1 sous paywall éditeur (Hydra-Reviewer, IEEE TSE), 1 statut OA non renseigné.
 • Badge vert = publié (revue Q1 ou actes A*/A) ; badge ambre = préprint arXiv.
 • 144 = repérage par titre dans 6 supports GL (2023–2026), utilisé seulement pour mesurer la dynamique (page suivante).
-• Ordre de priorité : études causales > benchmarks contrôlés > protocoles reproductibles, puis citations OpenAlex.
-• Limite assumée : pas encore de double codage PRISMA → c’est l’étape 0 de la feuille de route.
+• Limite assumée : sélection exploratoire sur résumés/métadonnées, pas encore de double codage PRISMA → c’est l’étape 0 de la feuille de route.
 
-SI QUESTION — « Et le biais de sélection ? » → La recherche par titre rate les articles sans « agent » dans le titre ; la revue systématique corrigera par requêtes plein texte + snowballing avant/arrière.
+SI QUESTION — « Pourquoi ne pas avoir fait une liste exhaustive de tout le domaine ? » → Sept synthèses générales existent déjà (jusqu’à 344 études sur la seule confiance). L’exhaustivité PRISMA a du sens sur un sous-périmètre précis (ex. règles + preuves + supervision humaine), avec requêtes plein texte et snowballing avant/arrière.
 
 TRANSITION — « Premier constat factuel : la croissance du domaine. »`,
 
